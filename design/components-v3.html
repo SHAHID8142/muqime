@@ -120,6 +120,17 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .tapcard:active{transform:scale(.985)}
 .backbtn{font-family:inherit;font-size:15px;font-weight:700;background:none;border:none;color:#175C40;cursor:pointer;padding:10px 4px;min-height:48px}
 .dark .backbtn{color:#A8EA3B}
+
+.samplephone{width:330px;max-width:100%;height:600px;border-radius:32px;overflow:hidden;position:relative;background:#F5F7F5;color:#12291E;box-shadow:0 2px 10px rgba(18,53,36,.08);margin:0 auto;display:flex;flex-direction:column;text-align:left}
+.dark .samplephone{background:#0C1410;color:#F3F7F4}
+.samplebody{flex:1;padding:24px 18px;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.footernav{display:flex;background:#fff;padding:10px 18px 20px;gap:12px;box-shadow:0 -2px 14px rgba(18,53,36,.05)}
+.dark .footernav{background:#16221C}
+.footernav div{flex:1;text-align:center;font-size:14px;font-weight:600;color:#556B5F;padding:10px 0 8px;border-radius:9999px;line-height:1.5}
+.dark .footernav div{color:#88A092}
+.footernav .on{background:#ECFAD8;color:#1E4D2B}
+.dark .footernav .on{background:#1E3325;color:#A8EA3B}
+.footernav svg{margin:0 auto 3px}
 </style></head><body>
 <div class="head"><h1>MUQIME — Components v3 · Vibrant Sanctuary</h1>
 <p>v2 বাদ। এবার তোমার Stitch prototype-এর আসল design language থেকেই: botanical canvas, সাদা floating card, lime pill button, pastel unit card, serif Bangla। শুধু অদৃশ্য ঠিকগুলো রেখেছি — বড় touch target, পড়া যায় এমন muted রঙ।</p></div>
@@ -221,6 +232,30 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
       <button class="btn primary" style="margin-top:18px">পাঠ শুরু করুন</button>
     </div>
   </div></div>
+
+<div><div class="label">SAMPLE HOME — শুধু FOOTER NAV দেখার জন্য, মূল DESIGN নয়</div>
+  <div class="samplephone">
+    <div class="samplebody">
+      <div>
+        <p class="type-small">আসসালামু আলাইকুম</p>
+        <div class="type-greet">আপনার সালাহ শিক্ষার পথ</div>
+      </div>
+      <div class="card" style="flex:none">
+        <span class="badge sunnah">চলছে</span>
+        <h3 style="margin-top:10px">অজুর পূর্ণ নিয়ম</h3>
+        <p>২ / ৫ ধাপ সম্পন্ন</p>
+        <div class="progress" style="margin:14px 0"><i style="width:40%"></i></div>
+        <button class="btn primary" style="width:100%">চালিয়ে যান</button>
+      </div>
+      <div class="unit u-aqua" style="flex:none"><b>তাহারাত ও অজু</b><span>৩টি পাঠ • কুইজ</span></div>
+      <div class="unit u-peach" style="flex:none"><b>৫ ওয়াক্ত ফরজ নামাজ</b><span>৫টি পাঠ • কুইজ</span></div>
+    </div>
+    <nav class="footernav">
+      <div class="on"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>শিখুন</div>
+      <div><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>সেটিংস</div>
+    </nav>
+  </div>
+  <p class="type-small" style="margin-top:12px;text-align:center">Footer-এ ২টা tab: শিখুন (সক্রিয়, হালকা সবুজ pill) আর সেটিংস। Icon + লেখা দুটোই, যাতে বয়স্করাও চেনে।</p></div>
 </div></div>
 
 <p class="note"><b>এবার বলো:</b> এটা কি তোমার Stitch prototype-এর সেই feel-টার কাছাকাছি? Approve করলে পরের ছোট ধাপ শুধু Home screen, ঠিক এই language-এ।</p>
