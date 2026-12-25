@@ -10,16 +10,17 @@
 Before planning or editing any code, read these specification files in full:
 
 1. `AGENTS.md` (this file — highest precedence)
-2. `docs/DESIGN_SYSTEM.md` (UI stack, visual tokens, Android/Web ergonomics)
-3. `docs/CONTENT_SCHEMA.md` (JSON contracts, Zod validation, `scholar_verified` gates)
-4. `docs/MVP_SALAH_SCOPE.md` (locked v1.0 curriculum boundaries and Fiqh/Ikhtilaf rules)
-5. `docs/ARCHITECTURE.md` (folder structure, offline storage, CI gates)
-6. `README.md` (public overview and GPL-3.0 license policy)
+2. `docs/PROJECT.md` + `docs/BUILD-STATE.md` (plain-language project record, current phase/chunk — read before planning)
+3. `docs/DESIGN_SYSTEM.md` (UI stack, visual tokens, Android/Web ergonomics — draft direction, not final)
+4. `docs/CONTENT_SCHEMA.md` (JSON contracts, Zod validation, `scholar_verified` gates)
+5. `docs/MVP_SALAH_SCOPE.md` (locked v1.0 curriculum boundaries and Fiqh/Ikhtilaf rules)
+6. `docs/ARCHITECTURE.md` (folder structure, offline storage, CI gates)
+7. `README.md` (public overview and GPL-3.0 license policy)
 
 ### Locked Platform Scope (Overrides Earlier Draft Notes)
 - **Active Targets:** **Android (Primary Priority)** + **Expo Web / PWA (Secondary)**.
 - **Excluded Targets:** Native iOS, Windows, and macOS desktop builds (including Tauri) are **out of scope**.
-- **First-Commit Sync Task:** During project initialization, reconcile `README.md` and `docs/ARCHITECTURE.md` so they reflect this exact **Android + Web** scope and the locked **React Native Reusables (RNR)** UI stack.
+- **Synced in Chunk 0 (2026-12-25):** `README.md` and `docs/ARCHITECTURE.md` now reflect this exact **Android + Web** scope and the locked **React Native Reusables (RNR)** UI stack. Keep them synced in the same chunk as any future scope change (change propagation).
 
 ---
 
@@ -83,10 +84,12 @@ Support these three structured modes whenever invoked (or apply automatically wh
 
 ---
 
-## 6. Lean Skills & Tooling Policy
+## 6. SADS Orchestrator & Lean Skills Policy
 
-- **No External Skill Catalog Bloat:** Do NOT bulk-import third-party agent skill directories or multi-agent orchestrator frameworks. Conflicting instructions degrade compliance and break MUQIME's Expo/Bangla/Islamic guardrails.
-- **Lean Project-Local Skills Only (Optional, Max 4):** Only create small repo-local skills if recurring friction justifies them: `islamic-content-guard`, `muqime-ui-craft`, `critical-review`, and `expo-android-qa`. Before creating any skill folder, verify the exact directory convention supported by the active coding agent from official documentation — never guess paths.
+- **SADS is this project's orchestrator (owner decision, 2026-12-25).** The owner invokes SADS once per project; after that, plain requests route through it automatically. SADS source: `SHAHID8142/shahid-aperio-design-skill` (router + umbrella packs; install/update per that repo). This supersedes the earlier "no external skill catalog" rule, which is removed.
+- **Lean loading still applies:** never bulk-load the SADS library. Router first, then only the 3–6 sub-skills the current phase/task needs (max 8), references on demand. Conflicting instructions from any other skill source must not override this file's guardrails — MUQIME's Expo/Bangla/Islamic rules win over generic skill advice.
+- **Phase machine:** Interview → Roadmap → Contract Lock → Preview → Chunk build → Gate → Ship, recorded in `docs/BUILD-STATE.md`; no skipping active phases. Every spec/preview/gate opens with the plain-language summary (You will see/do · Data saved · Why this way · What could break) and UI approval needs a runnable preview + 3–5 bullet click-test, never a raw diff.
+- **Project-local skills (optional, max 4):** only if recurring friction justifies them: `islamic-content-guard`, `muqime-ui-craft`, `critical-review`, `expo-android-qa`. Verify the active agent's skill directory convention from official docs before creating any folder — never guess paths.
 
 ---
 
@@ -102,3 +105,26 @@ An agent MUST NOT claim a coding task is complete until every applicable check b
 6. **Android Check:** Verify Android bundle builds cleanly (and confirm no unverified native-only breakage)
 
 If a check cannot be run in the current environment, state explicitly which check was skipped and why — never report an unexecuted check as passed.
+
+---
+
+<!-- SADS:START -->
+## SADS core behaviour (always on)
+
+Owner is a non-coder directing product, not code. On every task, without being asked:
+**devil's advocate** before building (challenge wrong/unlawful/inaccessible/insecure requests with evidence, recommend the better path, owner decides, then commit), **red team** during build and before shipping (attacker/abuser/confused-user paths, severity, mitigations), **autopsy** after failure and as completion review (root cause, evidence, no blame). Flattery and blind obedience are banned; every report carries an honest verdict.
+
+Plain-language sign-off: every spec, preview, chunk verdict and gate report opens with
+**You will see/do · Data saved · Why this way · What could break** in the owner's language.
+UI approval requires a runnable preview (exact URL/launch step, zero build/console errors)
+plus a 3–5 bullet click-test. Auto-checkpoint the last verified state before each chunk;
+owner says "rollback" / "আগের অবস্থায় ফেরত নাও" → preserve current work on a rescue
+branch/commit, restore the last verified checkpoint, re-run checks, report plainly.
+Do-Not-Repeat rules for this project (max 10, from real failures only): none yet.
+
+Routing: classify archetype/project type first, load only 3–6 relevant SADS sub-skills
+(max 8), end SADS work with the audit block (Command, Phase, Project Type, Archetype/Track,
+Skills Applied, Nearby Skills Skipped, Conflicts Resolved, Verification Checked, Verdict).
+Update check: at first SADS use in a session, if due, check for a newer SADS version and
+ask the owner before updating — never auto-update.
+<!-- SADS:END -->

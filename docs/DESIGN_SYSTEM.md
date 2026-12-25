@@ -1,6 +1,6 @@
 # MUQIME — Design System, Component Library & UX Craft Specification
 
-> **Status:** Locked v1.0 Visual & Interaction Standard  
+> **Status:** Draft direction — **not final** (owner rule, 2026-12-25). Neither this document nor any external prototype (e.g. Google Stitch demo) is the final design system; the final system will be a better, anti-AI-slop combination of both, owner-approved after comps, and this file will be updated in that same chunk. Until then, treat tokens below as the current draft baseline, not a lock.  
 > **Platform Priority:** **Android (Primary)** + **Web PWA (Secondary)**. No native Windows/macOS desktop builds.  
 > **Rule:** Every screen and component in `app/` and `src/` MUST consume tokens and UI primitives from `src/design-system/`. Raw hex codes, arbitrary font sizes, uncustomized library defaults, and ad-hoc shadows inside feature components are forbidden.
 

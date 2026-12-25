@@ -26,8 +26,9 @@ Every user-facing UI or educational string must provide both Bangla (primary) an
   "bn": "string (non-empty)",
   "en": "string (non-empty)"
 }
+```
 
-2.2 ArabicText
+### 2.2 `ArabicText`
 Supports Bangladesh default (Indo-Pak / Noorani) and toggleable Uthmani / Madani script.
 {
   "indopak": "string (non-empty verified Indo-Pak Unicode text)",
@@ -40,7 +41,7 @@ Supports Bangladesh default (Indo-Pak / Noorani) and toggleable Uthmani / Madani
 }
 
 Rule: Whenever transliteration is rendered in UI, audio_preferred_notice: true triggers a subtle reminder that phonetic spelling cannot accurately represent Arabic letters and learners should follow the audio.
-2.3 Citation
+### 2.3 `Citation`
 Every religious ruling, recitation, or scholarly difference must carry structured, checkable attribution.
 {
   "type": "quran | hadith | fiqh_manual",
@@ -53,7 +54,7 @@ Every religious ruling, recitation, or scholarly difference must carry structure
   }
 }
 
-2.4 VerificationMeta
+### 2.4 `VerificationMeta`
 Mandatory on every lesson, recitation, ikhtilaf note, and quiz file.
 {
   "content_status": "placeholder | draft_curated | scholar_verified",
@@ -72,7 +73,7 @@ Zod Cross-Field Invariants:
    * source_dataset MUST be a non-empty string.
  * If content_status === "placeholder":
    * scholar_verified MUST be false.
-2.5 IkhtilafNote
+### 2.5 `IkhtilafNote`
 Used on cards where authentic mainstream scholarly differences apply (Hanafi default vs. comparative views).
 {
   "id": "string (kebab-case unique ID)",
@@ -92,8 +93,8 @@ Used on cards where authentic mainstream scholarly differences apply (Hanafi def
 }
 
 Rule: Both hanafi_position and each entry in comparative_positions must include at least one Citation when scholar_verified === true. Sectarian or dismissive language is strictly prohibited.
-3. Domain Schemas for v1.0 (content/salah/)
-3.1 File Organization
+## 3. Domain Schemas for v1.0 (content/salah/)
+### 3.1 File Organization
 content/
 ├── schemas/
 │   ├── primitives.ts
@@ -110,7 +111,7 @@ content/
 └── audio/
     └── salah/                  # Local M4A/MP3 files (64kbps mono, total < 8 MB)
 
-3.2 RecitationItem (content/salah/recitations.json)
+### 3.2 `RecitationItem` (content/salah/recitations.json)
 Canonical, single-source-of-truth store for all Arabic recitations so text is never duplicated across lessons.
 {
   "id": "rec-takbir-tahrimah",
@@ -128,19 +129,19 @@ Canonical, single-source-of-truth store for all Arabic recitations so text is ne
   "verification": "VerificationMeta"
 }
 
-3.3 Lesson & StepCard (content/salah/lessons/*.json)
+### 3.3 Lesson & StepCard (content/salah/lessons/*.json)
 Each lesson contains an ordered array of micro-learning cards (discriminated by card_type):
  * concept: Short explanation card (e.g., prerequisites of Salah, Fard vs. Wajib vs. Sunnah).
  * posture_step: Actionable physical step (Wudu wash step or Salah posture) with ruling_level ("fard" | "wajib" | "sunnah" | "mustahabb"), optional illustration_key, optional recitation_id (reference to recitations.json), and optional ikhtilaf_note (including gender-specific notes where applicable under Hanafi/comparative tracks).
  * recitation: Dedicated practice card linked via recitation_id (pulls Arabic, meaning, and offline audio from recitations.json).
  * common_mistake: Side-by-side "Avoid vs. Correct" card highlighting frequent beginner errors or invalidators.
-3.4 QuizQuestion (content/salah/quizzes.json)
+### 3.4 `QuizQuestion` (content/salah/quizzes.json)
 Supports three interactive v1.0 question types:
  * multiple_choice: 3–4 localized options + single correct_option_id + explanation: LocalizedText.
  * sequence_order: Ordered list of steps shuffled at runtime (ideal for Wudu order and Rak'ah flow).
  * audio_match: Plays a recitation_id offline and asks the learner to match the correct posture or meaning.
 Every quiz question must include explanation: LocalizedText, citations: Citation[], and verification: VerificationMeta.
-4. Safe Structural Example (Placeholder Format)
+## 4. Safe Structural Example (Placeholder Format)
 This example shows the exact format AI agents should generate during UI development before verified content is imported:
 {
   "id": "lesson-2-1",
@@ -214,7 +215,7 @@ This example shows the exact format AI agents should generate during UI developm
   }
 }
 
-5. Local User Progress Schema (StorageAdapter)
+## 5. Local User Progress Schema (StorageAdapter)
 Stored locally on the user's device (never transmitted externally). Versioned for safe future migrations:
 {
   "schemaVersion": 1,
@@ -233,7 +234,7 @@ Stored locally on the user's device (never transmitted externally). Versioned fo
   }
 }
 
-6. Automated Validation Script Requirements (validate-content.ts)
+## 6. Automated Validation Script Requirements (validate-content.ts)
 The CI validation script must fail with a non-zero exit code if any of the following fail:
  * Schema Integrity: Every JSON file matches its Zod schema strictly (strict() mode — unknown stray keys rejected).
  * Referential Integrity: Every recitation_id referenced in a lesson or quiz exists in recitations.json; every asset_key exists in content/audio/salah/.

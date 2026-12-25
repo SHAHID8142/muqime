@@ -1,6 +1,6 @@
 # MUQIME — System Architecture Specification
 
-> **Applies to:** Phase 1 (Android + Web PWA) and future expansion (iOS, Desktop)  
+> **Applies to:** Android (primary) + Expo Web / PWA (secondary). Native iOS and desktop are out of scope (owner-locked; change only via a recorded Pivot in `docs/DECISIONS.md`).  
 > **Primary Constraint:** Maintained by a non-coder founder using AI coding agents. Simplicity, strict typing, automated verification, and strict modular boundaries take priority over clever abstractions.
 
 ---
@@ -24,6 +24,7 @@
 | **Framework** | Expo (React Native + TypeScript, `strict: true`) | Highest AI agent accuracy; supports Android + Web from one codebase; EAS Build removes local Android SDK/Gradle friction. |
 | **Navigation** | Expo Router (file-based routing) | Clean deep-linking for Web URLs and predictable screen structure on Android. |
 | **Styling** | NativeWind (Tailwind CSS) | Consumes design tokens consistently across Android and Web; minimizes ad-hoc inline styling drift. |
+| **UI Foundation** | React Native Reusables (RNR, `@rn-primitives/*`) + `lucide-react-native` + `sonner-native`/`sonner` | Single copy-in component foundation themed with MUQIME tokens; no competing UI kits (see `docs/DESIGN_SYSTEM.md`). Verify Expo SDK compatibility at initialization. |
 | **State Management** | Zustand (client/UI state) | Minimal boilerplate, easy for AI agents to reason about cleanly. |
 | **Schema Validation** | Zod | Enforces strict religious content schemas and `scholar_verified` gates at build/test time. |
 | **Persistence (v1.0)** | `AsyncStorage` behind a `StorageAdapter` interface | Works identically on Android (Expo Go & EAS builds) and Web (`localStorage`) with zero WASM/header issues. |
@@ -74,3 +75,27 @@ muqime/
             ├── hooks/            # Lesson state, progress hooks
             ├── repository/       # ContentRepository & ProgressRepository for Salah
             └── types/            # Domain TypeScript types
+
+---
+
+## 4. Content Guard & Validation
+
+- Religious content lives only in `content/` as JSON, consumed through typed repositories; components never hardcode Arabic text, duas, or fiqh explanations.
+- Zod schemas (`content/schemas/`) validate every content file in CI via `npm run validate:content`; strict mode rejects unknown keys.
+- Production builds hard-fail if any shippable item has `"scholar_verified": false` or `"content_status": "placeholder"` (`validate-content --production`). Agents never flip verification flags or invent reviewer/source values — human-only (see `AGENTS.md` §2 and `docs/CONTENT_SCHEMA.md`).
+- Referential integrity (every `recitation_id` and audio `asset_key` resolves) and the 8 MB offline-audio budget are enforced by the same validation script.
+
+## 5. Storage, Progress & Migration
+
+- v1.0 persistence is `AsyncStorage` behind a `StorageAdapter` interface (Android + Web `localStorage`), storing preferences and Salah progress only — no account, no server, no telemetry.
+- Stored data is versioned (`schemaVersion`); every schema change ships a tested migration from the previous version, and content IDs are stable so progress never orphans silently.
+- Local data is lost on uninstall; the app must say so plainly in Settings. Optional JSON backup/export is a v1.1+ decision, not v1.0 scope.
+- `expo-sqlite`/IndexedDB is introduced only when a later module (full Quran/Hadith search) needs it, behind the same repository layer.
+
+## 6. CI & Verification Gates
+
+Before any task is reported done (see `AGENTS.md` §7): `npx tsc --noEmit`, `npm run lint`, `npm run validate:content` (plus `--production` before release), `npm test`, `npx expo export --platform web`, and an Android bundle check. A check that cannot run is reported as skipped with the reason — never as passed. SADS gate evidence and owner approval are recorded in `docs/BUILD-STATE.md`; the builder never self-approves a gate.
+
+## 7. Release Notes (decisions still open)
+
+Store listing, privacy policy/Data Safety declarations, support URL, crash-reporting choice (zero-telemetry principle vs. crash visibility), signing/EAS pipeline, and distribution costs are Ship-phase decisions recorded in `docs/DECISIONS.md` before any public release. "Zero-cost" describes the app for users (no ads/paywall/tracking); distribution itself has real costs that must be named plainly before launch.

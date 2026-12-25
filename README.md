@@ -2,7 +2,7 @@
 
 An open-source, offline-first, zero-cost Islamic learning and daily companion application.
 
-> **Status:** Pre-development (Architecture & Documentation Phase)  
+> **Status:** Pre-development — SADS Chunk 0 (docs reconciled, orchestrator records in `docs/PROJECT.md` + `docs/BUILD-STATE.md`). No app code yet.  
 > **Codename:** `MUQIME` *(final public display name/spelling subject to pre-release verification)*  
 > **License:** GNU General Public License v3.0 (GPL-3.0)
 
@@ -25,11 +25,9 @@ Most modern Islamic apps suffer from aggressive paywalls, intrusive ads, user tr
 - **Framework:** Expo (React Native + TypeScript)
 - **Routing:** Expo Router
 - **Styling:** NativeWind (Tailwind CSS)
-- **Data Layer:** Local-first structured storage (JSON/SQLite repository abstraction)
-- **Platform Rollout:**
-  - **Phase 1 (Primary):** Android + Web (Expo Web / PWA)
-  - **Phase 2:** iOS
-  - **Phase 3:** Native Desktop (Windows / macOS via PWA or Tauri wrapper over shared TypeScript core)
+- **UI Foundation:** React Native Reusables (RNR, `@rn-primitives/*`) styled with NativeWind, `lucide-react-native` icons — single UI kit, no competing libraries (see `docs/DESIGN_SYSTEM.md`)
+- **Data Layer:** Local-first structured storage (JSON content + `AsyncStorage` behind a `StorageAdapter` in v1.0; SQLite/IndexedDB only if a later module needs it)
+- **Platform Scope (locked):** **Android (primary) + Expo Web / PWA (secondary)**. Native iOS and desktop (Windows/macOS/Tauri) are **out of scope** unless the owner records a Pivot decision in `docs/DECISIONS.md`.
 
 ---
 
@@ -55,11 +53,18 @@ Features are built strictly one complete module at a time to preserve quality an
 
 All architectural, content, design, and AI agent rules live in this repository:
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System design, folder structure, and offline data architecture *(upcoming)*
-- [`docs/MVP_SALAH_SCOPE.md`](docs/MVP_SALAH_SCOPE.md) — Exact v1.0 curriculum boundaries and fiqh policy *(upcoming)*
-- [`docs/CONTENT_SCHEMA.md`](docs/CONTENT_SCHEMA.md) — Strict JSON schemas, citation rules, and verification gates *(upcoming)*
-- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Color tokens, Bangla/Arabic typography, and micro-learning UX rules *(upcoming)*
-- [`AGENTS.md`](AGENTS.md) — Strict operating rules, critical-review modes, and anti-hallucination guardrails for AI coding agents *(upcoming)*
+- [`docs/INDEX.md`](docs/INDEX.md) — Reading map: what to read first, hot/warm/cold records
+- [`docs/PROJECT.md`](docs/PROJECT.md) — Plain-language project record (SADS): what, why, who, defaults, open questions
+- [`docs/BUILD-STATE.md`](docs/BUILD-STATE.md) — Current phase/chunk, gate state, next step (SADS)
+- [`docs/DECISIONS.md`](docs/DECISIONS.md) — Recorded decisions with reasons (SADS)
+- [`docs/LOG.md`](docs/LOG.md) — Append-only work log (SADS)
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System design, folder structure, and offline data architecture
+- [`docs/MVP_SALAH_SCOPE.md`](docs/MVP_SALAH_SCOPE.md) — Exact v1.0 curriculum boundaries and fiqh policy
+- [`docs/CONTENT_SCHEMA.md`](docs/CONTENT_SCHEMA.md) — Strict JSON schemas, citation rules, and verification gates
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Color tokens, Bangla/Arabic typography, and micro-learning UX rules *(draft direction, not final — see status note in file)*
+- [`AGENTS.md`](AGENTS.md) — Strict operating rules, critical-review modes, and anti-hallucination guardrails for AI coding agents
+
+> **Design status:** Neither `docs/DESIGN_SYSTEM.md` nor any external prototype (e.g. Google Stitch demo) is final. The final design system will be a better, anti-AI-slop combination of both, approved by the owner after comps (owner rule, 2026-12-25). Prototypes are colour/spacing/theme reference only; their religious content is unverified and must never be copied into `content/`.
 
 ---
 

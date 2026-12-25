@@ -1,0 +1,15 @@
+# MUQIME — Decisions (SADS)
+
+> Recorded once, with why. Supersede, never delete. Newest first.
+
+## 2026-12-25 — Neither design source is final; combine both
+Owner rule: neither `docs/DESIGN_SYSTEM.md` nor the Google Stitch demo prototype is final. The final design system will be a better, anti-AI-slop combination of both, owner-approved after comps. Prototypes are colour/spacing/theme reference only; their religious content is unverified and never copied into `content/`.
+
+## 2026-12-25 — SADS is the project orchestrator
+Owner decision: SADS (`SHAHID8142/shahid-aperio-design-skill`) orchestrates MUQIME work — phase machine, gates, checkpoints, plain-language sign-off. This supersedes the earlier AGENTS.md §6 "no external skill catalog" rule. Lean loading (router + 3–6 skills) still applies; MUQIME guardrails win over generic skill advice.
+
+## 2026-12-25 — Platform scope locked: Android + Web
+Android primary, Expo Web/PWA secondary. Native iOS and desktop (including Tauri) out of scope. README/ARCHITECTURE reconciled in Chunk 0. Changing this requires a recorded Pivot.
+
+## Pre-Chunk-0 — Product principles (from README/AGENTS/scope docs)
+Free and open source forever (GPL-3.0), no ads/paywall/tracking; offline-first, local-first, no account/backend; scholar authenticity over speed (`scholar_verified` human-only, production hard-fail); Hanafi default with respectful ikhtilaf notes; Bangla-first, Indo-Pak script default; v1.0 scope freeze in `docs/MVP_SALAH_SCOPE.md` (no prayer times/Qibla/Quran reader/accounts/AI chatbot in v1.0).
