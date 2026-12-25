@@ -2,6 +2,12 @@
 
 > Recorded once, with why. Supersede, never delete. Newest first.
 
+## 2026-12-25 — Zero budget: friends-first, no Play Store yet
+Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
+
+## 2026-12-25 — Component sheet v1 rejected as AI slop
+Owner judged components v1 generic: no personality, finishing, feel or depth. Do not proceed to screens from v1. Next small step is an identity direction first (what makes MUQIME recognisably itself), owner approves, then components v2.
+
 ## 2026-12-25 — Theme: system default, manual override persists
 Theme modes are System / Light / Dark. First launch follows the device system mode automatically; if the user manually changes it, that choice persists. Default preference value is `system`, never a hardcoded light/dark.
 

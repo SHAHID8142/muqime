@@ -32,4 +32,4 @@
 
 ## Next step
 
-Chunk 1 in very small steps (owner rule): show components first, then one screen/section at a time, owner approves each before the next. Do not scaffold app code before Preview approval and the content spike.
+Chunk 1 in very small steps (owner rule): components v1 rejected as AI slop (no personality/depth) — identity direction first, owner approves, then components v2, then one screen at a time. Zero budget: friends-first release, no Play Store yet, deployment cost must be 0 (GitHub Pages PWA and/or EAS Free APK). Do not scaffold app code before Preview approval and the content spike.

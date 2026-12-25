@@ -11,3 +11,7 @@
 ## 2026-12-25 — Chunk 0 approved; Chunk 1 started in small steps
 - **Owner gate:** Chunk 0 approved. Theme rule added (System default auto, manual override persists) and small-steps rule recorded in DECISIONS.md.
 - **Chunk 1.1:** component sheet comp (button, badge, progress, unit tile, card, segmented, play/icon/switch, type) in the combined direction, light/dark/system toggle — awaiting owner judgement before any screen comp is shown as approved direction.
+
+## 2026-12-25 — Zero-budget deployment decision; components v1 rejected
+- Owner: no budget now, no Play Store listing yet; friends/family use it first, store/hosting decisions later. Zero-cost routes verified by web check 2026-12-25: GitHub Pages free for public repos (1 GB site, 100 GB/month soft bandwidth); Expo EAS Free = 15 Android builds/month, low-priority queue, no overage charges; Play developer fee $25 one-time when that day comes.
+- Owner rejected component sheet v1 as AI slop (no personality, finishing, feel, depth). Screens paused; identity direction is the next small step.
