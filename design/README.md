@@ -1,0 +1,44 @@
+# design/ — design reference for MUQIME
+
+Everything design-related that an agent needs lives here, so it survives
+outside any one chat. Read this before any UI work.
+
+## Lead design language
+
+**Vibrant Sanctuary** — from the owner's Google Stitch prototype (see below).
+Botanical canvas `#F5F7F5`, white floating cards, lime `#A8EA3B` pill CTAs
+with dark ink, pine `#123524`, pastel unit cards, serif Bangla
+(Noto Serif Bengali), Amiri for Arabic, zero nested cards, obsidian dark
+`#0C1410`. Full tokens: `stitch-design-system.md` and `tokens.json`.
+
+Owner verdicts so far (2026-12-25):
+- Components v1 (generic pine/rounded): rejected as AI slop.
+- Components v2 (print/manuscript identity): rejected outright.
+- Components v3 (`components-v3.html`, built from the Stitch tokens):
+  under owner review.
+
+## Prototype provenance — read before copying anything
+
+The owner made a Google Stitch demo prototype (14 HTML screens) only to see
+colour/spacing/theme. His standing rule: **never treat it as final; plan
+better from it.** The zip and extracted screens are NOT committed here,
+because the screens contain unverified religious content presented as real
+(Arabic text, fiqh positions, hadith citations, prayer times) and
+out-of-scope features (Quran reader, tajweed, prayer times, audio library).
+That content is quarantined: never copy it into `content/` or the app.
+Only its design language (tokens above) is the reference.
+
+## SADS orchestrator
+
+This project is built under SADS, the owner's skill library:
+https://github.com/SHAHID8142/shahid-aperio-design-skill
+Invoke with "SADS" or "/SADS". The binding rules for this repo are in
+`../AGENTS.md` §6 and the SADS block at its end; project state is in
+`../docs/BUILD-STATE.md`, decisions in `../docs/DECISIONS.md`.
+Classification: archetype `mobile-app`, track Full, phase Roadmap
+(Chunk 1 comps, small steps, owner approves each).
+
+## Theme rule
+
+System / Light / Dark. First launch follows the device system mode
+automatically; a manual choice persists. Default preference is `system`.

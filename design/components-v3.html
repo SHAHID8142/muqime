@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUQIME — Components v3 · Vibrant Sanctuary (Stitch-based, not final)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;font-synthesis:none}
+body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;padding:24px 14px 48px}
+.head,.bar,.grid,.note{max-width:840px;margin:0 auto}
+.head h1{font-size:24px;line-height:1.5;font-weight:700}
+.head p,.note{font-size:15px;line-height:1.7;color:#4A5E53;margin-top:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px auto}
+.bar button{font-family:inherit;font-weight:600;font-size:14.5px;min-height:48px;padding:10px 20px;border-radius:9999px;border:none;background:#fff;color:#12291E;cursor:pointer;box-shadow:0 4px 18px rgba(18,53,36,.06)}
+.bar button.active{background:#123524;color:#fff}
+.sheet{border-radius:28px;padding:28px 24px 32px;display:flex;flex-direction:column;gap:28px;box-shadow:0 18px 44px rgba(18,53,36,.12)}
+.light{background:#F5F7F5;color:#12291E}
+.dark{background:#0C1410;color:#F3F7F4}
+.label{font-size:13px;font-weight:700;color:#556B5F;margin-bottom:12px}
+.dark .label{color:#88A092}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+/* lime pill CTA — Stitch signature */
+.btn{font-family:inherit;font-size:16px;font-weight:700;min-height:54px;border-radius:9999px;padding:14px 30px;border:none;cursor:pointer}
+.primary{background:#A8EA3B;color:#0E291B;box-shadow:0 8px 22px rgba(120,190,40,.35)}
+.pine{background:#123524;color:#fff}
+.dark .pine{background:#F3F7F4;color:#0C1410}
+.ghost{background:#fff;color:#12291E;box-shadow:0 4px 18px rgba(18,53,36,.06)}
+.dark .ghost{background:#16221C;color:#F3F7F4}
+.disabled{background:#E8EEE9;color:#7B9184;cursor:default}
+.dark .disabled{background:#16221C;color:#5F7267}
+.badge{font-size:13px;font-weight:600;padding:7px 15px;border-radius:9999px;line-height:1.6}
+.fard{background:#FDECE7;color:#A6361D}.wajib{background:#FFF1DE;color:#7A5311}
+.sunnah{background:#ECFAD8;color:#1E4D2B}.aqua-b{background:#E4F5FA;color:#0F4C5C}
+.pine-b{background:#123524;color:#fff}
+.dark .fard{background:#2E1B16;color:#F0A08C}.dark .wajib{background:#2B2314;color:#E3BE78}
+.dark .sunnah{background:#162922;color:#A8EA3B}.dark .aqua-b{background:#12262E;color:#7DD3E8}
+.dark .pine-b{background:#F3F7F4;color:#0C1410}
+.progress{height:8px;border-radius:9999px;background:#DCE5DE;flex:1;overflow:hidden}
+.dark .progress{background:#26382F}
+.progress i{display:block;height:100%;background:#A8EA3B;border-radius:9999px}
+.folionum{font-weight:700;font-size:15px}
+/* pastel unit cards */
+.unit{flex:1;min-width:150px;border-radius:22px;padding:18px;box-shadow:0 4px 18px rgba(18,53,36,.05)}
+.unit b{font-size:17px;line-height:1.6;display:block}
+.unit span{font-size:13.5px;line-height:1.65;color:#4A5E53}
+.u-aqua{background:linear-gradient(135deg,#E4F5FA,#CCEEFA)}
+.u-peach{background:linear-gradient(135deg,#FFF1DE,#FDE0BA)}
+.u-sage{background:linear-gradient(135deg,#ECFAD8,#D9F4B4)}
+.dark .unit span{color:#3B4F44}
+/* white floating card */
+.card{flex:1;min-width:250px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 4px 18px rgba(18,53,36,.05)}
+.dark .card{background:#16221C}
+.card h3{font-size:18px;line-height:1.55;font-weight:700}
+.card p{font-size:15px;line-height:1.7;color:#4A5E53;margin-top:4px}
+.dark .card p{color:#A8C0B2}
+/* segmented pill */
+.seg{display:flex;background:#E8EEE9;border-radius:9999px;padding:5px;flex:1;min-width:230px}
+.dark .seg{background:#16221C}
+.seg span{flex:1;text-align:center;padding:12px;border-radius:9999px;font-weight:600;font-size:15px}
+.seg .on{background:#123524;color:#fff}
+.dark .seg .on{background:#A8EA3B;color:#0C1410}
+.play{width:60px;height:60px;border-radius:50%;border:none;background:#A8EA3B;color:#0E291B;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(120,190,40,.35)}
+.iconbtn{width:50px;height:50px;border-radius:50%;background:#fff;border:none;color:#123524;display:grid;place-items:center;box-shadow:0 4px 18px rgba(18,53,36,.06);cursor:pointer}
+.dark .iconbtn{background:#16221C;color:#F3F7F4}
+.switch{width:58px;height:34px;border-radius:9999px;background:#123524;position:relative;flex:none}
+.dark .switch{background:#A8EA3B}
+.switch i{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff}
+.dark .switch i{background:#0C1410}
+.switch.off{background:#DCE5DE}.switch.off i{right:auto;left:4px}
+.dark .switch.off{background:#26382F}.dark .switch.off i{background:#7B9184}
+.type-greet{font-size:21px;line-height:1.5;font-weight:700}
+.type-body{font-size:15.5px;line-height:1.75;color:#3B4F44}
+.dark .type-body{color:#C9D8CE}
+.type-small{font-size:13.5px;line-height:1.7;color:#556B5F}
+.dark .type-small{color:#88A092}
+.arabic{font-family:'Amiri',serif;font-size:28px;line-height:52px;direction:rtl;text-align:center}
+</style></head><body>
+<div class="head"><h1>MUQIME — Components v3 · Vibrant Sanctuary</h1>
+<p>v2 বাদ। এবার তোমার Stitch prototype-এর আসল design language থেকেই: botanical canvas, সাদা floating card, lime pill button, pastel unit card, serif Bangla। শুধু অদৃশ্য ঠিকগুলো রেখেছি — বড় touch target, পড়া যায় এমন muted রঙ।</p></div>
+<div class="bar"><b>থিম:</b>
+<button id="t-system" class="active" onclick="setTheme('system')">সিস্টেম (ডিফল্ট)</button>
+<button id="t-light" onclick="setTheme('light')">লাইট</button>
+<button id="t-dark" onclick="setTheme('dark')">ডার্ক</button>
+<span id="state" style="font-size:13px;font-weight:700"></span></div>
+
+<div class="grid"><div class="sheet light" id="sheet">
+<div><div class="label">প্রধান বোতাম — LIME PILL</div><div class="row">
+  <button class="btn primary">চালিয়ে যান</button>
+  <button class="btn pine">পরবর্তী ধাপ</button>
+  <button class="btn ghost">পূর্ববর্তী</button>
+  <button class="btn disabled">অপেক্ষা করুন</button></div></div>
+
+<div><div class="label">ব্যাজ — ফরজ / ওয়াজিব / সুন্নত</div><div class="row">
+  <span class="badge fard">ফরজ</span><span class="badge wajib">ওয়াজিব</span>
+  <span class="badge sunnah">সুন্নত</span><span class="badge aqua-b">অফলাইন প্রস্তুত</span>
+  <span class="badge pine-b">হানাফি (ডিফল্ট)</span></div></div>
+
+<div><div class="label">অগ্রগতি</div><div class="row">
+  <span class="folionum">২ / ৫ ধাপ সম্পন্ন</span><div class="progress"><i style="width:40%"></i></div></div></div>
+
+<div><div class="label">ইউনিট কার্ড — PASTEL</div><div class="row">
+  <div class="unit u-aqua"><b>তাহারাত ও অজু</b><span>৩টি পাঠ • কুইজ</span></div>
+  <div class="unit u-peach"><b>৫ ওয়াক্ত ফরজ নামাজ</b><span>৫টি পাঠ • কুইজ</span></div>
+  <div class="unit u-sage"><b>প্রয়োজনীয় তেলাওয়াত</b><span>৪টি পাঠ • অফলাইন অডিও</span></div></div></div>
+
+<div><div class="label">সাদা FLOATING কার্ড</div><div class="row">
+  <div class="card"><h3>অজুর পূর্ণ নিয়ম</h3>
+  <p>ধাপে ধাপে, ফরজ আর সুন্নত আলাদা করে শিখুন। প্রতিটা ধাপের পাশে প্রামাণ্য সূত্র থাকবে।</p></div></div></div>
+
+<div><div class="label">ট্যাব — নূরানি / উসমানি</div><div class="row">
+  <div class="seg"><span class="on">নূরানি</span><span>উসমানি</span></div></div></div>
+
+<div><div class="label">শুনুন / সেটিংস / সুইচ</div><div class="row">
+  <button class="play" aria-label="চালান"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+  <button class="iconbtn" aria-label="সেটিংস"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button>
+  <span class="switch"><i></i></span><span class="switch off"><i></i></span>
+  <span style="font-size:15px;font-weight:600">অন্যান্য মত দেখান</span></div></div>
+
+<div><div class="label">লেখা — SERIF BANGLA</div>
+  <div class="type-greet">আসসালামু আলাইকুম, আপনার সালাহ শিক্ষার পথ</div>
+  <div class="type-body">যুক্তাক্ষর পরীক্ষা: ক্ষ ত্র জ্ঞ ষ্ট ঙ্ক — মূল লেখা এই আকার আর লাইন-উচ্চতায় থাকবে।</div>
+  <div class="arabic">[PLACEHOLDER]</div>
+  <div class="type-small">ছোট লেখা: সেটিংস, citation, সাহায্য — এই আকারে। আরবি জায়গায় scholar-verified text বসবে।</div></div>
+</div></div>
+
+<p class="note"><b>এবার বলো:</b> এটা কি তোমার Stitch prototype-এর সেই feel-টার কাছাকাছি? Approve করলে পরের ছোট ধাপ শুধু Home screen, ঠিক এই language-এ।</p>
+<script>
+let mode='system';
+function resolved(){return mode==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode}
+function render(){const t=resolved();document.getElementById('sheet').className='sheet '+t;
+document.getElementById('state').textContent=mode==='system'?('সিস্টেম অনুযায়ী এখন: '+(t==='dark'?'ডার্ক':'লাইট')):('ম্যানুয়াল: '+(t==='dark'?'ডার্ক':'লাইট'));
+['system','light','dark'].forEach(m=>document.getElementById('t-'+m).classList.toggle('active',m===mode));}
+function setTheme(m){mode=m;render()}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(mode==='system')render()});
+render();
+</script></body></html>

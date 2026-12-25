@@ -18,3 +18,6 @@
 
 ## 2026-12-25 — Components v2 rejected; v3 from Stitch language
 Owner rejected v2 (print/manuscript) and directed re-checking the Stitch zip. Components v3 rebuilt from the prototype's own design-system tokens (Vibrant Sanctuary); awaiting owner judgement.
+
+## 2026-12-25 — design/ reference folder added
+Owner noticed GitHub had no SADS/design reference folder. Added `design/` (README with lead language, prototype provenance and quarantine, SADS pointer; `tokens.json`; `stitch-design-system.md`; `components-v3.html`) and indexed it. Prototype zip/screens intentionally not committed: unverified religious content + out-of-scope screens stay quarantined.

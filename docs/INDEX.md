@@ -16,3 +16,4 @@ Read in this order on resume (hot first, archives on demand):
 
 **Cold:**
 9. `LOG.md` — append-only work history (read the latest entry; older entries on demand)
+- `../design/README.md` — design reference: lead language (Vibrant Sanctuary), prototype provenance/quarantine, SADS pointer, theme rule. Tokens in `../design/tokens.json`, current comp in `../design/components-v3.html`.
