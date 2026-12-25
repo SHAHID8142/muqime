@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — Raw assets in repo; agent BG removal is interim only
+Founder: agent background removal has visible halo and is NOT final-production quality; use it only to keep work moving. Final assets will be founder-finished manually in Photoshop from the raw files, which are therefore kept in `assets/staging/raw/` in the repo (gitignore exception) so he can fetch them on PC.
+
 ## 2026-12-25 — Prayer Times defaults approved; app initialization started
 Owner approved starting app initialization with recommended defaults: Karachi calculation method + Hanafi Asr default (changeable in Settings), manual city selection default with GPS optional in Settings, notification sound first (full azan audio later with licensed file). Expo shell initialized (package/app config, theme tokens with system-default, root layout, placeholder home). No calculation logic yet — next small chunk.
 
