@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "MUQIME",
+    "slug": "muqime",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "muqime",
+    "userInterfaceStyle": "automatic",
+    "android": { "package": "com.muqime.app" },
+    "web": { "bundler": "metro", "output": "static" },
+    "plugins": ["expo-router", "expo-font"]
+  }
+}

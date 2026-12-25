@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — Prayer Times defaults approved; app initialization started
+Owner approved starting app initialization with recommended defaults: Karachi calculation method + Hanafi Asr default (changeable in Settings), manual city selection default with GPS optional in Settings, notification sound first (full azan audio later with licensed file). Expo shell initialized (package/app config, theme tokens with system-default, root layout, placeholder home). No calculation logic yet — next small chunk.
+
 ## 2026-12-25 — PIVOT: Prayer Times is Feature/Goal 1
 Owner decision: the first feature to build is Prayer Times (editable times, per-prayer on/off, full feature set), ahead of Wudu/Salah lessons. This supersedes the earlier v1.0 scope freeze that excluded prayer times. Lessons and other features follow one by one after. Implications to spec before scaffolding: calculation method/madhab settings, location (manual city vs GPS permission), offline calculation, notifications/azan, timezone/DST handling. Next step after assets: app initialization/scaffold for this feature, in small owner-approved steps.
 
