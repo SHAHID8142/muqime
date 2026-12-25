@@ -18,7 +18,7 @@
     "react-native": "0.81.0",
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "~4.16.0",
-    "lucide-react-native": "^0.460.0",
+    "lucide-react-native": "^1.96.0",
     "adhan": "^4.4.3"
   },
   "devDependencies": {
