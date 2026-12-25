@@ -1,3 +1,15 @@
+# BUILD-STATE — MUQIME
+
+**Phase:** Handoff (2026-12-25). Owner judged agent UI output not good
+enough and will continue with Antigravity. Read `HANDOFF.md` first.
+
+**Feature/Goal 1:** Prayer Times (owner pivot 2026-12-25), lessons after.
+**Code state:** Expo shell + Prayer Times screen + calculation logic;
+typecheck PASS, web export OK. Design NOT approved — rework in very
+small owner-approved steps is the next work. Interim asset WebPs are
+missing on fresh clone (see HANDOFF.md Assets state).
+
+---
 # MUQIME — Build State (SADS)
 
 > Hot record: read this first on resume. Update at every phase/chunk transition. Never edit this file just to make a gate pass.

@@ -18,3 +18,5 @@ Read in this order on resume (hot first, archives on demand):
 9. `LOG.md` — append-only work history (read the latest entry; older entries on demand)
 - `../design/README.md` — design reference: lead language (Vibrant Sanctuary), prototype provenance/quarantine, SADS pointer, theme rule. Tokens in `../design/tokens.json`, current comp in `../design/components-v3.html`.
 - `ASSET_AND_ICON_GUIDE.md` — binding 3-tier icon/asset spec (Lucide-only UI icons, matte clay spot art, faceless posture PoC, Google Flow staging pipeline). Requests in `../assets/staging/ASSET_REQUESTS.md`, licences in `../assets/LICENSES.md`.
+
+- `HANDOFF.md` (repo root) — start here: state, design verdict, assets, next steps.
