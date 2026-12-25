@@ -57,6 +57,17 @@ Related: `design/README.md`, `docs/DESIGN_SYSTEM.md`, `AGENTS.md`.
 - Comps use tonal placeholders tagged with target asset IDs
   (e.g. `asset:wudu_hero_clay`), never raw generated images.
 
+## Automatic conversion (founder PC workflow)
+
+Founder drops the background-removed PNG (same base name, e.g.
+`wudu_hero_clay.png`) into `assets/staging/bg-removed/`. Then:
+`python3 scripts/asset-pipeline.py --watch` converts it automatically —
+transparency check, white-halo warning against `#0C1410`, transparent
+WebP < 60 KB into `assets/illustrations/`, and regenerates the typed
+`registry.ts`. With the Expo dev server running, Fast Refresh reflects
+the new asset in the app immediately. A published build (GitHub Pages /
+APK) still needs a commit + rebuild; nothing auto-publishes.
+
 ## Unified master Google Flow style prompt (verbatim)
 
 > `[SUBJECT: single inanimate object]` — Soft matte 3D claymorphism object, smooth satin velvety clay finish (NOT glossy plastic, NOT metallic), gentle rounded tactile geometry, consistent soft diffused studio lighting strictly from top-left with very subtle self-shadow only. MUQIME Vibrant Sanctuary palette anchored to warm stone (`#EAE4DA`), muted deep forest pine (`#123524`), soft sky aqua (`#C9EEFA`), warm sunlight peach (`#FDE0BA`), and a restrained soft vibrant lime accent (`#A8EA3B`). Single centered isolated object with generous margin on all sides, crisp edges for clean background removal, placed on a PURE SOLID FLAT WHITE (`#FFFFFF`) background with ZERO cast floor shadow. STRICT NEGATIVES: no text, no letters, no Arabic calligraphy, no human faces, no eyes, no characters, no background gradient, no neon glow, no black outlines.
