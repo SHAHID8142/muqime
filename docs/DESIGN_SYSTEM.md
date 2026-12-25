@@ -193,3 +193,5 @@ Before any UI PR is merged, verify:
 - [ ] Tested on `360px` Android width and `1280px+` Web width with zero horizontal overflow.
 - [ ] All 5 UI states (Loading, Empty, Populated, Overflow, Error) implemented.
 - [ ] Unverified items (`scholar_verified: false`) visibly display the `__DEV__` warning banner and are hard-blocked in production builds.
+
+> Icons & assets: see `ASSET_AND_ICON_GUIDE.md` (binding) — Lucide-only UI icons, soft matte 3D clay spot artwork (inanimate only), faceless posture diagrams behind scholar gate, human-in-the-loop Google Flow staging.

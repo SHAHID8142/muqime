@@ -128,3 +128,5 @@ Skills Applied, Nearby Skills Skipped, Conflicts Resolved, Verification Checked,
 Update check: at first SADS use in a session, if due, check for a newer SADS version and
 ask the owner before updating — never auto-update.
 <!-- SADS:END -->
+
+Icons/assets are governed by `docs/ASSET_AND_ICON_GUIDE.md` (binding): Lucide-only UI icons (`strokeWidth 1.75`), no Material Symbols, no AI PNG UI icons, no raw generated images in `assets/illustrations/` — staging pipeline only.

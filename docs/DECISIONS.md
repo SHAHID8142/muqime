@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — 3-tier icon & asset system locked
+Tier 1 UI icons: lucide-react-native only (strokeWidth 1.75); no Material Symbols, no AI PNG icons — calm M3 Expressive keeps only native ergonomics. Tier 2 spot artwork: soft matte 3D clay, inanimate objects only, transparent WebP <60 KB, <1.5 MB total, dark-mode white-halo check. Tier 3 posture diagrams: faceless, 3-pose PoC (ruku/sujud/tashahhud) + scholar gate, 2D line-art fallback. Google Flow pipeline is human-in-the-loop via assets/staging/ (raw gitignored); agents never place raw generated images in assets/illustrations/. Full spec: docs/ASSET_AND_ICON_GUIDE.md.
+
 ## 2026-12-25 — Minimum font 14; adjustable text size in Settings
 Owner rule: no text below 14px anywhere (small text was hard to read). Settings must offer text size in three steps — Default / Larger / Largest — for older users who cannot read small text. The choice persists on device and scales app text (respecting system font scale as the floor where the platform provides it).
 

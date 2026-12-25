@@ -21,3 +21,6 @@ Owner rejected v2 (print/manuscript) and directed re-checking the Stitch zip. Co
 
 ## 2026-12-25 — design/ reference folder added
 Owner noticed GitHub had no SADS/design reference folder. Added `design/` (README with lead language, prototype provenance and quarantine, SADS pointer; `tokens.json`; `stitch-design-system.md`; `components-v3.html`) and indexed it. Prototype zip/screens intentionally not committed: unverified religious content + out-of-scope screens stay quarantined.
+
+## 2026-12-25 — Asset & icon system locked; design/ audit clean
+Audit of design/ comps: no Material Symbols/Icons (M3 Expressive mentions are pattern comments only), no base64 JPEGs, no <img>, no unverified religious images; inline SVG icons are Lucide-style outline. Added docs/ASSET_AND_ICON_GUIDE.md, assets/staging/ASSET_REQUESTS.md (Batch 1 clay spot art, Batch 2 posture PoC), assets/LICENSES.md, .gitignore for assets/staging/raw/; linked from INDEX, DESIGN_SYSTEM, AGENTS. Note: project is in Chunk 1 comps (Chunk 0 approved), not Chunk 0; no app scaffolding started.
