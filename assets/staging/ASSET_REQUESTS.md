@@ -41,10 +41,10 @@ full posture set until these pass; fallback is 2D faceless line-art.
 
 ## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
 Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.
-- [ ] `prayer_hero_clay.webp` — mosque dome/minaret hero
-- [ ] `fajr_dawn_clay.webp` — dawn sun
-- [ ] `dhuhr_sun_clay.webp` — midday sun
-- [ ] `asr_afternoon_clay.webp` — afternoon sun
-- [ ] `maghrib_sunset_clay.webp` — sunset
-- [ ] `isha_night_clay.webp` — crescent moon
-- [ ] `azan_bell_clay.webp` — notification bell
+- [x] `prayer_hero_clay.webp` — Raw Generated 2026-12-25, pending BG removal — mosque dome/minaret hero
+- [x] `fajr_dawn_clay.webp` — Raw Generated 2026-12-25, pending BG removal — dawn sun
+- [x] `dhuhr_sun_clay.webp` — Raw Generated 2026-12-25, pending BG removal — midday sun
+- [x] `asr_afternoon_clay.webp` — Raw Generated 2026-12-25, pending BG removal — afternoon sun
+- [x] `maghrib_sunset_clay.webp` — Raw Generated 2026-12-25, pending BG removal — sunset
+- [x] `isha_night_clay.webp` — Raw Generated 2026-12-25, pending BG removal — crescent moon
+- [x] `azan_bell_clay.webp` — Raw Generated 2026-12-25, pending BG removal — notification bell
