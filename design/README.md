@@ -51,6 +51,18 @@ in tokens; buttons are flat.
 Minimum font size 14px everywhere. Settings offers Default / Larger /
 Largest text size for older users; choice persists.
 
+## Native Android pattern layer (researched 2026-12-25)
+
+Latest Android design language is **Material 3 Expressive** (Android 16,
+2025–2026): spring-physics motion, emphasized typography, shape morphing,
+short navigation bar with active indicator pill, button press shape-morph,
+container-transform transitions. MUQIME adopts it in the **calm/standard
+register**, not the bouncy one (owner: no exaggeration): native navigation
+bar with indicator pill + always-visible labels (label stays 14px per the
+minimum-font rule, above Material's 12sp), press shape-morph on buttons,
+spring page transitions, one emphasized headline per screen. Brand colours
+and serif Bangla stay MUQIME's own — pattern native, identity ours.
+
 ## Theme rule
 
 System / Light / Dark. First launch follows the device system mode

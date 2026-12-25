@@ -131,6 +131,20 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .footernav .on{background:#A8EA3B;color:#0E291B}
 .dark .footernav .on{background:#123524;color:#fff}
 .footernav svg{flex:none}
+
+/* Material 3 Expressive adaptation (Android 16, calm/standard register) */
+.btn{transition:border-radius .18s ease,transform .18s ease}
+.btn:active{border-radius:14px;transform:scale(.98)}
+.footernav{display:flex;background:#EDF2EE;padding:8px 24px 18px;gap:8px;box-shadow:none;margin:0;border-radius:0}
+.dark .footernav{background:#131B16}
+.footernav div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:14px;font-weight:600;color:#4A5E53;padding:6px 0 2px;border-radius:0;background:none;cursor:pointer}
+.dark .footernav div{color:#88A092}
+.footernav .ind{display:grid;place-items:center;width:60px;height:34px;border-radius:9999px;transition:background .25s ease,width .25s ease}
+.footernav .on{color:#12291E;background:none}
+.dark .footernav .on{color:#F3F7F4}
+.footernav .on .ind{background:#D9F4B4;width:68px}
+.dark .footernav .on .ind{background:#2E4A38}
+.page{transition:transform .46s linear(0,.004,.016,.035,.07,.12,.18,.26,.35,.45,.55,.65,.74,.82,.88,.93,.965,.985,.996,1.002,1),opacity .3s ease}
 </style></head><body>
 <div class="head"><h1>MUQIME — Components v3 · Vibrant Sanctuary</h1>
 <p>v2 বাদ। এবার তোমার Stitch prototype-এর আসল design language থেকেই: botanical canvas, সাদা floating card, lime pill button, pastel unit card, serif Bangla। শুধু অদৃশ্য ঠিকগুলো রেখেছি — বড় touch target, পড়া যায় এমন muted রঙ।</p></div>
@@ -251,11 +265,11 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
       <div class="unit u-peach" style="flex:none"><b>৫ ওয়াক্ত ফরজ নামাজ</b><span>৫টি পাঠ • কুইজ</span></div>
     </div>
     <nav class="footernav">
-      <div class="on"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>শিখুন</div>
-      <div><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>সেটিংস</div>
+      <div class="on"><span class="ind"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>শিখুন</div>
+      <div><span class="ind"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>সেটিংস</div>
     </nav>
   </div>
-  <p class="type-small" style="margin-top:12px;text-align:center">Footer-এ ভাসমান pine pill bar: সক্রিয় tab lime pill-এ, অন্যটা শান্ত। Icon + লেখা দুটোই, যাতে বয়স্করাও চেনে।</p></div>
+  <p class="type-small" style="margin-top:12px;text-align:center">Native Android (Material 3 Expressive) navigation bar: সক্রিয় tab-এর icon-এর পিছনে indicator pill, নিচে label সবসময় দেখা যায়।</p></div>
 </div></div>
 
 <p class="note"><b>এবার বলো:</b> এটা কি তোমার Stitch prototype-এর সেই feel-টার কাছাকাছি? Approve করলে পরের ছোট ধাপ শুধু Home screen, ঠিক এই language-এ।</p>
