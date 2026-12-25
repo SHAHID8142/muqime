@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — Components v2 rejected; Stitch language is the lead
+Owner rejected the print/manuscript identity (components v2) outright and directed a re-check of his Stitch prototype zip, which he rates far above v1/v2. The Stitch "Vibrant Sanctuary" language (botanical canvas #F5F7F5, white floating cards, lime #A8EA3B pill CTAs, pine #123524, pastel unit cards, serif Bangla, zero nested cards, obsidian dark) is therefore the lead design language. Still not copied blindly: out-of-scope screens and unverified religious content stay quarantined, and invisible fixes (touch targets, contrast, leading) still apply.
+
 ## 2026-12-25 — Component sheet v1 rejected as AI slop
 Owner judged components v1 generic: no personality, finishing, feel or depth. Do not proceed to screens from v1. Next small step is an identity direction first (what makes MUQIME recognisably itself), owner approves, then components v2.
 

@@ -15,3 +15,6 @@
 ## 2026-12-25 — Zero-budget deployment decision; components v1 rejected
 - Owner: no budget now, no Play Store listing yet; friends/family use it first, store/hosting decisions later. Zero-cost routes verified by web check 2026-12-25: GitHub Pages free for public repos (1 GB site, 100 GB/month soft bandwidth); Expo EAS Free = 15 Android builds/month, low-priority queue, no overage charges; Play developer fee $25 one-time when that day comes.
 - Owner rejected component sheet v1 as AI slop (no personality, finishing, feel, depth). Screens paused; identity direction is the next small step.
+
+## 2026-12-25 — Components v2 rejected; v3 from Stitch language
+Owner rejected v2 (print/manuscript) and directed re-checking the Stitch zip. Components v3 rebuilt from the prototype's own design-system tokens (Vibrant Sanctuary); awaiting owner judgement.
