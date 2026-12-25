@@ -72,6 +72,54 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .type-small{font-size:13.5px;line-height:1.7;color:#556B5F}
 .dark .type-small{color:#88A092}
 .arabic{font-family:'Amiri',serif;font-size:28px;line-height:52px;direction:rtl;text-align:center}
+
+/* --- completeness additions --- */
+.listrow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:250px}
+.dark .listrow{background:#16221C}
+.listrow b{font-size:16px;line-height:1.6;display:block}
+.listrow span{font-size:13.5px;color:#556B5F;line-height:1.65}
+.dark .listrow span{color:#88A092}
+.chev{margin-left:auto;color:#7B9184;flex:none}
+.bottomnav{display:flex;background:#fff;border-radius:24px;padding:10px 8px;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:280px}
+.dark .bottomnav{background:#16221C}
+.bottomnav div{flex:1;text-align:center;font-size:13px;font-weight:600;color:#556B5F;padding:8px 0;border-radius:9999px;line-height:1.6}
+.dark .bottomnav div{color:#88A092}
+.bottomnav .on{background:#ECFAD8;color:#1E4D2B}
+.dark .bottomnav .on{background:#1E3325;color:#A8EA3B}
+.quizopt{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:16px 18px;font-size:15.5px;font-weight:500;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:250px;line-height:1.65}
+.dark .quizopt{background:#16221C}
+.quizopt .ring{width:24px;height:24px;border-radius:50%;border:2px solid #B9C8BC;flex:none}
+.quizopt.correct{background:#ECFAD8;color:#1E4D2B}
+.quizopt.wrong{background:#FDECE7;color:#A6361D}
+.sheetdemo{background:#fff;border-radius:28px 28px 24px 24px;padding:14px 22px 22px;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:260px}
+.dark .sheetdemo{background:#16221C}
+.grab{width:44px;height:5px;border-radius:9999px;background:#DCE5DE;margin:0 auto 16px}
+.dark .grab{background:#26382F}
+.empty{text-align:center;padding:26px 20px;flex:1;min-width:250px}
+.empty b{font-size:16.5px;line-height:1.6;display:block}
+.empty p{font-size:14px;color:#556B5F;line-height:1.7;margin-top:4px}
+.dark .empty p{color:#88A092}
+.toast{background:#123524;color:#fff;border-radius:9999px;padding:13px 24px;font-size:14.5px;font-weight:600;line-height:1.6}
+.dark .toast{background:#F3F7F4;color:#0C1410}
+.skel{border-radius:14px;background:#E8EEE9;position:relative;overflow:hidden}
+.dark .skel{background:#1D2A22}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);animation:skelmove 1.6s ease-in-out infinite}
+.dark .skel::after{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%)}
+@keyframes skelmove{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.skel::after{animation:none}}
+/* transition demo phone */
+.phone{width:320px;max-width:100%;height:520px;border-radius:32px;overflow:hidden;position:relative;background:#F5F7F5;color:#12291E;box-shadow:0 2px 10px rgba(18,53,36,.08);margin:0 auto;text-align:left}
+.dark .phone{background:#0C1410;color:#F3F7F4}
+.page{position:absolute;inset:0;padding:22px 18px;transition:transform .34s cubic-bezier(.32,.72,.24,1),opacity .34s;overflow:hidden}
+.page.detail{transform:translateX(100%);background:#F5F7F5}
+.dark .page.detail{background:#0C1410}
+.phone.open .page.detail{transform:translateX(0)}
+.phone.open .page.home{transform:translateX(-22%);opacity:.55}
+.tapcard{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 18px rgba(18,53,36,.05);cursor:pointer;margin-top:14px}
+.dark .tapcard{background:#16221C}
+.tapcard:active{transform:scale(.985)}
+.backbtn{font-family:inherit;font-size:15px;font-weight:700;background:none;border:none;color:#175C40;cursor:pointer;padding:10px 4px;min-height:48px}
+.dark .backbtn{color:#A8EA3B}
 </style></head><body>
 <div class="head"><h1>MUQIME — Components v3 · Vibrant Sanctuary</h1>
 <p>v2 বাদ। এবার তোমার Stitch prototype-এর আসল design language থেকেই: botanical canvas, সাদা floating card, lime pill button, pastel unit card, serif Bangla। শুধু অদৃশ্য ঠিকগুলো রেখেছি — বড় touch target, পড়া যায় এমন muted রঙ।</p></div>
@@ -119,6 +167,55 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
   <div class="type-body">যুক্তাক্ষর পরীক্ষা: ক্ষ ত্র জ্ঞ ষ্ট ঙ্ক — মূল লেখা এই আকার আর লাইন-উচ্চতায় থাকবে।</div>
   <div class="arabic">[PLACEHOLDER]</div>
   <div class="type-small">ছোট লেখা: সেটিংস, citation, সাহায্য — এই আকারে। আরবি জায়গায় scholar-verified text বসবে।</div></div>
+
+<div><div class="label">বাকি COMPONENT — LIST ROW / SETTINGS ROW</div><div class="row">
+  <div class="listrow"><div><b>অন্যান্য গ্রহণযোগ্য মত</b><span>হানাফি (ডিফল্ট) • দলিলসহ</span></div><span class="chev">›</span></div>
+  <div class="listrow"><div><b>থিম</b><span>সিস্টেম (ডিফল্ট)</span></div><span class="chev">›</span></div></div></div>
+
+<div><div class="label">BOTTOM NAV — শুধু ২টা TAB (v1.0 scope)</div><div class="row">
+  <div class="bottomnav"><div class="on">শিখুন</div><div>সেটিংস</div></div></div></div>
+
+<div><div class="label">QUIZ OPTION — সাধারণ / সঠিক / ভুল</div><div class="row">
+  <div class="quizopt"><span class="ring"></span>একটি উত্তর</div>
+  <div class="quizopt correct"><span class="ring" style="border-color:#1E4D2B;background:#1E4D2B"></span>সঠিক উত্তর</div>
+  <div class="quizopt wrong"><span class="ring" style="border-color:#A6361D"></span>ভুল উত্তর</div></div></div>
+
+<div><div class="label">BOTTOM SHEET — QUIZ FEEDBACK / মতভেদ DRAWER</div><div class="row">
+  <div class="sheetdemo"><div class="grab"></div>
+  <b style="font-size:17px;line-height:1.6">সঠিক হয়েছে</b>
+  <p style="font-size:14.5px;line-height:1.75;color:#4A5E53;margin:4px 0 16px">ব্যাখ্যা আর প্রামাণ্য সূত্র এখানে থাকবে।</p>
+  <button class="btn primary" style="width:100%">পরবর্তী</button></div></div></div>
+
+<div><div class="label">EMPTY STATE / TOAST</div><div class="row">
+  <div class="empty"><b>এখনো কিছু সংরক্ষিত নেই</b><p>পাঠ শেষ করলে অগ্রগতি এখানে দেখা যাবে।</p></div>
+  <span class="toast">অগ্রগতি সংরক্ষিত হয়েছে</span></div></div>
+
+<div><div class="label">LOADING — SKELETON (ছবি/অডিও লোডের সময়)</div>
+  <div style="display:flex;flex-direction:column;gap:12px">
+  <div class="skel" style="height:150px"></div>
+  <div class="skel" style="height:20px;width:65%"></div>
+  <div class="skel" style="height:20px;width:45%"></div></div>
+  <p class="type-small" style="margin-top:10px">Spinner ঘোরে না — আসল জিনিসের আকারে হালকা block, লোড হলেই fade হয়ে আসলটা বসে। Reduced-motion চালু থাকলে নড়াচড়া বন্ধ।</p></div>
+
+<div><div class="label">PAGE TRANSITION — নিজে CLICK করে দেখো</div>
+  <div class="phone" id="phone">
+    <div class="page home">
+      <div class="type-greet">আসসালামু আলাইকুম</div>
+      <p class="type-small">নিচের card-এ tap করো</p>
+      <div class="tapcard" onclick="document.getElementById('phone').classList.add('open')">
+        <b style="font-size:17px;line-height:1.6">তাহারাত ও অজু</b>
+        <p class="type-small">৩টি পাঠ • কুইজ — tap করে খোলো</p>
+      </div>
+      <div class="tapcard"><b style="font-size:17px;line-height:1.6">৫ ওয়াক্ত ফরজ নামাজ</b>
+        <p class="type-small">৫টি পাঠ • কুইজ</p></div>
+    </div>
+    <div class="page detail">
+      <button class="backbtn" onclick="document.getElementById('phone').classList.remove('open')">‹ ফিরে যান</button>
+      <div class="type-greet">তাহারাত ও অজু</div>
+      <p class="type-body" style="margin-top:8px">নতুন page ডান দিক থেকে slide করে এলো, আগেরটা হালকা পিছিয়ে গেল — ঠিক native mobile app-এর মতো। Web page-এর মতো সাদা loading screen নেই, কারণ সব content ফোনের ভিতরেই থাকে।</p>
+      <button class="btn primary" style="margin-top:18px">পাঠ শুরু করুন</button>
+    </div>
+  </div></div>
 </div></div>
 
 <p class="note"><b>এবার বলো:</b> এটা কি তোমার Stitch prototype-এর সেই feel-টার কাছাকাছি? Approve করলে পরের ছোট ধাপ শুধু Home screen, ঠিক এই language-এ।</p>
