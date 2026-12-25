@@ -13,22 +13,22 @@ Checked -> Approved in assets/illustrations/
 - [ ] `wudu_hero_clay.webp` — 1:1, hero card on aqua tint.
   Subject: a single clear water droplet falling toward a minimalist
   ceramic vessel, gentle ripple ring.
-  - [ ] Requested  - [ ] Raw Generated  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `fard_salah_unit_clay.webp` — 1:1, unit card on peach tint.
   Subject: a neatly folded stylized prayer mat with a simple geometric
   border, no text or calligraphy.
-  - [ ] Requested  - [ ] Raw Generated  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `recitation_audio_unit_clay.webp` — 1:1, unit card on sage tint.
   Subject: an open book with a gentle soft sound wave rising from its
   pages, no text on pages.
-  - [ ] Requested  - [ ] Raw Generated  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `quiz_mastery_clay.webp` — 1:1, completion state on white card.
   Subject: a quiet round mastery badge medallion with a simple star
   relief, no text.
-  - [ ] Requested  - [ ] Raw Generated  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `empty_state_clay.webp` — 1:1, empty state on canvas.
   Subject: a small empty ceramic bowl, calm and minimal.
-  - [ ] Requested  - [ ] Raw Generated  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 
 ## Batch 2 — Tier 3 posture PoC (3 poses only)
 
