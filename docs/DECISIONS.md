@@ -2,6 +2,12 @@
 
 > Recorded once, with why. Supersede, never delete. Newest first.
 
+## 2026-12-25 — Theme: system default, manual override persists
+Theme modes are System / Light / Dark. First launch follows the device system mode automatically; if the user manually changes it, that choice persists. Default preference value is `system`, never a hardcoded light/dark.
+
+## 2026-12-25 — Very small steps, one section at a time
+Owner rule: work in very small steps. Each chunk is one small section, shown to the owner before the next begins (components first, then one screen at a time). Never build several sections/screens ahead of approval.
+
 ## 2026-12-25 — Neither design source is final; combine both
 Owner rule: neither `docs/DESIGN_SYSTEM.md` nor the Google Stitch demo prototype is final. The final design system will be a better, anti-AI-slop combination of both, owner-approved after comps. Prototypes are colour/spacing/theme reference only; their religious content is unverified and never copied into `content/`.
 

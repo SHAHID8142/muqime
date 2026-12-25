@@ -7,3 +7,7 @@
 - **Changed:** README scope/stack/docs list reconciled (Android + Web only, RNR stack, design-status note); ARCHITECTURE scope header + UI foundation row + new §§4–7 (content guard, storage/migration, CI gates, release decisions); AGENTS.md precedence list, §6 rewritten for SADS, SADS core-behaviour block appended; DESIGN_SYSTEM.md marked draft/not-final; CONTENT_SCHEMA.md markdown formatting fixed; new `docs/PROJECT.md`, `docs/BUILD-STATE.md`, `docs/DECISIONS.md`, `docs/LOG.md`, `docs/INDEX.md`. No app code, no religious content added or altered.
 - **Verification:** every edited claim checked against AGENTS.md locked scope and MVP scope; old scope strings grepped to zero in README/AGENTS/ARCHITECTURE; no code exists, so typecheck/lint/tests are not applicable and were not claimed.
 - **Untested / risks:** design direction not yet owner-approved (comps pending); scholar pipeline (reviewer, datasets, licences) still unnamed; Expo/RNR/NativeWind version compatibility unverified until scaffold; gate approval by owner pending.
+
+## 2026-12-25 — Chunk 0 approved; Chunk 1 started in small steps
+- **Owner gate:** Chunk 0 approved. Theme rule added (System default auto, manual override persists) and small-steps rule recorded in DECISIONS.md.
+- **Chunk 1.1:** component sheet comp (button, badge, progress, unit tile, card, segmented, play/icon/switch, type) in the combined direction, light/dark/system toggle — awaiting owner judgement before any screen comp is shown as approved direction.

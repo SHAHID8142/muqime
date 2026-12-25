@@ -5,16 +5,16 @@
 - **Archetype:** mobile-app
 - **Track:** Full
 - **Phase:** Roadmap
-- **Chunk:** 0 (docs reconciliation + SADS records) — complete, awaiting owner gate approval
-- **Owner approval:** pending
-- **Evidence commit:** pending (set to the Chunk 0 commit after push; gate evidence must match HEAD)
+- **Chunk:** 1 (combined-direction comps) — in progress, small steps: 1.1 components, then one screen at a time
+- **Owner approval:** Chunk 0 approved by owner 2026-12-25
+- **Evidence commit:** f87d6ea1 (Chunk 0)
 - **Checkpoint:** none yet (no verified build state exists; first checkpoint tags the first verified chunk)
 - **Check command:** none yet (no code; documentation checks only — see LOG.md Chunk 0 entry)
 
 ## Phase exit checks
 
 - [x] Interview — project record exists (`docs/PROJECT.md`), defaults and open questions recorded
-- [ ] Roadmap — chunk list below approved by owner
+- [x] Roadmap — chunk list approved by owner 2026-12-25 (Chunk 0 gate)
 - [ ] Contract Lock — content/data contract owner-approved (schema exists in `docs/CONTENT_SCHEMA.md`; approval + version record pending; known gaps: card-level verification, re-review trigger on content change, progress card index/streak timezone)
 - [ ] Preview — combined-direction comps (Home, Lesson, Recitation) on device, owner click-test approved
 - [ ] Chunk build — one chunk at a time, gate per chunk
@@ -32,4 +32,4 @@
 
 ## Next step
 
-Owner gate on Chunk 0, then Chunk 1 comps. Do not scaffold app code before Preview approval and the content spike.
+Chunk 1 in very small steps (owner rule): show components first, then one screen/section at a time, owner approves each before the next. Do not scaffold app code before Preview approval and the content spike.
