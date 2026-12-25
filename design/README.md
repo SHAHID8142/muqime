@@ -46,6 +46,11 @@ clean, minimal, modern, premium, pure, humanised — like a real designer
 working carefully in Figma. Shadows only as the soft neutral card shadow
 in tokens; buttons are flat.
 
+## Text size rule (owner, 2026-12-25)
+
+Minimum font size 14px everywhere. Settings offers Default / Larger /
+Largest text size for older users; choice persists.
+
 ## Theme rule
 
 System / Light / Dark. First launch follows the device system mode

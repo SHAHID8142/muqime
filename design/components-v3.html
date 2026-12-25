@@ -14,7 +14,7 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .sheet{border-radius:28px;padding:32px 24px 36px;display:flex;flex-direction:column;gap:34px;box-shadow:0 2px 10px rgba(18,53,36,.05)}
 .light{background:#F5F7F5;color:#12291E}
 .dark{background:#0C1410;color:#F3F7F4}
-.label{font-size:12.5px;font-weight:700;color:#556B5F;margin-bottom:14px}
+.label{font-size:14px;font-weight:700;color:#556B5F;margin-bottom:14px}
 .dark .label{color:#88A092}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 /* lime pill CTA — Stitch signature */
@@ -26,7 +26,7 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .dark .ghost{background:#16221C;color:#F3F7F4}
 .disabled{background:#E8EEE9;color:#7B9184;cursor:default}
 .dark .disabled{background:#16221C;color:#5F7267}
-.badge{font-size:13px;font-weight:600;padding:6px 14px;border-radius:9999px;line-height:1.6}
+.badge{font-size:14px;font-weight:600;padding:6px 14px;border-radius:9999px;line-height:1.6}
 .fard{background:#FDECE7;color:#A6361D}.wajib{background:#FFF1DE;color:#7A5311}
 .sunnah{background:#ECFAD8;color:#1E4D2B}.aqua-b{background:#E4F5FA;color:#0F4C5C}
 .pine-b{background:#123524;color:#fff}
@@ -40,7 +40,7 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 /* pastel unit cards */
 .unit{color:#12291E;flex:1;min-width:150px;border-radius:22px;padding:20px;box-shadow:0 4px 18px rgba(18,53,36,.05)}
 .unit b{font-size:18px;line-height:1.55;display:block;margin-bottom:3px}
-.unit span{font-size:13px;line-height:1.65;color:#4A5E53}
+.unit span{font-size:14px;line-height:1.65;color:#4A5E53}
 .u-aqua{background:linear-gradient(135deg,#E4F5FA,#CCEEFA)}
 .u-peach{background:linear-gradient(135deg,#FFF1DE,#FDE0BA)}
 .u-sage{background:linear-gradient(135deg,#ECFAD8,#D9F4B4)}
@@ -69,7 +69,7 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .type-greet{font-size:24px;line-height:1.45;font-weight:700;margin-bottom:6px}
 .type-body{font-size:15.5px;line-height:1.8;color:#3B4F44;margin-bottom:6px}
 .dark .type-body{color:#C9D8CE}
-.type-small{font-size:13px;line-height:1.7;color:#556B5F}
+.type-small{font-size:14px;line-height:1.7;color:#556B5F}
 .dark .type-small{color:#88A092}
 .arabic{font-family:'Amiri',serif;font-size:28px;line-height:52px;direction:rtl;text-align:center}
 
@@ -77,12 +77,12 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 .listrow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:250px}
 .dark .listrow{background:#16221C}
 .listrow b{font-size:16.5px;line-height:1.55;display:block;margin-bottom:2px}
-.listrow span{font-size:13.5px;color:#556B5F;line-height:1.65}
+.listrow span{font-size:14px;color:#556B5F;line-height:1.65}
 .dark .listrow span{color:#88A092}
 .chev{margin-left:auto;color:#7B9184;flex:none}
 .bottomnav{display:flex;background:#fff;border-radius:24px;padding:10px 8px;box-shadow:0 4px 18px rgba(18,53,36,.05);flex:1;min-width:280px}
 .dark .bottomnav{background:#16221C}
-.bottomnav div{flex:1;text-align:center;font-size:13px;font-weight:600;color:#556B5F;padding:8px 0;border-radius:9999px;line-height:1.6}
+.bottomnav div{flex:1;text-align:center;font-size:14px;font-weight:600;color:#556B5F;padding:8px 0;border-radius:9999px;line-height:1.6}
 .dark .bottomnav div{color:#88A092}
 .bottomnav .on{background:#ECFAD8;color:#1E4D2B}
 .dark .bottomnav .on{background:#1E3325;color:#A8EA3B}
@@ -127,7 +127,7 @@ body{font-family:'Noto Serif Bengali',serif;background:#E4ECE5;color:#12291E;pad
 <button id="t-system" class="active" onclick="setTheme('system')">সিস্টেম (ডিফল্ট)</button>
 <button id="t-light" onclick="setTheme('light')">লাইট</button>
 <button id="t-dark" onclick="setTheme('dark')">ডার্ক</button>
-<span id="state" style="font-size:13px;font-weight:700"></span></div>
+<span id="state" style="font-size:14px;font-weight:700"></span></div>
 
 <div class="grid"><div class="sheet light" id="sheet">
 <div><div class="label">প্রধান বোতাম — LIME PILL</div><div class="row">
@@ -228,4 +228,6 @@ document.getElementById('state').textContent=mode==='system'?('সিস্ট�
 function setTheme(m){mode=m;render()}
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(mode==='system')render()});
 render();
+function setFs(k){document.getElementById('sheet').style.zoom=k;
+['default','large','largest'].forEach((m,i)=>document.getElementById('fs-'+m).classList.toggle('active',[1,1.125,1.25][i]===k));}
 </script></body></html>

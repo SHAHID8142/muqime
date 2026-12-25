@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — Minimum font 14; adjustable text size in Settings
+Owner rule: no text below 14px anywhere (small text was hard to read). Settings must offer text size in three steps — Default / Larger / Largest — for older users who cannot read small text. The choice persists on device and scales app text (respecting system font scale as the floor where the platform provides it).
+
 ## 2026-12-25 — No glow, no exaggeration
 Owner rule: no glow anywhere (e.g. coloured shadow under play/CTA buttons) and no exaggerated effects — they read as AI slop. MUQIME design must be simplistic, clean, minimal, modern, premium, pure and humanised, like careful human Figma work. Flat buttons; only soft neutral card shadow.
 
