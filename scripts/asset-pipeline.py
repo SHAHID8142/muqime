@@ -44,9 +44,11 @@ def process(png: Path):
     if edge and bad / edge > 0.35:
         print(f"WARN {png.name}: white-halo risk on #0C1410 ({bad}/{edge} edge px near-white) — inspect before approving")
     OUT.mkdir(parents=True, exist_ok=True)
+    img = img.convert("RGBA")
+    img.thumbnail((900, 900))
     out = OUT / (png.stem + ".webp")
     for quality in (88, 80, 72, 64, 56):
-        img.convert("RGBA").save(out, "WEBP", quality=quality, method=6)
+        img.save(out, "WEBP", quality=quality, method=6)
         if out.stat().st_size <= MAX_BYTES:
             break
     print(f"OK {png.name} -> assets/illustrations/{out.name} ({out.stat().st_size//1024} KB)")

@@ -13,22 +13,22 @@ Checked -> Approved in assets/illustrations/
 - [ ] `wudu_hero_clay.webp` — 1:1, hero card on aqua tint.
   Subject: a single clear water droplet falling toward a minimalist
   ceramic vessel, gentle ripple ring.
-  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `fard_salah_unit_clay.webp` — 1:1, unit card on peach tint.
   Subject: a neatly folded stylized prayer mat with a simple geometric
   border, no text or calligraphy.
-  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `recitation_audio_unit_clay.webp` — 1:1, unit card on sage tint.
   Subject: an open book with a gentle soft sound wave rising from its
   pages, no text on pages.
-  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `quiz_mastery_clay.webp` — 1:1, completion state on white card.
   Subject: a quiet round mastery badge medallion with a simple star
   relief, no text.
-  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 - [ ] `empty_state_clay.webp` — 1:1, empty state on canvas.
   Subject: a small empty ceramic bowl, calm and minimal.
-  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG in founder staging pending-bg-removal)  - [ ] BG Removed & Halo Checked  - [ ] Approved
+  - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 
 ## Batch 2 — Tier 3 posture PoC (3 poses only)
 
@@ -41,10 +41,10 @@ full posture set until these pass; fallback is 2D faceless line-art.
 
 ## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
 Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.
-- [x] `prayer_hero_clay.webp` — Raw Generated 2026-12-25, pending BG removal — mosque dome/minaret hero
-- [x] `fajr_dawn_clay.webp` — Raw Generated 2026-12-25, pending BG removal — dawn sun
-- [x] `dhuhr_sun_clay.webp` — Raw Generated 2026-12-25, pending BG removal — midday sun
-- [x] `asr_afternoon_clay.webp` — Raw Generated 2026-12-25, pending BG removal — afternoon sun
-- [x] `maghrib_sunset_clay.webp` — Raw Generated 2026-12-25, pending BG removal — sunset
-- [x] `isha_night_clay.webp` — Raw Generated 2026-12-25, pending BG removal — crescent moon
-- [x] `azan_bell_clay.webp` — Raw Generated 2026-12-25, pending BG removal — notification bell
+- [x] `prayer_hero_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — mosque dome/minaret hero
+- [x] `fajr_dawn_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — dawn sun
+- [x] `dhuhr_sun_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — midday sun
+- [x] `asr_afternoon_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — afternoon sun
+- [x] `maghrib_sunset_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — sunset
+- [x] `isha_night_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — crescent moon
+- [x] `azan_bell_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — notification bell
