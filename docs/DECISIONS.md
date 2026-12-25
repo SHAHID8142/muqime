@@ -5,6 +5,9 @@
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 
+## 2026-12-25 — No glow, no exaggeration
+Owner rule: no glow anywhere (e.g. coloured shadow under play/CTA buttons) and no exaggerated effects — they read as AI slop. MUQIME design must be simplistic, clean, minimal, modern, premium, pure and humanised, like careful human Figma work. Flat buttons; only soft neutral card shadow.
+
 ## 2026-12-25 — Components v2 rejected; Stitch language is the lead
 Owner rejected the print/manuscript identity (components v2) outright and directed a re-check of his Stitch prototype zip, which he rates far above v1/v2. The Stitch "Vibrant Sanctuary" language (botanical canvas #F5F7F5, white floating cards, lime #A8EA3B pill CTAs, pine #123524, pastel unit cards, serif Bangla, zero nested cards, obsidian dark) is therefore the lead design language. Still not copied blindly: out-of-scope screens and unverified religious content stay quarantined, and invisible fixes (touch targets, contrast, leading) still apply.
 

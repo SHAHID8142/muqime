@@ -38,6 +38,14 @@ Invoke with "SADS" or "/SADS". The binding rules for this repo are in
 Classification: archetype `mobile-app`, track Full, phase Roadmap
 (Chunk 1 comps, small steps, owner approves each).
 
+## No-glow rule (owner, 2026-12-25)
+
+No glow anywhere — no coloured glow shadows under buttons/play, no
+exaggerated effects. They read as AI slop. Design target: simplistic,
+clean, minimal, modern, premium, pure, humanised — like a real designer
+working carefully in Figma. Shadows only as the soft neutral card shadow
+in tokens; buttons are flat.
+
 ## Theme rule
 
 System / Light / Dark. First launch follows the device system mode
