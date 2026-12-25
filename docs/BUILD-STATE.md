@@ -32,4 +32,4 @@
 
 ## Next step
 
-Chunk 1 in very small steps (owner rule): components v1 rejected as AI slop (no personality/depth) — identity direction first, owner approves, then components v2, then one screen at a time. Asset/icon system locked (docs/ASSET_AND_ICON_GUIDE.md): Lucide-only, matte clay spot art via human-in-the-loop Flow staging, posture PoC + scholar gate. Zero budget: friends-first release, no Play Store yet, deployment cost must be 0 (GitHub Pages PWA and/or EAS Free APK). Do not scaffold app code before Preview approval and the content spike.
+PIVOT (owner 2026-12-25): Prayer Times is Feature/Goal 1, built first; lessons after. Chunk 1 in very small steps (owner rule): components v1 rejected as AI slop (no personality/depth) — identity direction first, owner approves, then components v2, then one screen at a time. Asset/icon system locked (docs/ASSET_AND_ICON_GUIDE.md): Lucide-only, matte clay spot art via human-in-the-loop Flow staging, posture PoC + scholar gate. Zero budget: friends-first release, no Play Store yet, deployment cost must be 0 (GitHub Pages PWA and/or EAS Free APK). Do not scaffold app code before Preview approval and the content spike.

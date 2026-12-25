@@ -38,3 +38,13 @@ full posture set until these pass; fallback is 2D faceless line-art.
 - [ ] `poc_ruku` — Pending Scholar & Anatomical Review
 - [ ] `poc_sujud` — Pending Scholar & Anatomical Review
 - [ ] `poc_tashahhud` — Pending Scholar & Anatomical Review
+
+## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
+Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.
+- [ ] `prayer_hero_clay.webp` — mosque dome/minaret hero
+- [ ] `fajr_dawn_clay.webp` — dawn sun
+- [ ] `dhuhr_sun_clay.webp` — midday sun
+- [ ] `asr_afternoon_clay.webp` — afternoon sun
+- [ ] `maghrib_sunset_clay.webp` — sunset
+- [ ] `isha_night_clay.webp` — crescent moon
+- [ ] `azan_bell_clay.webp` — notification bell
