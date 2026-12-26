@@ -1,9 +1,9 @@
 # BUILD-STATE — MUQIME
 
-**Phase:** Preview — Chunk 1.1 (Components v4.1) **APPROVED (2026-12-26)**.
+**Phase:** Chunk 1.2 (Prayer Times screen) **COMPLETE (2026-12-26)** → **Chunk 1.3 (Bottom Nav + Settings)** in progress.
 **Feature/Goal 1:** Prayer Times (owner pivot 2026-12-25), lessons after.
-**Code state:** Unapproved Expo UI removed (backed up at `sads-rescue-pre-v4-20261226`); verified `src/prayer/calc.ts` preserved; all 12 transparent `.webp` clay illustrations processed (`524 KB` total, all `< 60 KB`, 0 halo warnings) and registered in `assets/illustrations/registry.ts`; `design/components-v4.html` + `design/tokens.json` locked.
-**Next step:** Step 1.2 — Build Prayer Times screen (Feature 1) in Expo from the approved v4.1 tokens and components, after owner confirms styling stack (`StyleSheet` vs. NativeWind + RNR).
+**Code state:** Prayer Times screen (`app/index.tsx`, Editorial Sanctuary Hero Card with 5-waqt bar + real 3D clay, 5 daily rows + Sunrise + standalone Jummah card, Auto GPS/City/Manual location picker, Android-alarm-style editor with ringtone upload & chimes) built and verified (`tsc --noEmit` PASS).
+**Next step:** Step 1.3 — 3-tab M3 Expressive Bottom Navigation (`নামাজ | শিখুন | সেটিংস`) + Settings screen (Theme, Text Size, Calculation Method, Asr Madhab, local data reset).
 
 ---
 # MUQIME — Build State (SADS)
@@ -12,11 +12,11 @@
 
 - **Archetype:** mobile-app
 - **Track:** Full
-- **Phase:** Preview
-- **Chunk:** 1.1 (Components v4.1) — COMPLETE; next: 1.2 (Prayer Times screen)
-- **Owner approval:** approved (Chunk 1.1 — Components v4.1, 2026-12-26)
-- **Evidence commit:** pending commit below
-- **Checkpoint:** `sads-checkpoint-preview-20261226-1408`
+- **Phase:** Chunk 1.2
+- **Chunk:** 1.2 (Prayer Times screen) — COMPLETE; next: 1.3 (Bottom Nav + Settings)
+- **Owner approval:** approved (Chunk 1.2 — Prayer Times, 2026-12-26)
+- **Evidence commit:** pending commit
+- **Checkpoint:** `sads-checkpoint-chunk1_2-20261226-1711`
 - **Check command:** `npm run typecheck`
 
 ## Phase exit checks

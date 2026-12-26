@@ -2,6 +2,9 @@
 
 > Recorded once, with why. Supersede, never delete. Newest first.
 
+## 2026-12-26 — Styling layer: Typed Tokens + React Native StyleSheet (Step 1.2)
+Owner approved Typed Tokens (`src/design-system/tokens.ts` generated from `design/tokens.json`) + React Native `StyleSheet` + `expo-linear-gradient` + `@expo-google-fonts/noto-serif-bengali` + `@react-native-async-storage/async-storage` instead of installing NativeWind/RNR for Step 1.2, to avoid Metro/Tailwind friction and keep Android + Web parity fast and strict.
+
 ## 2026-12-26 — Components v4.1 & Vibrant Sanctuary tokens approved (Chunk 1.1)
 Owner approved `design/components-v4.html` (v4.1) and locked tokens in `design/tokens.json`. Key locked additions over v3: calm dark-mode mineral unit cards (no night glare), focal Sky Aqua / Deep Pine Next-Prayer Hero surface, natural Bangla time-of-day labels (`ভোর/দুপুর/বিকাল/সন্ধ্যা/রাত` — no mixed `AM/PM`), Sunrise informational hairline row, Feature 1 City Picker & Per-Prayer Edit bottom sheets, and all 12 Photoshop-finished clay WebPs (`524 KB` total, all `< 60 KB`, 0 halo warnings). Previous unapproved Expo UI (`app/`, `src/theme/tokens.ts`, `design/components-v3.html`) removed after rescue tag `sads-rescue-pre-v4-20261226`; `src/prayer/calc.ts` preserved.
 
