@@ -29,7 +29,8 @@ export function JummahCard({
   onPress,
 }: JummahCardProps) {
   const { colors, isDark, fs } = useTheme();
-  const art = illustration('prayer_hero_clay') as ImageSourcePropType | null;
+  const art = (illustration('jummah_minbar_clay') ??
+    illustration('prayer_hero_clay')) as ImageSourcePropType | null;
 
   const gradColors: readonly [string, string] = isDark
     ? ['#182E23', '#112119']

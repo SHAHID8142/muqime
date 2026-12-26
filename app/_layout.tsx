@@ -10,6 +10,7 @@ import {
   NotoSerifBengali_700Bold,
 } from '@expo-google-fonts/noto-serif-bengali';
 import { ThemeProvider, useTheme } from '../src/design-system/ThemeContext';
+import { PrayerTimesProvider } from '../src/features/prayer-times/usePrayerTimesStore';
 
 function RootNavigator() {
   const { colors, isDark } = useTheme();
@@ -37,7 +38,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <RootNavigator />
+        <PrayerTimesProvider>
+          <RootNavigator />
+        </PrayerTimesProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

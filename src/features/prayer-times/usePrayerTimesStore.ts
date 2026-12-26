@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Place, PrayerKey } from '../../prayer/calc';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { AsrMadhabId, CalcMethodId, Place, PrayerKey } from '../../prayer/calc';
 import { storage } from '../../core/storage/storage';
 import { DEFAULT_CITY, findCityById } from './data/cities';
 
@@ -52,10 +52,12 @@ export interface PrayerTimesSettings {
   locationMode: LocationMode;
   cityId: string;
   customLocation: CustomLocation | null;
+  calcMethod: CalcMethodId;
+  asrMadhab: AsrMadhabId;
   prayers: Record<AlarmPrayerKey, PrayerAlarmConfig>;
 }
 
-const ALL_DAYS: WeekdayIndex[] = [6, 0, 1, 2, 3, 4, 5]; // Sat..Fri
+const ALL_DAYS: WeekdayIndex[] = [6, 0, 1, 2, 3, 4, 5];
 
 const DEFAULT_PRAYER_CONFIG: PrayerAlarmConfig = {
   enabled: true,
@@ -81,7 +83,7 @@ const DEFAULT_JUMMAH_CONFIG: PrayerAlarmConfig = {
   manualHour: 13,
   manualMinute: 15,
   reminderBeforeMinutes: 15,
-  repeatDays: [5], // Jummahbar only
+  repeatDays: [5],
   label: 'জুমাবার',
 };
 
@@ -91,6 +93,8 @@ function makeDefaultSettings(): PrayerTimesSettings {
     locationMode: 'city',
     cityId: DEFAULT_CITY.id,
     customLocation: null,
+    calcMethod: 'karachi',
+    asrMadhab: 'hanafi',
     prayers: {
       fajr: { ...DEFAULT_PRAYER_CONFIG },
       dhuhr: { ...DEFAULT_PRAYER_CONFIG },
@@ -210,7 +214,24 @@ export function resolveActivePlace(settings: PrayerTimesSettings): {
   };
 }
 
-export function usePrayerTimesStore() {
+interface PrayerTimesContextValue {
+  settings: PrayerTimesSettings;
+  hydrated: boolean;
+  saveError: string | null;
+  reload: () => Promise<void>;
+  selectCity: (cityId: string) => void;
+  setDetectedLocation: (loc: CustomLocation, mode: 'gps' | 'custom') => void;
+  setCalcMethod: (method: CalcMethodId) => void;
+  setAsrMadhab: (madhab: AsrMadhabId) => void;
+  togglePrayer: (key: AlarmPrayerKey) => void;
+  savePrayerAlarm: (key: AlarmPrayerKey, nextConfig: PrayerAlarmConfig) => void;
+  resetPrayerAlarm: (key: AlarmPrayerKey) => void;
+  resetAllSettings: () => void;
+}
+
+const PrayerTimesContext = createContext<PrayerTimesContextValue | null>(null);
+
+export function PrayerTimesProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<PrayerTimesSettings>(makeDefaultSettings);
   const [hydrated, setHydrated] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -236,13 +257,20 @@ export function usePrayerTimesStore() {
               : 'city',
           cityId: typeof parsed.cityId === 'string' ? parsed.cityId : defaults.cityId,
           customLocation: parsed.customLocation ?? null,
+          calcMethod:
+            parsed.calcMethod === 'mwl' ||
+            parsed.calcMethod === 'isna' ||
+            parsed.calcMethod === 'umm_al_qura' ||
+            parsed.calcMethod === 'egyptian'
+              ? parsed.calcMethod
+              : 'karachi',
+          asrMadhab: parsed.asrMadhab === 'shafi' ? 'shafi' : 'hanafi',
           prayers,
         });
         setSaveError(null);
         return;
       }
 
-      // Migrate v3 if present
       const rawV3 = await storage.getItem(LEGACY_V3_KEY);
       if (rawV3) {
         const v3 = JSON.parse(rawV3) as Partial<PrayerTimesSettings>;
@@ -255,7 +283,7 @@ export function usePrayerTimesStore() {
           );
         }
         const migrated: PrayerTimesSettings = {
-          schemaVersion: 4,
+          ...defaults,
           locationMode:
             v3.locationMode === 'gps' || v3.locationMode === 'custom' ? v3.locationMode : 'city',
           cityId: typeof v3.cityId === 'string' ? v3.cityId : defaults.cityId,
@@ -298,6 +326,20 @@ export function usePrayerTimesStore() {
   const setDetectedLocation = useCallback(
     (loc: CustomLocation, mode: 'gps' | 'custom') => {
       update((prev) => ({ ...prev, locationMode: mode, customLocation: loc }));
+    },
+    [update]
+  );
+
+  const setCalcMethod = useCallback(
+    (calcMethod: CalcMethodId) => {
+      update((prev) => ({ ...prev, calcMethod }));
+    },
+    [update]
+  );
+
+  const setAsrMadhab = useCallback(
+    (asrMadhab: AsrMadhabId) => {
+      update((prev) => ({ ...prev, asrMadhab }));
     },
     [update]
   );
@@ -350,15 +392,39 @@ export function usePrayerTimesStore() {
     [update]
   );
 
-  return {
-    settings,
-    hydrated,
-    saveError,
-    reload: load,
-    selectCity,
-    setDetectedLocation,
-    togglePrayer,
-    savePrayerAlarm,
-    resetPrayerAlarm,
-  };
+  const resetAllSettings = useCallback(() => {
+    const fresh = makeDefaultSettings();
+    setSettings(fresh);
+    storage
+      .setItem(STORAGE_KEY, JSON.stringify(fresh))
+      .then(() => setSaveError(null))
+      .catch(() => setSaveError('ফোনে সংরক্ষণ করা যায়নি।'));
+  }, []);
+
+  return React.createElement(
+    PrayerTimesContext.Provider,
+    {
+      value: {
+        settings,
+        hydrated,
+        saveError,
+        reload: load,
+        selectCity,
+        setDetectedLocation,
+        setCalcMethod,
+        setAsrMadhab,
+        togglePrayer,
+        savePrayerAlarm,
+        resetPrayerAlarm,
+        resetAllSettings,
+      },
+    },
+    children
+  );
+}
+
+export function usePrayerTimesStore(): PrayerTimesContextValue {
+  const ctx = useContext(PrayerTimesContext);
+  if (!ctx) throw new Error('usePrayerTimesStore must be used inside PrayerTimesProvider');
+  return ctx;
 }

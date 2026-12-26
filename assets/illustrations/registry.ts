@@ -4,13 +4,16 @@ export const illustrations = {
   azan_bell_clay: require('./azan_bell_clay.webp'),
   dhuhr_sun_clay: require('./dhuhr_sun_clay.webp'),
   empty_state_clay: require('./empty_state_clay.webp'),
+  error_state_clay: require('./error_state_clay.webp'),
   fajr_dawn_clay: require('./fajr_dawn_clay.webp'),
   fard_salah_unit_clay: require('./fard_salah_unit_clay.webp'),
   isha_night_clay: require('./isha_night_clay.webp'),
+  jummah_minbar_clay: require('./jummah_minbar_clay.webp'),
   maghrib_sunset_clay: require('./maghrib_sunset_clay.webp'),
   prayer_hero_clay: require('./prayer_hero_clay.webp'),
   quiz_mastery_clay: require('./quiz_mastery_clay.webp'),
   recitation_audio_unit_clay: require('./recitation_audio_unit_clay.webp'),
+  sunrise_clay: require('./sunrise_clay.webp'),
   wudu_hero_clay: require('./wudu_hero_clay.webp'),
 } as const;
 export type IllustrationKey = keyof typeof illustrations;

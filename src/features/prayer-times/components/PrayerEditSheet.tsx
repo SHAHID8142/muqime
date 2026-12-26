@@ -565,7 +565,7 @@ export function PrayerEditSheet({
               <View style={styles.iconLabel}>
                 <Clock size={17} strokeWidth={1.75} color={colors.secondaryText} />
                 <Text style={[styles.label, { color: colors.onSurface, fontSize: fs(15) }]}>
-                  স্নুজ (Snooze)
+                  একটু পর আবার মনে করান
                 </Text>
               </View>
               <View style={styles.chips}>
@@ -600,7 +600,7 @@ export function PrayerEditSheet({
             {/* 7. Auto-Silence */}
             <View style={styles.section}>
               <Text style={[styles.label, { color: colors.onSurface, fontSize: fs(15) }]}>
-                স্বয়ংক্রিয় বন্ধ (Auto-Silence)
+                কতক্ষণ পর অ্যালার্ম থামবে
               </Text>
               <View style={styles.chips}>
                 {AUTO_SILENCE_OPTIONS.map((opt) => {
@@ -693,7 +693,7 @@ export function PrayerEditSheet({
             {/* 9. Optional Alarm Label */}
             <View style={styles.section}>
               <Text style={[styles.label, { color: colors.onSurface, fontSize: fs(15) }]}>
-                নোট / লেবেল (ঐচ্ছিক)
+                ছোট নোট (ইচ্ছা হলে)
               </Text>
               <TextInput
                 value={draft.label}

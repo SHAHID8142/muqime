@@ -165,38 +165,63 @@ export function PrayerRowList({
               </Pressable>
             </Pressable>
 
-            {/* Quiet Sunrise informational hairline row right after Fajr (keeps cohesive card surface) */}
+            {/* Noticeable Sunrise Row right after Fajr (Fajr ends & prayer prohibited at sunrise) */}
             {row.key === 'fajr' && (
               <View
                 style={[
                   styles.sunriseRow,
                   {
+                    backgroundColor: isDark
+                      ? 'rgba(232, 197, 123, 0.08)'
+                      : 'rgba(255, 241, 222, 0.55)',
                     borderBottomWidth: 1,
                     borderBottomColor: colors.hairline,
                   },
                 ]}
                 accessible
-                accessibilityLabel={`সূর্যোদয় ${sunriseFormatted}, ফজরের ওয়াক্ত শেষ`}
+                accessibilityLabel={`সূর্যোদয় ${sunriseFormatted}, ফজরের ওয়াক্ত শেষ, এই সময়ে নামাজ পড়া যায় না`}
               >
                 <View style={styles.sunriseIconWrap}>
-                  <Sunrise size={19} strokeWidth={1.75} color={colors.mutedText} />
+                  {illustration('sunrise_clay') ? (
+                    <Image
+                      source={illustration('sunrise_clay') as ImageSourcePropType}
+                      style={styles.sunriseImg}
+                      resizeMode="contain"
+                      accessibilityIgnoresInvertColors
+                    />
+                  ) : (
+                    <Sunrise size={22} strokeWidth={1.75} color={colors.onBadgeWajib} />
+                  )}
                 </View>
-                <View style={styles.sunriseInline}>
-                  <Text
-                    style={[
-                      styles.sunriseTitle,
-                      { color: colors.secondaryText, fontSize: fs(14), lineHeight: Math.round(fs(14) * 1.45) },
-                    ]}
-                  >
-                    সূর্যোদয় · {sunriseFormatted}
-                  </Text>
+
+                <View style={styles.meta}>
+                  <View style={styles.nameRow}>
+                    <Text
+                      style={[
+                        styles.sunriseTitle,
+                        { color: colors.onSurface, fontSize: fs(15.5), lineHeight: Math.round(fs(15.5) * 1.4) },
+                      ]}
+                    >
+                      সূর্যোদয় · {sunriseFormatted}
+                    </Text>
+                    <View style={[styles.prohibitedPill, { backgroundColor: colors.badgePeach }]}>
+                      <Text
+                        style={[
+                          styles.pillText,
+                          { color: colors.onBadgePeach, fontSize: fs(14), lineHeight: Math.round(fs(14) * 1.35) },
+                        ]}
+                      >
+                        নিষিদ্ধ সময়
+                      </Text>
+                    </View>
+                  </View>
                   <Text
                     style={[
                       styles.sunriseSub,
-                      { color: colors.mutedText, fontSize: fs(14), lineHeight: Math.round(fs(14) * 1.45) },
+                      { color: colors.onBadgeWajib, fontSize: fs(14), lineHeight: Math.round(fs(14) * 1.5) },
                     ]}
                   >
-                    ফজরের ওয়াক্ত শেষ
+                    ফজরের ওয়াক্ত শেষ · এই সময়ে নামাজ পড়া যায় না
                   </Text>
                 </View>
               </View>
@@ -305,7 +330,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    paddingVertical: spacing.sm + 2,
+    paddingVertical: spacing.md,
     paddingHorizontal: spacing.base,
   },
   sunriseIconWrap: {
@@ -313,21 +338,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  sunriseInline: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    flexWrap: 'wrap',
-    gap: spacing.xs,
+  sunriseImg: {
+    width: 42,
+    height: 42,
+  },
+  prohibitedPill: {
+    borderRadius: radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
   },
   sunriseTitle: {
-    fontFamily: fonts.bnSemiBold,
+    fontFamily: fonts.bnBold,
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },
   sunriseSub: {
-    fontFamily: fonts.bnRegular,
+    fontFamily: fonts.bnSemiBold,
     includeFontPadding: true,
+    marginTop: 2,
   },
 });

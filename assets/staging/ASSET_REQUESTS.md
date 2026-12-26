@@ -48,3 +48,8 @@ Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.
 - [x] `maghrib_sunset_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — sunset
 - [x] `isha_night_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — crescent moon
 - [x] `azan_bell_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — notification bell
+
+## Batch 4 — Missing Prayer Times & State Assets (2026-12-26)
+- [x] `sunrise_clay.webp` — 1:1, Sunrise (`সূর্যোদয়`) informational row. Subject: golden-peach rising sun clearing a calm curved horizon line with subtle morning rays.
+- [x] `jummah_minbar_clay.webp` — 1:1, Jummah (`জুমার নামাজ`) standalone card. Subject: minimalist geometric stepped wooden/stone minbar with a small arch opening, warm stone and deep forest pine tones.
+- [x] `error_state_clay.webp` — 1:1, calm offline/retry error state. Subject: a small rounded ceramic compass or lantern resting quietly with a tiny soft pebble beside it.

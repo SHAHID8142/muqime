@@ -1,9 +1,9 @@
 # BUILD-STATE — MUQIME
 
-**Phase:** Chunk 1.2 (Prayer Times screen) **COMPLETE (2026-12-26)** → **Chunk 1.3 (Bottom Nav + Settings)** in progress.
+**Phase:** Chunk 1.3 (Bottom Nav + Settings + Batch 4 Assets + Promito Bangla Copy) **COMPLETE (2026-12-26)** → Upgrading Expo SDK for physical Android Expo Go testing.
 **Feature/Goal 1:** Prayer Times (owner pivot 2026-12-25), lessons after.
-**Code state:** Prayer Times screen (`app/index.tsx`, Editorial Sanctuary Hero Card with 5-waqt bar + real 3D clay, 5 daily rows + Sunrise + standalone Jummah card, Auto GPS/City/Manual location picker, Android-alarm-style editor with ringtone upload & chimes) built and verified (`tsc --noEmit` PASS).
-**Next step:** Step 1.3 — 3-tab M3 Expressive Bottom Navigation (`নামাজ | শিখুন | সেটিংস`) + Settings screen (Theme, Text Size, Calculation Method, Asr Madhab, local data reset).
+**Code state:** 3-tab M3 Expressive Bottom Nav (`নামাজ | শিখুন | সেটিংস`), Settings screen (Theme, Text Size, Calculation Method, Asr Madhab, Reset), Promito Bangla copy, 15/15 clay WebPs (`640 KB` total, all `< 60 KB`), and noticeable Sunrise prohibition notice.
+**Next step:** Verify Expo SDK 58 upgrade on physical Android phone via Expo Go, then Step 1.4 (native Android prayer notifications).
 
 ---
 # MUQIME — Build State (SADS)
@@ -12,11 +12,11 @@
 
 - **Archetype:** mobile-app
 - **Track:** Full
-- **Phase:** Chunk 1.2
-- **Chunk:** 1.2 (Prayer Times screen) — COMPLETE; next: 1.3 (Bottom Nav + Settings)
-- **Owner approval:** approved (Chunk 1.2 — Prayer Times, 2026-12-26)
+- **Phase:** Chunk 1.3
+- **Chunk:** 1.3 (Bottom Nav + Settings + Batch 4 Assets) — COMPLETE; next: Expo SDK upgrade + physical Android QA
+- **Owner approval:** approved (Chunk 1.3, 2026-12-26)
 - **Evidence commit:** pending commit
-- **Checkpoint:** `sads-checkpoint-chunk1_2-20261226-1711`
+- **Checkpoint:** `sads-checkpoint-chunk1_3-20261226-2202`
 - **Check command:** `npm run typecheck`
 
 ## Phase exit checks

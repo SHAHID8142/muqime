@@ -2,24 +2,24 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { MapPin } from 'lucide-react-native';
-import { PrayerKey, prayerTimesFor } from '../src/prayer/calc';
-import { useTheme } from '../src/design-system/ThemeContext';
-import { fonts, radius, spacing } from '../src/design-system/tokens';
+import { CALC_METHODS, PrayerKey, prayerTimesFor } from '../../src/prayer/calc';
+import { useTheme } from '../../src/design-system/ThemeContext';
+import { fonts, radius, spacing } from '../../src/design-system/tokens';
 import {
   formatBanglaTime,
   formatCountdownBn,
-} from '../src/features/prayer-times/prayerFormat';
+} from '../../src/features/prayer-times/prayerFormat';
 import {
   AlarmPrayerKey,
   resolveActivePlace,
   resolvePrayerDate,
   usePrayerTimesStore,
-} from '../src/features/prayer-times/usePrayerTimesStore';
-import { PrayerHeroCard } from '../src/features/prayer-times/components/PrayerHeroCard';
-import { PrayerRowItem, PrayerRowList } from '../src/features/prayer-times/components/PrayerRowList';
-import { JummahCard } from '../src/features/prayer-times/components/JummahCard';
-import { PrayerEditSheet } from '../src/features/prayer-times/components/PrayerEditSheet';
-import { CityPickerSheet } from '../src/features/prayer-times/components/CityPickerSheet';
+} from '../../src/features/prayer-times/usePrayerTimesStore';
+import { PrayerHeroCard } from '../../src/features/prayer-times/components/PrayerHeroCard';
+import { PrayerRowItem, PrayerRowList } from '../../src/features/prayer-times/components/PrayerRowList';
+import { JummahCard } from '../../src/features/prayer-times/components/JummahCard';
+import { PrayerEditSheet } from '../../src/features/prayer-times/components/PrayerEditSheet';
+import { CityPickerSheet } from '../../src/features/prayer-times/components/CityPickerSheet';
 
 const DAILY_META: { key: PrayerKey; nameBn: string; assetKey: string }[] = [
   { key: 'fajr', nameBn: 'ফজর', assetKey: 'fajr_dawn_clay' },
@@ -35,7 +35,7 @@ const JUMMAH_META: { key: AlarmPrayerKey; nameBn: string; assetKey: string } = {
   assetKey: 'prayer_hero_clay',
 };
 
-export default function PrayerTimesRoute() {
+export default function PrayerTimesTab() {
   const { colors, fs } = useTheme();
   const {
     settings,
@@ -63,12 +63,18 @@ export default function PrayerTimesRoute() {
   const isFriday = now.getDay() === 5;
 
   const rawTimes = useMemo(
-    () => prayerTimesFor(activeLocation.place, now),
-    [activeLocation.place, dayKey] // eslint-disable-line react-hooks/exhaustive-deps
+    () => prayerTimesFor(activeLocation.place, now, settings.calcMethod, settings.asrMadhab),
+    [activeLocation.place, dayKey, settings.calcMethod, settings.asrMadhab] // eslint-disable-line react-hooks/exhaustive-deps
   );
   const tomorrowTimes = useMemo(
-    () => prayerTimesFor(activeLocation.place, new Date(now.getTime() + 86_400_000)),
-    [activeLocation.place, dayKey] // eslint-disable-line react-hooks/exhaustive-deps
+    () =>
+      prayerTimesFor(
+        activeLocation.place,
+        new Date(now.getTime() + 86_400_000),
+        settings.calcMethod,
+        settings.asrMadhab
+      ),
+    [activeLocation.place, dayKey, settings.calcMethod, settings.asrMadhab] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const adjusted = useMemo(() => {
@@ -83,7 +89,6 @@ export default function PrayerTimesRoute() {
     return out;
   }, [rawTimes, settings.prayers]);
 
-  // On Friday, Jummah replaces Dhuhr in the next-prayer sequence
   const sequenceMeta: { key: AlarmPrayerKey; nameBn: string; assetKey: string }[] = isFriday
     ? [DAILY_META[0], JUMMAH_META, DAILY_META[2], DAILY_META[3], DAILY_META[4]]
     : DAILY_META;
@@ -119,6 +124,12 @@ export default function PrayerTimesRoute() {
   ];
   const editingMeta = editingKey ? allEditable.find((p) => p.key === editingKey) ?? null : null;
 
+  const methodLabel =
+    settings.calcMethod === 'karachi'
+      ? 'করাচি নিয়ম'
+      : CALC_METHODS.find((m) => m.id === settings.calcMethod)?.nameBn ?? 'করাচি নিয়ম';
+  const madhabLabel = settings.asrMadhab === 'hanafi' ? 'হানাফি আসর' : 'শাফেয়ী আসর';
+
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.surface }]} edges={['top', 'left', 'right']}>
       <ScrollView
@@ -126,7 +137,6 @@ export default function PrayerTimesRoute() {
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
-        {/* Clean Header: Title (Left) + Minimal City-Only Pill (Right) */}
         <View style={styles.header}>
           <Text
             style={[
@@ -227,7 +237,7 @@ export default function PrayerTimesRoute() {
                 { color: colors.mutedText, fontSize: fs(14), lineHeight: Math.round(fs(14) * 1.55) },
               ]}
             >
-              Karachi · হানাফি আসর · যেকোনো ওয়াক্তে ট্যাপ করে সময় ও অ্যালার্ম বদলান
+              {methodLabel} · {madhabLabel} · সময় বদলাতে যেকোনো ওয়াক্তে ট্যাপ করুন
             </Text>
           </>
         )}
@@ -265,7 +275,7 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
-    paddingBottom: spacing.xxl + 16,
+    paddingBottom: spacing.xl,
     gap: spacing.base,
     maxWidth: 560,
     width: '100%',
@@ -323,11 +333,11 @@ const styles = StyleSheet.create({
     gap: spacing.base,
   },
   skelHero: {
-    height: 140,
+    height: 196,
     borderRadius: radius.card,
   },
   skelList: {
-    height: 400,
+    height: 360,
     borderRadius: radius.card,
   },
   footerNote: {

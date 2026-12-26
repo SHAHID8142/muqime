@@ -28,3 +28,15 @@ sentence with the numbered subject above. Filenames:
 `prayer_hero_clay`, `fajr_dawn_clay`, `dhuhr_sun_clay`,
 `asr_afternoon_clay`, `maghrib_sunset_clay`, `isha_night_clay`,
 `azan_bell_clay` (all `.webp` after background removal + pipeline).
+
+## Batch 4 — Additional Prayer Times & State Icons (2026-12-26)
+
+```
+Generate 3 separate square (1:1) images, one for each numbered subject below. Every image must follow the identical style block exactly, word for word, so all three look like one family with the existing MUQIME clay assets. Do not add text, letters, calligraphy, faces, characters, gradients, glow or outlines to any image. Each image: a single centered isolated object with generous margin on all sides, crisp edges, on a PURE SOLID FLAT WHITE (#FFFFFF) background with ZERO cast floor shadow.
+
+STYLE BLOCK (identical for all): Soft matte 3D claymorphism object, smooth satin velvety clay finish (NOT glossy plastic, NOT metallic), gentle rounded tactile geometry, consistent soft diffused studio lighting strictly from top-left with very subtle self-shadow only. MUQIME Vibrant Sanctuary palette anchored to warm stone (#EAE4DA), muted deep forest pine (#123524), soft sky aqua (#C9EEFA), warm sunlight peach (#FDE0BA), and a restrained soft vibrant lime accent (#A8EA3B).
+
+1. sunrise_clay — a full round warm sunlight peach sun just cleared above a gentle curved sky-aqua horizon ridge with three short soft upper rays, no text.
+2. jummah_minbar_clay — a minimalist three-stepped architectural minbar with a clean smooth arched doorway, warm stone and muted deep forest pine tones, restrained soft lime accent, no text or calligraphy.
+3. error_state_clay — a small calm rounded ceramic lantern resting gently beside a tiny smooth stone pebble, warm stone and muted sky aqua tones, no text.
+```
