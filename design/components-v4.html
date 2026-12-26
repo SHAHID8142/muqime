@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUQIME — Components v4 · Vibrant Sanctuary Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. SEMANTIC DESIGN TOKENS (Single Source — Zero Raw Hex Outside Tokens)
+       ========================================================================= */
+    :root {
+      /* Palette — Light (Vibrant Sanctuary) */
+      --bg-chrome: #E6EDE7;
+      --bg-canvas: #F5F7F5;
+      --bg-card: #FFFFFF;
+      --bg-recessed: #EAEFE9;
+      --bg-nav: #EDF2EE;
+      --bg-nav-ind: #D9F4B4;
+
+      --ink-primary: #12291E;
+      --ink-secondary: #43574C;
+      --ink-muted: #556B5F;
+      --ink-disabled: #7B9184;
+
+      --accent-primary: #A8EA3B;
+      --accent-primary-hover: #9BE02E;
+      --on-accent-primary: #0E291B;
+
+      --brand-pine: #123524;
+      --brand-pine-hover: #0D291C;
+      --on-brand-pine: #FFFFFF;
+
+      --border-hairline: rgba(18, 41, 30, 0.09);
+      --border-input: rgba(18, 41, 30, 0.18);
+      --border-top-highlight: transparent;
+      --track: #DCE5DE;
+      --focus-ring: #123524;
+
+      /* Semantic Badges & Status */
+      --badge-fard-bg: #FDECE7;
+      --badge-fard-ink: #A6361D;
+      --badge-wajib-bg: #FFF1DE;
+      --badge-wajib-ink: #7A5311;
+      --badge-sunnah-bg: #ECFAD8;
+      --badge-sunnah-ink: #1E4D2B;
+      --badge-aqua-bg: #E4F5FA;
+      --badge-aqua-ink: #0F4C5C;
+
+      --destructive-bg: #FDECE7;
+      --destructive-ink: #B91C1C;
+      --destructive-solid: #B91C1C;
+      --on-destructive: #FFFFFF;
+
+      --dev-warn-bg: #FFF3CD;
+      --dev-warn-ink: #7A4F01;
+      --dev-warn-border: rgba(122, 79, 1, 0.24);
+
+      /* Pastel Unit Cards (Standalone Only — Never Nested) */
+      --unit-aqua-a: #E4F5FA;
+      --unit-aqua-b: #CCEEFA;
+      --unit-peach-a: #FFF1DE;
+      --unit-peach-b: #FDE0BA;
+      --unit-sage-a: #ECFAD8;
+      --unit-sage-b: #D9F4B4;
+      --unit-ink: #12291E;
+      --unit-sub: #3B4F44;
+
+      /* Focal Next-Prayer Hero Surface (Calm Sky Aqua Botanical Tint) */
+      --hero-bg-a: #E7F6FA;
+      --hero-bg-b: #D8F0F8;
+      --row-press: rgba(18, 41, 30, 0.04);
+
+      /* Elevation — Soft Neutral Two-Layer Card Shadow Only (Zero Glow) */
+      --shadow-card: 0 1px 2px rgba(18, 53, 36, 0.04), 0 6px 20px rgba(18, 53, 36, 0.05);
+      --shadow-sheet: 0 2px 6px rgba(18, 53, 36, 0.05), 0 14px 32px rgba(18, 53, 36, 0.09);
+
+      /* Typography */
+      --font-bn: 'Noto Serif Bengali', 'Source Serif 4', Georgia, serif;
+      --font-en: 'Source Serif 4', Georgia, serif;
+      --font-ar: 'Amiri', serif;
+
+      /* Real Token-Based Text Scale (No CSS zoom hack; >= 14px floor) */
+      --scale: 1;
+      --fs-sm: calc(14px * var(--scale));
+      --fs-body: calc(15.5px * var(--scale));
+      --fs-md: calc(16.5px * var(--scale));
+      --fs-h3: calc(19px * var(--scale));
+      --fs-h2: calc(22px * var(--scale));
+      --fs-h1: calc(26px * var(--scale));
+      --fs-metric: calc(34px * var(--scale));
+      --fs-ar: calc(28px * var(--scale));
+
+      /* Spacing Scale (4px multiples) */
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 12px;
+      --sp-4: 16px;
+      --sp-5: 20px;
+      --sp-6: 24px;
+      --sp-8: 32px;
+      --sp-10: 40px;
+
+      /* Radius Scale */
+      --r-sm: 10px;
+      --r-row: 16px;
+      --r-opt: 18px;
+      --r-deck: 20px;
+      --r-unit: 22px;
+      --r-card: 24px;
+      --r-sheet: 28px;
+      --r-pill: 9999px;
+
+      /* Motion (Calm Material 3 Expressive) */
+      --dur-fast: 150ms;
+      --dur-med: 240ms;
+      --dur-spring: 420ms;
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --ease-spring: cubic-bezier(0.22, 0.9, 0.26, 1);
+
+      /* Switch Knob */
+      --knob-on: #FFFFFF;
+      --knob-off: #FFFFFF;
+      --switch-on-bg: #123524;
+    }
+
+    [data-theme="dark"] {
+      --bg-chrome: #070D0A;
+      --bg-canvas: #0C1410;
+      --bg-card: #16221C;
+      --bg-recessed: #1C2B23;
+      --bg-nav: #121B16;
+      --bg-nav-ind: #274030;
+
+      --ink-primary: #F3F7F4;
+      --ink-secondary: #B4C8BC;
+      --ink-muted: #88A092;
+      --ink-disabled: #5E7467;
+
+      --accent-primary: #A8EA3B;
+      --accent-primary-hover: #B6F054;
+      --on-accent-primary: #0C1410;
+
+      --brand-pine: #F3F7F4;
+      --brand-pine-hover: #E1ECE5;
+      --on-brand-pine: #0C1410;
+
+      --border-hairline: rgba(243, 247, 244, 0.08);
+      --border-input: rgba(243, 247, 244, 0.18);
+      --border-top-highlight: rgba(243, 247, 244, 0.08);
+      --track: #26382F;
+      --focus-ring: #A8EA3B;
+
+      --badge-fard-bg: #321C17;
+      --badge-fard-ink: #F2A490;
+      --badge-wajib-bg: #2E2414;
+      --badge-wajib-ink: #E8C57B;
+      --badge-sunnah-bg: #172B20;
+      --badge-sunnah-ink: #A8EA3B;
+      --badge-aqua-bg: #132830;
+      --badge-aqua-ink: #84D7EB;
+
+      --destructive-bg: #321A1A;
+      --destructive-ink: #F49797;
+      --destructive-solid: #DC4C4C;
+      --on-destructive: #0C1410;
+
+      --dev-warn-bg: #332605;
+      --dev-warn-ink: #F7CE68;
+      --dev-warn-border: rgba(247, 206, 104, 0.28);
+
+      /* Dark elevation = lighter surface + 1px top highlight, zero drop shadow */
+      --shadow-card: none;
+      --shadow-sheet: none;
+
+      /* Dark Mode Calm Mineral-Tinted Unit Cards (Zero Night Glare) */
+      --unit-aqua-a: #12272E;
+      --unit-aqua-b: #0F2026;
+      --unit-peach-a: #291F16;
+      --unit-peach-b: #211811;
+      --unit-sage-a: #162B1F;
+      --unit-sage-b: #122319;
+      --unit-ink: #F3F7F4;
+      --unit-sub: #A9BFB2;
+
+      /* Dark Focal Hero Surface (Deep Pine-Tinted Obsidian) */
+      --hero-bg-a: #152821;
+      --hero-bg-b: #10201A;
+      --row-press: rgba(243, 247, 244, 0.05);
+
+      --knob-on: #0C1410;
+      --knob-off: #88A092;
+      --switch-on-bg: #A8EA3B;
+    }
+
+    [data-reduced-motion="true"] *,
+    [data-reduced-motion="true"] *::before,
+    [data-reduced-motion="true"] *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* =========================================================================
+       2. BASE & WORKBENCH CHROME
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-synthesis: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--bg-chrome);
+      color: var(--ink-primary);
+      font-size: var(--fs-body);
+      line-height: 1.7;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+    }
+
+    ::selection {
+      background: var(--accent-primary);
+      color: var(--on-accent-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .en {
+      font-family: var(--font-en);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Top Workbench Controls */
+    .workbench-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .workbench-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .workbench-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      font-size: var(--fs-h3);
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .brand-title span {
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    .ctrl-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      align-items: center;
+    }
+
+    .ctrl-pill-group {
+      display: inline-flex;
+      background: var(--bg-recessed);
+      border-radius: var(--r-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .ctrl-btn {
+      font-family: var(--font-bn);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      min-height: 36px;
+      padding: 4px 12px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+    }
+
+    .jump-nav {
+      display: flex;
+      gap: var(--sp-2);
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .jump-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .jump-link {
+      flex: none;
+      text-decoration: none;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-canvas);
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .jump-link:hover {
+      background: var(--bg-recessed);
+      color: var(--ink-primary);
+    }
+
+    /* Main Canvas Stage */
+    .stage-wrap {
+      max-width: 1080px;
+      margin: var(--sp-6) auto 0;
+      padding: 0 var(--sp-4);
+      transition: max-width var(--dur-med) var(--ease-out);
+    }
+
+    .stage-wrap[data-viewport="mobile"] {
+      max-width: 392px;
+    }
+
+    .canvas {
+      background: var(--bg-canvas);
+      border-radius: var(--r-sheet);
+      padding: var(--sp-8) var(--sp-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-10);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    .stage-wrap[data-viewport="mobile"] .canvas {
+      padding: var(--sp-6) var(--sp-4);
+    }
+
+    /* Section Header (Flat — No Outer Wrapper Box) */
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      scroll-margin-top: 132px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+      padding-bottom: var(--sp-2);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .sec-head h2 {
+      font-size: var(--fs-h2);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .sec-meta {
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    .sub-label {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: var(--sp-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--sp-4);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--sp-4);
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    /* =========================================================================
+       3. CORE COMPONENTS (Zero Nested Cards, Flat Buttons, Calm M3 Expressive)
+       ========================================================================= */
+
+    /* Surface Card (Depth 1 Only) */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--r-card);
+      padding: var(--sp-5);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: var(--sp-3);
+    }
+
+    .swatch {
+      background: var(--bg-card);
+      border-radius: var(--r-row);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    .swatch-chip {
+      height: 54px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .swatch-info {
+      padding: var(--sp-3);
+    }
+
+    .swatch-info b {
+      display: block;
+      font-size: var(--fs-sm);
+      line-height: 1.45;
+    }
+
+    .swatch-info span {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+      font-family: var(--font-en);
+    }
+
+    /* Typography Specimens */
+    .type-row {
+      padding: var(--sp-3) 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-1);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-tag {
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    .t-h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.45; }
+    .t-h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.45; }
+    .t-h3 { font-size: var(--fs-h3); font-weight: 700; line-height: 1.5; }
+    .t-body { font-size: var(--fs-body); font-weight: 400; line-height: 1.8; color: var(--ink-secondary); }
+    .t-sm { font-size: var(--fs-sm); font-weight: 400; line-height: 1.7; color: var(--ink-muted); }
+    .t-metric { font-size: var(--fs-metric); font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+    .t-arabic {
+      font-family: var(--font-ar);
+      font-size: var(--fs-ar);
+      line-height: 2.05;
+      direction: rtl;
+      text-align: center;
+      padding: var(--sp-2) 0;
+    }
+
+    /* Buttons — Flat, >= 48px target, Calm M3 Expressive press morph, Zero Glow */
+    .btn {
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      min-height: 48px;
+      padding: 10px 24px;
+      border-radius: var(--r-pill);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      text-decoration: none;
+      line-height: 1.4;
+      transition:
+        background var(--dur-fast) var(--ease-out),
+        border-radius var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+
+    .btn:active:not(:disabled) {
+      border-radius: 14px;
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--on-accent-primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-pine {
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+    }
+
+    .btn-pine:hover:not(:disabled) {
+      background: var(--brand-pine-hover);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-recessed);
+    }
+
+    .btn-destructive {
+      background: var(--destructive-bg);
+      color: var(--destructive-ink);
+    }
+
+    .btn-destructive:hover:not(:disabled) {
+      background: var(--destructive-solid);
+      color: var(--on-destructive);
+    }
+
+    .btn:disabled {
+      background: var(--bg-recessed);
+      color: var(--ink-disabled);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-icon {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+      transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), border-radius var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-icon:active {
+      border-radius: 14px;
+      transform: scale(0.96);
+    }
+
+    .btn-play {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--accent-primary);
+      color: var(--on-accent-primary);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), border-radius var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-play:active {
+      border-radius: 18px;
+      transform: scale(0.96);
+    }
+
+    .btn-back {
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      min-height: 48px;
+      padding: 8px 12px 8px 4px;
+      background: transparent;
+      border: none;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: var(--r-sm);
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Badges & Filter Chips */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      line-height: 1.5;
+    }
+
+    .badge-fard { background: var(--badge-fard-bg); color: var(--badge-fard-ink); }
+    .badge-wajib { background: var(--badge-wajib-bg); color: var(--badge-wajib-ink); }
+    .badge-sunnah { background: var(--badge-sunnah-bg); color: var(--badge-sunnah-ink); }
+    .badge-aqua { background: var(--badge-aqua-bg); color: var(--badge-aqua-ink); }
+    .badge-pine { background: var(--brand-pine); color: var(--on-brand-pine); }
+
+    .chip {
+      font-family: var(--font-bn);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+      border-color: transparent;
+    }
+
+    /* Clay Illustration Assets (Transparent WebP, Dark-Mode Halo Safe) */
+    .clay-img {
+      object-fit: contain;
+      flex: none;
+      display: block;
+    }
+
+    .clay-hero { width: 124px; height: 124px; }
+    .clay-row { width: 48px; height: 48px; }
+    .clay-unit { width: 64px; height: 64px; }
+    .clay-empty { width: 88px; height: 88px; }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: var(--sp-3);
+    }
+
+    .asset-tile {
+      background: var(--bg-card);
+      border-radius: var(--r-row);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-2);
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    .asset-tile img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+
+    .asset-tile span {
+      font-size: var(--fs-sm);
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Prayer Times Components (Feature 1) */
+    .prayer-hero {
+      background: linear-gradient(155deg, var(--hero-bg-a), var(--hero-bg-b));
+      border-radius: var(--r-card);
+      padding: var(--sp-6) var(--sp-5);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--sp-2);
+    }
+
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-card);
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .list-group {
+      background: var(--bg-card);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    .prayer-row {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      padding: var(--sp-4) var(--sp-4);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background var(--dur-fast) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .prayer-row:hover {
+      background: var(--row-press);
+    }
+
+    .prayer-row:active {
+      background: var(--bg-recessed);
+    }
+
+    .prayer-row:last-child {
+      border-bottom: none;
+    }
+
+    .prayer-row.is-next {
+      background: var(--badge-sunnah-bg);
+    }
+
+    .prayer-row.is-muted {
+      opacity: 0.62;
+    }
+
+    .prayer-row.is-info {
+      background: var(--bg-canvas);
+      cursor: default;
+      padding: var(--sp-3) var(--sp-4);
+    }
+
+    .prayer-row.is-info:hover,
+    .prayer-row.is-info:active {
+      background: var(--bg-canvas);
+    }
+
+    .offset-tag {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-recessed);
+      padding: 2px 10px;
+      border-radius: var(--r-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .prayer-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .prayer-name {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+    }
+
+    .prayer-time {
+      font-size: var(--fs-body);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+
+    /* Stepper (Time Offset) */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-recessed);
+      border-radius: var(--r-pill);
+      padding: 4px;
+      gap: var(--sp-2);
+    }
+
+    .stepper-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .stepper-val {
+      min-width: 78px;
+      text-align: center;
+      font-weight: 700;
+      font-size: var(--fs-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Switch */
+    .switch {
+      width: 56px;
+      height: 32px;
+      border-radius: var(--r-pill);
+      border: none;
+      background: var(--track);
+      position: relative;
+      cursor: pointer;
+      flex: none;
+      transition: background var(--dur-fast) var(--ease-out);
+    }
+
+    .switch[aria-checked="true"] {
+      background: var(--switch-on-bg);
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--knob-off);
+      transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+    }
+
+    .switch[aria-checked="true"]::after {
+      transform: translateX(24px);
+      background: var(--knob-on);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-recessed);
+      border-radius: var(--r-pill);
+      padding: 4px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .segmented button {
+      flex: 1;
+      min-height: 44px;
+      border: none;
+      border-radius: var(--r-pill);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+
+    .segmented button[aria-selected="true"] {
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+    }
+
+    /* Inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap svg.lead-icon {
+      position: absolute;
+      left: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--r-row);
+      border: 1.5px solid var(--border-input);
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      line-height: 1.5;
+      transition: border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .input.has-lead {
+      padding-left: 44px;
+    }
+
+    .input.is-error {
+      border-color: var(--destructive-solid);
+    }
+
+    .field-hint {
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+    }
+
+    .field-err {
+      font-size: var(--fs-sm);
+      color: var(--destructive-ink);
+      font-weight: 600;
+    }
+
+    /* Pastel Unit Cards (Standalone Only) */
+    .unit-card {
+      border-radius: var(--r-unit);
+      padding: var(--sp-5);
+      color: var(--unit-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      box-shadow: var(--shadow-card);
+    }
+
+    .unit-aqua { background: linear-gradient(135deg, var(--unit-aqua-a), var(--unit-aqua-b)); }
+    .unit-peach { background: linear-gradient(135deg, var(--unit-peach-a), var(--unit-peach-b)); }
+    .unit-sage { background: linear-gradient(135deg, var(--unit-sage-a), var(--unit-sage-b)); }
+
+    .unit-card b {
+      display: block;
+      font-size: var(--fs-h3);
+      line-height: 1.45;
+      margin-bottom: 2px;
+    }
+
+    .unit-card span {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--unit-sub);
+      line-height: 1.6;
+    }
+
+    /* Avoid vs Correct Pair (Flat Split — No Nested Cards) */
+    .compare-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--sp-3);
+    }
+
+    .compare-avoid {
+      background: var(--badge-fard-bg);
+      color: var(--badge-fard-ink);
+      border-radius: var(--r-unit);
+      padding: var(--sp-5);
+    }
+
+    .compare-correct {
+      background: var(--badge-sunnah-bg);
+      color: var(--badge-sunnah-ink);
+      border-radius: var(--r-unit);
+      padding: var(--sp-5);
+    }
+
+    /* Recitation & Audio Deck */
+    .audio-deck {
+      background: var(--bg-card);
+      border-radius: var(--r-card);
+      padding: var(--sp-5);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+    }
+
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .scrub {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrub-range {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--brand-pine);
+      cursor: pointer;
+    }
+
+    .arabic-well {
+      background: var(--bg-recessed);
+      border-radius: var(--r-deck);
+      padding: var(--sp-4) var(--sp-4);
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: var(--r-pill);
+      background: var(--track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-primary);
+      border-radius: var(--r-pill);
+      transition: width var(--dur-med) var(--ease-out);
+    }
+
+    /* Expandable Ikhtilaf Accordion (Hairline Only — Zero Nesting) */
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--sp-3) 0;
+      border: none;
+      border-top: 1px solid var(--border-hairline);
+      background: transparent;
+      color: var(--ink-primary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-body {
+      padding: var(--sp-2) 0 var(--sp-1);
+      color: var(--ink-secondary);
+      font-size: var(--fs-sm);
+      line-height: 1.75;
+    }
+
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%;
+      min-height: 56px;
+      padding: var(--sp-4);
+      border-radius: var(--r-opt);
+      border: 2px solid transparent;
+      background: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-body);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      border-top-color: var(--border-top-highlight);
+      transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .quiz-opt .radio {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-input);
+      flex: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .quiz-opt.is-selected {
+      border-color: var(--brand-pine);
+    }
+
+    .quiz-opt.is-selected .radio {
+      border-color: var(--brand-pine);
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+    }
+
+    .quiz-opt.is-correct {
+      background: var(--badge-sunnah-bg);
+      color: var(--badge-sunnah-ink);
+      border-color: transparent;
+    }
+
+    .quiz-opt.is-correct .radio {
+      background: var(--badge-sunnah-ink);
+      border-color: var(--badge-sunnah-ink);
+      color: var(--bg-card);
+    }
+
+    .quiz-opt.is-wrong {
+      background: var(--badge-fard-bg);
+      color: var(--badge-fard-ink);
+      border-color: transparent;
+    }
+
+    .quiz-opt.is-wrong .radio {
+      background: var(--badge-fard-ink);
+      border-color: var(--badge-fard-ink);
+      color: var(--bg-card);
+    }
+
+    /* Bottom Sheet Preview */
+    .bottom-sheet {
+      background: var(--bg-card);
+      border-radius: var(--r-sheet) var(--r-sheet) var(--r-card) var(--r-card);
+      padding: var(--sp-3) var(--sp-5) var(--sp-5);
+      box-shadow: var(--shadow-sheet);
+      border-top: 1px solid var(--border-top-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-3);
+    }
+
+    .grab-handle {
+      width: 44px;
+      height: 5px;
+      border-radius: var(--r-pill);
+      background: var(--track);
+      margin: 0 auto var(--sp-1);
+    }
+
+    /* Navigation — Calm Material 3 Expressive 3-Tab Bar */
+    .m3-nav {
+      display: flex;
+      background: var(--bg-nav);
+      border-radius: var(--r-card);
+      padding: var(--sp-2) var(--sp-3) var(--sp-3);
+      gap: var(--sp-2);
+    }
+
+    .m3-nav-item {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-bn);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .m3-nav-ind {
+      width: 56px;
+      height: 32px;
+      border-radius: var(--r-pill);
+      display: grid;
+      place-items: center;
+      transition: background var(--dur-med) var(--ease-out), width var(--dur-med) var(--ease-out);
+    }
+
+    .m3-nav-item[aria-current="page"] {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .m3-nav-item[aria-current="page"] .m3-nav-ind {
+      width: 66px;
+      background: var(--bg-nav-ind);
+    }
+
+    /* Top Lesson Bar */
+    .top-lesson-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+      background: var(--bg-card);
+      padding: var(--sp-2) var(--sp-4);
+      border-radius: var(--r-pill);
+      box-shadow: var(--shadow-card);
+      border-top: 1px solid var(--border-top-highlight);
+    }
+
+    /* Settings List Rows (Single Shared Container + Hairlines) */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-3);
+      padding: var(--sp-4) var(--sp-5);
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: background var(--dur-fast) var(--ease-out);
+    }
+
+    .setting-row:hover {
+      background: var(--row-press);
+    }
+
+    .setting-row:active {
+      background: var(--bg-recessed);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-row b {
+      display: block;
+      font-size: var(--fs-md);
+      line-height: 1.45;
+    }
+
+    .setting-row span {
+      display: block;
+      font-size: var(--fs-sm);
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 5-State UX: Skeleton, Empty, Error, Toast, Dev Banner, Dialog */
+    .skel {
+      border-radius: var(--r-row);
+      background: var(--bg-recessed);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+      animation: shimmer 1.6s ease-in-out infinite;
+    }
+
+    [data-theme="dark"] .skel::after {
+      background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%);
+    }
+
+    @keyframes shimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    .dev-banner {
+      background: var(--dev-warn-bg);
+      color: var(--dev-warn-ink);
+      border: 1px solid var(--dev-warn-border);
+      border-radius: var(--r-row);
+      padding: var(--sp-3) var(--sp-4);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+
+    .toast-live {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--brand-pine);
+      color: var(--on-brand-pine);
+      border-radius: var(--r-pill);
+      padding: 12px 24px;
+      font-size: var(--fs-body);
+      font-weight: 600;
+      box-shadow: var(--shadow-sheet);
+      z-index: 60;
+      transition: transform var(--dur-med) var(--ease-out), opacity var(--dur-med) var(--ease-out);
+    }
+
+    .toast-live.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* 360px Mobile Interactive Transition Frame */
+    .mobile-frame {
+      width: 360px;
+      max-width: 100%;
+      height: 580px;
+      margin: 0 auto;
+      background: var(--bg-canvas);
+      border-radius: 32px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-sheet);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-pages {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mobile-page {
+      position: absolute;
+      inset: 0;
+      padding: var(--sp-5) var(--sp-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      overflow-y: auto;
+      transition: transform var(--dur-spring) var(--ease-spring), opacity var(--dur-med) var(--ease-out);
+    }
+
+    .mobile-page.detail {
+      background: var(--bg-canvas);
+      transform: translateX(100%);
+    }
+
+    .mobile-frame.is-open .mobile-page.detail {
+      transform: translateX(0);
+    }
+
+    .mobile-frame.is-open .mobile-page.home {
+      transform: translateX(-14%) scale(0.985);
+      opacity: 0.55;
+    }
+
+    .mobile-frame .m3-nav {
+      border-radius: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    svg.lucide {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Workbench Control Bar -->
+  <header class="workbench-bar">
+    <div class="workbench-inner">
+      <div class="workbench-top">
+        <div class="brand-title">
+          <h1>MUQIME · Components v4.1</h1>
+          <span id="theme-status">সিস্টেম (ডিফল্ট)</span>
+        </div>
+
+        <div class="ctrl-groups">
+          <!-- Theme Control -->
+          <div class="ctrl-pill-group" role="group" aria-label="থিম নির্বাচন">
+            <button class="ctrl-btn" id="th-system" aria-pressed="true" onclick="setTheme('system')">সিস্টেম</button>
+            <button class="ctrl-btn" id="th-light" aria-pressed="false" onclick="setTheme('light')">লাইট</button>
+            <button class="ctrl-btn" id="th-dark" aria-pressed="false" onclick="setTheme('dark')">ডার্ক</button>
+          </div>
+
+          <!-- Text Size Control (Real Token Scaling) -->
+          <div class="ctrl-pill-group" role="group" aria-label="লেখার আকার">
+            <button class="ctrl-btn" id="sz-1" aria-pressed="true" onclick="setScale(1)">ডিফল্ট</button>
+            <button class="ctrl-btn" id="sz-1125" aria-pressed="false" onclick="setScale(1.125)">বড়</button>
+            <button class="ctrl-btn" id="sz-125" aria-pressed="false" onclick="setScale(1.25)">আরো বড়</button>
+          </div>
+
+          <!-- Viewport Width Toggle -->
+          <div class="ctrl-pill-group" role="group" aria-label="স্ক্রিন প্রস্থ">
+            <button class="ctrl-btn" id="vp-full" aria-pressed="true" onclick="setViewport('full')">ডেস্কটপ</button>
+            <button class="ctrl-btn" id="vp-mobile" aria-pressed="false" onclick="setViewport('mobile')">৩৬০px ফোন</button>
+          </div>
+
+          <!-- Reduced Motion Toggle -->
+          <div class="ctrl-pill-group" role="group" aria-label="মোশন">
+            <button class="ctrl-btn" id="rm-btn" aria-pressed="false" onclick="toggleReducedMotion()">মোশন বন্ধ</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="কম্পোনেন্ট বিভাগ">
+        <a class="jump-link" href="#sec-tokens">১. রঙ</a>
+        <a class="jump-link" href="#sec-type">২. টাইপোগ্রাফি</a>
+        <a class="jump-link" href="#sec-buttons">৩. বোতাম</a>
+        <a class="jump-link" href="#sec-badges">৪. ব্যাজ ও চিপ</a>
+        <a class="jump-link" href="#sec-prayer">৫. নামাজের সময়</a>
+        <a class="jump-link" href="#sec-inputs">৬. সুইচ ও ইনপুট</a>
+        <a class="jump-link" href="#sec-cards">৭. কার্ড</a>
+        <a class="jump-link" href="#sec-audio">৮. অডিও ডেক</a>
+        <a class="jump-link" href="#sec-quiz">৯. কুইজ ও শিট</a>
+        <a class="jump-link" href="#sec-nav">১০. নেভিগেশন</a>
+        <a class="jump-link" href="#sec-states">১১. ৫-স্টেট</a>
+        <a class="jump-link" href="#sec-mobile">১২. ৩৬০px প্রিভিউ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="stage-wrap" id="stage" data-viewport="full">
+    <div class="canvas">
+
+      <!-- =====================================================================
+           SECTION 1: COLOR & SURFACE TOKENS
+           ===================================================================== -->
+      <section class="sec" id="sec-tokens">
+        <div class="sec-head">
+          <h2>১. রঙ ও সারফেস টোকেন</h2>
+          <span class="sec-meta">Vibrant Sanctuary · 60-30-10 · Zero Glow</span>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-chip" style="background:var(--bg-canvas)"></div><div class="swatch-info"><b>Canvas (৬০%)</b><span>--bg-canvas</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:var(--bg-card)"></div><div class="swatch-info"><b>Card Surface (৩০%)</b><span>--bg-card</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:var(--bg-recessed)"></div><div class="swatch-info"><b>Recessed Well</b><span>--bg-recessed</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:var(--accent-primary)"></div><div class="swatch-info"><b>Primary Lime (≤১০%)</b><span>--accent-primary</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:var(--brand-pine)"></div><div class="swatch-info"><b>Brand Pine</b><span>--brand-pine</span></div></div>
+          <div class="swatch"><div class="swatch-chip" style="background:var(--ink-primary)"></div><div class="swatch-info"><b>Primary Ink</b><span>--ink-primary</span></div></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 2: TYPOGRAPHY & SCRIPT SAFETY
+           ===================================================================== -->
+      <section class="sec" id="sec-type">
+        <div class="sec-head">
+          <h2>২. টাইপোগ্রাফি ও স্ক্রিপ্ট</h2>
+          <span class="sec-meta">Noto Serif Bengali · Source Serif 4 · Amiri · Min 14px</span>
+        </div>
+        <div class="card">
+          <div class="type-row">
+            <span class="type-tag">Display / Greeting · 26px · line-height 1.45</span>
+            <div class="t-h1">আসসালামু আলাইকুম, আজকের নামাজের সময়</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Section Heading · 22px · Weight 700</span>
+            <div class="t-h2">পবিত্রতা ও অজুর ধাপসমূহ</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Body & Conjunct Stress Test (যুক্তাক্ষর ও মাত্রা পরীক্ষা) · 15.5px · line-height 1.8</span>
+            <div class="t-body">যুক্তাক্ষর পরীক্ষা: ক্ষ, ত্র, জ্ঞ, ষ্ট, ঙ্ক, ৃ, ৈ, ৌ, ঁ — কোনো মাত্রা বা কার কাটা পড়বে না, letter-spacing শূন্য এবং fake bold বন্ধ (font-synthesis: none)।</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">English Companion · Source Serif 4 · Mixed Script</span>
+            <div class="t-body en">Karachi Calculation Method · Hanafi Asr · Offline-First Bangla &amp; English Companion</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Tabular Clock &amp; Countdown Metrics · 34px</span>
+            <div class="t-metric">০৫:১৭ · ০১:২৪:০৮</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Arabic RTL Container (Amiri · Placeholder Only — Zero Invented Text)</span>
+            <div class="t-arabic">[PLACEHOLDER: ভেরিফায়েড আরবি পাঠ এখানে বসবে]</div>
+          </div>
+          <div class="type-row">
+            <span class="type-tag">Minimum Caption Floor · 14px (Never Smaller)</span>
+            <div class="t-sm">ছোট লেখা, সূত্র, এবং সেটিংস বিবরণ সর্বদা ন্যূনতম ১৪ পিক্সেলে থাকবে যাতে বয়স্করাও সহজে পড়তে পারেন।</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 3: BUTTONS & INTERACTIVE STATES
+           ===================================================================== -->
+      <section class="sec" id="sec-buttons">
+        <div class="sec-head">
+          <h2>৩. বোতাম ও ইন্টার‍্যাক্টিভ স্টেট</h2>
+          <span class="sec-meta">Flat · Zero Glow · ≥48px Target · Press Shape-Morph</span>
+        </div>
+
+        <div class="flex-row">
+          <button class="btn btn-primary" onclick="showToast('পাঠ শুরু হচ্ছে')">চালিয়ে যান</button>
+          <button class="btn btn-pine" onclick="showToast('পরবর্তী ধাপ খোলা হয়েছে')">পরবর্তী ধাপ</button>
+          <button class="btn btn-ghost">পূর্ববর্তী</button>
+          <button class="btn btn-destructive" onclick="showToast('নিশ্চিতকরণ ডায়ালগ খুলবে')">অগ্রগতি মুছুন</button>
+        </div>
+
+        <div class="flex-row">
+          <!-- Width-Preserving Loading Button -->
+          <button class="btn btn-primary" id="loading-demo-btn" style="min-width:176px" onclick="demoLoading(this)">
+            সংরক্ষণ করুন
+          </button>
+
+          <!-- Disabled with Explicit Reason -->
+          <button class="btn" disabled aria-describedby="disabled-reason">পরবর্তী ধাপ</button>
+          <span class="t-sm" id="disabled-reason">আগে একটি উত্তর বাছাই করুন</span>
+
+          <!-- Icon Buttons & Back -->
+          <button class="btn-play" aria-label="অডিও চালান" onclick="showToast('অডিও চালু হয়েছে')">
+            <svg class="lucide" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="btn-icon" aria-label="সেটিংস">
+            <svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button class="btn-back">
+            <svg class="lucide" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            ফিরে যান
+          </button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 4: BADGES, RULING PILLS & FILTER CHIPS
+           ===================================================================== -->
+      <section class="sec" id="sec-badges">
+        <div class="sec-head">
+          <h2>৪. ব্যাজ ও ফিল্টার চিপ</h2>
+          <span class="sec-meta">Restrained Semantic Palette</span>
+        </div>
+
+        <div class="flex-row">
+          <span class="badge badge-fard">ফরজ</span>
+          <span class="badge badge-wajib">ওয়াজিব</span>
+          <span class="badge badge-sunnah">সুন্নত</span>
+          <span class="badge badge-aqua">অফলাইন প্রস্তুত</span>
+          <span class="badge badge-pine">হানাফি (ডিফল্ট)</span>
+        </div>
+
+        <div class="sub-label">ইন্টার‍্যাক্টিভ ফিল্টার চিপ (ক্লিক করে পরীক্ষা করুন)</div>
+        <div class="flex-row" id="chip-group">
+          <button class="chip" aria-pressed="true" onclick="selectChip(this)">সকল</button>
+          <button class="chip" aria-pressed="false" onclick="selectChip(this)">নামাজের সময়</button>
+          <button class="chip" aria-pressed="false" onclick="selectChip(this)">অজু</button>
+          <button class="chip" aria-pressed="false" onclick="selectChip(this)">তেলাওয়াত</button>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 5: PRAYER TIMES COMPONENTS (FEATURE 1)
+           ===================================================================== -->
+      <section class="sec" id="sec-prayer">
+        <div class="sec-head">
+          <h2>৫. নামাজের সময় কম্পোনেন্ট (Feature 1)</h2>
+          <span class="sec-meta">Hero · Prayer Rows · Azan Switch · Offset Stepper</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Next-Prayer Hero Card (Focal Sky Aqua / Deep Pine Surface) -->
+          <div class="prayer-hero">
+            <span class="city-pill">
+              <svg class="lucide" style="width:16px;height:16px" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              ঢাকা, বাংলাদেশ
+            </span>
+            <img class="clay-img clay-hero" src="../assets/illustrations/prayer_hero_clay.webp" alt="পরবর্তী নামাজ" />
+            <span class="badge badge-pine">পরবর্তী নামাজ</span>
+            <div class="t-h2">আসর</div>
+            <div class="t-metric">বিকাল ৩:৪৩</div>
+            <div class="t-sm">আরো ২ ঘণ্টা ৫৪ মিনিট বাকি</div>
+          </div>
+
+          <!-- Prayer List Group (Single Container + Hairlines + Sunrise Info Row + Edit Cue) -->
+          <div class="list-group">
+            <div class="prayer-row" onclick="showToast('ফজরের সময় সমন্বয় খুলবে')">
+              <img class="clay-img clay-row" src="../assets/illustrations/fajr_dawn_clay.webp" alt="ফজর" />
+              <div class="prayer-meta">
+                <div class="prayer-name">ফজর <span class="offset-tag">+২ মি</span></div>
+                <div class="prayer-time">ভোর ৫:১৯</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="ফজর আজান" onclick="event.stopPropagation();toggleSwitch(this)"></button>
+            </div>
+            <!-- Sunrise informational hairline row (No Azan switch) -->
+            <div class="prayer-row is-info">
+              <svg class="lucide" style="margin:0 13px;color:var(--ink-muted)" viewBox="0 0 24 24"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+              <div class="prayer-meta">
+                <div class="t-sm" style="font-weight:700;color:var(--ink-secondary)">সূর্যোদয় · ভোর ৬:৩৮</div>
+                <div class="t-sm">ফজরের ওয়াক্ত শেষ</div>
+              </div>
+            </div>
+            <div class="prayer-row" onclick="showToast('যোহরের সময় সমন্বয় খুলবে')">
+              <img class="clay-img clay-row" src="../assets/illustrations/dhuhr_sun_clay.webp" alt="যোহর" />
+              <div class="prayer-meta">
+                <div class="prayer-name">যোহর</div>
+                <div class="prayer-time">দুপুর ১১:৫৯</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="যোহর আজান" onclick="event.stopPropagation();toggleSwitch(this)"></button>
+            </div>
+            <div class="prayer-row is-next" onclick="showToast('আসরের সময় সমন্বয় খুলবে')">
+              <img class="clay-img clay-row" src="../assets/illustrations/asr_afternoon_clay.webp" alt="আসর" />
+              <div class="prayer-meta">
+                <div class="prayer-name">আসর <span class="badge badge-pine">পরবর্তী</span></div>
+                <div class="prayer-time">বিকাল ৩:৪৩</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="আসর আজান" onclick="event.stopPropagation();toggleSwitch(this)"></button>
+            </div>
+            <div class="prayer-row" onclick="showToast('মাগরিবের সময় সমন্বয় খুলবে')">
+              <img class="clay-img clay-row" src="../assets/illustrations/maghrib_sunset_clay.webp" alt="মাগরিব" />
+              <div class="prayer-meta">
+                <div class="prayer-name">মাগরিব</div>
+                <div class="prayer-time">সন্ধ্যা ৫:১৮</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="true" aria-label="মাগরিব আজান" onclick="event.stopPropagation();toggleSwitch(this)"></button>
+            </div>
+            <div class="prayer-row is-muted" onclick="showToast('এশার সময় সমন্বয় খুলবে')">
+              <img class="clay-img clay-row" src="../assets/illustrations/isha_night_clay.webp" alt="এশা" />
+              <div class="prayer-meta">
+                <div class="prayer-name">এশা</div>
+                <div class="prayer-time">রাত ৬:৩৯ · নীরব</div>
+              </div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="এশা আজান" onclick="event.stopPropagation();toggleSwitch(this)"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Time Edit Offset Stepper + City/Method Bar -->
+        <div class="card">
+          <div class="flex-row" style="justify-content:space-between">
+            <div>
+              <b class="t-h3" style="display:block">সময় সমন্বয় (মিনিট অফসেট)</b>
+              <span class="t-sm">স্থানীয় মসজিদের সাথে সময় মেলাতে ± মিনিট যোগ করুন</span>
+            </div>
+            <div class="stepper" role="group" aria-label="সময় অফসেট">
+              <button class="stepper-btn" aria-label="১ মিনিট কমান" onclick="stepOffset(-1)">−</button>
+              <span class="stepper-val" id="offset-val">০ মিনিট</span>
+              <button class="stepper-btn" aria-label="১ মিনিট বাড়ান" onclick="stepOffset(1)">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 6: CONTROLS, SEGMENTED PILL & INPUTS
+           ===================================================================== -->
+      <section class="sec" id="sec-inputs">
+        <div class="sec-head">
+          <h2>৬. সুইচ, সেগমেন্টেড ট্যাব ও ইনপুট</h2>
+          <span class="sec-meta">Accessible States · Focus · Error</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="card stack">
+            <div class="sub-label" style="margin-top:0">আরবি স্ক্রিপ্ট সুইচার</div>
+            <div class="segmented" role="tablist" aria-label="আরবি স্ক্রিপ্ট">
+              <button role="tab" aria-selected="true" onclick="selectSeg(this)">নূরানি (ডিফল্ট)</button>
+              <button role="tab" aria-selected="false" onclick="selectSeg(this)">উসমানি</button>
+            </div>
+
+            <div class="flex-row" style="justify-content:space-between;padding-top:var(--sp-2)">
+              <div>
+                <b style="display:block">অন্যান্য গ্রহণযোগ্য মত দেখান</b>
+                <span class="t-sm">হানাফি ট্র্যাকের সাথে দলিলসহ তুলনামূলক নোট</span>
+              </div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="অন্যান্য মত দেখান" onclick="toggleSwitch(this)"></button>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="field">
+              <label for="city-search">শহর খুঁজুন (ম্যানুয়াল ডিফল্ট)</label>
+              <div class="input-wrap">
+                <svg class="lucide lead-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="city-search" class="input has-lead" type="text" placeholder="যেমন: ঢাকা, চট্টগ্রাম, সিলেট" />
+              </div>
+              <span class="field-hint">ইন্টারনেট ছাড়াই ৬৪ জেলার সময় হিসাব করা হয়</span>
+            </div>
+
+            <div class="field">
+              <label for="city-err">ভুল ইনপুট স্টেট</label>
+              <input id="city-err" class="input is-error" type="text" value="অজানা শহর" aria-invalid="true" />
+              <span class="field-err">এই নামে কোনো শহর পাওয়া যায়নি — তালিকা থেকে বাছাই করুন</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 7: CARDS & SURFACES (ZERO-NESTING RULE)
+           ===================================================================== -->
+      <section class="sec" id="sec-cards">
+        <div class="sec-head">
+          <h2>৭. কার্ড ও সারফেস (Zero-Nesting)</h2>
+          <span class="sec-meta">Max Depth 1 · Standalone Pastel Unit Cards</span>
+        </div>
+
+        <div class="grid-3">
+          <div class="unit-card unit-aqua">
+            <div><b>তাহারাত ও অজু</b><span>৩টি পাঠ · কুইজ</span></div>
+            <img class="clay-img clay-unit" src="../assets/illustrations/wudu_hero_clay.webp" alt="তাহারাত ও অজু" />
+          </div>
+          <div class="unit-card unit-peach">
+            <div><b>৫ ওয়াক্ত ফরজ নামাজ</b><span>৫টি পাঠ · কুইজ</span></div>
+            <img class="clay-img clay-unit" src="../assets/illustrations/fard_salah_unit_clay.webp" alt="৫ ওয়াক্ত ফরজ নামাজ" />
+          </div>
+          <div class="unit-card unit-sage">
+            <div><b>প্রয়োজনীয় তেলাওয়াত</b><span>৪টি পাঠ · অফলাইন অডিও</span></div>
+            <img class="clay-img clay-unit" src="../assets/illustrations/recitation_audio_unit_clay.webp" alt="প্রয়োজনীয় তেলাওয়াত" />
+          </div>
+        </div>
+
+        <div class="sub-label">সব ১২টি 3D Clay ইলাস্ট্রেশন (লাইট ও ডার্ক মোডে এজ/হ্যালো পরীক্ষা)</div>
+        <div class="asset-grid">
+          <div class="asset-tile"><img src="../assets/illustrations/prayer_hero_clay.webp" alt="prayer_hero" /><span>নামাজ হিরো</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/azan_bell_clay.webp" alt="azan_bell" /><span>আজান অ্যালার্ট</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/fajr_dawn_clay.webp" alt="fajr" /><span>ফজর</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/dhuhr_sun_clay.webp" alt="dhuhr" /><span>যোহর</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/asr_afternoon_clay.webp" alt="asr" /><span>আসর</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/maghrib_sunset_clay.webp" alt="maghrib" /><span>মাগরিব</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/isha_night_clay.webp" alt="isha" /><span>এশা</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/wudu_hero_clay.webp" alt="wudu" /><span>অজু</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/fard_salah_unit_clay.webp" alt="fard_salah" /><span>ফরজ নামাজ</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/recitation_audio_unit_clay.webp" alt="recitation" /><span>তেলাওয়াত</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/quiz_mastery_clay.webp" alt="quiz_mastery" /><span>কুইজ মাস্টারি</span></div>
+          <div class="asset-tile"><img src="../assets/illustrations/empty_state_clay.webp" alt="empty_state" /><span>খালি স্টেট</span></div>
+        </div>
+
+        <div class="sub-label">সাধারণ ভুল কার্ড (এড়িয়ে চলুন বনাম সঠিক নিয়ম)</div>
+        <div class="compare-pair">
+          <div class="compare-avoid">
+            <b style="display:block;margin-bottom:4px">এড়িয়ে চলুন</b>
+            <p style="font-size:var(--fs-sm);line-height:1.7">[PLACEHOLDER] সাধারণ ভুলের ভেরিফায়েড উদাহরণ এখানে বসবে।</p>
+          </div>
+          <div class="compare-correct">
+            <b style="display:block;margin-bottom:4px">সঠিক নিয়ম</b>
+            <p style="font-size:var(--fs-sm);line-height:1.7">[PLACEHOLDER] সঠিক নিয়ম ও প্রামাণ্য সূত্র এখানে বসবে।</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 8: RECITATION & OFFLINE AUDIO DECK
+           ===================================================================== -->
+      <section class="sec" id="sec-audio">
+        <div class="sec-head">
+          <h2>৮. তেলাওয়াত ও অফলাইন অডিও ডেক</h2>
+          <span class="sec-meta">RTL Isolated · Dual Script · Ikhtilaf Accordion</span>
+        </div>
+
+        <div class="audio-deck">
+          <div class="flex-row" style="justify-content:space-between">
+            <div>
+              <b class="t-h3" style="display:block">[PLACEHOLDER] তেলাওয়াতের শিরোনাম</b>
+              <span class="t-sm">অফলাইন অডিও প্রস্তুত</span>
+            </div>
+            <div class="segmented" style="max-width:210px" role="tablist">
+              <button role="tab" aria-selected="true" onclick="selectScript(this,'indopak')">নূরানি</button>
+              <button role="tab" aria-selected="false" onclick="selectScript(this,'uthmani')">উসমানি</button>
+            </div>
+          </div>
+
+          <div class="arabic-well">
+            <div class="t-arabic" id="arabic-preview">[PLACEHOLDER · নূরানি স্ক্রিপ্ট · স্কলার রিভিউ বাকি]</div>
+          </div>
+          <div class="t-body" style="text-align:center">[PLACEHOLDER] বাংলা অর্থ এখানে বসবে।</div>
+          <div class="t-sm" style="text-align:center">সঠিক উচ্চারণের জন্য অডিও অনুসরণ করুন</div>
+
+          <div class="audio-bar">
+            <button class="btn-play" id="deck-play" aria-label="চালান" onclick="toggleAudioPlay()">
+              <svg class="lucide" id="deck-play-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <div class="scrub">
+              <input type="range" class="scrub-range" id="deck-range" min="0" max="24" value="8" aria-label="অডিও অগ্রগতি" oninput="onScrub(this.value)" />
+              <div class="flex-row" style="justify-content:space-between">
+                <span class="t-sm tabular" id="deck-elapsed">০০:০৮</span>
+                <span class="t-sm tabular">০০:২৪</span>
+              </div>
+            </div>
+            <button class="chip" id="speed-btn" aria-pressed="false" onclick="toggleSpeed(this)">১×</button>
+          </div>
+
+          <!-- Expandable Ikhtilaf Disclosure -->
+          <div>
+            <button class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>অন্যান্য গ্রহণযোগ্য মত ও দলিল দেখুন</span>
+              <svg class="lucide" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body" hidden>
+              <b>হানাফি (ডিফল্ট):</b> [PLACEHOLDER] ভেরিফায়েড সারাংশ ও সূত্র এখানে থাকবে।<br/>
+              <b>অন্যান্য গ্রহণযোগ্য মত:</b> [PLACEHOLDER] তুলনামূলক মত ও প্রামাণ্য দলিল এখানে থাকবে।
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 9: QUIZ OPTIONS & BOTTOM SHEET
+           ===================================================================== -->
+      <section class="sec" id="sec-quiz">
+        <div class="sec-head">
+          <h2>৯. কুইজ অপশন ও ফিডব্যাক শিট</h2>
+          <span class="sec-meta">Default · Selected · Correct · Wrong</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="stack">
+            <button class="quiz-opt" onclick="selectQuizOpt(this)">
+              <span class="radio"></span>
+              <span>সাধারণ অপশন (ক্লিক করে বাছাই করুন)</span>
+            </button>
+            <button class="quiz-opt is-selected" onclick="selectQuizOpt(this)">
+              <span class="radio"></span>
+              <span>নির্বাচিত অপশন</span>
+            </button>
+            <div class="quiz-opt is-correct" role="status">
+              <span class="radio"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span>সঠিক উত্তর</span>
+            </div>
+            <div class="quiz-opt is-wrong" role="status">
+              <span class="radio"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+              <span>ভুল উত্তর</span>
+            </div>
+          </div>
+
+          <div class="bottom-sheet">
+            <div class="grab-handle"></div>
+            <span class="badge badge-sunnah" style="align-self:flex-start">সঠিক হয়েছে</span>
+            <b class="t-h3">চমৎকার! উত্তরটি সঠিক</b>
+            <p class="t-body">[PLACEHOLDER] উত্তরের সংক্ষিপ্ত ব্যাখ্যা এবং প্রামাণ্য সূত্র এখানে দেখানো হবে।</p>
+            <button class="btn btn-primary" style="width:100%" onclick="showToast('পরবর্তী প্রশ্নে যাওয়া হচ্ছে')">পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <div class="sub-label">Feature 1 বটম শিট — শহর বাছাই ও নামাজ সমন্বয়</div>
+        <div class="grid-2">
+          <!-- City Picker Bottom Sheet -->
+          <div class="bottom-sheet">
+            <div class="grab-handle"></div>
+            <b class="t-h3">শহর নির্বাচন করুন</b>
+            <div class="input-wrap">
+              <svg class="lucide lead-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input class="input has-lead" type="text" placeholder="জেলা খুঁজুন..." aria-label="জেলা খুঁজুন" />
+            </div>
+            <div class="setting-row" style="padding:10px 4px">
+              <div><b>ঢাকা</b><span>বর্তমান নির্বাচিত শহর</span></div>
+              <span class="badge badge-sunnah">নির্বাচিত</span>
+            </div>
+            <div class="setting-row" style="padding:10px 4px">
+              <div><b>চট্টগ্রাম</b><span>২২.৩৫° উত্তর · ৯১.৭৮° পূর্ব</span></div>
+              <svg class="lucide" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </div>
+            <div class="setting-row" style="padding:10px 4px;border-bottom:none">
+              <div><b>জিপিএস ব্যবহার করুন (ঐচ্ছিক)</b><span>অবস্থান অনুমতি লাগবে</span></div>
+              <button class="switch" role="switch" aria-checked="false" aria-label="জিপিএস চালু" onclick="toggleSwitch(this)"></button>
+            </div>
+          </div>
+
+          <!-- Per-Prayer Edit & Notification Sheet -->
+          <div class="bottom-sheet">
+            <div class="grab-handle"></div>
+            <div class="flex-row" style="justify-content:space-between">
+              <b class="t-h3">ফজর — সময় ও অ্যালার্ট</b>
+              <span class="t-sm tabular">ভোর ৫:১৭</span>
+            </div>
+            <div class="flex-row" style="justify-content:space-between">
+              <span class="t-sm">মিনিট সমন্বয়</span>
+              <div class="stepper" role="group" aria-label="ফজর অফসেট">
+                <button class="stepper-btn" onclick="stepOffset(-1)">−</button>
+                <span class="stepper-val" id="sheet-offset-val">০ মিনিট</span>
+                <button class="stepper-btn" onclick="stepOffset(1)">+</button>
+              </div>
+            </div>
+            <div class="sub-label" style="margin-top:0">নোটিফিকেশন শব্দ</div>
+            <div class="flex-row">
+              <button class="chip" aria-pressed="true" onclick="selectChip(this)">ডিফল্ট সাউন্ড</button>
+              <button class="chip" aria-pressed="false" onclick="selectChip(this)">নীরব</button>
+              <button class="chip" aria-pressed="false" onclick="selectChip(this)">আজান (শীঘ্রই)</button>
+            </div>
+            <button class="btn btn-primary" style="width:100%" onclick="showToast('ফজরের সেটিংস সংরক্ষিত')">সংরক্ষণ করুন</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 10: NAVIGATION & SETTINGS ROWS
+           ===================================================================== -->
+      <section class="sec" id="sec-nav">
+        <div class="sec-head">
+          <h2>১০. নেভিগেশন ও সেটিংস তালিকা</h2>
+          <span class="sec-meta">Calm M3 Expressive · 3-Tab Bottom Nav · Hairline List</span>
+        </div>
+
+        <!-- Top Lesson Bar -->
+        <div class="top-lesson-bar">
+          <button class="btn-icon" style="width:44px;height:44px;box-shadow:none" aria-label="বন্ধ করুন">
+            <svg class="lucide" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+          <div class="progress-track" style="flex:1"><div class="progress-fill" style="width:43%"></div></div>
+          <span class="t-sm tabular" style="font-weight:700">০৩ / ০৭</span>
+        </div>
+
+        <!-- 3-Tab M3 Expressive Bottom Nav -->
+        <nav class="m3-nav" aria-label="মূল নেভিগেশন">
+          <button class="m3-nav-item" aria-current="page" onclick="selectTab(this)">
+            <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            নামাজ
+          </button>
+          <button class="m3-nav-item" onclick="selectTab(this)">
+            <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+            শিখুন
+          </button>
+          <button class="m3-nav-item" onclick="selectTab(this)">
+            <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+            সেটিংস
+          </button>
+        </nav>
+
+        <!-- Settings Rows in One Shared Container (Container Discipline) -->
+        <div class="list-group">
+          <div class="setting-row">
+            <div><b>হিসাব পদ্ধতি</b><span>Karachi · Hanafi Asr</span></div>
+            <svg class="lucide" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div class="setting-row">
+            <div><b>থিম</b><span>সিস্টেম (ডিফল্ট)</span></div>
+            <svg class="lucide" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+          <div class="setting-row">
+            <div><b>লেখার আকার</b><span>ডিফল্ট · বড় · আরো বড়</span></div>
+            <svg class="lucide" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 11: COMPLETE 5-STATE UX
+           ===================================================================== -->
+      <section class="sec" id="sec-states">
+        <div class="sec-head">
+          <h2>১১. সম্পূর্ণ ৫-স্টেট সিস্টেম</h2>
+          <span class="sec-meta">Skeleton · Empty · Error · Toast · Confirm · Dev Guard</span>
+        </div>
+
+        <!-- __DEV__ Unverified Content Guard -->
+        <div class="dev-banner" role="alert">
+          <svg class="lucide" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <span>__DEV__ প্লেসহোল্ডার: এই পাঠটি এখনো স্কলার-ভেরিফায়েড নয় (scholar_verified: false) — প্রোডাকশন বিল্ডে ব্লক থাকবে।</span>
+        </div>
+
+        <div class="grid-2">
+          <!-- Skeleton Loading -->
+          <div class="card stack">
+            <div class="sub-label" style="margin-top:0">লোডিং স্কেলেটন (No Spinner)</div>
+            <div class="skel" style="height:92px"></div>
+            <div class="skel" style="height:20px;width:68%"></div>
+            <div class="skel" style="height:18px;width:44%"></div>
+          </div>
+
+          <!-- Empty State -->
+          <div class="card stack" style="align-items:center;text-align:center;justify-content:center">
+            <img class="clay-img clay-empty" src="../assets/illustrations/empty_state_clay.webp" alt="খালি স্টেট" />
+            <b class="t-h3">এখনো কোনো পাঠ শুরু হয়নি</b>
+            <p class="t-sm">পবিত্রতা ও অজু দিয়ে আপনার শেখা শুরু করুন। সব অগ্রগতি শুধু আপনার ফোনেই থাকবে।</p>
+            <button class="btn btn-primary" onclick="showToast('ইউনিট ১ খোলা হচ্ছে')">ইউনিট ১ শুরু করুন</button>
+          </div>
+
+          <!-- Error & Recovery -->
+          <div class="card stack">
+            <span class="badge badge-fard" style="align-self:flex-start">লোড হয়নি</span>
+            <b class="t-h3">অডিও ফাইলটি চালানো যায়নি</b>
+            <p class="t-sm">ফোনের স্টোরেজ বা অডিও ফাইলটি সাময়িকভাবে সাড়া দিচ্ছে না।</p>
+            <button class="btn btn-pine" style="align-self:flex-start" onclick="showToast('পুনরায় চেষ্টা করা হচ্ছে')">আবার চেষ্টা করুন</button>
+          </div>
+
+          <!-- Destructive Confirmation (Cancel Default) -->
+          <div class="card stack">
+            <b class="t-h3">সব অগ্রগতি মুছে ফেলবেন?</b>
+            <p class="t-sm">আপনার সম্পন্ন পাঠ ও কুইজের ফলাফল এই ফোন থেকে স্থায়ীভাবে মুছে যাবে।</p>
+            <div class="flex-row" style="justify-content:flex-end">
+              <button class="btn btn-pine" onclick="showToast('বাতিল করা হয়েছে')">বাতিল করুন</button>
+              <button class="btn btn-destructive" onclick="showToast('অগ্রগতি মুছে ফেলা হয়েছে')">হ্যাঁ, মুছুন</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 12: 360px MOBILE INTERACTIVE PREVIEW
+           ===================================================================== -->
+      <section class="sec" id="sec-mobile">
+        <div class="sec-head">
+          <h2>১২. ৩৬০px মোবাইল ইন্টার‍্যাক্টিভ প্রিভিউ</h2>
+          <span class="sec-meta">Tap Card → Calm Spring Slide · Bottom Nav</span>
+        </div>
+
+        <div class="mobile-frame" id="mobile-frame">
+          <div class="mobile-pages">
+            <div class="mobile-page home">
+              <div>
+                <div class="t-sm">ঢাকা, বাংলাদেশ</div>
+                <div class="t-h2">আজকের নামাজের সময়</div>
+              </div>
+              <div class="prayer-hero" style="padding:18px 16px;cursor:pointer" onclick="document.getElementById('mobile-frame').classList.add('is-open')">
+                <img class="clay-img" style="width:76px;height:76px" src="../assets/illustrations/prayer_hero_clay.webp" alt="পরবর্তী নামাজ" />
+                <span class="badge badge-pine">পরবর্তী নামাজ · ট্যাপ করুন</span>
+                <div class="t-h2">আসর · বিকাল ৩:৪৩</div>
+                <div class="t-sm">বিস্তারিত ও সময় সমন্বয় দেখতে ট্যাপ করুন</div>
+              </div>
+              <div class="list-group">
+                <div class="prayer-row" style="padding:12px 14px">
+                  <img class="clay-img" style="width:36px;height:36px" src="../assets/illustrations/fajr_dawn_clay.webp" alt="ফজর" />
+                  <div class="prayer-meta"><div class="prayer-name">ফজর</div><div class="prayer-time">ভোর ৫:১৭</div></div>
+                  <button class="switch" role="switch" aria-checked="true" aria-label="ফজর" onclick="toggleSwitch(this)"></button>
+                </div>
+                <div class="prayer-row is-next" style="padding:12px 14px">
+                  <img class="clay-img" style="width:36px;height:36px" src="../assets/illustrations/asr_afternoon_clay.webp" alt="আসর" />
+                  <div class="prayer-meta"><div class="prayer-name">আসর</div><div class="prayer-time">বিকাল ৩:৪৩</div></div>
+                  <button class="switch" role="switch" aria-checked="true" aria-label="আসর" onclick="toggleSwitch(this)"></button>
+                </div>
+                <div class="prayer-row" style="padding:12px 14px">
+                  <img class="clay-img" style="width:36px;height:36px" src="../assets/illustrations/maghrib_sunset_clay.webp" alt="মাগরিব" />
+                  <div class="prayer-meta"><div class="prayer-name">মাগরিব</div><div class="prayer-time">সন্ধ্যা ৫:১৮</div></div>
+                  <button class="switch" role="switch" aria-checked="true" aria-label="মাগরিব" onclick="toggleSwitch(this)"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mobile-page detail">
+              <button class="btn-back" onclick="document.getElementById('mobile-frame').classList.remove('is-open')">
+                <svg class="lucide" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                ফিরে যান
+              </button>
+              <div class="t-h2">আসর — সময় ও আজান</div>
+              <div class="card stack">
+                <div class="t-metric">বিকাল ৩:৪৩</div>
+                <p class="t-sm">Karachi পদ্ধতি · হানাফি আসর (ডিফল্ট)। এখান থেকে নোটিফিকেশন ও মিনিট অফসেট বদলানো যাবে।</p>
+                <button class="btn btn-primary" style="width:100%" onclick="showToast('আসরের সময় সংরক্ষিত')">সংরক্ষণ করুন</button>
+              </div>
+            </div>
+          </div>
+
+          <nav class="m3-nav" aria-label="ফোন নেভিগেশন">
+            <button class="m3-nav-item" aria-current="page" onclick="selectTab(this)">
+              <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+              নামাজ
+            </button>
+            <button class="m3-nav-item" onclick="selectTab(this)">
+              <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+              শিখুন
+            </button>
+            <button class="m3-nav-item" onclick="selectTab(this)">
+              <span class="m3-nav-ind"><svg class="lucide" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span>
+              সেটিংস
+            </button>
+          </nav>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast-live" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const BN = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    const toBn = n => String(n).replace(/\d/g, d => BN[+d]);
+
+    let themeMode = 'system';
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme() {
+      const resolved = themeMode === 'system' ? (mql.matches ? 'dark' : 'light') : themeMode;
+      document.documentElement.setAttribute('data-theme', resolved);
+      const labels = { system: 'সিস্টেম', light: 'লাইট', dark: 'ডার্ক' };
+      const resLabel = resolved === 'dark' ? 'ডার্ক' : 'লাইট';
+      document.getElementById('theme-status').textContent =
+        themeMode === 'system' ? `সিস্টেম (${resLabel})` : `ম্যানুয়াল (${labels[themeMode]})`;
+      ['system', 'light', 'dark'].forEach(m => {
+        document.getElementById('th-' + m).setAttribute('aria-pressed', String(m === themeMode));
+      });
+    }
+
+    function setTheme(m) { themeMode = m; applyTheme(); }
+    mql.addEventListener('change', () => { if (themeMode === 'system') applyTheme(); });
+    applyTheme();
+
+    function setScale(k) {
+      document.documentElement.style.setProperty('--scale', String(k));
+      const map = { 1: 'sz-1', 1.125: 'sz-1125', 1.25: 'sz-125' };
+      Object.values(map).forEach(id => document.getElementById(id).setAttribute('aria-pressed', 'false'));
+      document.getElementById(map[k]).setAttribute('aria-pressed', 'true');
+    }
+
+    function setViewport(v) {
+      document.getElementById('stage').setAttribute('data-viewport', v);
+      document.getElementById('vp-full').setAttribute('aria-pressed', String(v === 'full'));
+      document.getElementById('vp-mobile').setAttribute('aria-pressed', String(v === 'mobile'));
+    }
+
+    function toggleReducedMotion() {
+      const btn = document.getElementById('rm-btn');
+      const next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(next));
+      document.documentElement.setAttribute('data-reduced-motion', String(next));
+    }
+
+    function toggleSwitch(el) {
+      const next = el.getAttribute('aria-checked') !== 'true';
+      el.setAttribute('aria-checked', String(next));
+      const row = el.closest('.prayer-row');
+      if (row && !row.classList.contains('is-next')) {
+        row.classList.toggle('is-muted', !next);
+      }
+    }
+
+    function selectChip(el) {
+      el.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+      el.setAttribute('aria-pressed', 'true');
+    }
+
+    function selectSeg(el) {
+      el.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', 'false'));
+      el.setAttribute('aria-selected', 'true');
+    }
+
+    function selectScript(el, script) {
+      selectSeg(el);
+      document.getElementById('arabic-preview').textContent =
+        script === 'indopak'
+          ? '[PLACEHOLDER · নূরানি স্ক্রিপ্ট · স্কলার রিভিউ বাকি]'
+          : '[PLACEHOLDER · উসমানি স্ক্রিপ্ট · স্কলার রিভিউ বাকি]';
+    }
+
+    function selectQuizOpt(el) {
+      el.parentElement.querySelectorAll('button.quiz-opt').forEach(b => b.classList.remove('is-selected'));
+      el.classList.add('is-selected');
+    }
+
+    function selectTab(el) {
+      el.parentElement.querySelectorAll('.m3-nav-item').forEach(b => b.removeAttribute('aria-current'));
+      el.setAttribute('aria-current', 'page');
+    }
+
+    let offset = 0;
+    function stepOffset(delta) {
+      offset = Math.max(-30, Math.min(30, offset + delta));
+      const sign = offset > 0 ? '+' : offset < 0 ? '−' : '';
+      const label = `${sign}${toBn(Math.abs(offset))} মিনিট`;
+      document.getElementById('offset-val').textContent = label;
+      const sheetVal = document.getElementById('sheet-offset-val');
+      if (sheetVal) sheetVal.textContent = label;
+    }
+
+    function onScrub(val) {
+      const sec = String(val).padStart(2, '0');
+      document.getElementById('deck-elapsed').textContent = `০০:${toBn(sec)}`;
+    }
+
+    let playing = false;
+    function toggleAudioPlay() {
+      playing = !playing;
+      const btn = document.getElementById('deck-play');
+      btn.setAttribute('aria-label', playing ? 'বিরতি দিন' : 'চালান');
+      document.getElementById('deck-play-icon').innerHTML = playing
+        ? '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+      const range = document.getElementById('deck-range');
+      range.value = playing ? 16 : 8;
+      onScrub(range.value);
+    }
+
+    function toggleSpeed(btn) {
+      const slow = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(slow));
+      btn.textContent = slow ? '০.৭৫×' : '১×';
+    }
+
+    function toggleAccordion(btn) {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.nextElementSibling.hidden = open;
+    }
+
+    function demoLoading(btn) {
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      const orig = btn.textContent;
+      btn.setAttribute('aria-busy', 'true');
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> সংরক্ষণ হচ্ছে';
+      setTimeout(() => {
+        btn.removeAttribute('aria-busy');
+        btn.textContent = orig;
+        showToast('সংরক্ষিত হয়েছে');
+      }, 1100);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>

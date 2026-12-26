@@ -2,6 +2,9 @@
 
 > Recorded once, with why. Supersede, never delete. Newest first.
 
+## 2026-12-26 — Components v4.1 & Vibrant Sanctuary tokens approved (Chunk 1.1)
+Owner approved `design/components-v4.html` (v4.1) and locked tokens in `design/tokens.json`. Key locked additions over v3: calm dark-mode mineral unit cards (no night glare), focal Sky Aqua / Deep Pine Next-Prayer Hero surface, natural Bangla time-of-day labels (`ভোর/দুপুর/বিকাল/সন্ধ্যা/রাত` — no mixed `AM/PM`), Sunrise informational hairline row, Feature 1 City Picker & Per-Prayer Edit bottom sheets, and all 12 Photoshop-finished clay WebPs (`524 KB` total, all `< 60 KB`, 0 halo warnings). Previous unapproved Expo UI (`app/`, `src/theme/tokens.ts`, `design/components-v3.html`) removed after rescue tag `sads-rescue-pre-v4-20261226`; `src/prayer/calc.ts` preserved.
+
 ## 2026-12-25 — Zero budget: friends-first, no Play Store yet
 Owner has no budget now and will not list on Google Play yet. First release is for known friends/family to actually use. Deployment must cost 0: web/PWA on GitHub Pages (public repo, free) and/or Android APK built with Expo EAS Free tier (15 Android builds/month) shared directly. Play Store ($25 one-time) and any paid hosting are later decisions. No paid service may be introduced without owner approval.
 

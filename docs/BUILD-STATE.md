@@ -1,13 +1,9 @@
 # BUILD-STATE — MUQIME
 
-**Phase:** Handoff (2026-12-25). Owner judged agent UI output not good
-enough and will continue with Antigravity. Read `HANDOFF.md` first.
-
+**Phase:** Preview — Chunk 1.1 (Components v4.1) **APPROVED (2026-12-26)**.
 **Feature/Goal 1:** Prayer Times (owner pivot 2026-12-25), lessons after.
-**Code state:** Expo shell + Prayer Times screen + calculation logic;
-typecheck PASS, web export OK. Design NOT approved — rework in very
-small owner-approved steps is the next work. Interim asset WebPs are
-missing on fresh clone (see HANDOFF.md Assets state).
+**Code state:** Unapproved Expo UI removed (backed up at `sads-rescue-pre-v4-20261226`); verified `src/prayer/calc.ts` preserved; all 12 transparent `.webp` clay illustrations processed (`524 KB` total, all `< 60 KB`, 0 halo warnings) and registered in `assets/illustrations/registry.ts`; `design/components-v4.html` + `design/tokens.json` locked.
+**Next step:** Step 1.2 — Build Prayer Times screen (Feature 1) in Expo from the approved v4.1 tokens and components, after owner confirms styling stack (`StyleSheet` vs. NativeWind + RNR).
 
 ---
 # MUQIME — Build State (SADS)
@@ -16,12 +12,12 @@ missing on fresh clone (see HANDOFF.md Assets state).
 
 - **Archetype:** mobile-app
 - **Track:** Full
-- **Phase:** Roadmap
-- **Chunk:** 1 (combined-direction comps) — in progress, small steps: 1.1 components, then one screen at a time
-- **Owner approval:** Chunk 0 approved by owner 2026-12-25
-- **Evidence commit:** f87d6ea1 (Chunk 0)
-- **Checkpoint:** none yet (no verified build state exists; first checkpoint tags the first verified chunk)
-- **Check command:** none yet (no code; documentation checks only — see LOG.md Chunk 0 entry)
+- **Phase:** Preview
+- **Chunk:** 1.1 (Components v4.1) — COMPLETE; next: 1.2 (Prayer Times screen)
+- **Owner approval:** approved (Chunk 1.1 — Components v4.1, 2026-12-26)
+- **Evidence commit:** pending commit below
+- **Checkpoint:** `sads-checkpoint-preview-20261226-1408`
+- **Check command:** `npm run typecheck`
 
 ## Phase exit checks
 

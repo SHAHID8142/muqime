@@ -1,1 +1,4 @@
+node_modules/
+.expo/
+dist/
 # raw assets kept in repo at founder request for Photoshop finishing

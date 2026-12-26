@@ -11,11 +11,11 @@ with dark ink, pine `#123524`, pastel unit cards, serif Bangla
 (Noto Serif Bengali), Amiri for Arabic, zero nested cards, obsidian dark
 `#0C1410`. Full tokens: `stitch-design-system.md` and `tokens.json`.
 
-Owner verdicts so far (2026-12-25):
-- Components v1 (generic pine/rounded): rejected as AI slop.
-- Components v2 (print/manuscript identity): rejected outright.
-- Components v3 (`components-v3.html`, built from the Stitch tokens):
-  under owner review.
+Owner verdicts so far:
+- Components v1 (generic pine/rounded): rejected as AI slop (2026-12-25).
+- Components v2 (print/manuscript identity): rejected outright (2026-12-25).
+- Components v3 (`components-v3.html`): removed and superseded (2026-12-26).
+- Components v4.1 (`components-v4.html`, 12 sections + live clay WebPs + calm dark mineral units + natural Bangla time-of-day + Feature 1 bottom sheets): **APPROVED by owner (2026-12-26)**; tokens locked in `design/tokens.json`.
 
 ## Prototype provenance — read before copying anything
 
