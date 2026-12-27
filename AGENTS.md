@@ -120,6 +120,7 @@ owner says "rollback" / "আগের অবস্থায় ফেরত ন�
 branch/commit, restore the last verified checkpoint, re-run checks, report plainly.
 Do-Not-Repeat rules for this project (max 10, from real failures only):
 1. Never combine `Surface(shadowElevation > 0.dp)` with outer `.clip()` or `animateContentSize()` inside `LazyColumn` — use `shadowElevation = 0.dp` with a crisp `1.dp` hairline `BorderStroke` (and `Surface(onClick = ...)`) to prevent clipped black corner artifacts.
+2. Never pair Quranic Arabic text containing Private Use Area (`U+E000..U+F8FF`) codepoints (like Quran.com's `text_indopak`) with a standard-Unicode font (`DigitalKhattIndoPak.otf`) — every bundled Quran text codepoint MUST pass the OpenType `cmap` unit test (`SalahContentGuardTest.allBundledIndoPakAndUthmaniCodepointsExistInBundledFontCmaps`) so `?` missing glyphs can never ship.
 
 Routing: classify archetype/project type first, load only 3–6 relevant SADS sub-skills
 (max 8), end SADS work with the audit block (Command, Phase, Project Type, Archetype/Track,

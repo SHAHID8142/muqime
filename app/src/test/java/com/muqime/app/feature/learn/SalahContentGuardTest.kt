@@ -44,6 +44,14 @@ class SalahContentGuardTest {
                     step.ayahs.forEach { a ->
                         assertFalse("Ayah arabic must not contain BOM", a.arabic.startsWith("\ufeff"))
                         assertTrue("Ayah ${a.number} must have Indo-Pak Arabic script", a.arabicIndopak.isNotBlank())
+                        assertFalse(
+                            "Indo-Pak Arabic must never contain Private Use Area glyphs (causes '?' notdef boxes)",
+                            a.arabicIndopak.any { it.code in 0xE000..0xF8FF },
+                        )
+                        assertFalse(
+                            "Indo-Pak Arabic must not contain BiDi override controls",
+                            a.arabicIndopak.any { it == '\u202E' || it == '\u202D' || it == '\u200F' },
+                        )
                         assertTrue("Ayah ${a.number} must have valid globalNumber", a.globalNumber in 1..6236)
                         assertTrue("Ayah ${a.number} must have allowlisted HTTPS audioUrl", SurahAudioCache.isAllowedUrl(a.audioUrl))
                         assertTrue("Ayah ${a.number} must have verified English transliteration", !a.transliterationEn.isNullOrBlank())
@@ -56,6 +64,106 @@ class SalahContentGuardTest {
                 }
             }
         }
+    }
+
+    @Test
+    fun allBundledIndoPakAndUthmaniCodepointsExistInBundledFontCmaps() {
+        val lessonsFile = listOf(
+            File("src/main/assets/content/salah/lessons.json"),
+            File("app/src/main/assets/content/salah/lessons.json"),
+        ).first { it.exists() }
+        val indoPakFont = listOf(
+            File("src/main/res/font/indopak_quran.otf"),
+            File("app/src/main/res/font/indopak_quran.otf"),
+        ).first { it.exists() }
+        val uthmaniFont = listOf(
+            File("src/main/res/font/amiri_quran.ttf"),
+            File("app/src/main/res/font/amiri_quran.ttf"),
+        ).first { it.exists() }
+
+        val indoPakCmap = parseFontCmap(indoPakFont.readBytes())
+        val uthmaniCmap = parseFontCmap(uthmaniFont.readBytes())
+        val curriculum = SalahContentRepository.parse(lessonsFile.readText())
+
+        curriculum.units.flatMap { it.lessons }.flatMap { it.steps }.forEach { step ->
+            step.bismillahIndopak?.forEach { ch ->
+                if (ch != ' ') {
+                    assertTrue(
+                        "Missing glyph U+${ch.code.toString(16)} in indopak_quran.otf (bismillah of ${step.id})",
+                        ch.code in indoPakCmap,
+                    )
+                }
+            }
+            step.ayahs.forEach { ayah ->
+                ayah.arabicIndopak.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in indopak_quran.otf (${step.id}:${ayah.number})",
+                            ch.code in indoPakCmap,
+                        )
+                    }
+                }
+                ayah.arabic.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in amiri_quran.ttf (${step.id}:${ayah.number})",
+                            ch.code in uthmaniCmap,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun parseFontCmap(bytes: ByteArray): Set<Int> {
+        fun u16(off: Int): Int = ((bytes[off].toInt() and 0xFF) shl 8) or (bytes[off + 1].toInt() and 0xFF)
+        fun u32(off: Int): Int =
+            ((bytes[off].toInt() and 0xFF) shl 24) or
+                ((bytes[off + 1].toInt() and 0xFF) shl 16) or
+                ((bytes[off + 2].toInt() and 0xFF) shl 8) or
+                (bytes[off + 3].toInt() and 0xFF)
+
+        val numTables = u16(4)
+        var cmapOff = -1
+        for (i in 0 until numTables) {
+            val rec = 12 + i * 16
+            val tag = String(bytes, rec, 4, Charsets.US_ASCII)
+            if (tag == "cmap") {
+                cmapOff = u32(rec + 8)
+                break
+            }
+        }
+        require(cmapOff > 0) { "cmap table not found in font" }
+
+        val supported = HashSet<Int>()
+        val numSub = u16(cmapOff + 2)
+        for (i in 0 until numSub) {
+            val subOff = cmapOff + u32(cmapOff + 4 + i * 8 + 4)
+            when (u16(subOff)) {
+                4 -> {
+                    val segCount = u16(subOff + 6) / 2
+                    val endOff = subOff + 14
+                    val startOff = endOff + segCount * 2 + 2
+                    for (s in 0 until segCount) {
+                        val start = u16(startOff + s * 2)
+                        val end = u16(endOff + s * 2)
+                        if (start != 0xFFFF) {
+                            for (cp in start..end) supported.add(cp)
+                        }
+                    }
+                }
+                12 -> {
+                    val nGroups = u32(subOff + 12)
+                    for (g in 0 until nGroups) {
+                        val base = subOff + 16 + g * 12
+                        val start = u32(base)
+                        val end = u32(base + 4)
+                        for (cp in start..end) supported.add(cp)
+                    }
+                }
+            }
+        }
+        return supported
     }
 
     @Test
