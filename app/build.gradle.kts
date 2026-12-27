@@ -83,6 +83,7 @@ dependencies {
 
     implementation(libs.batoulapps.adhan)
     implementation(libs.kotlinx.serialization.json)
+    implementation("io.github.hassaanjamil:qiblaCompass:1.0.0")
 
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)

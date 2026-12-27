@@ -7,7 +7,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,14 +20,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.WarningAmber
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,13 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -61,10 +52,9 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.model.CityPreset
+import com.hassanjamil.hqibla.QiblaCompass
 import kotlin.math.abs
-import kotlin.math.cos
 import kotlin.math.roundToInt
-import kotlin.math.sin
 
 @Composable
 fun QiblaScreen(
@@ -138,9 +128,9 @@ fun QiblaScreen(
         wasAligned = isAligned
     }
 
-    val dialAccent by animateColorAsState(
+    val indicatorColor by animateColorAsState(
         targetValue = if (isAligned) palette.primary else palette.brandPine,
-        label = "qiblaDialAccent",
+        label = "qiblaIndicator",
     )
 
     val cityName = if (isBn) city.nameBn else city.id.replaceFirstChar { it.uppercase() }
@@ -155,7 +145,7 @@ fun QiblaScreen(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        // Header + City & Sensor Accuracy Badge
+        // Header + City pill
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -182,14 +172,13 @@ fun QiblaScreen(
             }
         }
 
-        // Main Sculpted Qibla Compass Dial Card
-        SculptedCard(cornerRadius = 26.dp, contentPadding = 20.dp) {
+        // Premade QiblaCompass inside SculptedCard
+        SculptedCard(cornerRadius = 26.dp, contentPadding = 18.dp) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                // Alignment Guidance Pill
                 val statusText = when {
                     !hasCompassSensor -> if (isBn) {
                         "এই ডিভাইসে কম্পাস সেন্সর নেই — নিচের উত্তর-ভিত্তিক কোণ দেখুন"
@@ -210,9 +199,7 @@ fun QiblaScreen(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (isAligned) palette.navIndicator else palette.surfaceRecessed,
-                        )
+                        .background(if (isAligned) palette.navIndicator else palette.surfaceRecessed)
                         .padding(horizontal = 14.dp, vertical = 7.dp),
                 ) {
                     Row(
@@ -234,133 +221,21 @@ fun QiblaScreen(
                     }
                 }
 
-                // Custom Canvas Compass Dial
-                val dialRotation = if (hasCompassSensor) -trueAzimuthDeg else 0f
-                val needleRotation = if (hasCompassSensor) deltaToQibla else qiblaBearing.toFloat()
-
-                Box(
+                QiblaCompass(
+                    azimuthDegrees = if (hasCompassSensor) trueAzimuthDeg else 0f,
+                    qiblaDirectionDegrees = qiblaBearing.toFloat(),
                     modifier = Modifier
-                        .fillMaxWidth(0.78f)
+                        .fillMaxWidth(0.82f)
                         .aspectRatio(1f),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        val center = Offset(size.width / 2f, size.height / 2f)
-                        val outerR = size.minDimension / 2f - 8.dp.toPx()
+                    animationDurationMillis = 220,
+                    backgroundColor = Color.Transparent,
+                    borderColor = palette.hairline,
+                    markerColor = palette.brandPine,
+                    markerContentColor = Color.White,
+                    showNorthMarker = true,
+                    showInfoPanel = false,
+                )
 
-                        // Subtle alignment glow behind dial when aligned
-                        if (isAligned) {
-                            drawCircle(
-                                brush = Brush.radialGradient(
-                                    colors = listOf(
-                                        palette.primary.copy(alpha = 0.25f),
-                                        Color.Transparent,
-                                    ),
-                                    center = center,
-                                    radius = outerR * 1.05f,
-                                ),
-                                radius = outerR * 1.05f,
-                                center = center,
-                            )
-                        }
-
-                        // Outer track ring
-                        drawCircle(
-                            color = palette.hairline,
-                            radius = outerR,
-                            center = center,
-                            style = Stroke(width = 2.dp.toPx()),
-                        )
-
-                        // Fixed top lubber mark (where the phone top points)
-                        drawLine(
-                            color = palette.onSurface,
-                            start = Offset(center.x, center.y - outerR - 6.dp.toPx()),
-                            end = Offset(center.x, center.y - outerR + 8.dp.toPx()),
-                            strokeWidth = 3.dp.toPx(),
-                            cap = StrokeCap.Round,
-                        )
-
-                        // Rotating degree ticks (every 5 deg, major every 30 deg)
-                        rotate(degrees = dialRotation, pivot = center) {
-                            for (deg in 0 until 360 step 5) {
-                                val isMajor = deg % 30 == 0
-                                val isNorth = deg == 0
-                                val len = if (isMajor) 12.dp.toPx() else 6.dp.toPx()
-                                val rad = Math.toRadians((deg - 90).toDouble())
-                                val start = Offset(
-                                    center.x + (outerR - len) * cos(rad).toFloat(),
-                                    center.y + (outerR - len) * sin(rad).toFloat(),
-                                )
-                                val end = Offset(
-                                    center.x + (outerR - 2.dp.toPx()) * cos(rad).toFloat(),
-                                    center.y + (outerR - 2.dp.toPx()) * sin(rad).toFloat(),
-                                )
-                                drawLine(
-                                    color = when {
-                                        isNorth -> palette.destructiveInk
-                                        isMajor -> palette.onSurface.copy(alpha = 0.55f)
-                                        else -> palette.mutedText.copy(alpha = 0.35f)
-                                    },
-                                    start = start,
-                                    end = end,
-                                    strokeWidth = if (isNorth) 2.5.dp.toPx() else if (isMajor) 1.5.dp.toPx() else 1.dp.toPx(),
-                                    cap = StrokeCap.Round,
-                                )
-                            }
-                        }
-
-                        // Qibla Pointer Needle
-                        rotate(degrees = needleRotation, pivot = center) {
-                            val needleTip = Offset(center.x, center.y - outerR * 0.72f)
-                            val leftWing = Offset(center.x - 11.dp.toPx(), center.y)
-                            val rightWing = Offset(center.x + 11.dp.toPx(), center.y)
-                            val tailTip = Offset(center.x, center.y + outerR * 0.35f)
-
-                            val frontPath = Path().apply {
-                                moveTo(needleTip.x, needleTip.y)
-                                lineTo(rightWing.x, rightWing.y)
-                                lineTo(leftWing.x, leftWing.y)
-                                close()
-                            }
-                            drawPath(path = frontPath, color = dialAccent)
-
-                            val tailPath = Path().apply {
-                                moveTo(tailTip.x, tailTip.y)
-                                lineTo(rightWing.x, rightWing.y)
-                                lineTo(leftWing.x, leftWing.y)
-                                close()
-                            }
-                            drawPath(path = tailPath, color = palette.mutedText.copy(alpha = 0.35f))
-
-                            // Kaaba badge dot near tip
-                            drawCircle(
-                                color = palette.surfaceCard,
-                                radius = 6.dp.toPx(),
-                                center = Offset(center.x, center.y - outerR * 0.78f),
-                            )
-                            drawCircle(
-                                color = dialAccent,
-                                radius = 4.dp.toPx(),
-                                center = Offset(center.x, center.y - outerR * 0.78f),
-                            )
-                        }
-
-                        // Center pivot cap
-                        drawCircle(
-                            color = palette.onSurface,
-                            radius = 7.dp.toPx(),
-                            center = center,
-                        )
-                        drawCircle(
-                            color = palette.surfaceCard,
-                            radius = 3.dp.toPx(),
-                            center = center,
-                        )
-                    }
-                }
-
-                // True North Qibla Bearing
                 val bearingStr = QiblaCalculator.toLocalizedDecimal(qiblaBearing, strings.lang)
                 val cardinal = QiblaCalculator.cardinalLabel(qiblaBearing, strings.lang)
                 Text(
@@ -418,7 +293,7 @@ fun QiblaScreen(
             }
         }
 
-        // Sensor Calibration Note (prominent if low accuracy, calm tip otherwise)
+        // Sensor Calibration Note
         SculptedCard(cornerRadius = 22.dp, contentPadding = 14.dp) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
