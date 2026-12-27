@@ -57,7 +57,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.muqime.app.R
@@ -200,19 +205,26 @@ fun LearnScreen(modifier: Modifier = Modifier) {
 
                             val arabic = step.arabicPlaceholder
                             if (!arabic.isNullOrBlank()) {
+                                val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(14.dp))
+                                            .clip(RoundedCornerShape(16.dp))
                                             .background(palette.surfaceRecessed)
-                                            .padding(14.dp),
+                                            .padding(horizontal = 16.dp, vertical = 18.dp),
                                     ) {
                                         Text(
                                             text = arabic,
                                             color = palette.onSurface,
-                                            fontSize = theme.sp(18f),
-                                            lineHeight = theme.sp(30f),
+                                            style = TextStyle(
+                                                fontFamily = quranFont,
+                                                fontSize = theme.sp(24f),
+                                                lineHeight = theme.sp(44f),
+                                                textAlign = TextAlign.Start,
+                                                platformStyle = PlatformTextStyle(includeFontPadding = true),
+                                            ),
+                                            modifier = Modifier.fillMaxWidth(),
                                         )
                                     }
                                 }
