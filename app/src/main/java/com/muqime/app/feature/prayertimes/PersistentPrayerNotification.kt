@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -25,17 +26,45 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 
+data class OngoingNotifPayload(
+    val title: String,
+    val summaryLine: String,
+    val cityName: String,
+    val countdownShort: String,
+    val nextKeyName: String,
+    val fajrLabel: String,
+    val fajrTime: String,
+    val dhuhrLabel: String,
+    val dhuhrTime: String,
+    val asrLabel: String,
+    val asrTime: String,
+    val maghribLabel: String,
+    val maghribTime: String,
+    val ishaLabel: String,
+    val ishaTime: String,
+)
+
 object PersistentPrayerNotification {
     const val ONGOING_NOTIFICATION_ID = 9001
     internal const val EXTRA_TITLE = "extra_title"
     internal const val EXTRA_SUMMARY = "extra_summary"
-    internal const val EXTRA_EXPANDED = "extra_expanded"
+    internal const val EXTRA_CITY = "extra_city"
+    internal const val EXTRA_COUNTDOWN = "extra_countdown"
+    internal const val EXTRA_NEXT_KEY = "extra_next_key"
+    internal const val EXTRA_FAJR_L = "extra_fajr_l"
+    internal const val EXTRA_FAJR_T = "extra_fajr_t"
+    internal const val EXTRA_DHUHR_L = "extra_dhuhr_l"
+    internal const val EXTRA_DHUHR_T = "extra_dhuhr_t"
+    internal const val EXTRA_ASR_L = "extra_asr_l"
+    internal const val EXTRA_ASR_T = "extra_asr_t"
+    internal const val EXTRA_MAGHRIB_L = "extra_maghrib_l"
+    internal const val EXTRA_MAGHRIB_T = "extra_maghrib_t"
+    internal const val EXTRA_ISHA_L = "extra_isha_l"
+    internal const val EXTRA_ISHA_T = "extra_isha_t"
 
     fun buildNotification(
         context: Context,
-        title: String,
-        summaryLine: String,
-        expanded: String,
+        payload: OngoingNotifPayload,
     ): Notification {
         val openIntent = PendingIntent.getActivity(
             context,
@@ -44,11 +73,57 @@ object PersistentPrayerNotification {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
+        val collapsedView = RemoteViews(context.packageName, R.layout.notif_prayer_collapsed).apply {
+            setTextViewText(R.id.notif_collapsed_title, payload.title)
+            setTextViewText(R.id.notif_collapsed_sub, payload.summaryLine)
+        }
+
+        val accentColor = ContextCompat.getColor(context, R.color.notif_accent)
+        val expandedView = RemoteViews(context.packageName, R.layout.notif_prayer_expanded).apply {
+            setTextViewText(R.id.notif_exp_title, payload.title)
+            setTextViewText(R.id.notif_exp_countdown, payload.countdownShort)
+            setTextViewText(R.id.notif_fajr_label, payload.fajrLabel)
+            setTextViewText(R.id.notif_fajr_time, payload.fajrTime)
+            setTextViewText(R.id.notif_dhuhr_label, payload.dhuhrLabel)
+            setTextViewText(R.id.notif_dhuhr_time, payload.dhuhrTime)
+            setTextViewText(R.id.notif_asr_label, payload.asrLabel)
+            setTextViewText(R.id.notif_asr_time, payload.asrTime)
+            setTextViewText(R.id.notif_maghrib_label, payload.maghribLabel)
+            setTextViewText(R.id.notif_maghrib_time, payload.maghribTime)
+            setTextViewText(R.id.notif_isha_label, payload.ishaLabel)
+            setTextViewText(R.id.notif_isha_time, payload.ishaTime)
+
+            when (payload.nextKeyName) {
+                PrayerKey.FAJR.name -> {
+                    setTextColor(R.id.notif_fajr_label, accentColor)
+                    setTextColor(R.id.notif_fajr_time, accentColor)
+                }
+                PrayerKey.DHUHR.name, PrayerKey.JUMMAH.name -> {
+                    setTextColor(R.id.notif_dhuhr_label, accentColor)
+                    setTextColor(R.id.notif_dhuhr_time, accentColor)
+                }
+                PrayerKey.ASR.name -> {
+                    setTextColor(R.id.notif_asr_label, accentColor)
+                    setTextColor(R.id.notif_asr_time, accentColor)
+                }
+                PrayerKey.MAGHRIB.name -> {
+                    setTextColor(R.id.notif_maghrib_label, accentColor)
+                    setTextColor(R.id.notif_maghrib_time, accentColor)
+                }
+                PrayerKey.ISHA.name -> {
+                    setTextColor(R.id.notif_isha_label, accentColor)
+                    setTextColor(R.id.notif_isha_time, accentColor)
+                }
+            }
+        }
+
         return NotificationCompat.Builder(context, MuqimeApp.CHANNEL_ONGOING_PRAYER)
-            .setSmallIcon(R.drawable.prayer_hero_clay)
-            .setContentTitle(title)
-            .setContentText(summaryLine)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(expanded))
+            .setSmallIcon(R.drawable.ic_notif_mosque)
+            .setSubText(payload.cityName)
+            .setShowWhen(false)
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(collapsedView)
+            .setCustomBigContentView(expandedView)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -60,14 +135,14 @@ object PersistentPrayerNotification {
             .build()
     }
 
-    fun formatContent(
+    fun formatPayload(
         city: CityPreset,
         method: CalcMethodId,
         madhab: AsrMadhabId,
         configs: Map<PrayerKey, PrayerAlarmConfig>,
         lang: AppLanguage,
         now: Instant = Instant.now(),
-    ): Triple<String, String, String> {
+    ): OngoingNotifPayload {
         val zone = ZoneId.systemDefault()
         val today = now.atZone(zone).toLocalDate()
         val schedule = PrayerCalculator.computeDay(city, today, method, madhab)
@@ -85,8 +160,6 @@ object PersistentPrayerNotification {
             "Now $currentName · $nextName $nextTime"
         }
 
-        val summaryLine = "$countdown · $cityName"
-
         fun prayerTimeStr(key: PrayerKey): String {
             val inst = PrayerCalculator.resolveConfiguredInstant(
                 key = key,
@@ -98,19 +171,23 @@ object PersistentPrayerNotification {
             return formatLocalizedClockOnly(inst, lang, zone)
         }
 
-        val fajrT = prayerTimeStr(PrayerKey.FAJR)
-        val dhuhrT = prayerTimeStr(PrayerKey.DHUHR)
-        val asrT = prayerTimeStr(PrayerKey.ASR)
-        val maghribT = prayerTimeStr(PrayerKey.MAGHRIB)
-        val ishaT = prayerTimeStr(PrayerKey.ISHA)
-
-        val expanded = if (lang == AppLanguage.BN) {
-            "$summaryLine\nফজর $fajrT · যোহর $dhuhrT · আসর $asrT\nমাগরিব $maghribT · এশা $ishaT"
-        } else {
-            "$summaryLine\nFajr $fajrT · Dhuhr $dhuhrT · Asr $asrT\nMaghrib $maghribT · Isha $ishaT"
-        }
-
-        return Triple(title, summaryLine, expanded)
+        return OngoingNotifPayload(
+            title = title,
+            summaryLine = "$countdown · $cityName",
+            cityName = cityName,
+            countdownShort = countdown,
+            nextKeyName = snapshot.nextKey.name,
+            fajrLabel = prayerDisplayName(PrayerKey.FAJR, lang),
+            fajrTime = prayerTimeStr(PrayerKey.FAJR),
+            dhuhrLabel = prayerDisplayName(PrayerKey.DHUHR, lang),
+            dhuhrTime = prayerTimeStr(PrayerKey.DHUHR),
+            asrLabel = prayerDisplayName(PrayerKey.ASR, lang),
+            asrTime = prayerTimeStr(PrayerKey.ASR),
+            maghribLabel = prayerDisplayName(PrayerKey.MAGHRIB, lang),
+            maghribTime = prayerTimeStr(PrayerKey.MAGHRIB),
+            ishaLabel = prayerDisplayName(PrayerKey.ISHA, lang),
+            ishaTime = prayerTimeStr(PrayerKey.ISHA),
+        )
     }
 
     fun updateOrCancel(
@@ -138,15 +215,29 @@ object PersistentPrayerNotification {
             if (!granted) return
         }
 
-        val (title, summaryLine, expanded) = formatContent(city, method, madhab, configs, lang, now)
-        serviceIntent.putExtra(EXTRA_TITLE, title)
-        serviceIntent.putExtra(EXTRA_SUMMARY, summaryLine)
-        serviceIntent.putExtra(EXTRA_EXPANDED, expanded)
+        val payload = formatPayload(city, method, madhab, configs, lang, now)
+        serviceIntent.apply {
+            putExtra(EXTRA_TITLE, payload.title)
+            putExtra(EXTRA_SUMMARY, payload.summaryLine)
+            putExtra(EXTRA_CITY, payload.cityName)
+            putExtra(EXTRA_COUNTDOWN, payload.countdownShort)
+            putExtra(EXTRA_NEXT_KEY, payload.nextKeyName)
+            putExtra(EXTRA_FAJR_L, payload.fajrLabel)
+            putExtra(EXTRA_FAJR_T, payload.fajrTime)
+            putExtra(EXTRA_DHUHR_L, payload.dhuhrLabel)
+            putExtra(EXTRA_DHUHR_T, payload.dhuhrTime)
+            putExtra(EXTRA_ASR_L, payload.asrLabel)
+            putExtra(EXTRA_ASR_T, payload.asrTime)
+            putExtra(EXTRA_MAGHRIB_L, payload.maghribLabel)
+            putExtra(EXTRA_MAGHRIB_T, payload.maghribTime)
+            putExtra(EXTRA_ISHA_L, payload.ishaLabel)
+            putExtra(EXTRA_ISHA_T, payload.ishaTime)
+        }
 
         runCatching {
             ContextCompat.startForegroundService(context, serviceIntent)
         }.onFailure {
-            val fallback = buildNotification(context, title, summaryLine, expanded)
+            val fallback = buildNotification(context, payload)
             nm.notify(ONGOING_NOTIFICATION_ID, fallback)
         }
     }
@@ -167,13 +258,39 @@ class OngoingPrayerService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         val title = intent?.getStringExtra(PersistentPrayerNotification.EXTRA_TITLE)
         val summary = intent?.getStringExtra(PersistentPrayerNotification.EXTRA_SUMMARY)
-        val expanded = intent?.getStringExtra(PersistentPrayerNotification.EXTRA_EXPANDED)
-
-        if (title != null && summary != null && expanded != null) {
-            startPinned(title, summary, expanded)
+        if (title != null && summary != null) {
+            val payload = OngoingNotifPayload(
+                title = title,
+                summaryLine = summary,
+                cityName = intent.getStringExtra(PersistentPrayerNotification.EXTRA_CITY).orEmpty(),
+                countdownShort = intent.getStringExtra(PersistentPrayerNotification.EXTRA_COUNTDOWN).orEmpty(),
+                nextKeyName = intent.getStringExtra(PersistentPrayerNotification.EXTRA_NEXT_KEY).orEmpty(),
+                fajrLabel = intent.getStringExtra(PersistentPrayerNotification.EXTRA_FAJR_L).orEmpty(),
+                fajrTime = intent.getStringExtra(PersistentPrayerNotification.EXTRA_FAJR_T).orEmpty(),
+                dhuhrLabel = intent.getStringExtra(PersistentPrayerNotification.EXTRA_DHUHR_L).orEmpty(),
+                dhuhrTime = intent.getStringExtra(PersistentPrayerNotification.EXTRA_DHUHR_T).orEmpty(),
+                asrLabel = intent.getStringExtra(PersistentPrayerNotification.EXTRA_ASR_L).orEmpty(),
+                asrTime = intent.getStringExtra(PersistentPrayerNotification.EXTRA_ASR_T).orEmpty(),
+                maghribLabel = intent.getStringExtra(PersistentPrayerNotification.EXTRA_MAGHRIB_L).orEmpty(),
+                maghribTime = intent.getStringExtra(PersistentPrayerNotification.EXTRA_MAGHRIB_T).orEmpty(),
+                ishaLabel = intent.getStringExtra(PersistentPrayerNotification.EXTRA_ISHA_L).orEmpty(),
+                ishaTime = intent.getStringExtra(PersistentPrayerNotification.EXTRA_ISHA_T).orEmpty(),
+            )
+            startPinned(payload)
         } else {
-            // System restarted sticky service: post fallback immediately then refresh from disk
-            startPinned("MUQIME", "নামাজের সময়সূচি", "নামাজের সময়সূচি")
+            val fallback = OngoingNotifPayload(
+                title = "MUQIME",
+                summaryLine = "নামাজের সময়সূচি",
+                cityName = "",
+                countdownShort = "",
+                nextKeyName = "",
+                fajrLabel = "ফজর", fajrTime = "--:--",
+                dhuhrLabel = "যোহর", dhuhrTime = "--:--",
+                asrLabel = "আসর", asrTime = "--:--",
+                maghribLabel = "মাগরিব", maghribTime = "--:--",
+                ishaLabel = "এশা", ishaTime = "--:--",
+            )
+            startPinned(fallback)
             CoroutineScope(Dispatchers.IO).launch {
                 PrayerTimesStore.rescheduleFromDisk(applicationContext)
             }
@@ -181,13 +298,8 @@ class OngoingPrayerService : Service() {
         return START_STICKY
     }
 
-    private fun startPinned(title: String, summary: String, expanded: String) {
-        val notification = PersistentPrayerNotification.buildNotification(
-            context = this,
-            title = title,
-            summaryLine = summary,
-            expanded = expanded,
-        )
+    private fun startPinned(payload: OngoingNotifPayload) {
+        val notification = PersistentPrayerNotification.buildNotification(this, payload)
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
         } else {

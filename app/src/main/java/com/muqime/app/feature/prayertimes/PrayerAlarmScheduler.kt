@@ -195,7 +195,7 @@ object PrayerAlarmScheduler {
         )
 
         val notification = NotificationCompat.Builder(context, MuqimeApp.CHANNEL_PRAYER_ALERTS)
-            .setSmallIcon(R.drawable.prayer_hero_clay)
+            .setSmallIcon(R.drawable.ic_notif_mosque)
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
