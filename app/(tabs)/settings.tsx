@@ -387,6 +387,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   savedBadge: {
@@ -396,6 +397,7 @@ const styles = StyleSheet.create({
   },
   savedText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   group: {
@@ -403,6 +405,7 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
     paddingHorizontal: 4,
   },
@@ -429,6 +432,7 @@ const styles = StyleSheet.create({
   },
   rowTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   rowDesc: {
@@ -451,6 +455,7 @@ const styles = StyleSheet.create({
   },
   segText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   optionList: {
@@ -468,6 +473,7 @@ const styles = StyleSheet.create({
   },
   choiceTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   privacyRow: {
@@ -496,6 +502,7 @@ const styles = StyleSheet.create({
   },
   resetText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   modalBackdrop: {
@@ -514,6 +521,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   modalBody: {
@@ -536,6 +544,7 @@ const styles = StyleSheet.create({
   },
   modalBtnText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
 });

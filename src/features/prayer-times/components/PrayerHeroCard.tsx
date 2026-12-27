@@ -301,6 +301,7 @@ export function PrayerHeroCard({
                             ? colors.secondaryText
                             : colors.mutedText,
                       fontFamily: idx === nextSegIdx ? fonts.bnBold : fonts.bnRegular,
+                      fontWeight: idx === nextSegIdx ? '700' : '400',
                     },
                   ]}
                 >
@@ -356,6 +357,7 @@ const styles = StyleSheet.create({
   },
   liveText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   endText: {
@@ -381,6 +383,7 @@ const styles = StyleSheet.create({
   },
   prayerTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
     marginTop: 1,
   },
@@ -393,6 +396,7 @@ const styles = StyleSheet.create({
   },
   timeText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },
@@ -403,6 +407,7 @@ const styles = StyleSheet.create({
   },
   remainPillText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },

@@ -793,6 +793,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   subtitle: {
@@ -828,6 +829,7 @@ const styles = StyleSheet.create({
   },
   segText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   panel: {
@@ -844,6 +846,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   hint: {
@@ -866,11 +869,13 @@ const styles = StyleSheet.create({
   },
   stepBtnText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
   },
   stepVal: {
     minWidth: 72,
     textAlign: 'center',
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },
@@ -882,6 +887,7 @@ const styles = StyleSheet.create({
   },
   clockColon: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     marginBottom: 24,
   },
   periodCol: {
@@ -897,6 +903,7 @@ const styles = StyleSheet.create({
   },
   periodText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   section: {
@@ -923,6 +930,7 @@ const styles = StyleSheet.create({
   },
   dayText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   chips: {
@@ -940,6 +948,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   soundList: {
@@ -957,6 +966,7 @@ const styles = StyleSheet.create({
   },
   soundTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   selectedDot: {
@@ -977,6 +987,7 @@ const styles = StyleSheet.create({
   },
   uploadTitle: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   previewBtn: {
@@ -1029,6 +1040,7 @@ const styles = StyleSheet.create({
   },
   resetText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   saveBtn: {
@@ -1041,6 +1053,7 @@ const styles = StyleSheet.create({
   },
   saveText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
 });

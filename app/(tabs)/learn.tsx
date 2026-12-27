@@ -75,6 +75,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   card: {
@@ -106,10 +107,12 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   cardTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     textAlign: 'center',
     includeFontPadding: true,
   },

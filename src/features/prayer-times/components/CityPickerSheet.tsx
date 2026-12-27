@@ -401,6 +401,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   subtitle: {
@@ -425,6 +426,7 @@ const styles = StyleSheet.create({
   },
   gpsTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   gpsSub: {
@@ -433,6 +435,7 @@ const styles = StyleSheet.create({
   },
   errText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   segmented: {
@@ -450,6 +453,7 @@ const styles = StyleSheet.create({
   },
   segText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   searchBox: {
@@ -479,6 +483,7 @@ const styles = StyleSheet.create({
   },
   cityName: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   cityEn: {
@@ -506,6 +511,7 @@ const styles = StyleSheet.create({
   },
   fieldLabel: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   coordRow: {
@@ -527,6 +533,7 @@ const styles = StyleSheet.create({
   },
   saveText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
 });

@@ -6,8 +6,17 @@
     "orientation": "portrait",
     "scheme": "muqime",
     "userInterfaceStyle": "automatic",
-    "android": { "package": "com.muqime.app" },
-    "web": { "bundler": "metro", "output": "static" },
-    "plugins": ["expo-router", "expo-font"]
+    "android": {
+      "package": "com.muqime.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "@react-native-community/datetimepicker"
+    ]
   }
 }

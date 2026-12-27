@@ -154,10 +154,10 @@ export const radius = {
 } as const;
 
 export const fonts = {
-  bnRegular: 'NotoSerifBengali_400Regular',
-  bnMedium: 'NotoSerifBengali_500Medium',
-  bnSemiBold: 'NotoSerifBengali_600SemiBold',
-  bnBold: 'NotoSerifBengali_700Bold',
+  bnRegular: undefined,
+  bnMedium: undefined,
+  bnSemiBold: undefined,
+  bnBold: undefined,
 } as const;
 
 export function scaledFont(base: number, size: TextSize): number {

@@ -290,6 +290,7 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   locPill: {
@@ -305,6 +306,7 @@ const styles = StyleSheet.create({
   },
   locLabel: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   errorBanner: {
@@ -318,6 +320,7 @@ const styles = StyleSheet.create({
   errorText: {
     flex: 1,
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   retryBtn: {
@@ -327,6 +330,7 @@ const styles = StyleSheet.create({
   },
   retryText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     textDecorationLine: 'underline',
   },
   skeletonStack: {

@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, ImageSourcePropType, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Sunrise } from 'lucide-react-native';
 import { useTheme } from '../../../design-system/ThemeContext';
+import { m3Ripple, triggerSelectionHaptic } from '../../../design-system/nativeFeedback';
 import { fonts, radius, spacing } from '../../../design-system/tokens';
 import { illustration } from '../../../../assets/illustrations/registry';
 import { formatOffsetBadge, toBanglaDigits } from '../prayerFormat';
@@ -63,7 +64,11 @@ export function PrayerRowList({
         return (
           <React.Fragment key={row.key}>
             <Pressable
-              onPress={() => onPressRow(row.key)}
+              onPress={() => {
+                triggerSelectionHaptic();
+                onPressRow(row.key);
+              }}
+              android_ripple={m3Ripple(colors.rowPress)}
               accessibilityRole="button"
               accessibilityLabel={`${row.nameBn}, ${row.formattedTime}, সময় সমন্বয় করতে ট্যাপ করুন`}
               style={({ pressed }) => [
@@ -287,6 +292,7 @@ const styles = StyleSheet.create({
   },
   nameText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   nextPill: {
@@ -296,6 +302,7 @@ const styles = StyleSheet.create({
   },
   pillText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
   },
   offsetPill: {
@@ -305,6 +312,7 @@ const styles = StyleSheet.create({
   },
   offsetText: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },
@@ -349,11 +357,13 @@ const styles = StyleSheet.create({
   },
   sunriseTitle: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
   },
   sunriseSub: {
     fontFamily: fonts.bnSemiBold,
+    fontWeight: '600',
     includeFontPadding: true,
     marginTop: 2,
   },

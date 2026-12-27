@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, ImageSourcePropType, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../../../design-system/ThemeContext';
+import { m3Ripple, triggerSelectionHaptic } from '../../../design-system/nativeFeedback';
 import { fonts, radius, spacing } from '../../../design-system/tokens';
 import { illustration } from '../../../../assets/illustrations/registry';
 import { toBanglaDigits } from '../prayerFormat';
@@ -50,7 +51,11 @@ export function JummahCard({
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        triggerSelectionHaptic();
+        onPress();
+      }}
+      android_ripple={m3Ripple('rgba(255,255,255,0.16)')}
       accessibilityRole="button"
       accessibilityLabel={`জুমার নামাজ, ${formattedTime}, জুমাবার, সময় সমন্বয় করতে ট্যাপ করুন`}
       style={({ pressed }) => [
@@ -188,6 +193,7 @@ const styles = StyleSheet.create({
   title: {
     color: '#F3F7F4',
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   jummahPill: {
@@ -197,11 +203,13 @@ const styles = StyleSheet.create({
   },
   jummahPillText: {
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     includeFontPadding: true,
   },
   time: {
     color: '#FFFFFF',
     fontFamily: fonts.bnBold,
+    fontWeight: '700',
     fontVariant: ['tabular-nums'],
     includeFontPadding: true,
     marginTop: 2,

@@ -1,11 +1,13 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tabs } from 'expo-router';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BookOpen, Clock, Settings } from 'lucide-react-native';
 import { useTheme } from '../../src/design-system/ThemeContext';
+import { triggerSelectionHaptic } from '../../src/design-system/nativeFeedback';
 import { fonts, radius, spacing } from '../../src/design-system/tokens';
+
+type BottomTabBarProps = Parameters<NonNullable<React.ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 const TAB_META: Record<string, { label: string; Icon: typeof Clock }> = {
   index: { label: 'নামাজ', Icon: Clock },
@@ -17,7 +19,7 @@ const TAB_META: Record<string, { label: string; Icon: typeof Clock }> = {
  * Calm Material 3 Expressive 3-Tab Bottom Bar:
  * Active indicator pill behind icon + always-visible >= 14px Bangla label.
  */
-function SanctuaryTabBar({ state, navigation }: BottomTabBarProps) {
+function SanctuaryTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const { colors, fs } = useTheme();
   const insets = useSafeAreaInsets();
 
@@ -43,24 +45,26 @@ function SanctuaryTabBar({ state, navigation }: BottomTabBarProps) {
             <Pressable
               key={route.key}
               onPress={() => {
-                const evt = navigation.emit({
+                triggerSelectionHaptic();
+                const evt = emitter.emit({
                   type: 'tabPress',
                   target: route.key,
                   canPreventDefault: true,
                 });
                 if (!focused && !evt.defaultPrevented) {
-                  navigation.navigate(route.name);
+                  navigateToTab(route.key);
                 }
               }}
               accessibilityRole="tab"
               accessibilityState={{ selected: focused }}
               accessibilityLabel={label}
+              android_ripple={{ color: colors.rowPress, borderless: true, radius: 36 }}
               style={styles.tabBtn}
             >
               <View
                 style={[
                   styles.indicator,
-                  focused && { backgroundColor: colors.navIndicator, width: 64 },
+                  focused && { backgroundColor: colors.navIndicator },
                 ]}
               >
                 <Icon
@@ -75,6 +79,7 @@ function SanctuaryTabBar({ state, navigation }: BottomTabBarProps) {
                   {
                     color: focused ? colors.onSurface : colors.mutedText,
                     fontFamily: focused ? fonts.bnBold : fonts.bnSemiBold,
+                    fontWeight: focused ? '700' : '600',
                     fontSize: fs(14),
                     lineHeight: Math.round(fs(14) * 1.35),
                   },
@@ -120,12 +125,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
-    minHeight: 54,
+    minHeight: 60,
   },
   indicator: {
-    width: 52,
+    width: 64,
     height: 32,
-    borderRadius: radius.pill,
+    borderRadius: 16,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
   },
