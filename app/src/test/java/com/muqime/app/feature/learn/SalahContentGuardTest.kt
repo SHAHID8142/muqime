@@ -38,9 +38,13 @@ class SalahContentGuardTest {
                     )
                 } else {
                     assertTrue(
-                        "API-imported Quran step ${step.id} must include Arabic text",
-                        !step.arabicPlaceholder.isNullOrBlank(),
+                        "API-imported Quran step ${step.id} must include structured ayahs",
+                        step.ayahs.isNotEmpty(),
                     )
+                    step.ayahs.forEach { a ->
+                        assertFalse("Ayah arabic must not contain BOM", a.arabic.startsWith("\ufeff"))
+                        assertTrue("Ayah ${a.number} must have Bangla & English meaning", a.bn.isNotBlank() && a.en.isNotBlank())
+                    }
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.muqime.app.feature.learn
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -86,6 +87,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
     val progressStore = remember(context) { LearnProgressStore(context) }
     var completedIds by remember { mutableStateOf(progressStore.completedLessonIds()) }
     var completedQuizUnits by remember { mutableStateOf(progressStore.completedQuizUnitIds()) }
+    var memorizedAyahs by remember { mutableStateOf(progressStore.memorizedAyahKeys()) }
 
     var curriculum by remember { mutableStateOf<SalahCurriculum?>(null) }
     var loadError by remember { mutableStateOf(false) }
@@ -93,6 +95,14 @@ fun LearnScreen(modifier: Modifier = Modifier) {
 
     var activeLesson by remember { mutableStateOf<SalahLesson?>(null) }
     var activeQuizUnit by remember { mutableStateOf<SalahUnit?>(null) }
+
+    BackHandler(enabled = activeLesson != null || activeQuizUnit != null) {
+        if (activeQuizUnit != null) {
+            activeQuizUnit = null
+        } else {
+            activeLesson = null
+        }
+    }
 
     LaunchedEffect(reloadKey) {
         loadError = false
@@ -170,6 +180,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                     .clip(CircleShape),
                 color = palette.brandPine,
                 trackColor = palette.surfaceRecessed,
+                drawStopIndicator = {},
             )
 
             HorizontalPager(
@@ -183,67 +194,101 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    SculptedCard(cornerRadius = 24.dp, contentPadding = 18.dp) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Image(
-                                painter = painterResource(id = lessonIconRes(lesson.id)),
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier
-                                    .size(56.dp)
-                                    .align(Alignment.CenterHorizontally),
-                            )
-                            Text(
-                                text = if (isBn) step.headingBn else step.headingEn,
-                                color = palette.onSurface,
-                                fontSize = theme.sp(18f),
-                                fontWeight = FontWeight.Bold,
-                            )
+                    if (step.ayahs.isNotEmpty()) {
+                        SurahStudyView(
+                            step = step,
+                            isBn = isBn,
+                            memorizedKeys = memorizedAyahs,
+                            onToggleMemorized = { key ->
+                                memorizedAyahs = progressStore.toggleAyahMemorized(key)
+                            },
+                        )
+                    } else {
+                        SculptedCard(cornerRadius = 24.dp, contentPadding = 18.dp) {
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Image(
+                                    painter = painterResource(id = lessonIconRes(lesson.id)),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .size(56.dp)
+                                        .align(Alignment.CenterHorizontally),
+                                )
+                                Text(
+                                    text = if (isBn) step.headingBn else step.headingEn,
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(18f),
+                                    fontWeight = FontWeight.Bold,
+                                )
 
-                            val arabic = step.arabicPlaceholder
-                            if (!arabic.isNullOrBlank()) {
-                                val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
-                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                                    Box(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .clip(RoundedCornerShape(16.dp))
-                                            .background(palette.surfaceRecessed)
-                                            .padding(horizontal = 16.dp, vertical = 18.dp),
-                                    ) {
-                                        Text(
-                                            text = arabic,
-                                            color = palette.onSurface,
-                                            style = TextStyle(
-                                                fontFamily = quranFont,
-                                                fontSize = theme.sp(24f),
-                                                lineHeight = theme.sp(44f),
-                                                textAlign = TextAlign.Start,
-                                                platformStyle = PlatformTextStyle(includeFontPadding = true),
-                                            ),
-                                            modifier = Modifier.fillMaxWidth(),
-                                        )
+                                val arabic = step.arabicPlaceholder
+                                if (!arabic.isNullOrBlank()) {
+                                    val isPlaceholderArabic = arabic.trimStart().startsWith("[PLACEHOLDER")
+                                    if (isPlaceholderArabic) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .clip(RoundedCornerShape(14.dp))
+                                                .background(palette.surfaceRecessed)
+                                                .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(14.dp))
+                                                .padding(horizontal = 14.dp, vertical = 14.dp),
+                                        ) {
+                                            Text(
+                                                text = if (isBn) {
+                                                    "আরবি দোয়া ও তিলাওয়াত আলেম যাচাইয়ের পর যুক্ত হবে।"
+                                                } else {
+                                                    "Verified Arabic dua will appear here after scholar review."
+                                                },
+                                                color = palette.mutedText,
+                                                fontSize = theme.sp(13.5f),
+                                                lineHeight = theme.sp(21f),
+                                            )
+                                        }
+                                    } else {
+                                        val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
+                                        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(16.dp))
+                                                    .background(palette.surfaceRecessed)
+                                                    .padding(horizontal = 16.dp, vertical = 18.dp),
+                                            ) {
+                                                Text(
+                                                    text = arabic,
+                                                    color = palette.onSurface,
+                                                    style = TextStyle(
+                                                        fontFamily = quranFont,
+                                                        fontSize = theme.sp(26f),
+                                                        lineHeight = theme.sp(58f),
+                                                        textAlign = TextAlign.Start,
+                                                        platformStyle = PlatformTextStyle(includeFontPadding = true),
+                                                    ),
+                                                    modifier = Modifier.fillMaxWidth(),
+                                                )
+                                            }
+                                        }
                                     }
                                 }
-                            }
 
-                            Text(
-                                text = if (isBn) step.bodyBn else step.bodyEn,
-                                color = palette.secondaryText,
-                                fontSize = theme.sp(15f),
-                                lineHeight = theme.sp(24f),
-                            )
-
-                            val src = step.sourceEdition
-                            if (!src.isNullOrBlank()) {
                                 Text(
-                                    text = if (isBn) "সূত্র: $src (আলেম যাচাইয়ের অপেক্ষায়)" else "Source: $src (pending scholar review)",
-                                    color = palette.mutedText,
-                                    fontSize = theme.sp(11.5f),
+                                    text = if (isBn) step.bodyBn else step.bodyEn,
+                                    color = palette.secondaryText,
+                                    fontSize = theme.sp(15f),
+                                    lineHeight = theme.sp(24f),
                                 )
+
+                                val src = step.sourceEdition
+                                if (!src.isNullOrBlank()) {
+                                    Text(
+                                        text = if (isBn) "সূত্র: $src (আলেম যাচাইয়ের অপেক্ষায়)" else "Source: $src (pending scholar review)",
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(11.5f),
+                                    )
+                                }
                             }
                         }
                     }
@@ -299,22 +344,24 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                OutlinedButton(
-                    onClick = {
-                        if (pagerState.currentPage > 0) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
-                        }
-                    },
-                    enabled = pagerState.currentPage > 0,
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
-                    border = BorderStroke(1.dp, palette.hairline),
-                ) {
-                    Text(
-                        text = if (isBn) "আগের ধাপ" else "Previous",
-                        fontSize = theme.sp(14.5f),
-                    )
+                if (steps.size > 1) {
+                    OutlinedButton(
+                        onClick = {
+                            if (pagerState.currentPage > 0) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+                            }
+                        },
+                        enabled = pagerState.currentPage > 0,
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.dp, palette.hairline),
+                    ) {
+                        Text(
+                            text = if (isBn) "আগের ধাপ" else "Previous",
+                            fontSize = theme.sp(14.5f),
+                        )
+                    }
                 }
 
                 val isLastStep = pagerState.currentPage >= steps.lastIndex

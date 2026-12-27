@@ -5,7 +5,7 @@ before release. Nothing unlogged ships.
 
 | File | Type | Source | Licence | Verified by | Date |
 |---|---|---|---|---|---|
-| `app/src/main/res/font/amiri_quran.ttf` | Font (Arabic / Quran Naskh) | Google Fonts / The Amiri Project (`github.com/aliftype/amiri`) | SIL OFL 1.1 | Agent (verified TTF + OFL) | 2026-12-27 |
+| `app/src/main/res/font/amiri_quran.ttf` | Font (Amiri Quran Regular — Mushaf Arabic) | Google Fonts / The Amiri Project (`ofl/amiriquran/AmiriQuran-Regular.ttf`) | SIL OFL 1.1 | Agent (verified TTF + OFL) | 2026-12-27 |
 
 ## To verify before bundling
 - Fonts: Noto Serif Bengali, Amiri, Indo-Pak/Uthmani Arabic font licence.

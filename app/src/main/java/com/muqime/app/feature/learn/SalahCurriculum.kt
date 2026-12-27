@@ -35,6 +35,14 @@ data class SalahLesson(
 )
 
 @Serializable
+data class SurahAyah(
+    val number: Int,
+    val arabic: String,
+    val bn: String,
+    val en: String,
+)
+
+@Serializable
 data class SalahStep(
     val id: String,
     @SerialName("heading_bn") val headingBn: String,
@@ -42,6 +50,8 @@ data class SalahStep(
     @SerialName("body_bn") val bodyBn: String,
     @SerialName("body_en") val bodyEn: String,
     @SerialName("arabic_placeholder") val arabicPlaceholder: String? = null,
+    @SerialName("bismillah_arabic") val bismillahArabic: String? = null,
+    val ayahs: List<SurahAyah> = emptyList(),
     @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
     @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,
     @SerialName("source_edition") val sourceEdition: String? = null,
@@ -93,13 +103,28 @@ class LearnProgressStore(context: Context) {
         return updated
     }
 
+    fun memorizedAyahKeys(): Set<String> =
+        prefs.getStringSet(KEY_MEMORIZED_AYAHS, emptySet())?.toSet() ?: emptySet()
+
+    fun toggleAyahMemorized(key: String): Set<String> {
+        val cur = memorizedAyahKeys()
+        val updated = if (key in cur) cur - key else cur + key
+        prefs.edit().putStringSet(KEY_MEMORIZED_AYAHS, updated).apply()
+        return updated
+    }
+
     fun clearAll(): Set<String> {
-        prefs.edit().remove(KEY_COMPLETED).remove(KEY_QUIZ_COMPLETED).apply()
+        prefs.edit()
+            .remove(KEY_COMPLETED)
+            .remove(KEY_QUIZ_COMPLETED)
+            .remove(KEY_MEMORIZED_AYAHS)
+            .apply()
         return emptySet()
     }
 
     private companion object {
         const val KEY_COMPLETED = "completed_lesson_ids"
         const val KEY_QUIZ_COMPLETED = "completed_quiz_unit_ids"
+        const val KEY_MEMORIZED_AYAHS = "memorized_ayah_keys"
     }
 }

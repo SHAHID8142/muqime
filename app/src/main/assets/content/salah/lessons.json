@@ -289,9 +289,54 @@
               "id": "3.2-s1",
               "heading_bn": "সূরা আল-ফাতিহা (১:১–৭)",
               "heading_en": "Surah Al-Fatihah (1:1–7)",
-              "body_bn": "1. শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।\n2. যাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।\n3. যিনি নিতান্ত মেহেরবান ও দয়ালু।\n4. যিনি বিচার দিনের মালিক।\n5. আমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।\n6. আমাদেরকে সরল পথ দেখাও,\n7. সে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।",
-              "body_en": "1. In the name of Allah, the Entirely Merciful, the Especially Merciful.\n2. [All] praise is [due] to Allah, Lord of the worlds -\n3. The Entirely Merciful, the Especially Merciful,\n4. Sovereign of the Day of Recompense.\n5. It is You we worship and You we ask for help.\n6. Guide us to the straight path -\n7. The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
-              "arabic_placeholder": "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ\nٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nمَٰلِكِ يَوْمِ ٱلدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ\nصِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+              "body_bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।\nযাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।\nযিনি নিতান্ত মেহেরবান ও দয়ালু।\nযিনি বিচার দিনের মালিক।\nআমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।\nআমাদেরকে সরল পথ দেখাও,\nসে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।",
+              "body_en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.\n[All] praise is [due] to Allah, Lord of the worlds -\nThe Entirely Merciful, the Especially Merciful,\nSovereign of the Day of Recompense.\nIt is You we worship and You we ask for help.\nGuide us to the straight path -\nThe path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+              "arabic_placeholder": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ\nٱلرَّحْمَٰنِ ٱلرَّحِيمِ\nمَٰلِكِ يَوْمِ ٱلدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ\nصِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+              "bismillah_arabic": null,
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+                },
+                {
+                  "number": 2,
+                  "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
+                  "bn": "যাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।",
+                  "en": "[All] praise is [due] to Allah, Lord of the worlds -"
+                },
+                {
+                  "number": 3,
+                  "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "bn": "যিনি নিতান্ত মেহেরবান ও দয়ালু।",
+                  "en": "The Entirely Merciful, the Especially Merciful,"
+                },
+                {
+                  "number": 4,
+                  "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
+                  "bn": "যিনি বিচার দিনের মালিক।",
+                  "en": "Sovereign of the Day of Recompense."
+                },
+                {
+                  "number": 5,
+                  "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+                  "bn": "আমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।",
+                  "en": "It is You we worship and You we ask for help."
+                },
+                {
+                  "number": 6,
+                  "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+                  "bn": "আমাদেরকে সরল পথ দেখাও,",
+                  "en": "Guide us to the straight path -"
+                },
+                {
+                  "number": 7,
+                  "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+                  "bn": "সে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।",
+                  "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray."
+                }
+              ],
               "ikhtilaf_bn": "[PLACEHOLDER] আমীন নীরবে/জোরে বলা ও বিসমিল্লাহ সংক্রান্ত নির্ভরযোগ্য মতামত।",
               "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on Ameen and Bismillah.",
               "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
@@ -308,9 +353,30 @@
               "id": "3.3-s1",
               "heading_bn": "সূরা আল-কাউসার (১০৮:১–৩)",
               "heading_en": "Surah Al-Kawthar (108:1–3)",
-              "body_bn": "1. নিশ্চয় আমি আপনাকে কাওসার দান করেছি।\n2. অতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।\n3. যে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।",
-              "body_en": "1. Indeed, We have granted you, [O Muhammad], al-Kawthar.\n2. So pray to your Lord and sacrifice [to Him alone].\n3. Indeed, your enemy is the one cut off.",
-              "arabic_placeholder": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+              "body_bn": "নিশ্চয় আমি আপনাকে কাওসার দান করেছি।\nঅতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।\nযে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।",
+              "body_en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.\nSo pray to your Lord and sacrifice [to Him alone].\nIndeed, your enemy is the one cut off.",
+              "arabic_placeholder": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+                  "bn": "নিশ্চয় আমি আপনাকে কাওসার দান করেছি।",
+                  "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar."
+                },
+                {
+                  "number": 2,
+                  "arabic": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+                  "bn": "অতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।",
+                  "en": "So pray to your Lord and sacrifice [to Him alone]."
+                },
+                {
+                  "number": 3,
+                  "arabic": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+                  "bn": "যে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।",
+                  "en": "Indeed, your enemy is the one cut off."
+                }
+              ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
@@ -319,9 +385,36 @@
               "id": "3.3-s2",
               "heading_bn": "সূরা আল-ইখলাস (১১২:১–৪)",
               "heading_en": "Surah Al-Ikhlas (112:1–4)",
-              "body_bn": "1. বলুন, তিনি আল্লাহ, এক,\n2. আল্লাহ অমুখাপেক্ষী,\n3. তিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি\n4. এবং তার সমতুল্য কেউ নেই।",
-              "body_en": "1. Say, \"He is Allah, [who is] One,\n2. Allah, the Eternal Refuge.\n3. He neither begets nor is born,\n4. Nor is there to Him any equivalent.\"",
-              "arabic_placeholder": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ\nٱللَّهُ ٱلصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+              "body_bn": "বলুন, তিনি আল্লাহ, এক,\nআল্লাহ অমুখাপেক্ষী,\nতিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি\nএবং তার সমতুল্য কেউ নেই।",
+              "body_en": "Say, \"He is Allah, [who is] One,\nAllah, the Eternal Refuge.\nHe neither begets nor is born,\nNor is there to Him any equivalent.\"",
+              "arabic_placeholder": "قُلْ هُوَ ٱللَّهُ أَحَدٌ\nٱللَّهُ ٱلصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
+                  "bn": "বলুন, তিনি আল্লাহ, এক,",
+                  "en": "Say, \"He is Allah, [who is] One,"
+                },
+                {
+                  "number": 2,
+                  "arabic": "ٱللَّهُ ٱلصَّمَدُ",
+                  "bn": "আল্লাহ অমুখাপেক্ষী,",
+                  "en": "Allah, the Eternal Refuge."
+                },
+                {
+                  "number": 3,
+                  "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+                  "bn": "তিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি",
+                  "en": "He neither begets nor is born,"
+                },
+                {
+                  "number": 4,
+                  "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+                  "bn": "এবং তার সমতুল্য কেউ নেই।",
+                  "en": "Nor is there to Him any equivalent.\""
+                }
+              ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
@@ -330,9 +423,42 @@
               "id": "3.3-s3",
               "heading_bn": "সূরা আল-ফালাক (১১৩:১–৫)",
               "heading_en": "Surah Al-Falaq (113:1–5)",
-              "body_bn": "1. বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,\n2. তিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,\n3. অন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,\n4. গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে\n5. এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।",
-              "body_en": "1. Say, \"I seek refuge in the Lord of daybreak\n2. From the evil of that which He created\n3. And from the evil of darkness when it settles\n4. And from the evil of the blowers in knots\n5. And from the evil of an envier when he envies.\"",
-              "arabic_placeholder": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+              "body_bn": "বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,\nতিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,\nঅন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,\nগ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে\nএবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।",
+              "body_en": "Say, \"I seek refuge in the Lord of daybreak\nFrom the evil of that which He created\nAnd from the evil of darkness when it settles\nAnd from the evil of the blowers in knots\nAnd from the evil of an envier when he envies.\"",
+              "arabic_placeholder": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
+                  "bn": "বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,",
+                  "en": "Say, \"I seek refuge in the Lord of daybreak"
+                },
+                {
+                  "number": 2,
+                  "arabic": "مِن شَرِّ مَا خَلَقَ",
+                  "bn": "তিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,",
+                  "en": "From the evil of that which He created"
+                },
+                {
+                  "number": 3,
+                  "arabic": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+                  "bn": "অন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,",
+                  "en": "And from the evil of darkness when it settles"
+                },
+                {
+                  "number": 4,
+                  "arabic": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
+                  "bn": "গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে",
+                  "en": "And from the evil of the blowers in knots"
+                },
+                {
+                  "number": 5,
+                  "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+                  "bn": "এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।",
+                  "en": "And from the evil of an envier when he envies.\""
+                }
+              ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
@@ -341,9 +467,48 @@
               "id": "3.3-s4",
               "heading_bn": "সূরা আন-নাস (১১৪:১–৬)",
               "heading_en": "Surah An-Nas (114:1–6)",
-              "body_bn": "1. বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,\n2. মানুষের অধিপতির,\n3. মানুষের মা’বুদের\n4. তার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,\n5. যে কুমন্ত্রণা দেয় মানুষের অন্তরে\n6. জ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।",
-              "body_en": "1. Say, \"I seek refuge in the Lord of mankind,\n2. The Sovereign of mankind.\n3. The God of mankind,\n4. From the evil of the retreating whisperer -\n5. Who whispers [evil] into the breasts of mankind -\n6. From among the jinn and mankind.\"",
-              "arabic_placeholder": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ\nمَلِكِ ٱلنَّاسِ\nإِلَٰهِ ٱلنَّاسِ\nمِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ\nٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ\nمِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+              "body_bn": "বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,\nমানুষের অধিপতির,\nমানুষের মা’বুদের\nতার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,\nযে কুমন্ত্রণা দেয় মানুষের অন্তরে\nজ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।",
+              "body_en": "Say, \"I seek refuge in the Lord of mankind,\nThe Sovereign of mankind.\nThe God of mankind,\nFrom the evil of the retreating whisperer -\nWho whispers [evil] into the breasts of mankind -\nFrom among the jinn and mankind.\"",
+              "arabic_placeholder": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ\nمَلِكِ ٱلنَّاسِ\nإِلَٰهِ ٱلنَّاسِ\nمِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ\nٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ\nمِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
+                  "bn": "বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,",
+                  "en": "Say, \"I seek refuge in the Lord of mankind,"
+                },
+                {
+                  "number": 2,
+                  "arabic": "مَلِكِ ٱلنَّاسِ",
+                  "bn": "মানুষের অধিপতির,",
+                  "en": "The Sovereign of mankind."
+                },
+                {
+                  "number": 3,
+                  "arabic": "إِلَٰهِ ٱلنَّاسِ",
+                  "bn": "মানুষের মা’বুদের",
+                  "en": "The God of mankind,"
+                },
+                {
+                  "number": 4,
+                  "arabic": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
+                  "bn": "তার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,",
+                  "en": "From the evil of the retreating whisperer -"
+                },
+                {
+                  "number": 5,
+                  "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
+                  "bn": "যে কুমন্ত্রণা দেয় মানুষের অন্তরে",
+                  "en": "Who whispers [evil] into the breasts of mankind -"
+                },
+                {
+                  "number": 6,
+                  "arabic": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+                  "bn": "জ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।",
+                  "en": "From among the jinn and mankind.\""
+                }
+              ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
