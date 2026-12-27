@@ -26,5 +26,7 @@ class QiblaCalculatorTest {
     fun localizedNumbersUseBengaliDigitsInBnMode() {
         assertEquals("৫,১৫৮", QiblaCalculator.toLocalizedNumber(5158, AppLanguage.BN))
         assertEquals("২৭৭.৬", QiblaCalculator.toLocalizedDecimal(277.64, AppLanguage.BN))
+        assertTrue(QiblaCalculator.formatDms(23.8103, true, AppLanguage.BN).endsWith("উ"))
+        assertTrue(QiblaCalculator.formatDms(90.4125, false, AppLanguage.EN).endsWith("E"))
     }
 }

@@ -91,6 +91,27 @@ object QiblaCalculator {
         return if (lang == AppLanguage.BN) toBnDigits(raw) else raw
     }
 
+    fun toLocalizedInteger(value: Int, lang: AppLanguage): String {
+        val raw = value.toString()
+        return if (lang == AppLanguage.BN) toBnDigits(raw) else raw
+    }
+
+    fun formatDms(coord: Double, isLat: Boolean, lang: AppLanguage): String {
+        val hemi = when {
+            isLat && coord >= 0 -> if (lang == AppLanguage.BN) "উ" else "N"
+            isLat -> if (lang == AppLanguage.BN) "দ" else "S"
+            coord >= 0 -> if (lang == AppLanguage.BN) "পূ" else "E"
+            else -> if (lang == AppLanguage.BN) "প" else "W"
+        }
+        val absVal = kotlin.math.abs(coord)
+        val deg = absVal.toInt()
+        val minFull = (absVal - deg) * 60.0
+        val min = minFull.toInt()
+        val sec = ((minFull - min) * 60.0).roundToInt().coerceAtMost(59)
+        val raw = "$deg°${min.toString().padStart(2, '0')}′${sec.toString().padStart(2, '0')}″ $hemi"
+        return if (lang == AppLanguage.BN) toBnDigits(raw) else raw
+    }
+
     private fun toBnDigits(raw: String): String = buildString(raw.length) {
         for (ch in raw) {
             if (ch in '0'..'9') append(bnDigits[ch - '0']) else append(ch)
