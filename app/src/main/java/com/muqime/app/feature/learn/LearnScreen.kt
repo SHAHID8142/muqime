@@ -1,16 +1,10 @@
 package com.muqime.app.feature.learn
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +57,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -70,6 +66,7 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.tactileClickable
+import kotlinx.coroutines.launch
 
 @Composable
 fun LearnScreen(modifier: Modifier = Modifier) {
@@ -78,18 +75,19 @@ fun LearnScreen(modifier: Modifier = Modifier) {
     val strings = LocalMuqimeStrings.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
     val isBn = strings.lang == AppLanguage.BN
 
     val progressStore = remember(context) { LearnProgressStore(context) }
     var completedIds by remember { mutableStateOf(progressStore.completedLessonIds()) }
+    var completedQuizUnits by remember { mutableStateOf(progressStore.completedQuizUnitIds()) }
 
     var curriculum by remember { mutableStateOf<SalahCurriculum?>(null) }
     var loadError by remember { mutableStateOf(false) }
     var reloadKey by remember { mutableIntStateOf(0) }
 
     var activeLesson by remember { mutableStateOf<SalahLesson?>(null) }
-    var activeStepIdx by remember { mutableIntStateOf(0) }
-    var showIkhtilaf by remember { mutableStateOf(false) }
+    var activeQuizUnit by remember { mutableStateOf<SalahUnit?>(null) }
 
     LaunchedEffect(reloadKey) {
         loadError = false
@@ -98,12 +96,29 @@ fun LearnScreen(modifier: Modifier = Modifier) {
             .onFailure { loadError = true }
     }
 
-    // Lesson Player View
+    // 1. Unit Mastery Quiz Player
+    val quizUnit = activeQuizUnit
+    if (quizUnit != null && quizUnit.quiz.isNotEmpty()) {
+        UnitQuizPlayer(
+            unit = quizUnit,
+            isBn = isBn,
+            onBack = { activeQuizUnit = null },
+            onComplete = {
+                completedQuizUnits = progressStore.markQuizCompleted(quizUnit.id)
+                activeQuizUnit = null
+            },
+            modifier = modifier,
+        )
+        return
+    }
+
+    // 2. Swipeable HorizontalPager Lesson Player
     val lesson = activeLesson
     if (lesson != null) {
         val steps = lesson.steps
-        val currentStep = steps.getOrNull(activeStepIdx) ?: steps.firstOrNull()
-        val progress = if (steps.isEmpty()) 0f else (activeStepIdx + 1f) / steps.size.toFloat()
+        val pagerState = rememberPagerState(initialPage = 0) { steps.size.coerceAtLeast(1) }
+        var showIkhtilaf by remember(pagerState.currentPage) { mutableStateOf(false) }
+        val progress = if (steps.isEmpty()) 0f else (pagerState.currentPage + 1f) / steps.size.toFloat()
 
         Column(
             modifier = modifier
@@ -116,13 +131,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                IconButton(
-                    onClick = {
-                        activeLesson = null
-                        activeStepIdx = 0
-                        showIkhtilaf = false
-                    },
-                ) {
+                IconButton(onClick = { activeLesson = null }) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = if (isBn) "ফিরে যান" else "Back",
@@ -138,9 +147,9 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                     )
                     Text(
                         text = if (isBn) {
-                            "ধাপ ${toBnDigits(activeStepIdx + 1)} / ${toBnDigits(steps.size)}"
+                            "ধাপ ${toBnDigits(pagerState.currentPage + 1)} / ${toBnDigits(steps.size)}"
                         } else {
-                            "Step ${activeStepIdx + 1} of ${steps.size}"
+                            "Step ${pagerState.currentPage + 1} of ${steps.size}"
                         },
                         color = palette.mutedText,
                         fontSize = theme.sp(13f),
@@ -158,10 +167,14 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                 trackColor = palette.surfaceRecessed,
             )
 
-            if (currentStep != null) {
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.weight(1f),
+            ) { pageIdx ->
+                val step = steps.getOrNull(pageIdx) ?: return@HorizontalPager
                 Column(
                     modifier = Modifier
-                        .weight(1f)
+                        .fillMaxSize()
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -175,23 +188,17 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                 contentDescription = null,
                                 contentScale = ContentScale.Fit,
                                 modifier = Modifier
-                                    .size(60.dp)
+                                    .size(56.dp)
                                     .align(Alignment.CenterHorizontally),
                             )
                             Text(
-                                text = if (isBn) currentStep.headingBn else currentStep.headingEn,
+                                text = if (isBn) step.headingBn else step.headingEn,
                                 color = palette.onSurface,
                                 fontSize = theme.sp(18f),
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text(
-                                text = if (isBn) currentStep.bodyBn else currentStep.bodyEn,
-                                color = palette.secondaryText,
-                                fontSize = theme.sp(15.5f),
-                                lineHeight = theme.sp(24f),
-                            )
 
-                            val arabic = currentStep.arabicPlaceholder
+                            val arabic = step.arabicPlaceholder
                             if (!arabic.isNullOrBlank()) {
                                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                     Box(
@@ -204,16 +211,32 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                         Text(
                                             text = arabic,
                                             color = palette.onSurface,
-                                            fontSize = theme.sp(16f),
-                                            lineHeight = theme.sp(26f),
+                                            fontSize = theme.sp(18f),
+                                            lineHeight = theme.sp(30f),
                                         )
                                     }
                                 }
                             }
+
+                            Text(
+                                text = if (isBn) step.bodyBn else step.bodyEn,
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(15f),
+                                lineHeight = theme.sp(24f),
+                            )
+
+                            val src = step.sourceEdition
+                            if (!src.isNullOrBlank()) {
+                                Text(
+                                    text = if (isBn) "সূত্র: $src (আলেম যাচাইয়ের অপেক্ষায়)" else "Source: $src (pending scholar review)",
+                                    color = palette.mutedText,
+                                    fontSize = theme.sp(11.5f),
+                                )
+                            }
                         }
                     }
 
-                    val ikhtilafText = if (isBn) currentStep.ikhtilafBn else currentStep.ikhtilafEn
+                    val ikhtilafText = if (isBn) step.ikhtilafBn else step.ikhtilafEn
                     if (!ikhtilafText.isNullOrBlank()) {
                         Surface(
                             onClick = { showIkhtilaf = !showIkhtilaf },
@@ -266,13 +289,12 @@ fun LearnScreen(modifier: Modifier = Modifier) {
             ) {
                 OutlinedButton(
                     onClick = {
-                        if (activeStepIdx > 0) {
+                        if (pagerState.currentPage > 0) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            activeStepIdx--
-                            showIkhtilaf = false
+                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
                         }
                     },
-                    enabled = activeStepIdx > 0,
+                    enabled = pagerState.currentPage > 0,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(14.dp),
                     border = BorderStroke(1.dp, palette.hairline),
@@ -283,18 +305,15 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                     )
                 }
 
-                val isLastStep = activeStepIdx >= steps.lastIndex
+                val isLastStep = pagerState.currentPage >= steps.lastIndex
                 Button(
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         if (!isLastStep) {
-                            activeStepIdx++
-                            showIkhtilaf = false
+                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
                         } else {
                             completedIds = progressStore.markCompleted(lesson.id)
                             activeLesson = null
-                            activeStepIdx = 0
-                            showIkhtilaf = false
                         }
                     },
                     modifier = Modifier.weight(1.4f),
@@ -320,7 +339,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
         return
     }
 
-    // Curriculum Hub View
+    // 3. Curriculum Hub View
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -337,17 +356,8 @@ fun LearnScreen(modifier: Modifier = Modifier) {
 
         when {
             loadError -> {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    color = palette.surfaceCard,
-                    border = BorderStroke(1.dp, palette.hairline),
-                    shadowElevation = 0.dp,
-                ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
+                SculptedCard(cornerRadius = 22.dp, contentPadding = 18.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             text = if (isBn) "পাঠ লোড করা যায়নি।" else "Could not load curriculum.",
                             color = palette.onSurface,
@@ -444,9 +454,9 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         if (!data.scholarVerified) {
                             Text(
                                 text = if (isBn) {
-                                    "নোট: বর্তমানে [PLACEHOLDER] পাঠ্যক্রম প্রিভিউ চলছে। আলেমদের যাচাইকৃত আরবি ও দোয়া পরবর্তী ধাপে যুক্ত হবে।"
+                                    "নোট: সূরা ফাতিহা ও ৪টি ছোট সূরা যুক্ত হয়েছে (আলেম যাচাইয়ের অপেক্ষায়); বাকি পাঠ [PLACEHOLDER]।"
                                 } else {
-                                    "Preview mode: [PLACEHOLDER] curriculum. Scholar-verified Arabic & rulings will be imported before release."
+                                    "Draft mode: 5 Surahs imported (pending scholar review); other lessons are [PLACEHOLDER]."
                                 },
                                 color = Color.White.copy(alpha = 0.80f),
                                 fontSize = theme.sp(12.5f),
@@ -465,8 +475,6 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                     .tactileClickable {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         activeLesson = nextLesson
-                                        activeStepIdx = 0
-                                        showIkhtilaf = false
                                     }
                                     .padding(horizontal = 14.dp, vertical = 10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -493,7 +501,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                     }
                 }
 
-                // 3 Curriculum Units
+                // 3 Curriculum Units + Unit Quiz Row
                 data.units.forEach { unit ->
                     SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
                         Column(
@@ -532,8 +540,6 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                         .tactileClickable {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             activeLesson = item
-                                            activeStepIdx = 0
-                                            showIkhtilaf = false
                                         }
                                         .padding(vertical = 8.dp, horizontal = 4.dp),
                                     verticalAlignment = Alignment.CenterVertically,
@@ -590,6 +596,73 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                     )
                                 }
                             }
+
+                            if (unit.quiz.isNotEmpty()) {
+                                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                                val quizDone = unit.id in completedQuizUnits
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .tactileClickable {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            activeQuizUnit = unit
+                                        }
+                                        .padding(vertical = 8.dp, horizontal = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    Box(
+                                        modifier = Modifier.size(44.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Image(
+                                            painter = painterResource(id = R.drawable.quiz_mastery_clay),
+                                            contentDescription = null,
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.size(42.dp),
+                                        )
+                                        if (quizDone) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomEnd)
+                                                    .size(16.dp)
+                                                    .clip(CircleShape)
+                                                    .background(palette.brandPine),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Check,
+                                                    contentDescription = null,
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(11.dp),
+                                                )
+                                            }
+                                        }
+                                    }
+                                    Column(
+                                        modifier = Modifier.weight(1f),
+                                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                                    ) {
+                                        Text(
+                                            text = if (isBn) "ইউনিট ${toBnDigits(unit.number)} অনুশীলন কুইজ" else "Unit ${unit.number} Mastery Quiz",
+                                            color = palette.brandPine,
+                                            fontSize = theme.sp(15f),
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                        Text(
+                                            text = if (isBn) "${toBnDigits(unit.quiz.size)}টি প্রশ্ন" else "${unit.quiz.size} questions",
+                                            color = palette.mutedText,
+                                            fontSize = theme.sp(12.5f),
+                                        )
+                                    }
+                                    Icon(
+                                        imageVector = Icons.Rounded.ChevronRight,
+                                        contentDescription = null,
+                                        tint = palette.brandPine,
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -597,6 +670,161 @@ fun LearnScreen(modifier: Modifier = Modifier) {
         }
 
         Spacer(Modifier.height(6.dp))
+    }
+}
+
+@Composable
+private fun UnitQuizPlayer(
+    unit: SalahUnit,
+    isBn: Boolean,
+    onBack: () -> Unit,
+    onComplete: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val haptics = LocalHapticFeedback.current
+    val questions = unit.quiz
+
+    var qIdx by remember { mutableIntStateOf(0) }
+    var selectedOption by remember { mutableStateOf<Int?>(null) }
+    val q = questions[qIdx]
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            IconButton(onClick = onBack) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = if (isBn) "ফিরে যান" else "Back",
+                    tint = palette.onSurface,
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (isBn) "ইউনিট ${toBnDigits(unit.number)} কুইজ" else "Unit ${unit.number} Quiz",
+                    color = palette.onSurface,
+                    fontSize = theme.sp(18f),
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = if (isBn) {
+                        "প্রশ্ন ${toBnDigits(qIdx + 1)} / ${toBnDigits(questions.size)}"
+                    } else {
+                        "Question ${qIdx + 1} of ${questions.size}"
+                    },
+                    color = palette.mutedText,
+                    fontSize = theme.sp(13f),
+                )
+            }
+        }
+
+        LinearProgressIndicator(
+            progress = { (qIdx + 1f) / questions.size.toFloat() },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(6.dp)
+                .clip(CircleShape),
+            color = palette.brandPine,
+            trackColor = palette.surfaceRecessed,
+        )
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            SculptedCard(cornerRadius = 24.dp, contentPadding = 18.dp) {
+                Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(
+                        text = if (isBn) q.questionBn else q.questionEn,
+                        color = palette.onSurface,
+                        fontSize = theme.sp(17f),
+                        fontWeight = FontWeight.Bold,
+                        lineHeight = theme.sp(25f),
+                    )
+                    val opts = if (isBn) q.optionsBn else q.optionsEn
+                    opts.forEachIndexed { idx, optText ->
+                        val isPicked = selectedOption == idx
+                        val isCorrect = idx == q.correctIndex
+                        val bg = when {
+                            selectedOption == null -> palette.surfaceRecessed
+                            isPicked && isCorrect -> palette.navIndicator
+                            isPicked && !isCorrect -> palette.destructiveBg
+                            isCorrect -> palette.navIndicator.copy(alpha = 0.6f)
+                            else -> palette.surfaceRecessed
+                        }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(bg)
+                                .tactileClickable {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    selectedOption = idx
+                                }
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                        ) {
+                            Text(
+                                text = optText,
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14.5f),
+                                fontWeight = if (isPicked) FontWeight.Bold else FontWeight.Medium,
+                            )
+                        }
+                    }
+
+                    if (selectedOption != null) {
+                        Text(
+                            text = if (isBn) q.explanationBn else q.explanationEn,
+                            color = palette.secondaryText,
+                            fontSize = theme.sp(13.5f),
+                            lineHeight = theme.sp(20f),
+                        )
+                    }
+                }
+            }
+        }
+
+        val isLast = qIdx >= questions.lastIndex
+        Button(
+            onClick = {
+                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                if (!isLast) {
+                    qIdx++
+                    selectedOption = null
+                } else {
+                    onComplete()
+                }
+            },
+            enabled = selectedOption != null,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = palette.onSurface,
+                contentColor = palette.surface,
+            ),
+        ) {
+            Text(
+                text = when {
+                    !isLast && isBn -> "পরবর্তী প্রশ্ন"
+                    !isLast -> "Next Question"
+                    isBn -> "কুইজ সম্পন্ন করুন"
+                    else -> "Finish Quiz"
+                },
+                fontSize = theme.sp(15f),
+                fontWeight = FontWeight.Bold,
+            )
+        }
     }
 }
 

@@ -22,6 +22,7 @@ data class SalahUnit(
     @SerialName("subtitle_bn") val subtitleBn: String,
     @SerialName("subtitle_en") val subtitleEn: String,
     val lessons: List<SalahLesson>,
+    val quiz: List<SalahQuizQuestion> = emptyList(),
 )
 
 @Serializable
@@ -43,6 +44,19 @@ data class SalahStep(
     @SerialName("arabic_placeholder") val arabicPlaceholder: String? = null,
     @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
     @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,
+    @SerialName("source_edition") val sourceEdition: String? = null,
+)
+
+@Serializable
+data class SalahQuizQuestion(
+    val id: String,
+    @SerialName("question_bn") val questionBn: String,
+    @SerialName("question_en") val questionEn: String,
+    @SerialName("options_bn") val optionsBn: List<String>,
+    @SerialName("options_en") val optionsEn: List<String>,
+    @SerialName("correct_index") val correctIndex: Int,
+    @SerialName("explanation_bn") val explanationBn: String,
+    @SerialName("explanation_en") val explanationEn: String,
 )
 
 object SalahContentRepository {
@@ -70,12 +84,22 @@ class LearnProgressStore(context: Context) {
         return updated
     }
 
+    fun completedQuizUnitIds(): Set<String> =
+        prefs.getStringSet(KEY_QUIZ_COMPLETED, emptySet())?.toSet() ?: emptySet()
+
+    fun markQuizCompleted(unitId: String): Set<String> {
+        val updated = completedQuizUnitIds() + unitId
+        prefs.edit().putStringSet(KEY_QUIZ_COMPLETED, updated).apply()
+        return updated
+    }
+
     fun clearAll(): Set<String> {
-        prefs.edit().remove(KEY_COMPLETED).apply()
+        prefs.edit().remove(KEY_COMPLETED).remove(KEY_QUIZ_COMPLETED).apply()
         return emptySet()
     }
 
     private companion object {
         const val KEY_COMPLETED = "completed_lesson_ids"
+        const val KEY_QUIZ_COMPLETED = "completed_quiz_unit_ids"
     }
 }

@@ -9,7 +9,7 @@ import java.io.File
 class SalahContentGuardTest {
 
     @Test
-    fun lessonsJsonParsesCleanlyAndEnforcesPlaceholderSafety() {
+    fun lessonsJsonParsesCleanlyAndEnforcesSafetyGates() {
         val candidates = listOf(
             File("src/main/assets/content/salah/lessons.json"),
             File("app/src/main/assets/content/salah/lessons.json"),
@@ -19,18 +19,29 @@ class SalahContentGuardTest {
 
         val curriculum = SalahContentRepository.parse(file.readText())
         assertEquals("placeholder", curriculum.contentStatus)
-        assertFalse(curriculum.scholarVerified)
+        assertFalse("Must remain false until human scholar signs off", curriculum.scholarVerified)
         assertEquals(3, curriculum.units.size)
+
+        curriculum.units.forEach { unit ->
+            assertTrue("Unit ${unit.number} must have quiz questions", unit.quiz.isNotEmpty())
+        }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
         assertEquals(12, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
-                assertTrue(
-                    "Unverified step ${step.id} must carry [PLACEHOLDER] prefix",
-                    step.bodyBn.startsWith("[PLACEHOLDER]") && step.bodyEn.startsWith("[PLACEHOLDER]"),
-                )
+                if (step.sourceEdition == null) {
+                    assertTrue(
+                        "Unverified non-API step ${step.id} must carry [PLACEHOLDER] prefix",
+                        step.bodyBn.startsWith("[PLACEHOLDER]") && step.bodyEn.startsWith("[PLACEHOLDER]"),
+                    )
+                } else {
+                    assertTrue(
+                        "API-imported Quran step ${step.id} must include Arabic text",
+                        !step.arabicPlaceholder.isNullOrBlank(),
+                    )
+                }
             }
         }
     }
