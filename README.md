@@ -22,12 +22,11 @@ Most modern Islamic apps suffer from aggressive paywalls, intrusive ads, user tr
 
 ## Locked Tech Stack
 
-- **Framework:** Expo (React Native + TypeScript)
-- **Routing:** Expo Router
-- **Styling:** NativeWind (Tailwind CSS)
-- **UI Foundation:** React Native Reusables (RNR, `@rn-primitives/*`) styled with NativeWind, `lucide-react-native` icons — single UI kit, no competing libraries (see `docs/DESIGN_SYSTEM.md`)
-- **Data Layer:** Local-first structured storage (JSON content + `AsyncStorage` behind a `StorageAdapter` in v1.0; SQLite/IndexedDB only if a later module needs it)
-- **Platform Scope (locked):** **Android (primary) + Expo Web / PWA (secondary)**. Native iOS and desktop (Windows/macOS/Tauri) are **out of scope** unless the owner records a Pivot decision in `docs/DECISIONS.md`.
+- **Language & UI:** Kotlin + Jetpack Compose + Material 3 Expressive (`minSdk 26`, `targetSdk 36`)
+- **Navigation:** Navigation Compose
+- **Prayer Math & Alarms:** `adhan-java` + Android `AlarmManager` / `WorkManager`
+- **Data Layer:** Local-first structured storage (Jetpack DataStore + Room; bundled `content/` JSON with `scholar_verified` gates)
+- **Platform Scope (locked):** **Native Android only**. Web/PWA, native iOS, and desktop are **out of scope** unless the owner records a Pivot decision in `docs/DECISIONS.md`. (Earlier Expo SDK 58 prototype is preserved at Git tag `sads-checkpoint-expo-v1`.)
 
 ---
 

@@ -2,6 +2,12 @@
 
 > Recorded once, with why. Supersede, never delete. Newest first.
 
+## 2026-12-27 — Planned Feature Added: Unified Arabic, English & Bengali Calendar
+Owner requested adding an interactive **Multi-Calendar** feature so users can browse dates across **Arabic (Hijri)**, **English (Gregorian)**, and **Bengali (বঙ্গাব্দ)** together offline (and check prayer times for any selected date). Recorded in `docs/PROJECT.md` and `docs/BUILD-STATE.md` to build after Prayer Times & Alarms.
+
+## 2026-12-27 — PIVOT: Native Android (Kotlin + Jetpack Compose + Material 3 Expressive) + Staging APK Updater
+Owner approved pivoting MUQIME from Expo/React Native to **100% Pure Native Android (Kotlin + Jetpack Compose + Material 3 Expressive)** for maximum Android native quality, exact `AlarmManager` Adhan reliability, Material You dynamic colors, and future `Glance` home-screen widgets. Web/PWA, iOS, and desktop are out of scope; the Expo SDK 58 prototype is preserved at Git tag `sads-checkpoint-expo-v1`. For pre-Play-Store friend testing, `staging` builds generate shareable `.apk` files with an optional GitHub Releases `version.json` in-app updater (strictly isolated to `staging` and excluded from Play Store `release` builds).
+
 ## 2026-12-26 — Styling layer: Typed Tokens + React Native StyleSheet (Step 1.2)
 Owner approved Typed Tokens (`src/design-system/tokens.ts` generated from `design/tokens.json`) + React Native `StyleSheet` + `expo-linear-gradient` + `@expo-google-fonts/noto-serif-bengali` + `@react-native-async-storage/async-storage` instead of installing NativeWind/RNR for Step 1.2, to avoid Metro/Tailwind friction and keep Android + Web parity fast and strict.
 

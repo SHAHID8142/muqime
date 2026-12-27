@@ -1,9 +1,9 @@
 # BUILD-STATE — MUQIME
 
-**Phase:** Chunk 1.3 (Bottom Nav + Settings + Batch 4 Assets + Promito Bangla Copy) **COMPLETE (2026-12-26)** → Upgrading Expo SDK for physical Android Expo Go testing.
-**Feature/Goal 1:** Prayer Times (owner pivot 2026-12-25), lessons after.
-**Code state:** 3-tab M3 Expressive Bottom Nav (`নামাজ | শিখুন | সেটিংস`), Settings screen (Theme, Text Size, Calculation Method, Asr Madhab, Reset), Promito Bangla copy, 15/15 clay WebPs (`640 KB` total, all `< 60 KB`), and noticeable Sunrise prohibition notice.
-**Next step:** Verify Expo SDK 58 upgrade on physical Android phone via Expo Go, then Step 1.4 (native Android prayer notifications).
+**Phase:** Platform Pivot (2026-12-27) → **Native Android (Kotlin + Jetpack Compose + Material 3 Expressive)**.
+**Feature/Goal 1:** Prayer Times + Exact Adhan Alarms + Friend-Audit APK + Dev In-App Updater (`staging` variant only), **Multi-Calendar (Arabic/Hijri · English/Gregorian · Bengali/বঙ্গাব্দ date browser)**, Salah lessons after.
+**Preserved Reference:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`.
+**Next step:** Install Android SDK platform/build-tools, scaffold the Gradle/Kotlin/Compose project, build `staging` APK for friend audit with GitHub Releases updater, and verify `./gradlew testDebugUnitTest` + `./gradlew assembleDebug`.
 
 ---
 # MUQIME — Build State (SADS)

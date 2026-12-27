@@ -1,6 +1,6 @@
 # MUQIME — System Architecture Specification
 
-> **Applies to:** Android (primary) + Expo Web / PWA (secondary). Native iOS and desktop are out of scope (owner-locked; change only via a recorded Pivot in `docs/DECISIONS.md`).  
+> **Applies to:** Native Android only (`minSdk 26`, `targetSdk 36`). Web/PWA, iOS, and desktop are out of scope (owner pivot 2026-12-27; earlier Expo SDK 58 prototype preserved at Git tag `sads-checkpoint-expo-v1`).  
 > **Primary Constraint:** Maintained by a non-coder founder using AI coding agents. Simplicity, strict typing, automated verification, and strict modular boundaries take priority over clever abstractions.
 
 ---
@@ -10,27 +10,24 @@
 1. **Local-First & Zero-Backend:** The app must run 100% offline with zero cloud servers, zero user accounts, and zero recurring infrastructure cost.
 2. **Strict Code/Content Separation:** Application logic (`src/`) and religious content (`content/`) are strictly isolated. UI components consume content exclusively through typed repository interfaces—never hardcoded strings inside components.
 3. **Modular Feature-First Design:** Each Islamic domain (`salah`, future `dua`, `quran`, `hifz`, `hadith`) lives in an isolated feature module so adding a new module never destabilizes an existing shipped feature.
-4. **Cross-Platform Parity Without Native Complexity:** Every library chosen for Phase 1 must work cleanly on both **Android** and **Expo Web** without requiring custom native C++/Rust bridges or special web server headers.
-5. **Automated Guardrails for Non-Coder Maintainability:** Strict TypeScript, runtime schema validation (`Zod`), and automated CI checks act as the primary safety net against AI-introduced regressions.
+4. **Native Android Reliability First:** Use first-party Android APIs (`AlarmManager`, `WorkManager`, foreground Adhan audio service, Room/DataStore, `Glance` widgets) without cross-platform wrapper friction.
+5. **Automated Guardrails for Non-Coder Maintainability:** Strict Kotlin compiler checks, Android Lint (`lintDebug`), unit tests (`testDebugUnitTest`), and JSON schema/`scholar_verified` gates act as the primary safety net against AI-introduced regressions.
 
 ---
 
 ## 2. Locked Technology Stack
 
-*(Exact package versions must be verified against the latest stable Expo SDK at project initialization—never hardcode outdated versions from memory.)*
+*(Exact dependency versions must be verified from Google Maven / Maven Central at project initialization—never hardcode outdated versions from memory.)*
 
 | Layer | Technology | Rationale |
 | :--- | :--- | :--- |
-| **Framework** | Expo (React Native + TypeScript, `strict: true`) | Highest AI agent accuracy; supports Android + Web from one codebase; EAS Build removes local Android SDK/Gradle friction. |
-| **Navigation** | Expo Router (file-based routing) | Clean deep-linking for Web URLs and predictable screen structure on Android. |
-| **Styling** | NativeWind (Tailwind CSS) | Consumes design tokens consistently across Android and Web; minimizes ad-hoc inline styling drift. |
-| **UI Foundation** | React Native Reusables (RNR, `@rn-primitives/*`) + `lucide-react-native` + `sonner-native`/`sonner` | Single copy-in component foundation themed with MUQIME tokens; no competing UI kits (see `docs/DESIGN_SYSTEM.md`). Verify Expo SDK compatibility at initialization. |
-| **State Management** | Zustand (client/UI state) | Minimal boilerplate, easy for AI agents to reason about cleanly. |
-| **Schema Validation** | Zod | Enforces strict religious content schemas and `scholar_verified` gates at build/test time. |
-| **Persistence (v1.0)** | `AsyncStorage` behind a `StorageAdapter` interface | Works identically on Android (Expo Go & EAS builds) and Web (`localStorage`) with zero WASM/header issues. |
-| **Persistence (v2.0+)** | `expo-sqlite` (mobile) + IndexedDB adapter (web) | Plugged into the existing repository layer when full Quran/Hadith search is introduced. |
-| **Audio** | Official stable Expo audio library (`expo-audio` — verify current Expo SDK recommendation at init) | Handles offline local playback for Salah recitations on Android and Web. |
-| **i18n** | Lightweight typed dictionary (`bn` default, `en` secondary) | Avoids heavy runtime magic; guarantees every UI string has both Bangla and English keys at compile time. |
+| **Language & UI** | Kotlin + Jetpack Compose + Material 3 Expressive (`androidx.compose.material3`) | First-party Android 15/16 UI, Material You dynamic colors, smooth 120Hz motion, native sheets/clocks/widgets. |
+| **Navigation** | Navigation Compose (`androidx.navigation:navigation-compose`) | Type-safe single-activity bottom-bar & sheet navigation with predictive back support. |
+| **Prayer Math** | `com.batoulapps.adhan:adhan` (`adhan-java`) | Official Batoul Apps offline astronomical prayer-time engine matching Islamic calculation methods & Hanafi/Shafi Asr. |
+| **Alarms & Background** | `AlarmManager` (`setAlarmClock` / exact alarms) + `WorkManager` + Foreground Service | Reliable Fajr–Isha & Jummah Adhan/notification delivery across Doze and OEM battery savers. |
+| **Persistence** | Jetpack DataStore (preferences/alarms) + Room (v2.0+ Salah/Quran/Hadith content) | Official offline-first Android storage with zero cloud dependency. |
+| **Friend-Audit Distribution (`staging`)** | Signed `staging` APK (`assembleStaging`) + GitHub Releases `version.json` In-App Updater | Lets friends install & test APKs directly and get 1-tap dev updates; completely stripped from `playStore` (`release`) builds per Google Play policy. |
+| **Content Safety** | Bundled `assets/content/` JSON + Kotlin unit-test `scholar_verified` guard | Enforces strict religious content schemas and blocks unverified content in production builds. |
 
 ---
 

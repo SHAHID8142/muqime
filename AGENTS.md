@@ -17,10 +17,10 @@ Before planning or editing any code, read these specification files in full:
 6. `docs/ARCHITECTURE.md` (folder structure, offline storage, CI gates)
 7. `README.md` (public overview and GPL-3.0 license policy)
 
-### Locked Platform Scope (Overrides Earlier Draft Notes)
-- **Active Targets:** **Android (Primary Priority)** + **Expo Web / PWA (Secondary)**.
-- **Excluded Targets:** Native iOS, Windows, and macOS desktop builds (including Tauri) are **out of scope**.
-- **Synced in Chunk 0 (2026-12-25):** `README.md` and `docs/ARCHITECTURE.md` now reflect this exact **Android + Web** scope and the locked **React Native Reusables (RNR)** UI stack. Keep them synced in the same chunk as any future scope change (change propagation).
+### Locked Platform Scope (Owner Pivot 2026-12-27 — Supersedes Earlier Expo/Web Notes)
+- **Active Target:** **Native Android (Kotlin + Jetpack Compose + Material 3 Expressive)** (`minSdk 26`, `targetSdk 36`).
+- **Excluded Targets:** Expo/React Native, Expo Web/PWA, native iOS, Windows, and macOS desktop builds are **out of scope**.
+- **Preserved Reference:** The earlier Expo SDK 58 prototype is preserved in Git tag `sads-checkpoint-expo-v1`.
 
 ---
 
@@ -42,13 +42,13 @@ Religious inaccuracy causes real harm and destroys user trust. These rules are n
 Because the founder cannot audit raw code line-by-line, the agent is accountable for engineering hygiene:
 
 1. **Small, Atomic Changes:** Implement one clearly scoped slice per task/PR. Never mix unrelated refactors with feature work.
-2. **Verify Live Versions — Never Guess:** When installing Expo, NativeWind, React Native Reusables, Expo Audio, or other packages, verify current Expo SDK compatibility from official docs or `npx expo install` rather than hardcoding stale versions from memory.
-3. **Never Weaken Safety Checks:** Never set `strict: false` in `tsconfig.json`, never add `@ts-ignore` / `any` escape hatches to silence type errors, never disable ESLint rules, and never bypass Zod schema checks. Fix root causes.
+2. **Verify Live Versions — Never Guess:** When adding Gradle, Kotlin, Jetpack Compose BOM, Material 3, Room, DataStore, or `adhan-java` dependencies, verify current stable releases from Google Maven / Maven Central rather than hardcoding stale versions from memory.
+3. **Never Weaken Safety Checks:** Never suppress Kotlin compiler errors, never bypass `lintDebug`, never add `@Suppress("UNCHECKED_CAST")` escape hatches to silence real bugs, and never bypass schema validation. Fix root causes.
 4. **Strict Module Boundaries:**
-   - Keep `app/` route files thin (routing + layout wiring only).
-   - Keep domain logic inside `src/features/<feature>/`.
-   - Never import across sibling feature folders (`src/features/a` must not import from `src/features/b`).
-   - Do not add features outside the owner-approved scope. Prayer Times is Feature/Goal 1 (owner pivot 2026-12-25, supersedes the old no-prayer-times freeze); Qibla, accounts, cloud backend and AI chatbot remain out unless the owner records a new pivot.
+   - Keep `MainActivity` and navigation routes thin (routing + scaffold wiring only).
+   - Keep domain logic inside `feature/<feature>/`.
+   - Never import across sibling feature packages (`feature/a` must not import from `feature/b`).
+   - Do not add features outside the owner-approved scope. Prayer Times is Feature/Goal 1 (owner pivot 2026-12-25); Qibla, accounts, cloud backend and AI chatbot remain out unless the owner records a new pivot.
 5. **License Discipline (GPL-3.0):** Before bundling any third-party font, illustration, or audio file into `assets/` or `content/`, verify its open-source/permissible license and document it in `assets/LICENSES.md`. Never bundle unlicensed assets.
 6. **Plain-Language Founder Reports:** At the end of every task, summarize in clear, jargon-free language:
    - What was built or changed (file list + purpose)
@@ -62,10 +62,10 @@ Because the founder cannot audit raw code line-by-line, the agent is accountable
 
 Follow `docs/DESIGN_SYSTEM.md` strictly:
 
-- **Single UI Foundation:** Use **React Native Reusables (RNR)** (`@rn-primitives/*`) styled with **NativeWind**, plus `sonner-native` / `sonner` (toasts) and `lucide-react-native` (icons). Do NOT add competing UI kits (no React Native Paper, Tamagui, Gluestack, Material 3 wrappers, or web-only kits like `shadcn/ui`/`Radix`/`Vaul`).
-- **Ban Default AI / Library Look:** Every RNR component copied into `src/design-system/ui/` must be wired to MUQIME's Warm Manuscript Paper (Light) and Deep Mineral Obsidian (Dark) tokens. Never ship default zinc grays, purple/indigo gradients, neon green/gold Islamic cliches, or clip-art ornaments.
-- **Bangla & Arabic Typography Protection:** Never apply `letterSpacing` to Bangla or Arabic text. Enforce generous `lineHeight` and `includeFontPadding: true` on Android to prevent clipped Bangla *matra/kar* and Arabic *tashkeel*. Keep Arabic containers strictly `writingDirection: 'rtl'` without flipping the global LTR layout.
-- **Complete 5-State UX:** Every data-driven screen must implement Loading (skeleton), Empty, Populated, Overflow (`360px` Android width + `<= 640px` centered Web container), and Error/Recovery states.
+- **Single UI Foundation:** Use **Jetpack Compose + Material 3 Expressive** (`androidx.compose.material3`) + **Material Icons / Lucide** (`strokeWidth 1.75` for custom vector icons). Do NOT mix XML Views or third-party non-M3 UI kits.
+- **Ban Default AI / Library Look:** Wire `MaterialTheme` `colorScheme` to MUQIME's Warm Sanctuary (Light) and Deep Mineral Obsidian (Dark) tokens (with optional Material You dynamic color support). Never ship default purple/indigo Material template colors, neon green/gold Islamic cliches, or clip-art ornaments.
+- **Bangla & Arabic Typography Protection:** Enforce generous `lineHeight` and `includeFontPadding = true` (`PlatformTextStyle`) on Android to prevent clipped Bangla *matra/kar* and Arabic *tashkeel*. Keep Arabic containers strictly `LayoutDirection.Rtl` without flipping the global LTR layout.
+- **Complete 5-State UX:** Every data-driven screen must implement Loading (skeleton), Empty, Populated, Overflow (`360dp` compact Android width + landscape), and Error/Recovery states.
 
 ---
 
@@ -97,12 +97,10 @@ Support these three structured modes whenever invoked (or apply automatically wh
 
 An agent MUST NOT claim a coding task is complete until every applicable check below has been executed and passes with zero errors:
 
-1. **Type Check:** `npx tsc --noEmit`
-2. **Lint:** Project lint script (`npm run lint`)
-3. **Content Validation:** `npm run validate:content` (and `npm run validate:content -- --production` before release)
-4. **Unit Tests:** `npm test` (including `content-guard`, progress logic, and fiqh preference filtering)
-5. **Web Bundle Check:** `npx expo export --platform web` succeeds cleanly
-6. **Android Check:** Verify Android bundle builds cleanly (and confirm no unverified native-only breakage)
+1. **Unit Tests:** `./gradlew testDebugUnitTest` (including prayer math, offset/manual mode, and fiqh/content guards)
+2. **Android Lint:** `./gradlew lintDebug`
+3. **Content Validation:** Verify bundled JSON content passes schema & `scholar_verified` checks
+4. **Debug APK Build:** `./gradlew assembleDebug` succeeds cleanly with zero compilation errors
 
 If a check cannot be run in the current environment, state explicitly which check was skipped and why — never report an unexecuted check as passed.
 
@@ -120,7 +118,8 @@ UI approval requires a runnable preview (exact URL/launch step, zero build/conso
 plus a 3–5 bullet click-test. Auto-checkpoint the last verified state before each chunk;
 owner says "rollback" / "আগের অবস্থায় ফেরত নাও" → preserve current work on a rescue
 branch/commit, restore the last verified checkpoint, re-run checks, report plainly.
-Do-Not-Repeat rules for this project (max 10, from real failures only): none yet.
+Do-Not-Repeat rules for this project (max 10, from real failures only):
+1. Never combine `Surface(shadowElevation > 0.dp)` with outer `.clip()` or `animateContentSize()` inside `LazyColumn` — use `shadowElevation = 0.dp` with a crisp `1.dp` hairline `BorderStroke` (and `Surface(onClick = ...)`) to prevent clipped black corner artifacts.
 
 Routing: classify archetype/project type first, load only 3–6 relevant SADS sub-skills
 (max 8), end SADS work with the audit block (Command, Phase, Project Type, Archetype/Track,

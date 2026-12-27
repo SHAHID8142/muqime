@@ -195,3 +195,8 @@ Before any UI PR is merged, verify:
 - [ ] Unverified items (`scholar_verified: false`) visibly display the `__DEV__` warning banner and are hard-blocked in production builds.
 
 > Icons & assets: see `ASSET_AND_ICON_GUIDE.md` (binding) — Lucide-only UI icons, soft matte 3D clay spot artwork (inanimate only), faceless posture diagrams behind scholar gate, human-in-the-loop Google Flow staging.
+
+## 60-30-10 Color Restraint Rule (Permanent — Approved 2026-12-27)
+- **60% Neutral Canvas:** Light mode `#F5F7F5` (warm paper); Dark mode `#0E1010` (true neutral mineral obsidian — **never** green-washed dark backgrounds).
+- **30% Quiet Neutral Cards:** Light mode `#FFFFFF`; Dark mode `#171A19` / `#212624` with subtle hairline separation.
+- **10% Accent (`#A8EA3B` Lime / `#123524` Pine):** Reserved strictly for **1–2 high-signal moments per screen** (the active Next Prayer row/badge, the active bottom tab pill, or a primary Save CTA). Repeated row toggles (like prayer alarm bells) use quiet neutral tonal surfaces on non-active rows so the accent keeps its meaning.

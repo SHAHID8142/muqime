@@ -1,0 +1,138 @@
+package com.muqime.app.core.designsystem
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+enum class TextSizeMode(val scale: Float, val labelBn: String) {
+    DEFAULT(1.0f, "সাধারণ"),
+    LARGER(1.125f, "বড়"),
+    LARGEST(1.25f, "সবচেয়ে বড়"),
+}
+
+const val MIN_FONT_SP = 14f
+
+fun scaledSp(baseSp: Float, size: TextSizeMode): TextUnit {
+    return max(MIN_FONT_SP, (baseSp * size.scale).roundToInt().toFloat()).sp
+}
+
+val BanglaPlatformStyle = PlatformTextStyle(includeFontPadding = true)
+
+fun banglaStyle(base: TextStyle): TextStyle = base.copy(platformStyle = BanglaPlatformStyle)
+
+object MuqimeSpacing {
+    val xs = 4.dp
+    val sm = 8.dp
+    val md = 12.dp
+    val base = 16.dp
+    val lg = 20.dp
+    val xl = 24.dp
+    val xxl = 32.dp
+}
+
+object MuqimeRadius {
+    val sm = 10.dp
+    val row = 16.dp
+    val opt = 18.dp
+    val deck = 20.dp
+    val card = 24.dp
+    val sheet = 28.dp
+    val pill = 999.dp
+}
+
+data class MuqimePalette(
+    val surface: Color,
+    val surfaceCard: Color,
+    val surfaceRecessed: Color,
+    val navSurface: Color,
+    val navIndicator: Color,
+    val onSurface: Color,
+    val secondaryText: Color,
+    val mutedText: Color,
+    val disabledText: Color,
+    val primary: Color,
+    val onPrimary: Color,
+    val brandPine: Color,
+    val onBrandPine: Color,
+    val track: Color,
+    val hairline: Color,
+    val topHighlight: Color,
+    val rowPress: Color,
+    val heroTop: Color,
+    val heroBottom: Color,
+    val badgePeach: Color,
+    val onBadgePeach: Color,
+    val badgeWajib: Color,
+    val onBadgeWajib: Color,
+    val badgeSage: Color,
+    val onBadgeSage: Color,
+    val destructiveBg: Color,
+    val destructiveInk: Color,
+)
+
+val LightMuqimePalette = MuqimePalette(
+    surface = Color(0xFFF5F7F5),
+    surfaceCard = Color(0xFFFFFFFF),
+    surfaceRecessed = Color(0xFFEAEFE9),
+    navSurface = Color(0xFFEDF2EE),
+    navIndicator = Color(0xFFD9F4B4),
+    onSurface = Color(0xFF12291E),
+    secondaryText = Color(0xFF43574C),
+    mutedText = Color(0xFF556B5F),
+    disabledText = Color(0xFF7B9184),
+    primary = Color(0xFFA8EA3B),
+    onPrimary = Color(0xFF0E291B),
+    brandPine = Color(0xFF123524),
+    onBrandPine = Color(0xFFFFFFFF),
+    track = Color(0xFFDCE5DE),
+    hairline = Color(0x1712291E),
+    topHighlight = Color(0x00FFFFFF),
+    rowPress = Color(0x1F12291E),
+    heroTop = Color(0xFF123524),
+    heroBottom = Color(0xFF0D281B),
+    badgePeach = Color(0xFFFBE9DF),
+    onBadgePeach = Color(0xFF6B3E26),
+    badgeWajib = Color(0xFFFEF3C7),
+    onBadgeWajib = Color(0xFF78350F),
+    badgeSage = Color(0xFFE5F2DF),
+    onBadgeSage = Color(0xFF1E4D2B),
+    destructiveBg = Color(0xFFFCEAEA),
+    destructiveInk = Color(0xFF9F1D1D),
+)
+
+val DarkMuqimePalette = MuqimePalette(
+    surface = Color(0xFF0E1010),
+    surfaceCard = Color(0xFF171A19),
+    surfaceRecessed = Color(0xFF212624),
+    navSurface = Color(0xFF131615),
+    navIndicator = Color(0xFF223328),
+    onSurface = Color(0xFFF3F5F4),
+    secondaryText = Color(0xFFAAB4AF),
+    mutedText = Color(0xFF838F89),
+    disabledText = Color(0xFF5A6560),
+    primary = Color(0xFFA8EA3B),
+    onPrimary = Color(0xFF0E291B),
+    brandPine = Color(0xFFA8EA3B),
+    onBrandPine = Color(0xFF0E291B),
+    track = Color(0xFF262C29),
+    hairline = Color(0x14FFFFFF),
+    topHighlight = Color(0x12FFFFFF),
+    rowPress = Color(0x1FA8EA3B),
+    heroTop = Color(0xFF12231B),
+    heroBottom = Color(0xFF0D1712),
+    badgePeach = Color(0xFF2D211A),
+    onBadgePeach = Color(0xFFF3B895),
+    badgeWajib = Color(0xFF2B2415),
+    onBadgeWajib = Color(0xFFFCD34D),
+    badgeSage = Color(0xFF1C2B22),
+    onBadgeSage = Color(0xFFA8EA3B),
+    destructiveBg = Color(0xFF321A1A),
+    destructiveInk = Color(0xFFF49797),
+)

@@ -2,8 +2,8 @@
 
 > Plain-language record. Every agent reads this before planning; the owner approves this summary, never a raw diff.
 
-**You will see/do:** an Android-first (Web secondary) app that teaches the 5 daily Fard prayers step by step in Bangla — Wudu, prayer structure, essential recitations with offline audio, short quizzes. No account, no ads, no paywall, works fully offline.
-**Data saved:** only on the user's phone — lesson progress, quiz scores, language/script/fiqh/theme preferences. Nothing leaves the device; uninstall deletes it.
+**You will see/do:** a 100% native Android app (**Kotlin + Jetpack Compose + Material 3 Expressive**) starting with Prayer Times & exact Adhan alarms, followed by step-by-step Bangla Wudu/Salah lessons, essential recitations with offline audio, and short quizzes. No account, no ads, no paywall, works fully offline.
+**Data saved:** only on the user's phone — prayer alarm preferences, city/calculation settings, lesson progress, and quiz scores. Nothing leaves the device; uninstall deletes it. (Note: `dev`/`staging` friend-audit APKs can optionally check a public `version.json` on GitHub Releases for 1-tap APK updates; this is stripped from Play Store builds.)
 **Why this way:** existing Islamic apps charge, track, and bloat; MUQIME is a free, open-source (GPL-3.0), scholar-verified public good for Bangla-speaking learners first.
 **What could break:** religious content accuracy is the whole product. Without a qualified reviewer, verified source datasets, licensed audio/fonts/illustrations, the production gate blocks release no matter how good the code is.
 
@@ -15,11 +15,11 @@
 
 ## What / why / who
 
-- **What:** v1.0 = 3 units, 11 lessons, 3 quizzes (exact boundary: `docs/MVP_SALAH_SCOPE.md`). Anything not listed there is out of scope.
+- **What:** Feature/Goal 1 = Prayer Times & Exact Adhan Alarms + **Multi-Calendar (Arabic/Hijri · English/Gregorian · Bengali/বঙ্গাব্দ date browser & date-wise prayer times)**; followed by v1.0 Salah Learning = 3 units, 11 lessons, 3 quizzes (exact boundary: `docs/MVP_SALAH_SCOPE.md`). Anything not listed is out of scope.
 - **Why:** a beginner or returning learner reaches confident, accurate Fard prayer without paywalls, ads, tracking, or unverified content.
 - **Who:** Bangla-speaking learners in Bangladesh first (Bangla default UI, English toggle; Indo-Pak/Noorani Arabic default, Uthmani toggle; Hanafi default with respectful ikhtilaf notes).
-- **Where it lives:** Android (primary) + Expo Web/PWA (secondary). Native iOS/desktop out of scope unless a Pivot is recorded.
-- **Stack:** Expo (React Native + TypeScript strict), Expo Router, NativeWind, React Native Reusables, Zustand, Zod, AsyncStorage behind `StorageAdapter`. Exact versions verified against the current Expo SDK at initialization — never from memory.
+- **Where it lives:** Native Android only (`minSdk 26`, `targetSdk 36`). Web/PWA, iOS, and desktop are out of scope (owner pivot 2026-12-27; earlier Expo SDK 58 prototype preserved at tag `sads-checkpoint-expo-v1`).
+- **Stack:** Kotlin 2.x, Jetpack Compose + Material 3 Expressive, Navigation Compose, Room / DataStore, `adhan-java` (Batoul Apps), `AlarmManager` / WorkManager for exact Adhan alarms, and a `staging`-only GitHub Releases APK updater for friend-audit builds. Exact dependency versions verified from Google Maven / Maven Central at setup.
 - **Content state:** no verified content yet. UI is built with labelled placeholders only; `scholar_verified` flips are human-only.
 - **Design taste:** editorial, calm, premium, anti-AI-slop. Neither `docs/DESIGN_SYSTEM.md` nor any prototype (e.g. Google Stitch demo) is final; the final system is a better combination of both, owner-approved after comps.
 - **Backend/CMS:** none. No server, no account, no cloud sync, no AI chatbot — permanently, unless a Pivot is recorded.

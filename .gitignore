@@ -1,4 +1,9 @@
 node_modules/
 .expo/
 dist/
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
 # raw assets kept in repo at founder request for Photoshop finishing
