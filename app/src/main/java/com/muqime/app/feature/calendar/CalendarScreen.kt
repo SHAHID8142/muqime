@@ -68,12 +68,23 @@ import com.muqime.app.core.calendar.TriCalendar
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.SculptedCard
+import com.muqime.app.core.designsystem.tactileClickable
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 
+data class DayPrayerPreview(
+    val fajr: String,
+    val sunrise: String,
+    val maghrib: String,
+)
+
 @Composable
-fun CalendarScreen(modifier: Modifier = Modifier) {
+fun CalendarScreen(
+    modifier: Modifier = Modifier,
+    dayPrayerPreview: (LocalDate) -> DayPrayerPreview? = { null },
+) {
     val theme = LocalMuqimeTheme.current
     val strings = LocalMuqimeStrings.current
     val palette = theme.palette
@@ -260,11 +271,10 @@ fun CalendarScreen(modifier: Modifier = Modifier) {
             },
         )
 
-        // Month Grid Card (supports horizontal swipe left/right)
+        // Month Grid Card (sculpted ceramic surface + horizontal swipe left/right)
         var dragAccum by remember { mutableFloatStateOf(0f) }
-        Surface(
+        SculptedCard(
             modifier = Modifier
-                .fillMaxWidth()
                 .pointerInput(activeSystem, hijriYear, hijriMonth, gregYearMonth, banglaYear, banglaMonth) {
                     detectHorizontalDragGestures(
                         onDragStart = { dragAccum = 0f },
@@ -279,15 +289,11 @@ fun CalendarScreen(modifier: Modifier = Modifier) {
                         },
                     )
                 },
-            shape = RoundedCornerShape(22.dp),
-            color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.hairline),
-            shadowElevation = 0.dp,
+            cornerRadius = 24.dp,
+            contentPadding = 16.dp,
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 14.dp, vertical = 16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // Month navigation bar
@@ -465,18 +471,10 @@ fun CalendarScreen(modifier: Modifier = Modifier) {
             }
         }
 
-        // Selected Day Tri-Calendar Breakdown Card (clean, zero nested boxes)
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(22.dp),
-            color = palette.surfaceCard,
-            border = BorderStroke(1.dp, palette.hairline),
-            shadowElevation = 0.dp,
-        ) {
+        // Selected Day Tri-Calendar Breakdown Card (sculpted ceramic surface)
+        SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 val isWeekend = selectedDate.dayOfWeek == DayOfWeek.FRIDAY ||
@@ -631,22 +629,76 @@ fun CalendarScreen(modifier: Modifier = Modifier) {
                         )
                     }
                 }
+
+                val prayerPreview = remember(selectedDate, strings.lang) {
+                    dayPrayerPreview(selectedDate)
+                }
+                if (prayerPreview != null) {
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = if (strings.lang == AppLanguage.BN) "ফজর" else "Fajr",
+                                color = palette.mutedText,
+                                fontSize = theme.sp(12f),
+                            )
+                            Text(
+                                text = prayerPreview.fajr,
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = strings.sunriseLabel,
+                                color = palette.mutedText,
+                                fontSize = theme.sp(12f),
+                            )
+                            Text(
+                                text = prayerPreview.sunrise,
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = strings.maghribLabel,
+                                color = palette.mutedText,
+                                fontSize = theme.sp(12f),
+                            )
+                            Text(
+                                text = prayerPreview.maghrib,
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                }
             }
         }
 
-        // Holidays & Notable Dates This Month (clean flat rows with hairlines)
+        // Holidays & Notable Dates This Month (sculpted ceramic surface)
         if (monthHolidays.isNotEmpty()) {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(22.dp),
-                color = palette.surfaceCard,
-                border = BorderStroke(1.dp, palette.hairline),
-                shadowElevation = 0.dp,
-            ) {
+            SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
@@ -850,7 +902,7 @@ private fun TriDateDayCell(
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .then(borderMod)
-            .clickable(role = Role.Button, onClick = onClick)
+            .tactileClickable(pressedScale = 0.92f, onClick = onClick)
             .semantics { contentDescription = a11yLabel },
     ) {
         if (holiday != null) {

@@ -1,8 +1,15 @@
 package com.muqime.app.feature.learn
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,17 +51,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.SculptedCard
+import com.muqime.app.core.designsystem.tactileClickable
 
 @Composable
 fun LearnScreen(modifier: Modifier = Modifier) {
@@ -123,7 +138,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                     )
                     Text(
                         text = if (isBn) {
-                            "ধাপ ${activeStepIdx + 1} / ${steps.size}"
+                            "ধাপ ${toBnDigits(activeStepIdx + 1)} / ${toBnDigits(steps.size)}"
                         } else {
                             "Step ${activeStepIdx + 1} of ${steps.size}"
                         },
@@ -150,19 +165,19 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(22.dp),
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
-                    ) {
+                    SculptedCard(cornerRadius = 24.dp, contentPadding = 18.dp) {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(18.dp),
+                            modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
+                            Image(
+                                painter = painterResource(id = lessonIconRes(lesson.id)),
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier
+                                    .size(60.dp)
+                                    .align(Alignment.CenterHorizontally),
+                            )
                             Text(
                                 text = if (isBn) currentStep.headingBn else currentStep.headingEn,
                                 color = palette.onSurface,
@@ -357,46 +372,74 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                 val totalLessons = data.units.sumOf { it.lessons.size }
                 val doneCount = data.units.sumOf { u -> u.lessons.count { it.id in completedIds } }
 
-                // Honest Placeholder Status & Progress Card
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    color = palette.surfaceCard,
-                    border = BorderStroke(1.dp, palette.hairline),
-                    shadowElevation = 0.dp,
+                // Hero Progress Card (Deep Pine gradient + luminous corner glow)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(
+                            Brush.verticalGradient(
+                                colors = listOf(palette.heroTop, palette.heroBottom),
+                            ),
+                        )
+                        .border(
+                            BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
+                            shape = RoundedCornerShape(24.dp),
+                        ),
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .background(
+                                Brush.radialGradient(
+                                    colors = listOf(
+                                        palette.primary.copy(alpha = 0.22f),
+                                        Color.Transparent,
+                                    ),
+                                    center = Offset(900f, 60f),
+                                    radius = 550f,
+                                ),
+                            ),
+                    )
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                            .padding(18.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(Color.White.copy(alpha = 0.14f))
+                                    .padding(horizontal = 10.dp, vertical = 4.dp),
+                            ) {
+                                Text(
+                                    text = if (isBn) "হানাফি (ডিফল্ট)" else "Hanafi (Default)",
+                                    color = palette.primary,
+                                    fontSize = theme.sp(12.5f),
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
                             Text(
-                                text = if (isBn) "হানাফি (ডিফল্ট)" else "Hanafi (Default)",
-                                color = palette.brandPine,
-                                fontSize = theme.sp(13f),
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = if (isBn) "$doneCount / $totalLessons সম্পন্ন" else "$doneCount of $totalLessons done",
-                                color = palette.mutedText,
-                                fontSize = theme.sp(13f),
-                                fontWeight = FontWeight.Medium,
+                                text = if (isBn) "${toBnDigits(doneCount)} / ${toBnDigits(totalLessons)} সম্পন্ন" else "$doneCount of $totalLessons done",
+                                color = Color.White,
+                                fontSize = theme.sp(13.5f),
+                                fontWeight = FontWeight.SemiBold,
                             )
                         }
                         LinearProgressIndicator(
                             progress = { if (totalLessons == 0) 0f else doneCount / totalLessons.toFloat() },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(6.dp)
+                                .height(7.dp)
                                 .clip(CircleShape),
-                            color = palette.brandPine,
-                            trackColor = palette.surfaceRecessed,
+                            color = palette.primary,
+                            trackColor = Color.White.copy(alpha = 0.18f),
                         )
                         if (!data.scholarVerified) {
                             Text(
@@ -405,32 +448,61 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                 } else {
                                     "Preview mode: [PLACEHOLDER] curriculum. Scholar-verified Arabic & rulings will be imported before release."
                                 },
-                                color = palette.mutedText,
+                                color = Color.White.copy(alpha = 0.80f),
                                 fontSize = theme.sp(12.5f),
                                 lineHeight = theme.sp(18f),
                             )
+                        }
+                        val nextLesson = data.units.flatMap { it.lessons }
+                            .firstOrNull { it.id !in completedIds }
+                            ?: data.units.firstOrNull()?.lessons?.firstOrNull()
+                        if (nextLesson != null) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(Color.White.copy(alpha = 0.14f))
+                                    .tactileClickable {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        activeLesson = nextLesson
+                                        activeStepIdx = 0
+                                        showIkhtilaf = false
+                                    }
+                                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Text(
+                                    text = if (isBn) {
+                                        "চালিয়ে যান: ${nextLesson.titleBn}"
+                                    } else {
+                                        "Continue: ${nextLesson.titleEn}"
+                                    },
+                                    color = Color.White,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Icon(
+                                    imageVector = Icons.Rounded.ChevronRight,
+                                    contentDescription = null,
+                                    tint = palette.primary,
+                                )
+                            }
                         }
                     }
                 }
 
                 // 3 Curriculum Units
                 data.units.forEach { unit ->
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(22.dp),
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
-                    ) {
+                    SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
+                            modifier = Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(
-                                    text = if (isBn) "ইউনিট ${unit.number}" else "Unit ${unit.number}",
+                                    text = if (isBn) "ইউনিট ${toBnDigits(unit.number)}" else "Unit ${unit.number}",
                                     color = palette.brandPine,
                                     fontSize = theme.sp(12.5f),
                                     fontWeight = FontWeight.Bold,
@@ -456,8 +528,8 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(12.dp))
-                                        .clickable(role = Role.Button) {
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .tactileClickable {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             activeLesson = item
                                             activeStepIdx = 0
@@ -468,26 +540,31 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Box(
-                                        modifier = Modifier
-                                            .size(30.dp)
-                                            .clip(CircleShape)
-                                            .background(if (isDone) palette.onSurface else palette.surfaceRecessed),
+                                        modifier = Modifier.size(44.dp),
                                         contentAlignment = Alignment.Center,
                                     ) {
+                                        Image(
+                                            painter = painterResource(id = lessonIconRes(item.id)),
+                                            contentDescription = null,
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.size(42.dp),
+                                        )
                                         if (isDone) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Check,
-                                                contentDescription = null,
-                                                tint = palette.surface,
-                                                modifier = Modifier.size(16.dp),
-                                            )
-                                        } else {
-                                            Text(
-                                                text = item.id,
-                                                color = palette.onSurface,
-                                                fontSize = theme.sp(12f),
-                                                fontWeight = FontWeight.Bold,
-                                            )
+                                            Box(
+                                                modifier = Modifier
+                                                    .align(Alignment.BottomEnd)
+                                                    .size(16.dp)
+                                                    .clip(CircleShape)
+                                                    .background(palette.brandPine),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Check,
+                                                    contentDescription = null,
+                                                    tint = Color.White,
+                                                    modifier = Modifier.size(11.dp),
+                                                )
+                                            }
                                         }
                                     }
                                     Column(
@@ -501,7 +578,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                             fontWeight = FontWeight.SemiBold,
                                         )
                                         Text(
-                                            text = if (isBn) "~${item.durationMin} মি" else "~${item.durationMin}m",
+                                            text = if (isBn) "~${toBnDigits(item.durationMin)} মি" else "~${item.durationMin}m",
                                             color = palette.mutedText,
                                             fontSize = theme.sp(12.5f),
                                         )
@@ -521,4 +598,30 @@ fun LearnScreen(modifier: Modifier = Modifier) {
 
         Spacer(Modifier.height(6.dp))
     }
+}
+
+private val bnDigitsMap = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')
+
+private fun toBnDigits(value: Int): String = toBnDigits(value.toString())
+
+private fun toBnDigits(raw: String): String = buildString(raw.length) {
+    for (ch in raw) {
+        if (ch in '0'..'9') append(bnDigitsMap[ch - '0']) else append(ch)
+    }
+}
+
+private fun lessonIconRes(lessonId: String): Int = when (lessonId) {
+    "1.1" -> R.drawable.learn_1_1_conditions
+    "1.2" -> R.drawable.learn_1_2_wudu_steps
+    "1.3" -> R.drawable.learn_1_3_wudu_nullifiers
+    "2.1" -> R.drawable.learn_2_1_postures
+    "2.2" -> R.drawable.learn_2_2_fajr_2rakah
+    "2.3" -> R.drawable.learn_2_3_maghrib_3rakah
+    "2.4" -> R.drawable.learn_2_4_four_rakah
+    "2.5" -> R.drawable.learn_2_5_mistakes
+    "3.1" -> R.drawable.learn_3_1_adhkar
+    "3.2" -> R.drawable.learn_3_2_fatihah
+    "3.3" -> R.drawable.learn_3_3_short_surahs
+    "3.4" -> R.drawable.learn_3_4_closing
+    else -> R.drawable.wudu_hero_clay
 }

@@ -184,6 +184,14 @@ object PrayerAlarmScheduler {
 class PrayerAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         PrayerAlarmScheduler.showNotification(context, intent)
+        val pendingResult = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                PrayerTimesStore.rescheduleFromDisk(context.applicationContext)
+            } finally {
+                pendingResult.finish()
+            }
+        }
     }
 }
 

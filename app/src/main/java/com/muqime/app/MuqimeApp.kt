@@ -1,6 +1,7 @@
 package com.muqime.app
 
 import android.app.Application
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.media.AudioAttributes
@@ -33,9 +34,23 @@ class MuqimeApp : Application() {
             setSound(soundUri, audioAttrs)
         }
         manager.createNotificationChannel(prayerChannel)
+
+        val ongoingChannel = NotificationChannel(
+            CHANNEL_ONGOING_PRAYER,
+            "লক স্ক্রিন ও চলমান নামাজের সময়",
+            NotificationManager.IMPORTANCE_LOW,
+        ).apply {
+            description = "লক স্ক্রিন ও নোটিফিকেশন বারে চলমান ও পরবর্তী নামাজের সময় দেখায়"
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            setShowBadge(false)
+            enableVibration(false)
+            setSound(null, null)
+        }
+        manager.createNotificationChannel(ongoingChannel)
     }
 
     companion object {
         const val CHANNEL_PRAYER_ALERTS = "muqime_prayer_alerts"
+        const val CHANNEL_ONGOING_PRAYER = "muqime_ongoing_prayer"
     }
 }

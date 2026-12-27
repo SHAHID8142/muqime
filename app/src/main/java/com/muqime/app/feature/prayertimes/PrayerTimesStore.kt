@@ -35,6 +35,7 @@ private data class PersistedPrefs(
     val cityId: String = BangladeshCities.defaultCity.id,
     val calcMethod: CalcMethodId = CalcMethodId.KARACHI,
     val asrMadhab: AsrMadhabId = AsrMadhabId.HANAFI,
+    val persistentNotificationEnabled: Boolean = true,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 )
 
@@ -47,6 +48,7 @@ data class PrayerTimesUiState(
     val city: CityPreset = BangladeshCities.defaultCity,
     val calcMethod: CalcMethodId = CalcMethodId.KARACHI,
     val asrMadhab: AsrMadhabId = AsrMadhabId.HANAFI,
+    val persistentNotificationEnabled: Boolean = true,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 ) {
     val schedule: DailyPrayerSchedule
@@ -82,7 +84,20 @@ class PrayerTimesStore(private val appContext: Context) {
         scope.launch {
             while (true) {
                 delay(30_000L)
-                _state.value = _state.value.copy(now = Instant.now())
+                val updated = _state.value.copy(now = Instant.now())
+                _state.value = updated
+                if (updated.loaded) {
+                    PersistentPrayerNotification.updateOrCancel(
+                        context = appContext,
+                        enabled = updated.persistentNotificationEnabled,
+                        city = updated.city,
+                        method = updated.calcMethod,
+                        madhab = updated.asrMadhab,
+                        configs = updated.configs,
+                        lang = updated.language,
+                        now = updated.now,
+                    )
+                }
             }
         }
     }
@@ -98,6 +113,10 @@ class PrayerTimesStore(private val appContext: Context) {
     fun setCalcMethod(method: CalcMethodId) = mutate { it.copy(calcMethod = method) }
 
     fun setAsrMadhab(madhab: AsrMadhabId) = mutate { it.copy(asrMadhab = madhab) }
+
+    fun setPersistentNotification(enabled: Boolean) = mutate {
+        it.copy(persistentNotificationEnabled = enabled)
+    }
 
     fun savePrayerConfig(key: PrayerKey, config: PrayerAlarmConfig) = mutate { current ->
         val nextMap = current.configs.toMutableMap().apply { put(key, config) }
@@ -136,6 +155,7 @@ class PrayerTimesStore(private val appContext: Context) {
             city = BangladeshCities.findById(p.cityId),
             calcMethod = p.calcMethod,
             asrMadhab = p.asrMadhab,
+            persistentNotificationEnabled = p.persistentNotificationEnabled,
             configs = defaultPrayerConfigs() + p.configs,
         )
     }
@@ -147,16 +167,28 @@ class PrayerTimesStore(private val appContext: Context) {
         cityId = s.city.id,
         calcMethod = s.calcMethod,
         asrMadhab = s.asrMadhab,
+        persistentNotificationEnabled = s.persistentNotificationEnabled,
         configs = s.configs,
     )
 
     private fun scheduleAlarms(p: PersistedPrefs) {
+        val resolvedCity = BangladeshCities.findById(p.cityId)
+        val mergedConfigs = defaultPrayerConfigs() + p.configs
         PrayerAlarmScheduler.rescheduleAll(
             context = appContext,
-            city = BangladeshCities.findById(p.cityId),
+            city = resolvedCity,
             method = p.calcMethod,
             madhab = p.asrMadhab,
-            configs = defaultPrayerConfigs() + p.configs,
+            configs = mergedConfigs,
+        )
+        PersistentPrayerNotification.updateOrCancel(
+            context = appContext,
+            enabled = p.persistentNotificationEnabled,
+            city = resolvedCity,
+            method = p.calcMethod,
+            madhab = p.asrMadhab,
+            configs = mergedConfigs,
+            lang = p.language,
         )
     }
 
@@ -173,12 +205,23 @@ class PrayerTimesStore(private val appContext: Context) {
         suspend fun rescheduleFromDisk(context: Context) {
             val prefs = context.muqimeDataStore.data.first()
             val p = decodePrefs(prefs[PREFS_JSON_KEY])
+            val resolvedCity = BangladeshCities.findById(p.cityId)
+            val mergedConfigs = defaultPrayerConfigs() + p.configs
             PrayerAlarmScheduler.rescheduleAll(
                 context = context,
-                city = BangladeshCities.findById(p.cityId),
+                city = resolvedCity,
                 method = p.calcMethod,
                 madhab = p.asrMadhab,
-                configs = defaultPrayerConfigs() + p.configs,
+                configs = mergedConfigs,
+            )
+            PersistentPrayerNotification.updateOrCancel(
+                context = context,
+                enabled = p.persistentNotificationEnabled,
+                city = resolvedCity,
+                method = p.calcMethod,
+                madhab = p.asrMadhab,
+                configs = mergedConfigs,
+                lang = p.language,
             )
         }
     }

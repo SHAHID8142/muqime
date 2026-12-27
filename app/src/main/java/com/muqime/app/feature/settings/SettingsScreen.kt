@@ -20,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
@@ -28,13 +29,17 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +62,8 @@ import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeRadius
+import com.muqime.app.core.designsystem.SculptedCard
+import com.muqime.app.core.designsystem.tactileClickable
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.TextSizeMode
 import com.muqime.app.core.designsystem.ThemeMode
@@ -82,6 +89,8 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
 
     var showResetConfirm by remember { mutableStateOf(false) }
+    var showMadhabSheet by remember { mutableStateOf(false) }
+    var showMethodSheet by remember { mutableStateOf(false) }
     var checkingUpdate by remember { mutableStateOf(false) }
     var downloadingUpdate by remember { mutableStateOf(false) }
     var updateStatusText by remember { mutableStateOf<String?>(null) }
@@ -160,86 +169,106 @@ fun SettingsScreen(
             }
         }
 
-        // Asr Madhab
+        // Persistent Lock-Screen Prayer Notification
         item {
-            SettingsCard(title = strings.asrMadhabTitle) {
-                AsrMadhabId.entries.forEachIndexed { idx, madhab ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { store.setAsrMadhab(madhab) }
-                            .padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = uiState.asrMadhab == madhab,
-                            onClick = { store.setAsrMadhab(madhab) },
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = strings.madhabTitle(madhab),
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.onSurface,
-                                        fontSize = theme.sp(15.5f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                ),
-                            )
-                            Text(
-                                text = strings.madhabSub(madhab),
-                                style = banglaStyle(
-                                    TextStyle(color = palette.secondaryText, fontSize = theme.sp(14f))
-                                ),
-                            )
-                        }
-                    }
-                    if (idx < AsrMadhabId.entries.lastIndex) {
-                        HorizontalDivider(color = palette.hairline)
-                    }
+            SettingsCard(title = strings.persistentNotifTitle) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            store.setPersistentNotification(!uiState.persistentNotificationEnabled)
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(
+                        text = strings.persistentNotifSub,
+                        modifier = Modifier.weight(1f),
+                        style = banglaStyle(
+                            TextStyle(color = palette.secondaryText, fontSize = theme.sp(14f))
+                        ),
+                    )
+                    Switch(
+                        checked = uiState.persistentNotificationEnabled,
+                        onCheckedChange = { store.setPersistentNotification(it) },
+                    )
                 }
             }
         }
 
-        // Calculation Method
+        // Compact Prayer Calculation Selectors (1-tap rows opening clean bottom sheets)
         item {
-            SettingsCard(title = strings.calcMethodTitle) {
-                CalcMethodId.entries.forEachIndexed { idx, method ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { store.setCalcMethod(method) }
-                            .padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(
-                            selected = uiState.calcMethod == method,
-                            onClick = { store.setCalcMethod(method) },
+            SettingsCard(
+                title = if (strings.lang == AppLanguage.BN) "নামাজের সময় হিসাব" else "Prayer Calculation",
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .tactileClickable { showMadhabSheet = true }
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.asrMadhabTitle,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15f),
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            ),
                         )
-                        Spacer(Modifier.width(8.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = strings.methodTitle(method),
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.onSurface,
-                                        fontSize = theme.sp(15f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                ),
-                            )
-                            Text(
-                                text = strings.methodSub(method),
-                                style = banglaStyle(
-                                    TextStyle(color = palette.secondaryText, fontSize = theme.sp(14f))
-                                ),
-                            )
-                        }
+                        Text(
+                            text = strings.madhabTitle(uiState.asrMadhab),
+                            style = banglaStyle(
+                                TextStyle(color = palette.brandPine, fontSize = theme.sp(13.5f), fontWeight = FontWeight.Medium)
+                            ),
+                        )
                     }
-                    if (idx < CalcMethodId.entries.lastIndex) {
-                        HorizontalDivider(color = palette.hairline)
+                    Icon(
+                        imageVector = Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = palette.mutedText,
+                    )
+                }
+
+                HorizontalDivider(color = palette.hairline)
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .tactileClickable { showMethodSheet = true }
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.calcMethodTitle,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15f),
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            ),
+                        )
+                        Text(
+                            text = strings.methodTitle(uiState.calcMethod),
+                            style = banglaStyle(
+                                TextStyle(color = palette.brandPine, fontSize = theme.sp(13.5f), fontWeight = FontWeight.Medium)
+                            ),
+                        )
                     }
+                    Icon(
+                        imageVector = Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = palette.mutedText,
+                    )
                 }
             }
         }
@@ -248,8 +277,16 @@ fun SettingsScreen(
         if (PlatformUpdateChecker.isSupported) {
             item {
                 SettingsCard(title = strings.updateCardTitle) {
+                    val versionDisplay = if (strings.lang == AppLanguage.BN) {
+                        val bnMap = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')
+                        "${BuildConfig.VERSION_NAME} (বিল্ড ${BuildConfig.VERSION_CODE})".map { ch ->
+                            if (ch in '0'..'9') bnMap[ch - '0'] else ch
+                        }.joinToString("")
+                    } else {
+                        "${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
+                    }
                     Text(
-                        text = "${strings.currentVersionPrefix} ${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})",
+                        text = "${strings.currentVersionPrefix} $versionDisplay",
                         style = banglaStyle(
                             TextStyle(color = palette.secondaryText, fontSize = theme.sp(14f))
                         ),
@@ -384,6 +421,102 @@ fun SettingsScreen(
         }
     }
 
+    if (showMadhabSheet) {
+        OptionPickerSheet(
+            title = strings.asrMadhabTitle,
+            onDismiss = { showMadhabSheet = false },
+        ) {
+            AsrMadhabId.entries.forEachIndexed { idx, madhab ->
+                if (idx > 0) HorizontalDivider(color = palette.hairline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            store.setAsrMadhab(madhab)
+                            showMadhabSheet = false
+                        }
+                        .padding(vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(
+                        selected = uiState.asrMadhab == madhab,
+                        onClick = {
+                            store.setAsrMadhab(madhab)
+                            showMadhabSheet = false
+                        },
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.madhabTitle(madhab),
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15.5f),
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            ),
+                        )
+                        Text(
+                            text = strings.madhabSub(madhab),
+                            style = banglaStyle(
+                                TextStyle(color = palette.secondaryText, fontSize = theme.sp(13.5f))
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showMethodSheet) {
+        OptionPickerSheet(
+            title = strings.calcMethodTitle,
+            onDismiss = { showMethodSheet = false },
+        ) {
+            CalcMethodId.entries.forEachIndexed { idx, method ->
+                if (idx > 0) HorizontalDivider(color = palette.hairline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            store.setCalcMethod(method)
+                            showMethodSheet = false
+                        }
+                        .padding(vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(
+                        selected = uiState.calcMethod == method,
+                        onClick = {
+                            store.setCalcMethod(method)
+                            showMethodSheet = false
+                        },
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = strings.methodTitle(method),
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15f),
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            ),
+                        )
+                        Text(
+                            text = strings.methodSub(method),
+                            style = banglaStyle(
+                                TextStyle(color = palette.secondaryText, fontSize = theme.sp(13.5f))
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     if (showResetConfirm) {
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
@@ -409,27 +542,55 @@ fun SettingsScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OptionPickerSheet(
+    title: String,
+    onDismiss: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = palette.surfaceCard,
+        contentColor = palette.onSurface,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = title,
+                color = palette.onSurface,
+                fontSize = theme.sp(18f),
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 6.dp),
+            )
+            content()
+        }
+    }
+}
+
 @Composable
 private fun SettingsCard(
     title: String,
     content: @Composable () -> Unit,
 ) {
     val theme = LocalMuqimeTheme.current
-    val strings = LocalMuqimeStrings.current
     val palette = theme.palette
 
-    Surface(
-        shape = RoundedCornerShape(MuqimeRadius.card),
-        color = palette.surfaceCard,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            if (theme.isDark) palette.topHighlight else palette.hairline,
-        ),
-        shadowElevation = 0.dp,
-        modifier = Modifier.fillMaxWidth(),
+    SculptedCard(
+        cornerRadius = 24.dp,
+        contentPadding = MuqimeSpacing.base,
     ) {
         Column(
-            modifier = Modifier.padding(MuqimeSpacing.base),
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(MuqimeSpacing.md),
         ) {
             Text(

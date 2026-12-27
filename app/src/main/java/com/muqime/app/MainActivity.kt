@@ -10,6 +10,10 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -51,9 +55,12 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeTheme
 import com.muqime.app.feature.calendar.CalendarScreen
+import com.muqime.app.feature.calendar.DayPrayerPreview
 import com.muqime.app.feature.learn.LearnScreen
+import com.muqime.app.feature.prayertimes.PrayerCalculator
 import com.muqime.app.feature.prayertimes.PrayerTimesScreen
 import com.muqime.app.feature.prayertimes.PrayerTimesStore
+import com.muqime.app.feature.prayertimes.formatLocalizedClockOnly
 import com.muqime.app.feature.settings.SettingsScreen
 
 private enum class MuqimeTab(
@@ -194,12 +201,32 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
             navController = navController,
             startDestination = MuqimeTab.PRAYER.route,
             modifier = Modifier.padding(innerPadding),
+            enterTransition = {
+                fadeIn(tween(180)) + scaleIn(initialScale = 0.985f, animationSpec = tween(180))
+            },
+            exitTransition = {
+                fadeOut(tween(130))
+            },
         ) {
             composable(MuqimeTab.PRAYER.route) {
                 PrayerTimesScreen(uiState = uiState, store = store)
             }
             composable(MuqimeTab.CALENDAR.route) {
-                CalendarScreen()
+                CalendarScreen(
+                    dayPrayerPreview = { date ->
+                        val sched = PrayerCalculator.computeDay(
+                            city = uiState.city,
+                            date = date,
+                            method = uiState.calcMethod,
+                            madhab = uiState.asrMadhab,
+                        )
+                        DayPrayerPreview(
+                            fajr = formatLocalizedClockOnly(sched.fajr, uiState.language),
+                            sunrise = formatLocalizedClockOnly(sched.sunrise, uiState.language),
+                            maghrib = formatLocalizedClockOnly(sched.maghrib, uiState.language),
+                        )
+                    },
+                )
             }
             composable(MuqimeTab.LEARN.route) {
                 LearnScreen()
