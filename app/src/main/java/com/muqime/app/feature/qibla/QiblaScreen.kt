@@ -10,6 +10,9 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -416,6 +419,14 @@ private fun IslamicHardwareCompassDial(
     val bezelBorderBottom = if (isDark) Color(0x44000000) else Color(0x2812291E)
 
     val kaabaBitmap = ImageBitmap.imageResource(id = R.drawable.kaaba_qibla_clay)
+    val kaabaScale by animateFloatAsState(
+        targetValue = if (isAligned) 1.14f else 1.0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "kaabaScale",
+    )
 
     val degreePaint = remember(isDark) {
         Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -434,13 +445,39 @@ private fun IslamicHardwareCompassDial(
     Canvas(modifier = modifier) {
         val center = Offset(size.width / 2f, size.height / 2f)
         val maxR = size.minDimension / 2f
-        val bezelOuterR = maxR * 0.89f
-        val bezelInnerR = maxR * 0.78f
-        val degreeRingR = maxR * 0.69f
-        val tickOuterR = maxR * 0.60f
-        val tickInnerR = maxR * 0.51f
-        val cardinalR = maxR * 0.37f
-        val centerCapR = maxR * 0.24f
+        val outerHaloTickR = maxR * 0.96f
+        val bezelOuterR = maxR * 0.87f
+        val bezelInnerR = maxR * 0.76f
+        val degreeRingR = maxR * 0.675f
+        val tickOuterR = maxR * 0.585f
+        val tickInnerR = maxR * 0.495f
+        val cardinalR = maxR * 0.365f
+        val centerCapR = maxR * 0.235f
+
+        // 0. Delicate Architectural Outer Scale Arcs (Reference 2 precision detail — faded at poles)
+        for (deg in 0 until 360 step 3) {
+            val rad = (deg - 90f) * PI / 180.0
+            // Fade symmetrically near top (0°/360°) and bottom (180°)
+            val sinAbs = abs(sin(deg * PI / 180.0)).toFloat()
+            if (sinAbs > 0.35f) {
+                val alphaFactor = ((sinAbs - 0.35f) / 0.65f).coerceIn(0f, 1f) * 0.28f
+                val inner = bezelOuterR + 4.dp.toPx()
+                val outer = outerHaloTickR - 1.dp.toPx()
+                drawLine(
+                    color = (if (isAligned) accentColor else tickMuted).copy(alpha = alphaFactor),
+                    start = Offset(
+                        center.x + inner * cos(rad).toFloat(),
+                        center.y + inner * sin(rad).toFloat(),
+                    ),
+                    end = Offset(
+                        center.x + outer * cos(rad).toFloat(),
+                        center.y + outer * sin(rad).toFloat(),
+                    ),
+                    strokeWidth = 1.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+        }
 
         // 1. Soft Ambient Sanctuary Halo
         drawCircle(
@@ -614,13 +651,13 @@ private fun IslamicHardwareCompassDial(
             }
         }
 
-        // Crisp small North chevron cleanly inside the tick ring (never collides with 12 o'clock lubber line!)
+        // Crisp small North chevron cleanly inside the tick ring (never collides with 12 o'clock marker!)
         rotate(degrees = -azimuthDeg, pivot = center) {
-            val tipY = center.y - tickInnerR + 4.dp.toPx()
+            val baseY = center.y - tickInnerR + 9.dp.toPx()
             val northTri = Path().apply {
-                moveTo(center.x, tipY - 5.dp.toPx())
-                lineTo(center.x - 4.dp.toPx(), tipY + 2.dp.toPx())
-                lineTo(center.x + 4.dp.toPx(), tipY + 2.dp.toPx())
+                moveTo(center.x, baseY - 6.dp.toPx())
+                lineTo(center.x - 4.2.dp.toPx(), baseY + 1.dp.toPx())
+                lineTo(center.x + 4.2.dp.toPx(), baseY + 1.dp.toPx())
                 close()
             }
             drawPath(path = northTri, color = northColor)
@@ -642,19 +679,20 @@ private fun IslamicHardwareCompassDial(
             }
         }
 
-        // 8. Fixed 12 O'clock Reference Lubber Needle & Top Pointer Triangle
+        // 8. Fixed 12 O'clock Reference Pointer Triangle cleanly above the outer bezel (zero overlap with North!)
         val topTri = Path().apply {
-            moveTo(center.x, center.y - bezelOuterR - 11.dp.toPx())
-            lineTo(center.x - 6.dp.toPx(), center.y - bezelOuterR - 2.dp.toPx())
-            lineTo(center.x + 6.dp.toPx(), center.y - bezelOuterR - 2.dp.toPx())
+            moveTo(center.x, center.y - bezelOuterR - 12.dp.toPx())
+            lineTo(center.x - 6.5.dp.toPx(), center.y - bezelOuterR - 3.dp.toPx())
+            lineTo(center.x + 6.5.dp.toPx(), center.y - bezelOuterR - 3.dp.toPx())
             close()
         }
         drawPath(path = topTri, color = if (isAligned) accentColor else tickPrimary)
+        // Precision index notch right on the top bezel rim
         drawLine(
             color = accentColor,
-            start = Offset(center.x, center.y - tickOuterR - 4.dp.toPx()),
-            end = Offset(center.x, center.y - tickOuterR + 8.dp.toPx()),
-            strokeWidth = 2.8.dp.toPx(),
+            start = Offset(center.x, center.y - bezelOuterR + 1.dp.toPx()),
+            end = Offset(center.x, center.y - bezelInnerR - 1.dp.toPx()),
+            strokeWidth = 2.6.dp.toPx(),
             cap = StrokeCap.Round,
         )
 
@@ -746,6 +784,19 @@ private fun IslamicHardwareCompassDial(
         val isLevel = abs(rollRad) < 0.07f && abs(pitchRad) < 0.07f
         val liveCrossLen = centerCapR * 0.34f
         val liveCrossColor = if (isAligned || isLevel) accentColor else tickPrimary
+        if (isLevel) {
+            drawCircle(
+                color = accentColor.copy(alpha = 0.20f),
+                radius = 7.dp.toPx(),
+                center = center,
+            )
+            drawCircle(
+                color = accentColor,
+                radius = 5.dp.toPx(),
+                center = center,
+                style = Stroke(width = 1.4.dp.toPx()),
+            )
+        }
         drawLine(liveCrossColor, Offset(bubbleCenter.x - liveCrossLen, bubbleCenter.y), Offset(bubbleCenter.x + liveCrossLen, bubbleCenter.y), 1.8.dp.toPx(), StrokeCap.Round)
         drawLine(liveCrossColor, Offset(bubbleCenter.x, bubbleCenter.y - liveCrossLen), Offset(bubbleCenter.x, bubbleCenter.y + liveCrossLen), 1.8.dp.toPx(), StrokeCap.Round)
 
@@ -753,7 +804,7 @@ private fun IslamicHardwareCompassDial(
         drawKaabaIcon(
             center = kaabaCenter,
             kaabaBitmap = kaabaBitmap,
-            iconSizePx = 36.dp.toPx(),
+            iconSizePx = 40.dp.toPx() * kaabaScale,
             haloColor = if (isAligned) accentColor else goldColor,
             isAligned = isAligned,
         )
