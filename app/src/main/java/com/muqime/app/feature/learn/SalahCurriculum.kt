@@ -1,0 +1,81 @@
+package com.muqime.app.feature.learn
+
+import android.content.Context
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+
+@Serializable
+data class SalahCurriculum(
+    @SerialName("schema_version") val schemaVersion: Int,
+    @SerialName("content_status") val contentStatus: String,
+    @SerialName("scholar_verified") val scholarVerified: Boolean,
+    val units: List<SalahUnit>,
+)
+
+@Serializable
+data class SalahUnit(
+    val id: String,
+    val number: Int,
+    @SerialName("title_bn") val titleBn: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("subtitle_bn") val subtitleBn: String,
+    @SerialName("subtitle_en") val subtitleEn: String,
+    val lessons: List<SalahLesson>,
+)
+
+@Serializable
+data class SalahLesson(
+    val id: String,
+    @SerialName("title_bn") val titleBn: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("duration_min") val durationMin: Int,
+    val steps: List<SalahStep>,
+)
+
+@Serializable
+data class SalahStep(
+    val id: String,
+    @SerialName("heading_bn") val headingBn: String,
+    @SerialName("heading_en") val headingEn: String,
+    @SerialName("body_bn") val bodyBn: String,
+    @SerialName("body_en") val bodyEn: String,
+    @SerialName("arabic_placeholder") val arabicPlaceholder: String? = null,
+    @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
+    @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,
+)
+
+object SalahContentRepository {
+    private val json = Json { ignoreUnknownKeys = false }
+
+    fun parse(rawJson: String): SalahCurriculum = json.decodeFromString(rawJson)
+
+    fun loadFromAssets(context: Context): SalahCurriculum {
+        val raw = context.assets.open("content/salah/lessons.json")
+            .bufferedReader()
+            .use { it.readText() }
+        return parse(raw)
+    }
+}
+
+class LearnProgressStore(context: Context) {
+    private val prefs = context.getSharedPreferences("muqime_learn_progress", Context.MODE_PRIVATE)
+
+    fun completedLessonIds(): Set<String> =
+        prefs.getStringSet(KEY_COMPLETED, emptySet())?.toSet() ?: emptySet()
+
+    fun markCompleted(lessonId: String): Set<String> {
+        val updated = completedLessonIds() + lessonId
+        prefs.edit().putStringSet(KEY_COMPLETED, updated).apply()
+        return updated
+    }
+
+    fun clearAll(): Set<String> {
+        prefs.edit().remove(KEY_COMPLETED).apply()
+        return emptySet()
+    }
+
+    private companion object {
+        const val KEY_COMPLETED = "completed_lesson_ids"
+    }
+}

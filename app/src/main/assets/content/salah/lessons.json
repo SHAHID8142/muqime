@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "content_status": "placeholder",
+  "scholar_verified": false,
+  "units": [
+    {
+      "id": "unit-1-wudu",
+      "number": 1,
+      "title_bn": "পবিত্রতা ও অজু",
+      "title_en": "Taharah & Wudu",
+      "subtitle_bn": "নামাজের শর্ত, অজুর ফরজ-সুন্নত ও অজু ভঙ্গের কারণ",
+      "subtitle_en": "Prerequisites, Wudu steps, and nullifiers",
+      "lessons": [
+        {
+          "id": "1.1",
+          "title_bn": "নামাজের শর্তসমূহ",
+          "title_en": "Prerequisites of Salah",
+          "duration_min": 3,
+          "steps": [
+            {
+              "id": "1.1-s1",
+              "heading_bn": "পবিত্রতা ও স্থান",
+              "heading_en": "Purity of Body, Clothes & Place",
+              "body_bn": "[PLACEHOLDER] শরীর, পোশাক ও নামাজের স্থান পবিত্র রাখার যাচাইকৃত নির্দেশনা এখানে যুক্ত হবে।",
+              "body_en": "[PLACEHOLDER] Scholar-verified guidance on purity of body, clothes, and prayer space.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            },
+            {
+              "id": "1.1-s2",
+              "heading_bn": "সতর, কিবলা ও সময়",
+              "heading_en": "Satr, Qibla & Prayer Time",
+              "body_bn": "[PLACEHOLDER] সতর ঢাকা, কিবলামুখী হওয়া এবং সঠিক ওয়াক্ত ও নিয়ত সম্পর্কে যাচাইকৃত পাঠ।",
+              "body_en": "[PLACEHOLDER] Verified lesson on covering Satr, facing Qibla, prayer time, and Niyyah.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title_bn": "অজুর পূর্ণ নিয়ম",
+          "title_en": "Wudu Step-by-Step",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "1.2-s1",
+              "heading_bn": "অজুর ফরজ ও সুন্নত",
+              "heading_en": "Fard & Sunnah Acts of Wudu",
+              "body_bn": "[PLACEHOLDER] ধাপে ধাপে অজুর ৪টি ফরজ ও সুন্নত আমলের যাচাইকৃত বাংলা ও ইংরেজি ব্যাখ্যা।",
+              "body_en": "[PLACEHOLDER] Verified step-by-step guide distinguishing Fard and Sunnah acts of Wudu.",
+              "arabic_placeholder": "[PLACEHOLDER: Verified Arabic dua pending]",
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title_bn": "অজু ভঙ্গের কারণসমূহ",
+          "title_en": "What Invalidates Wudu",
+          "duration_min": 3,
+          "steps": [
+            {
+              "id": "1.3-s1",
+              "heading_bn": "মূল কারণসমূহ",
+              "heading_en": "Core Nullifiers",
+              "body_bn": "[PLACEHOLDER] অজু ভঙ্গের কারণ ও দৈনন্দিন উদাহরণসমূহের যাচাইকৃত তালিকা এখানে থাকবে।",
+              "body_en": "[PLACEHOLDER] Scholar-verified list of Wudu nullifiers with everyday examples.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": "[PLACEHOLDER] হানাফি ও অন্যান্য মাজহাবের তুলনামূলক ফিকহি নোট (রেফারেন্সসহ যাচাইয়ের পর যুক্ত হবে)।",
+              "ikhtilaf_en": "[PLACEHOLDER] Comparative scholarly note (to be populated with verified citations)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-2-fard",
+      "number": 2,
+      "title_bn": "৫ ওয়াক্ত ফরজ নামাজ",
+      "title_en": "5 Daily Fard Prayers",
+      "subtitle_bn": "রুকন, ভঙ্গিমা এবং ২, ৩ ও ৪ রাকাত নামাজের ধাপ",
+      "subtitle_en": "Core postures and 2, 3, and 4 rak'ah flows",
+      "lessons": [
+        {
+          "id": "2.1",
+          "title_bn": "নামাজের রুকন ও ভঙ্গিমা",
+          "title_en": "Core Postures & Pillars",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "2.1-s1",
+              "heading_bn": "কিয়াম, রুকু ও সিজদা",
+              "heading_en": "Qiyam, Ruku & Sujud",
+              "body_bn": "[PLACEHOLDER] কিয়াম, রুকু, কওমা, সিজদা, জলসা, কা'দা ও সালামের যাচাইকৃত নিয়ম।",
+              "body_en": "[PLACEHOLDER] Verified walkthrough of Qiyam, Ruku, Qawmah, Sujud, Jalsah, Qa'dah, and Salam.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": "[PLACEHOLDER] হাত বাঁধা ও রফউল ইয়াদাইন সংক্রান্ত নির্ভরযোগ্য মতপার্থক্যের নোট।",
+              "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on hand placement and Raf' al-Yadayn."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title_bn": "২ রাকাত ফরজ (ফজর)",
+          "title_en": "2-Rak'ah Fard Flow (Fajr)",
+          "duration_min": 3,
+          "steps": [
+            {
+              "id": "2.2-s1",
+              "heading_bn": "তাকবীরে তাহরিমা থেকে সালাম",
+              "heading_en": "Takbir Tahrimah to Salam",
+              "body_bn": "[PLACEHOLDER] ফজরের ২ রাকাত ফরজ নামাজের শুরু থেকে শেষ পর্যন্ত ধারাবাহিক ধাপ।",
+              "body_en": "[PLACEHOLDER] Step-by-step 2-rak'ah Fajr Fard sequence.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title_bn": "৩ রাকাত ফরজ (মাগরিব)",
+          "title_en": "3-Rak'ah Fard Flow (Maghrib)",
+          "duration_min": 3,
+          "steps": [
+            {
+              "id": "2.3-s1",
+              "heading_bn": "প্রথম বৈঠক ও তৃতীয় রাকাত",
+              "heading_en": "Qa'dah Ula & 3rd Rak'ah",
+              "body_bn": "[PLACEHOLDER] মাগরিবের প্রথম বৈঠক (তাশাহহুদ) ও তৃতীয় রাকাতের নিয়মের যাচাইকৃত পাঠ।",
+              "body_en": "[PLACEHOLDER] Verified lesson on Qa'dah Ula and 3rd rak'ah structure.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title_bn": "৪ রাকাত ফরজ (যোহর, আসর, এশা)",
+          "title_en": "4-Rak'ah Fard Flow",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "2.4-s1",
+              "heading_bn": "জাহরি বনাম সিররি কিরাত",
+              "heading_en": "Audible vs. Silent Recitation",
+              "body_bn": "[PLACEHOLDER] ৪ রাকাত ফরজ নামাজে উচ্চস্বরে ও নীরবে তেলাওয়াত এবং শেষ দুই রাকাতের নিয়ম।",
+              "body_en": "[PLACEHOLDER] Verified rules for Jahri vs. Sirri recitation and 3rd/4th rak'ah.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "title_bn": "সাধারণ ভুল ও নামাজ ভঙ্গের কারণ",
+          "title_en": "Common Mistakes & Invalidators",
+          "duration_min": 3,
+          "steps": [
+            {
+              "id": "2.5-s1",
+              "heading_bn": "সতর্কতা ও মূল ভঙ্গকারী",
+              "heading_en": "Key Warnings & Nullifiers",
+              "body_bn": "[PLACEHOLDER] নতুনদের সাধারণ ভুল এবং নামাজ ভঙ্গের মূল কারণসমূহের যাচাইকৃত পাঠ।",
+              "body_en": "[PLACEHOLDER] Verified list of common beginner mistakes and Salah invalidators.",
+              "arabic_placeholder": null,
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-3-recitations",
+      "number": 3,
+      "title_bn": "প্রয়োজনীয় তেলাওয়াত ও দোয়া",
+      "title_en": "Essential Recitations & Duas",
+      "subtitle_bn": "তাকবীর, তাসবিহ, সূরা ফাতিহা, ৪টি ছোট সূরা ও তাশাহহুদ",
+      "subtitle_en": "Takbirat, Tasbihat, Al-Fatihah, 4 Short Surahs & Closing",
+      "lessons": [
+        {
+          "id": "3.1",
+          "title_bn": "তাকবীর ও রুকু-সিজদার তাসবিহ",
+          "title_en": "Takbirat & Postural Adhkar",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "3.1-s1",
+              "heading_bn": "সানা, রুকু ও সিজদার দোয়া",
+              "heading_en": "Thana, Ruku & Sujud Tasbih",
+              "body_bn": "[PLACEHOLDER] সানা, রুকু-সিজদার তাসবিহ ও দুই সিজদার মাঝের দোয়ার যাচাইকৃত অর্থ ও অডিও।",
+              "body_en": "[PLACEHOLDER] Verified Arabic, meaning, and offline audio for postural adhkar.",
+              "arabic_placeholder": "[PLACEHOLDER: Verified Arabic text + audio pending]",
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title_bn": "সূরা আল-ফাতিহা",
+          "title_en": "Surah Al-Fatihah",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "3.2-s1",
+              "heading_bn": "আয়াতভিত্তিক পাঠ",
+              "heading_en": "Ayah-by-Ayah Breakdown",
+              "body_bn": "[PLACEHOLDER] সূরা ফাতিহার যাচাইকৃত ইন্দো-পাক ও উসমানি আরবি, অর্থ এবং অফলাইন তেলাওয়াত।",
+              "body_en": "[PLACEHOLDER] Verified Indo-Pak/Uthmani script, translation, and offline audio.",
+              "arabic_placeholder": "[PLACEHOLDER: Verified Surah Al-Fatihah dataset pending]",
+              "ikhtilaf_bn": "[PLACEHOLDER] আমীন নীরবে/জোরে বলা ও বিসমিল্লাহ সংক্রান্ত নির্ভরযোগ্য মতামত।",
+              "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on Ameen and Bismillah."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "title_bn": "৪টি ছোট সূরা",
+          "title_en": "4 Beginner Short Surahs",
+          "duration_min": 5,
+          "steps": [
+            {
+              "id": "3.3-s1",
+              "heading_bn": "কাউসার, ইখলাস, ফালাক ও নাস",
+              "heading_en": "Kawthar, Ikhlas, Falaq & Nas",
+              "body_bn": "[PLACEHOLDER] ৪টি ছোট সূরার যাচাইকৃত আরবি, বাংলা ও ইংরেজি অর্থ এবং অফলাইন অডিও।",
+              "body_en": "[PLACEHOLDER] Verified Arabic, meanings, and offline audio for Surahs 108, 112, 113, 114.",
+              "arabic_placeholder": "[PLACEHOLDER: Verified Short Surahs dataset pending]",
+              "ikhtilaf_bn": null,
+              "ikhtilaf_en": null
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "title_bn": "তাশাহহুদ, দরুদ ও সালাম",
+          "title_en": "Tashahhud, Durood & Closing",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "3.4-s1",
+              "heading_bn": "শেষ বৈঠকের দোয়া ও সালাম",
+              "heading_en": "Final Sitting & Salam",
+              "body_bn": "[PLACEHOLDER] আত্তাহিয়্যাতু, দরুদে ইব্রাহিম, দোয়া মাসূরা ও সালামের যাচাইকৃত পাঠ।",
+              "body_en": "[PLACEHOLDER] Verified Tashahhud, Durood Ibrahim, Dua Masurah, and Salam.",
+              "arabic_placeholder": "[PLACEHOLDER: Verified sitting recitations pending]",
+              "ikhtilaf_bn": "[PLACEHOLDER] তাশাহহুদে শাহাদাত আঙুল তোলা/নাড়ানো সংক্রান্ত মতামত।",
+              "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on finger movement in Tashahhud."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

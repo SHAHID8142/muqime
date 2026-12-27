@@ -51,7 +51,7 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeTheme
 import com.muqime.app.feature.calendar.CalendarScreen
-import com.muqime.app.feature.learn.LearnPlaceholderScreen
+import com.muqime.app.feature.learn.LearnScreen
 import com.muqime.app.feature.prayertimes.PrayerTimesScreen
 import com.muqime.app.feature.prayertimes.PrayerTimesStore
 import com.muqime.app.feature.settings.SettingsScreen
@@ -202,7 +202,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                 CalendarScreen()
             }
             composable(MuqimeTab.LEARN.route) {
-                LearnPlaceholderScreen()
+                LearnScreen()
             }
             composable(MuqimeTab.SETTINGS.route) {
                 SettingsScreen(uiState = uiState, store = store)

@@ -1,43 +1,31 @@
 # BUILD-STATE — MUQIME
 
-**Phase:** Platform Pivot (2026-12-27) → **Native Android (Kotlin + Jetpack Compose + Material 3 Expressive)**.
-**Feature/Goal 1:** Prayer Times + Exact Adhan Alarms + Friend-Audit APK + Dev In-App Updater (`staging` variant only), **Multi-Calendar (Arabic/Hijri · English/Gregorian · Bengali/বঙ্গাব্দ date browser)**, Salah lessons after.
-**Preserved Reference:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`.
-**Next step:** Install Android SDK platform/build-tools, scaffold the Gradle/Kotlin/Compose project, build `staging` APK for friend audit with GitHub Releases updater, and verify `./gradlew testDebugUnitTest` + `./gradlew assembleDebug`.
+> Hot record: read this first on resume. Update at every phase/chunk transition.
+
+- **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
+- **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
+- **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
+- **Current Phase:** Goal 1 Complete → Starting **Goal 2: Salah Lessons (`feature/learn/`)**
+- **Latest Audit Release:** `v0.4.0-audit` (`versionCode = 4`, GitHub Releases)
+- **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
-# MUQIME — Build State (SADS)
 
-> Hot record: read this first on resume. Update at every phase/chunk transition. Never edit this file just to make a gate pass.
+## Completed Milestones (Goal 1)
 
-- **Archetype:** mobile-app
-- **Track:** Full
-- **Phase:** Chunk 1.3
-- **Chunk:** 1.3 (Bottom Nav + Settings + Batch 4 Assets) — COMPLETE; next: Expo SDK upgrade + physical Android QA
-- **Owner approval:** approved (Chunk 1.3, 2026-12-26)
-- **Evidence commit:** pending commit
-- **Checkpoint:** `sads-checkpoint-chunk1_3-20261226-2202`
-- **Check command:** `npm run typecheck`
+1. **Native Android Foundation & Design System** — Warm Sanctuary (Light) + Deep Mineral Obsidian (Dark), `shadowElevation = 0.dp` + `1.dp` hairline borders, Bangla default + English dual-language mode, Text Size scaling.
+2. **Prayer Times + Exact Adhan Alarms** — Offline `adhan-java` (Karachi / Bangladesh default, Hanafi Asr), Hero Sun/Moon arc card, GPS & manual 64-district selector, Mosque/Jamaat offset, scrollable wheel + system alarm & Islamic ringtone picker, Jummah (`জুমাবার`) card.
+3. **Friend-Audit Staging & In-App Updater** — `staging` (`-audit`) build variant checking GitHub Releases `version.json` (`v0.2.0-audit` → `v0.3.0-audit` → `v0.4.0-audit`).
+4. **Multi-Calendar Browser** — Tri-date grid (Arabic/Hijri, English, Bangla/বঙ্গাব্দ in harmonized mineral tones), Fri/Sat weekends & Bangladesh national/Islamic holidays, and scrollable Year/Month/Day jump sheet.
 
-## Phase exit checks
+---
 
-- [x] Interview — project record exists (`docs/PROJECT.md`), defaults and open questions recorded
-- [x] Roadmap — chunk list approved by owner 2026-12-25 (Chunk 0 gate)
-- [ ] Contract Lock — content/data contract owner-approved (schema exists in `docs/CONTENT_SCHEMA.md`; approval + version record pending; known gaps: card-level verification, re-review trigger on content change, progress card index/streak timezone)
-- [ ] Preview — combined-direction comps (Home, Lesson, Recitation) on device, owner click-test approved
-- [ ] Chunk build — one chunk at a time, gate per chunk
-- [ ] Ship — release checklist with evidence; builder never self-approves
+## Active Milestone (Goal 2 — Salah Lessons `feature/learn/`)
 
-## Roadmap (chunk list, owner approval pending)
-
-0. **Chunk 0 — Docs + SADS records** (this chunk): reconcile README/ARCHITECTURE scope, amend AGENTS §6 for SADS, add PROJECT/BUILD-STATE/DECISIONS/LOG/INDEX, mark design system not-final.
-1. **Chunk 1 — Combined design comps:** Home, Lesson step, Recitation deck in the combined direction (360px, light/dark, real Bangla strings, placeholder-labelled religious content); owner picks/corrects; token lock updates `docs/DESIGN_SYSTEM.md` in the same chunk.
-2. **Chunk 2 — Content spike:** one lesson verified end-to-end (source dataset, reviewer sign-off, audio + licence, Indo-Pak font licence, illustration) proving the scholar pipeline before scaffolding.
-3. **Chunk 3 — Contract Lock:** close schema gaps, owner-approve contract, record version here.
-4. **Chunk 4 — Expo scaffold + design-system primitives** (RNR themed, tokens, Bangla/Arabic typography proof on a physical Android device).
-5. **Chunks 5+ — v1.0 screens in order:** Home/Learning Path → Lesson player → Recitation deck → Quiz → Settings, each with 5 states and a gate.
-6. **Ship:** store/privacy/support/cost decisions, production content gate green, staged rollout.
-
-## Next step
-
-PIVOT (owner 2026-12-25): Prayer Times is Feature/Goal 1, built first; lessons after. Chunk 1 in very small steps (owner rule): components v1 rejected as AI slop (no personality/depth) — identity direction first, owner approves, then components v2, then one screen at a time. Asset/icon system locked (docs/ASSET_AND_ICON_GUIDE.md): Lucide-only, matte clay spot art via human-in-the-loop Flow staging, posture PoC + scholar gate. Zero budget: friends-first release, no Play Store yet, deployment cost must be 0 (GitHub Pages PWA and/or EAS Free APK). Do not scaffold app code before Preview approval and the content spike.
+Per `AGENTS.md` §2 & `docs/MVP_SALAH_SCOPE.md`:
+- **Curriculum:** 3 Units (Unit 1: Taharah & Wudu, Unit 2: 5 Daily Fard Prayers, Unit 3: Essential Recitations & Audio), Hanafi default + toggleable comparative Ikhtilaf notes.
+- **Safety Gate:** Build UI & JSON/asset repository using **explicit `[PLACEHOLDER]` fixtures** (`"scholar_verified": false`, `"content_status": "placeholder"`). Never generate Quran, Arabic, translations, hadiths, or fiqh rulings from model memory.
+- **Next Steps:**
+  1. Build the **Salah Learning Hub + Lesson Player + Practice Quiz** in `feature/learn/` backed by `assets/content/` placeholder JSON (`scholar_verified: false` banner clearly shown).
+  2. Add local progress tracking (DataStore) for completed lessons & quiz checks.
+  3. Import scholar-verified datasets & audio before any production Play Store build.
