@@ -15,6 +15,7 @@ data class MuqimeStrings(
     val lang: AppLanguage,
     // Tabs
     val tabPrayer: String,
+    val tabQibla: String,
     val tabCalendar: String,
     val tabLearn: String,
     val tabSettings: String,
@@ -200,6 +201,7 @@ data class MuqimeStrings(
 val BnStrings = MuqimeStrings(
     lang = AppLanguage.BN,
     tabPrayer = "নামাজ",
+    tabQibla = "কিবলা",
     tabCalendar = "ক্যালেন্ডার",
     tabLearn = "শিখুন",
     tabSettings = "সেটিংস",
@@ -315,6 +317,7 @@ val BnStrings = MuqimeStrings(
 val EnStrings = MuqimeStrings(
     lang = AppLanguage.EN,
     tabPrayer = "Prayers",
+    tabQibla = "Qibla",
     tabCalendar = "Calendar",
     tabLearn = "Learn",
     tabSettings = "Settings",

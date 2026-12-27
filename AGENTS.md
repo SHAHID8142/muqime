@@ -48,7 +48,7 @@ Because the founder cannot audit raw code line-by-line, the agent is accountable
    - Keep `MainActivity` and navigation routes thin (routing + scaffold wiring only).
    - Keep domain logic inside `feature/<feature>/`.
    - Never import across sibling feature packages (`feature/a` must not import from `feature/b`).
-   - Do not add features outside the owner-approved scope. Prayer Times is Feature/Goal 1 (owner pivot 2026-12-25); Qibla, accounts, cloud backend and AI chatbot remain out unless the owner records a new pivot.
+   - Do not add features outside the owner-approved scope. Prayer Times is Feature/Goal 1 (owner pivot 2026-12-25), Multi-Calendar & Qibla Compass added by owner pivot (2026-12-27); accounts, cloud backend and AI chatbot remain out unless the owner records a new pivot.
 5. **License Discipline (GPL-3.0):** Before bundling any third-party font, illustration, or audio file into `assets/` or `content/`, verify its open-source/permissible license and document it in `assets/LICENSES.md`. Never bundle unlicensed assets.
 6. **Plain-Language Founder Reports:** At the end of every task, summarize in clear, jargon-free language:
    - What was built or changed (file list + purpose)

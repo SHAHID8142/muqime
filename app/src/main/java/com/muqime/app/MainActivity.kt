@@ -22,10 +22,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.rounded.AccessTimeFilled
 import androidx.compose.material.icons.rounded.CalendarMonth
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -61,6 +63,7 @@ import com.muqime.app.feature.prayertimes.PrayerCalculator
 import com.muqime.app.feature.prayertimes.PrayerTimesScreen
 import com.muqime.app.feature.prayertimes.PrayerTimesStore
 import com.muqime.app.feature.prayertimes.formatLocalizedClockOnly
+import com.muqime.app.feature.qibla.QiblaScreen
 import com.muqime.app.feature.settings.SettingsScreen
 
 private enum class MuqimeTab(
@@ -70,6 +73,7 @@ private enum class MuqimeTab(
     val unselectedIcon: ImageVector,
 ) {
     PRAYER("prayer", "নামাজ", Icons.Rounded.AccessTimeFilled, Icons.Outlined.Schedule),
+    QIBLA("qibla", "কিবলা", Icons.Rounded.Explore, Icons.Outlined.Explore),
     CALENDAR("calendar", "ক্যালেন্ডার", Icons.Rounded.CalendarMonth, Icons.Outlined.CalendarMonth),
     LEARN("learn", "শিখুন", Icons.AutoMirrored.Rounded.MenuBook, Icons.AutoMirrored.Outlined.MenuBook),
     SETTINGS("settings", "সেটিংস", Icons.Rounded.Settings, Icons.Outlined.Settings),
@@ -152,6 +156,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                         val selected = currentRoute == tab.route
                         val tabLabel = when (tab) {
                             MuqimeTab.PRAYER -> strings.tabPrayer
+                            MuqimeTab.QIBLA -> strings.tabQibla
                             MuqimeTab.CALENDAR -> strings.tabCalendar
                             MuqimeTab.LEARN -> strings.tabLearn
                             MuqimeTab.SETTINGS -> strings.tabSettings
@@ -210,6 +215,9 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
         ) {
             composable(MuqimeTab.PRAYER.route) {
                 PrayerTimesScreen(uiState = uiState, store = store)
+            }
+            composable(MuqimeTab.QIBLA.route) {
+                QiblaScreen(city = uiState.city)
             }
             composable(MuqimeTab.CALENDAR.route) {
                 CalendarScreen(
