@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -141,6 +143,28 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route ?: MuqimeTab.PRAYER.route
+    val tabHistory = remember { mutableStateListOf(MuqimeTab.PRAYER) }
+
+    fun navigateToTab(tab: MuqimeTab, recordHistory: Boolean) {
+        if (recordHistory) {
+            tabHistory.remove(tab)
+            tabHistory.add(tab)
+        }
+        navController.navigate(tab.route) {
+            popUpTo(navController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    // Step back one previously visited tab at a time instead of jumping straight to Home.
+    BackHandler(enabled = tabHistory.size > 1) {
+        tabHistory.removeAt(tabHistory.lastIndex)
+        val previous = tabHistory.lastOrNull() ?: MuqimeTab.PRAYER
+        navigateToTab(previous, recordHistory = false)
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -166,13 +190,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                             onClick = {
                                 if (!selected) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    navController.navigate(tab.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
+                                    navigateToTab(tab, recordHistory = true)
                                 }
                             },
                             icon = {

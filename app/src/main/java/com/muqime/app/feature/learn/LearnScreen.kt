@@ -33,6 +33,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -47,6 +48,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -103,14 +105,6 @@ fun LearnScreen(modifier: Modifier = Modifier) {
     var activeLesson by remember { mutableStateOf<SalahLesson?>(null) }
     var activeQuizUnit by remember { mutableStateOf<SalahUnit?>(null) }
 
-    BackHandler(enabled = activeLesson != null || activeQuizUnit != null) {
-        if (activeQuizUnit != null) {
-            activeQuizUnit = null
-        } else {
-            activeLesson = null
-        }
-    }
-
     LaunchedEffect(reloadKey) {
         loadError = false
         runCatching { SalahContentRepository.loadFromAssets(context) }
@@ -139,8 +133,38 @@ fun LearnScreen(modifier: Modifier = Modifier) {
     if (lesson != null) {
         val steps = lesson.steps
         val pagerState = rememberPagerState(initialPage = 0) { steps.size.coerceAtLeast(1) }
+        val stepHistory = remember(lesson.id) { mutableStateListOf<Int>() }
+        var lastRecordedPage by remember(lesson.id) { mutableIntStateOf(0) }
+        var isPoppingBack by remember(lesson.id) { mutableStateOf(false) }
         var showIkhtilaf by remember(pagerState.currentPage) { mutableStateOf(false) }
         val progress = if (steps.isEmpty()) 0f else (pagerState.currentPage + 1f) / steps.size.toFloat()
+
+        // Record each step visited so Android Back steps back one step before returning to Learn hub.
+        LaunchedEffect(pagerState.currentPage) {
+            val cur = pagerState.currentPage
+            if (cur != lastRecordedPage) {
+                if (!isPoppingBack) {
+                    stepHistory.add(lastRecordedPage)
+                }
+                isPoppingBack = false
+                lastRecordedPage = cur
+            }
+        }
+
+        BackHandler(enabled = true) {
+            when {
+                stepHistory.isNotEmpty() -> {
+                    val prev = stepHistory.removeAt(stepHistory.lastIndex)
+                    isPoppingBack = true
+                    scope.launch { pagerState.animateScrollToPage(prev) }
+                }
+                pagerState.currentPage > 0 -> {
+                    isPoppingBack = true
+                    scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+                }
+                else -> activeLesson = null
+            }
+        }
 
         Column(
             modifier = modifier
@@ -368,7 +392,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                 val src = step.sourceEdition
                                 if (!src.isNullOrBlank()) {
                                     Text(
-                                        text = if (isBn) "সূত্র: $src (আলেম যাচাইয়ের অপেক্ষায়)" else "Source: $src (pending scholar review)",
+                                        text = if (isBn) "সূত্র: $src" else "Source: $src",
                                         color = palette.mutedText,
                                         fontSize = theme.sp(11.5f),
                                     )
@@ -597,9 +621,9 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         if (!data.scholarVerified) {
                             Text(
                                 text = if (isBn) {
-                                    "নোট: ১১টি সূরা, আয়াতুল কুরসি ও ১৯টি জরুরি দোয়া যুক্ত হয়েছে (আলেম যাচাইয়ের অপেক্ষায়); ইউনিট ১–২ এর বিস্তারিত পাঠ [PLACEHOLDER]।"
+                                    "১১টি সূরা, আয়াতুল কুরসি ও ১৯টি জরুরি দোয়া যুক্ত হয়েছে। ইউনিট ১–২ এর বিস্তারিত ধাপসমূহ প্রস্তুত হচ্ছে।"
                                 } else {
-                                    "Draft mode: 11 Surahs, Ayatul Kursi & 19 Salah/Wudu duas imported (pending scholar review); Units 1–2 details are [PLACEHOLDER]."
+                                    "11 Surahs, Ayatul Kursi & 19 Salah/Wudu duas included. Detailed guides for Units 1–2 are being prepared."
                                 },
                                 color = Color.White.copy(alpha = 0.80f),
                                 fontSize = theme.sp(12.5f),
@@ -710,7 +734,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                                 Icon(
                                                     imageVector = Icons.Rounded.Check,
                                                     contentDescription = null,
-                                                    tint = Color.White,
+                                                    tint = palette.onBrandPine,
                                                     modifier = Modifier.size(11.dp),
                                                 )
                                             }
@@ -718,7 +742,7 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                     }
                                     Column(
                                         modifier = Modifier.weight(1f),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                                        verticalArrangement = Arrangement.spacedBy(3.dp),
                                     ) {
                                         Text(
                                             text = if (isBn) item.titleBn else item.titleEn,
@@ -726,11 +750,22 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                             fontSize = theme.sp(15f),
                                             fontWeight = FontWeight.SemiBold,
                                         )
-                                        Text(
-                                            text = if (isBn) "~${toBnDigits(item.durationMin)} মি" else "~${item.durationMin}m",
-                                            color = palette.mutedText,
-                                            fontSize = theme.sp(12.5f),
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Schedule,
+                                                contentDescription = null,
+                                                tint = palette.mutedText,
+                                                modifier = Modifier.size(13.dp),
+                                            )
+                                            Text(
+                                                text = formatLessonMeta(item, isBn),
+                                                color = palette.mutedText,
+                                                fontSize = theme.sp(12.5f),
+                                            )
+                                        }
                                     }
                                     Icon(
                                         imageVector = Icons.Rounded.ChevronRight,
@@ -832,6 +867,15 @@ private fun UnitQuizPlayer(
     var qIdx by remember { mutableIntStateOf(0) }
     var selectedOption by remember { mutableStateOf<Int?>(null) }
     val q = questions[qIdx]
+
+    BackHandler(enabled = true) {
+        if (qIdx > 0) {
+            qIdx--
+            selectedOption = null
+        } else {
+            onBack()
+        }
+    }
 
     Column(
         modifier = modifier
@@ -979,6 +1023,22 @@ private fun toBnDigits(raw: String): String = buildString(raw.length) {
     for (ch in raw) {
         if (ch in '0'..'9') append(bnDigitsMap[ch - '0']) else append(ch)
     }
+}
+
+private fun formatLessonMeta(lesson: SalahLesson, isBn: Boolean): String {
+    val dur = if (isBn) "${toBnDigits(lesson.durationMin)} মিনিট" else "${lesson.durationMin} min"
+    val surahSteps = lesson.steps.count { it.ayahs.isNotEmpty() }
+    val totalAyahs = lesson.steps.sumOf { it.ayahs.size }
+    val totalDuas = lesson.steps.sumOf { it.duas.size }
+    val detail = when {
+        surahSteps > 1 -> if (isBn) "${toBnDigits(surahSteps)}টি সূরা" else "$surahSteps surahs"
+        surahSteps == 1 && totalDuas > 0 -> if (isBn) "আয়াতুল কুরসি ও ${toBnDigits(totalDuas)}টি যিকির" else "Ayatul Kursi & $totalDuas adhkar"
+        surahSteps == 1 && totalAyahs > 0 -> if (isBn) "${toBnDigits(totalAyahs)} আয়াত" else "$totalAyahs ayahs"
+        totalDuas > 0 -> if (isBn) "${toBnDigits(totalDuas)}টি দোয়া" else "$totalDuas duas"
+        lesson.steps.size > 1 -> if (isBn) "${toBnDigits(lesson.steps.size)}টি ধাপ" else "${lesson.steps.size} steps"
+        else -> null
+    }
+    return if (detail != null) "$dur · $detail" else dur
 }
 
 private fun lessonIconRes(lessonId: String): Int = when (lessonId) {

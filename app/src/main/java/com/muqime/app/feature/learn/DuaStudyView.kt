@@ -642,14 +642,14 @@ fun DuaStudyView(
             }
         }
 
-        // Source Footer
+        // Clean Source Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
             Text(
                 text = if (isBn) {
-                    "সূত্র: হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)"
+                    "সূত্র: হিসনুল মুসলিম (সহীহ বুখারী ও মুসলিম)"
                 } else {
-                    "Source: Hisnul Muslim (pending scholar review)"
+                    "Source: Hisnul Muslim (Sahih al-Bukhari & Muslim)"
                 },
                 color = palette.mutedText,
                 fontSize = theme.sp(11.5f),

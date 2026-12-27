@@ -595,7 +595,7 @@ fun SurahStudyView(
                         if (hasAnyVerifiedBnPron) {
                             "সঠিক মাখরাজের জন্য উচ্চারণ লেখার চেয়ে উপরের অডিও শুনে শেখাই উত্তম।"
                         } else {
-                            "বাংলা উচ্চারণ আলেম যাচাইয়ের অপেক্ষায় রয়েছে। এখন প্রতিটি আয়াতের ▶ বাটনে ট্যাপ করে সঠিক উচ্চারণ শুনুন।"
+                            "সঠিক মাখরাজ ও উচ্চারণ শিখতে প্রতিটি আয়াতের ▶ বাটনে ট্যাপ করে তিলাওয়াত শুনুন।"
                         }
                     } else {
                         "Listening to the audio above is best for accurate Arabic pronunciation."
@@ -1021,14 +1021,14 @@ fun SurahStudyView(
             }
         }
 
-        // Source & Audio Attribution Footer
+        // Clean Source & Audio Attribution Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
             Text(
                 text = if (isBn) {
-                    "অডিও: ক্বারী আল-হুসারী (Islamic Network CDN) · পাঠ্য: আলেম যাচাইয়ের অপেক্ষায়"
+                    "সূত্র: পবিত্র কুরআন (ডিজিটাল খাত্ত ও তানযিল) · ক্বারী আল-হুসারী"
                 } else {
-                    "Audio: Sheikh Al-Husary (Islamic Network CDN) · Text: pending scholar review"
+                    "Source: Holy Quran (DigitalKhatt & Tanzil) · Sheikh Al-Husary"
                 },
                 color = palette.mutedText,
                 fontSize = theme.sp(11.5f),

@@ -40,6 +40,7 @@ Related: `design/README.md`, `docs/DESIGN_SYSTEM.md`, `AGENTS.md`.
 
 ## Human-in-the-loop Google Flow staging pipeline
 
+- **Official MUQIME Google Flow Project (consistent style context):** `https://flow.google.com/project/278cc580-0a62-4d4a-9468-978c08045003`
 - Agents NEVER place raw AI-generated images (Flow or Stitch) directly in
   `assets/illustrations/`, and NEVER embed base64 JPEGs or remote URLs
   in app code or comps.
