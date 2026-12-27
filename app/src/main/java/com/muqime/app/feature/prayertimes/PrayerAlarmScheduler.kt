@@ -159,10 +159,38 @@ object PrayerAlarmScheduler {
         }
         val body = if (prayerTime.isNotBlank()) "সময়: $prayerTime" else "নামাজের প্রস্তুতি নিন"
 
+        val notificationId = (prayerName.hashCode() and 0x7FFF) + 1000
+
         val openAppIntent = PendingIntent.getActivity(
             context,
-            0,
+            notificationId,
             Intent(context, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        val stopIntent = Intent(context, PrayerActionReceiver::class.java).apply {
+            action = ACTION_STOP_ALARM
+            putExtra(EXTRA_NOTIF_ID, notificationId)
+        }
+        val stopPendingIntent = PendingIntent.getBroadcast(
+            context,
+            notificationId * 10 + 1,
+            stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+
+        val snoozeIntent = Intent(context, PrayerActionReceiver::class.java).apply {
+            action = ACTION_SNOOZE_ALARM
+            putExtra(EXTRA_NOTIF_ID, notificationId)
+            putExtra(EXTRA_PRAYER_NAME, prayerName)
+            putExtra(EXTRA_PRAYER_TIME, prayerTime)
+            putExtra(EXTRA_RINGTONE_MODE, ringtoneModeName)
+            putExtra(EXTRA_CUSTOM_URI, customUri)
+        }
+        val snoozePendingIntent = PendingIntent.getBroadcast(
+            context,
+            notificationId * 10 + 2,
+            snoozeIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
@@ -174,10 +202,58 @@ object PrayerAlarmScheduler {
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setAutoCancel(true)
             .setContentIntent(openAppIntent)
+            .setDeleteIntent(stopPendingIntent)
+            .addAction(0, "বন্ধ করুন / Stop", stopPendingIntent)
+            .addAction(0, "৫ মি পর / Snooze 5m", snoozePendingIntent)
             .build()
 
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.notify(prayerName.hashCode(), notification)
+        nm.notify(notificationId, notification)
+    }
+
+    internal fun scheduleSnooze(context: Context, intent: Intent) {
+        val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
+        val snoozeAtMillis = System.currentTimeMillis() + 5 * 60_000L
+        val fireIntent = Intent(context, PrayerAlarmReceiver::class.java).apply {
+            putExtra(EXTRA_PRAYER_NAME, intent.getStringExtra(EXTRA_PRAYER_NAME) ?: "নামাজ")
+            putExtra(EXTRA_PRAYER_TIME, intent.getStringExtra(EXTRA_PRAYER_TIME) ?: "")
+            putExtra(EXTRA_REMINDER_MINS, 0)
+            putExtra(EXTRA_RINGTONE_MODE, intent.getStringExtra(EXTRA_RINGTONE_MODE) ?: RingtoneMode.DEFAULT_ALARM.name)
+            putExtra(EXTRA_CUSTOM_URI, intent.getStringExtra(EXTRA_CUSTOM_URI))
+        }
+        val pending = PendingIntent.getBroadcast(
+            context,
+            9500 + ((intent.getIntExtra(EXTRA_NOTIF_ID, 0)) % 100),
+            fireIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val canExact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            alarmManager.canScheduleExactAlarms()
+        } else {
+            true
+        }
+        if (canExact) {
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, snoozeAtMillis, pending)
+        } else {
+            alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, snoozeAtMillis, pending)
+        }
+    }
+
+    private const val ACTION_STOP_ALARM = "com.muqime.app.ACTION_STOP_ALARM"
+    private const val ACTION_SNOOZE_ALARM = "com.muqime.app.ACTION_SNOOZE_ALARM"
+    private const val EXTRA_NOTIF_ID = "extra_notif_id"
+}
+
+class PrayerActionReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        RingtoneHelper.stopPreview()
+        val notifId = intent.getIntExtra("extra_notif_id", -1)
+        if (notifId != -1) {
+            context.getSystemService(NotificationManager::class.java)?.cancel(notifId)
+        }
+        if (intent.action == "com.muqime.app.ACTION_SNOOZE_ALARM") {
+            PrayerAlarmScheduler.scheduleSnooze(context, intent)
+        }
     }
 }
 
