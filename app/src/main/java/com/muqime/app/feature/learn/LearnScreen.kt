@@ -6,9 +6,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +18,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -185,6 +190,47 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                 drawStopIndicator = {},
             )
 
+            // 1-Tap Horizontal Jump Strip when a lesson has 4+ Surahs or Duas
+            if (steps.size >= 4) {
+                val stripState = rememberLazyListState()
+                LaunchedEffect(pagerState.currentPage) {
+                    stripState.animateScrollToItem(pagerState.currentPage.coerceAtLeast(0))
+                }
+                LazyRow(
+                    state = stripState,
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    contentPadding = PaddingValues(vertical = 2.dp),
+                ) {
+                    itemsIndexed(steps) { idx, st ->
+                        val selected = idx == pagerState.currentPage
+                        val rawLabel = if (isBn) st.headingBn else st.headingEn
+                        val shortLabel = rawLabel.substringBefore(" (").removePrefix("সূরা ").removePrefix("Surah ")
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (selected) palette.brandPine else palette.surfaceRecessed)
+                                .border(
+                                    BorderStroke(1.dp, if (selected) palette.brandPine else palette.hairline),
+                                    RoundedCornerShape(10.dp),
+                                )
+                                .clickable {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    scope.launch { pagerState.animateScrollToPage(idx) }
+                                }
+                                .padding(horizontal = 11.dp, vertical = 6.dp),
+                        ) {
+                            Text(
+                                text = shortLabel,
+                                color = if (selected) palette.onBrandPine else palette.secondaryText,
+                                fontSize = theme.sp(12f),
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            )
+                        }
+                    }
+                }
+            }
+
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.weight(1f),
@@ -201,6 +247,23 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                             step = step,
                             isBn = isBn,
                             isActivePage = pagerState.currentPage == pageIdx,
+                            scriptStyle = scriptStyle,
+                            onChangeScript = { style ->
+                                scriptStyle = progressStore.setQuranScriptStyle(style)
+                            },
+                            showPronunciation = showPronunciation,
+                            onTogglePronunciation = {
+                                showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
+                            },
+                            memorizedKeys = memorizedAyahs,
+                            onToggleMemorized = { key ->
+                                memorizedAyahs = progressStore.toggleAyahMemorized(key)
+                            },
+                        )
+                    } else if (step.duas.isNotEmpty()) {
+                        DuaStudyView(
+                            step = step,
+                            isBn = isBn,
                             scriptStyle = scriptStyle,
                             onChangeScript = { style ->
                                 scriptStyle = progressStore.setQuranScriptStyle(style)
@@ -534,9 +597,9 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         if (!data.scholarVerified) {
                             Text(
                                 text = if (isBn) {
-                                    "নোট: সূরা ফাতিহা ও ৪টি ছোট সূরা যুক্ত হয়েছে (আলেম যাচাইয়ের অপেক্ষায়); বাকি পাঠ [PLACEHOLDER]।"
+                                    "নোট: ১১টি সূরা, আয়াতুল কুরসি ও ১৯টি জরুরি দোয়া যুক্ত হয়েছে (আলেম যাচাইয়ের অপেক্ষায়); ইউনিট ১–২ এর বিস্তারিত পাঠ [PLACEHOLDER]।"
                                 } else {
-                                    "Draft mode: 5 Surahs imported (pending scholar review); other lessons are [PLACEHOLDER]."
+                                    "Draft mode: 11 Surahs, Ayatul Kursi & 19 Salah/Wudu duas imported (pending scholar review); Units 1–2 details are [PLACEHOLDER]."
                                 },
                                 color = Color.White.copy(alpha = 0.80f),
                                 fontSize = theme.sp(12.5f),
@@ -931,5 +994,7 @@ private fun lessonIconRes(lessonId: String): Int = when (lessonId) {
     "3.2" -> R.drawable.learn_3_2_fatihah
     "3.3" -> R.drawable.learn_3_3_short_surahs
     "3.4" -> R.drawable.learn_3_4_closing
+    "3.5" -> R.drawable.recitation_audio_unit_clay
+    "3.6" -> R.drawable.jummah_minbar_clay
     else -> R.drawable.wudu_hero_clay
 }

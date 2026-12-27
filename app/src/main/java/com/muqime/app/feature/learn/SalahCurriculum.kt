@@ -53,6 +53,23 @@ data class SurahAyah(
 )
 
 @Serializable
+data class DuaItem(
+    val id: String,
+    @SerialName("label_bn") val labelBn: String,
+    @SerialName("label_en") val labelEn: String,
+    val arabic: String,
+    @SerialName("arabic_indopak") val arabicIndopak: String = "",
+    @SerialName("transliteration_bn") val transliterationBn: String = "",
+    @SerialName("transliteration_en") val transliterationEn: String = "",
+    val bn: String,
+    val en: String,
+    @SerialName("repeat_hint_bn") val repeatHintBn: String? = null,
+    @SerialName("repeat_hint_en") val repeatHintEn: String? = null,
+    @SerialName("reference_bn") val referenceBn: String? = null,
+    @SerialName("reference_en") val referenceEn: String? = null,
+)
+
+@Serializable
 data class SalahStep(
     val id: String,
     @SerialName("heading_bn") val headingBn: String,
@@ -63,6 +80,7 @@ data class SalahStep(
     @SerialName("bismillah_arabic") val bismillahArabic: String? = null,
     @SerialName("bismillah_indopak") val bismillahIndopak: String? = null,
     val ayahs: List<SurahAyah> = emptyList(),
+    val duas: List<DuaItem> = emptyList(),
     @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
     @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,
     @SerialName("source_edition") val sourceEdition: String? = null,

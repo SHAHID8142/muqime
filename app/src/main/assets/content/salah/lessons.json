@@ -256,26 +256,156 @@
     {
       "id": "unit-3-recitations",
       "number": 3,
-      "title_bn": "প্রয়োজনীয় তেলাওয়াত ও দোয়া",
-      "title_en": "Essential Recitations & Duas",
-      "subtitle_bn": "তাকবীর, তাসবিহ, সূরা ফাতিহা, ৪টি ছোট সূরা ও তাশাহহুদ",
-      "subtitle_en": "Takbirat, Tasbihat, Al-Fatihah, 4 Short Surahs & Closing",
+      "title_bn": "প্রয়োজনীয় সূরা, দোয়া ও তাসবিহ",
+      "title_en": "Essential Surahs, Duas & Adhkar",
+      "subtitle_bn": "ছানা, তাসবিহ, সূরা ফাতিহা, ১০টি ছোট সূরা, তাশাহহুদ, দরুদ, আয়াতুল কুরসি ও জরুরি দোয়া",
+      "subtitle_en": "Thana, Tasbih, Al-Fatihah, 10 Short Surahs, Tashahhud, Durood, Ayatul Kursi & essentials",
       "lessons": [
         {
           "id": "3.1",
-          "title_bn": "তাকবীর ও রুকু-সিজদার তাসবিহ",
-          "title_en": "Takbirat & Postural Adhkar",
-          "duration_min": 4,
+          "title_bn": "ছানা ও রুকু-সিজদার তাসবিহ",
+          "title_en": "Thana & Postural Adhkar",
+          "duration_min": 5,
           "steps": [
             {
               "id": "3.1-s1",
-              "heading_bn": "সানা, রুকু ও সিজদার দোয়া",
-              "heading_en": "Thana, Ruku & Sujud Tasbih",
-              "body_bn": "[PLACEHOLDER] সানা, রুকু-সিজদার তাসবিহ ও দুই সিজদার মাঝের দোয়ার যাচাইকৃত অর্থ ও অডিও।",
-              "body_en": "[PLACEHOLDER] Verified Arabic, meaning, and offline audio for postural adhkar.",
-              "arabic_placeholder": "[PLACEHOLDER: Verified Arabic text + audio pending]",
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "ছানা (নামাজের শুরুতে)",
+              "heading_en": "Thana (Opening Dua)",
+              "body_bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+              "body_en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+              "duas": [
+                {
+                  "id": "dua-thana",
+                  "label_bn": "ছানা",
+                  "label_en": "Thana",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 16 (pending scholar review)",
+                  "repeat_hint_bn": "১ বার",
+                  "repeat_hint_en": "1x"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.1-s2",
+              "heading_bn": "রুকুর তাসবিহ",
+              "heading_en": "Ruku Tasbih",
+              "body_bn": "আমার মহান রব্বের পবিত্রতা ও মহিমা ঘোষণা করছি",
+              "body_en": "How perfect my Lord is, The Supreme.’(three times)",
+              "duas": [
+                {
+                  "id": "dua-ruku",
+                  "label_bn": "রুকুতে পড়ুন",
+                  "label_en": "In Ruku",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল ‘আযীম",
+                  "transliteration_en": "",
+                  "bn": "আমার মহান রব্বের পবিত্রতা ও মহিমা ঘোষণা করছি",
+                  "en": "How perfect my Lord is, The Supreme.’(three times)",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 17 (pending scholar review)",
+                  "repeat_hint_bn": "৩ বার বা বিজোড়",
+                  "repeat_hint_en": "3x or odd"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.1-s3",
+              "heading_bn": "রুকু থেকে ওঠার তাসবিহ",
+              "heading_en": "Rising from Ruku (Qawmah)",
+              "body_bn": "যে আল্লাহর হামদ-প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন (কবুল করুন)",
+              "body_en": "May Allah answer he who praises Him.)(This supplication is to be made while rising.",
+              "duas": [
+                {
+                  "id": "dua-qawmah-1",
+                  "label_bn": "সোজা হয়ে দাঁড়াতে দাঁড়াতে",
+                  "label_en": "While rising",
+                  "arabic": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "arabic_indopak": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "transliteration_bn": "সামি‘আল্লা-হু লিমান হামিদাহ",
+                  "transliteration_en": "",
+                  "bn": "যে আল্লাহর হামদ-প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন (কবুল করুন)",
+                  "en": "May Allah answer he who praises Him.)(This supplication is to be made while rising.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 18 (pending scholar review)",
+                  "repeat_hint_bn": "১ বার",
+                  "repeat_hint_en": "1x"
+                },
+                {
+                  "id": "dua-qawmah-2",
+                  "label_bn": "দাঁড়ানো অবস্থায়",
+                  "label_en": "Once standing",
+                  "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "arabic_indopak": "رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "transliteration_bn": "রব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান ত্বায়্যিবান মুবা-রাকান ফীহি",
+                  "transliteration_en": "",
+                  "bn": "হে আমাদের রব্ব! আর আপনার জন্যই সমস্ত প্রশংসা; অঢেল, পবিত্র ও বরকত-রয়েছে-এমন প্রশংসা।",
+                  "en": "Our Lord, for You is all praise, an abundant beautiful blessed praise.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 18 (pending scholar review)",
+                  "repeat_hint_bn": "১ বার",
+                  "repeat_hint_en": "1x"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.1-s4",
+              "heading_bn": "সিজদার তাসবিহ",
+              "heading_en": "Sujud Tasbih",
+              "body_bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+              "body_en": "How perfect my Lord is, The Most High.’(three times)",
+              "duas": [
+                {
+                  "id": "dua-sujud",
+                  "label_bn": "সিজদায় পড়ুন",
+                  "label_en": "In Sujud",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল আ‘লা",
+                  "transliteration_en": "",
+                  "bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+                  "en": "How perfect my Lord is, The Most High.’(three times)",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 19 (pending scholar review)",
+                  "repeat_hint_bn": "৩ বার বা বিজোড়",
+                  "repeat_hint_en": "3x or odd"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.1-s5",
+              "heading_bn": "দুই সিজদার মাঝের দোয়া",
+              "heading_en": "Between Two Prostrations",
+              "body_bn": "হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন। হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন।",
+              "body_en": "My Lord forgive me, My Lord forgive me.",
+              "duas": [
+                {
+                  "id": "dua-jalsah",
+                  "label_bn": "দুই সিজদার মাঝে (জলসা)",
+                  "label_en": "Between two Sujuds",
+                  "arabic": "رَبِّ اغْفِرْ لِيْ، رَبِّ اغْفِرْ لِيْ",
+                  "arabic_indopak": "رَبِّ اغْفِرْ لِيْ رَبِّ اغْفِرْ لِيْ",
+                  "transliteration_bn": "রব্বিগফির লী, রব্বিগফির লী",
+                  "transliteration_en": "",
+                  "bn": "হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন। হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন।",
+                  "en": "My Lord forgive me, My Lord forgive me.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 20 (pending scholar review)",
+                  "repeat_hint_bn": "১–২ বার",
+                  "repeat_hint_en": "1–2x"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
             }
           ]
         },
@@ -380,14 +510,226 @@
         },
         {
           "id": "3.3",
-          "title_bn": "৪টি ছোট সূরা",
-          "title_en": "4 Beginner Short Surahs",
-          "duration_min": 5,
+          "title_bn": "নামাজের ১০টি ছোট সূরা",
+          "title_en": "10 Short Surahs for Salah",
+          "duration_min": 12,
           "steps": [
             {
               "id": "3.3-s1",
-              "heading_bn": "সূরা আল-কাউসার (১০৮:১–৩)",
-              "heading_en": "Surah Al-Kawthar (108:1–3)",
+              "heading_bn": "সূরা আল-ফীল (১০৫:১-৫)",
+              "heading_en": "Surah Al-Fil (105:1-5)",
+              "body_bn": "1. আপনি কি দেখেননি আপনার পালনকর্তা হস্তীবাহিনীর সাথে কিরূপ ব্যবহার করেছেন?\n2. তিনি কি তাদের চক্রান্ত নস্যাৎ করে দেননি?\n3. তিনি তাদের উপর প্রেরণ করেছেন ঝাঁকে ঝাঁকে পাখী,\n4. যারা তাদের উপর পাথরের কংকর নিক্ষেপ করছিল।\n5. অতঃপর তিনি তাদেরকে ভক্ষিত তৃণসদৃশ করে দেন।",
+              "body_en": "1. Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?\n2. Did He not make their plan into misguidance?\n3. And He sent against them birds in flocks,\n4. Striking them with stones of hard clay,\n5. And He made them like eaten straw.",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ",
+                  "arabic_indopak": "اَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِاَصْحٰبِ الْفِيْلِ",
+                  "global_number": 6189,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6189.mp3",
+                  "transliteration_en": "Alam tara kaifa fa'ala rabbuka bi ashaabil feel",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আপনি কি দেখেননি আপনার পালনকর্তা হস্তীবাহিনীর সাথে কিরূপ ব্যবহার করেছেন?",
+                  "en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?"
+                },
+                {
+                  "number": 2,
+                  "arabic": "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ",
+                  "arabic_indopak": "اَلَمْ يَجْعَلْ كَيْدَهُمْ فِيْ تَضْلِيْلٍ",
+                  "global_number": 6190,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6190.mp3",
+                  "transliteration_en": "Alam yaj'al kai dahum fee tad leel",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তিনি কি তাদের চক্রান্ত নস্যাৎ করে দেননি?",
+                  "en": "Did He not make their plan into misguidance?"
+                },
+                {
+                  "number": 3,
+                  "arabic": "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+                  "arabic_indopak": "وَّاَرْسَلَ عَلَيْهِمْ طَيْرًا اَبَابِيْلَ",
+                  "global_number": 6191,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6191.mp3",
+                  "transliteration_en": "Wa arsala 'alaihim tairan abaabeel",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তিনি তাদের উপর প্রেরণ করেছেন ঝাঁকে ঝাঁকে পাখী,",
+                  "en": "And He sent against them birds in flocks,"
+                },
+                {
+                  "number": 4,
+                  "arabic": "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ",
+                  "arabic_indopak": "تَرْمِيْهِمْ بِحِجَارَةٍ مِّنْ سِجِّيْلٍ",
+                  "global_number": 6192,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6192.mp3",
+                  "transliteration_en": "Tar meehim bi hi jaaratim min sij jeel",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "যারা তাদের উপর পাথরের কংকর নিক্ষেপ করছিল।",
+                  "en": "Striking them with stones of hard clay,"
+                },
+                {
+                  "number": 5,
+                  "arabic": "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ",
+                  "arabic_indopak": "فَجَعَلَهُمْ كَعَصْفٍ مَّاْكُوْلٍ",
+                  "global_number": 6193,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6193.mp3",
+                  "transliteration_en": "Faja 'alahum ka'asfim m'akool",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "অতঃপর তিনি তাদেরকে ভক্ষিত তৃণসদৃশ করে দেন।",
+                  "en": "And He made them like eaten straw."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s2",
+              "heading_bn": "সূরা কুরাইশ (১০৬:১-৪)",
+              "heading_en": "Surah Quraysh (106:1-4)",
+              "body_bn": "1. কোরাইশের আসক্তির কারণে,\n2. আসক্তির কারণে তাদের শীত ও গ্রীষ্মকালীন সফরের।\n3. অতএব তারা যেন এবাদত করে এই ঘরের পালনকর্তার\n4. যিনি তাদেরকে ক্ষুধায় আহার দিয়েছেন এবং যুদ্ধভীতি থেকে তাদেরকে নিরাপদ করেছেন।",
+              "body_en": "1. For the accustomed security of the Quraysh -\n2. Their accustomed security [in] the caravan of winter and summer -\n3. Let them worship the Lord of this House,\n4. Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear.",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "لِإِيلَٰفِ قُرَيْشٍ",
+                  "arabic_indopak": "لِاِيْلٰفِ قُرَيْشٍ",
+                  "global_number": 6194,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6194.mp3",
+                  "transliteration_en": "Li-ilaafi quraish",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "কোরাইশের আসক্তির কারণে,",
+                  "en": "For the accustomed security of the Quraysh -"
+                },
+                {
+                  "number": 2,
+                  "arabic": "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ",
+                  "arabic_indopak": "اٖلٰفِهِمْ رِحْلَةَ الشِّتَا࢜ءِ وَالصَّيْفِ",
+                  "global_number": 6195,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6195.mp3",
+                  "transliteration_en": "Elaafihim rihlatash shitaa-i wass saif",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আসক্তির কারণে তাদের শীত ও গ্রীষ্মকালীন সফরের।",
+                  "en": "Their accustomed security [in] the caravan of winter and summer -"
+                },
+                {
+                  "number": 3,
+                  "arabic": "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ",
+                  "arabic_indopak": "فَلْيَعْبُدُوْا رَبَّ هٰذَا الْبَيْتِ",
+                  "global_number": 6196,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6196.mp3",
+                  "transliteration_en": "Fal y'abudu rabba haazal-bait",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "অতএব তারা যেন এবাদত করে এই ঘরের পালনকর্তার",
+                  "en": "Let them worship the Lord of this House,"
+                },
+                {
+                  "number": 4,
+                  "arabic": "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ",
+                  "arabic_indopak": "الَّذِيْٓ اَطْعَمَهُمْ مِّنْ جُوْعٍ࣢ۙ وَّاٰمَنَهُمْ مِّنْ خَوْفٍ",
+                  "global_number": 6197,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6197.mp3",
+                  "transliteration_en": "Allazi at'amahum min ju'inw-wa-aamana hum min khawf",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "যিনি তাদেরকে ক্ষুধায় আহার দিয়েছেন এবং যুদ্ধভীতি থেকে তাদেরকে নিরাপদ করেছেন।",
+                  "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s3",
+              "heading_bn": "সূরা আল-মাঊন (১০৭:১-৭)",
+              "heading_en": "Surah Al-Ma'un (107:1-7)",
+              "body_bn": "1. আপনি কি দেখেছেন তাকে, যে বিচারদিবসকে মিথ্যা বলে?\n2. সে সেই ব্যক্তি, যে এতীমকে গলা ধাক্কা দেয়\n3. এবং মিসকীনকে অন্ন দিতে উৎসাহিত করে না।\n4. অতএব দুর্ভোগ সেসব নামাযীর,\n5. যারা তাদের নামায সম্বন্ধে বে-খবর;\n6. যারা তা লোক-দেখানোর জন্য করে\n7. এবং নিত্য ব্যবহার্য্য বস্তু অন্যকে দেয় না।",
+              "body_en": "1. Have you seen the one who denies the Recompense?\n2. For that is the one who drives away the orphan\n3. And does not encourage the feeding of the poor.\n4. So woe to those who pray\n5. [But] who are heedless of their prayer -\n6. Those who make show [of their deeds]\n7. And withhold [simple] assistance.",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ",
+                  "arabic_indopak": "اَرَءَيْتَ الَّذِيْ يُكَذِّبُ بِالدِّيْنِ",
+                  "global_number": 6198,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6198.mp3",
+                  "transliteration_en": "Ara-aital lazee yu kazzibu bid deen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আপনি কি দেখেছেন তাকে, যে বিচারদিবসকে মিথ্যা বলে?",
+                  "en": "Have you seen the one who denies the Recompense?"
+                },
+                {
+                  "number": 2,
+                  "arabic": "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ",
+                  "arabic_indopak": "فَذٰلِكَ الَّذِيْ يَدُعُّ الْيَتِيْمَ",
+                  "global_number": 6199,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6199.mp3",
+                  "transliteration_en": "Fa zaalikal lazi yadu'ul-yateem",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "সে সেই ব্যক্তি, যে এতীমকে গলা ধাক্কা দেয়",
+                  "en": "For that is the one who drives away the orphan"
+                },
+                {
+                  "number": 3,
+                  "arabic": "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ",
+                  "arabic_indopak": "وَلَا يَحُضُّ عَلٰي طَعَامِ الْمِسْكِيْنِ",
+                  "global_number": 6200,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6200.mp3",
+                  "transliteration_en": "Wa la ya huddu 'alaa ta'amil miskeen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং মিসকীনকে অন্ন দিতে উৎসাহিত করে না।",
+                  "en": "And does not encourage the feeding of the poor."
+                },
+                {
+                  "number": 4,
+                  "arabic": "فَوَيْلٌۭ لِّلْمُصَلِّينَ",
+                  "arabic_indopak": "فَوَيْلٌ لِّلْمُصَلِّيْنَ",
+                  "global_number": 6201,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6201.mp3",
+                  "transliteration_en": "Fa wai lul-lil mu salleen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "অতএব দুর্ভোগ সেসব নামাযীর,",
+                  "en": "So woe to those who pray"
+                },
+                {
+                  "number": 5,
+                  "arabic": "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ",
+                  "arabic_indopak": "الَّذِيْنَ هُمْ عَنْ صَلَاتِهِمْ سَاهُوْنَ",
+                  "global_number": 6202,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6202.mp3",
+                  "transliteration_en": "Al lazeena hum 'an salaatihim sahoon",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "যারা তাদের নামায সম্বন্ধে বে-খবর;",
+                  "en": "[But] who are heedless of their prayer -"
+                },
+                {
+                  "number": 6,
+                  "arabic": "ٱلَّذِينَ هُمْ يُرَآءُونَ",
+                  "arabic_indopak": "الَّذِيْنَ هُمْ يُرَا࢜ءُوْنَ",
+                  "global_number": 6203,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6203.mp3",
+                  "transliteration_en": "Al lazeena hum yuraa-oon",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "যারা তা লোক-দেখানোর জন্য করে",
+                  "en": "Those who make show [of their deeds]"
+                },
+                {
+                  "number": 7,
+                  "arabic": "وَيَمْنَعُونَ ٱلْمَاعُونَ",
+                  "arabic_indopak": "وَيَمْنَعُوْنَ الْمَاعُوْنَ",
+                  "global_number": 6204,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6204.mp3",
+                  "transliteration_en": "Wa yamna'oonal ma'oon",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং নিত্য ব্যবহার্য্য বস্তু অন্যকে দেয় না।",
+                  "en": "And withhold [simple] assistance."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s4",
+              "heading_bn": "সূরা আল-কাউসার (১০৮:১-৩)",
+              "heading_en": "Surah Al-Kawthar (108:1-3)",
               "body_bn": "নিশ্চয় আমি আপনাকে কাওসার দান করেছি।\nঅতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।\nযে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।",
               "body_en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.\nSo pray to your Lord and sacrifice [to Him alone].\nIndeed, your enemy is the one cut off.",
               "arabic_placeholder": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ\nفَصَلِّ لِرَبِّكَ وَٱنْحَرْ\nإِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
@@ -433,9 +775,199 @@
               "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
             },
             {
-              "id": "3.3-s2",
-              "heading_bn": "সূরা আল-ইখলাস (১১২:১–৪)",
-              "heading_en": "Surah Al-Ikhlas (112:1–4)",
+              "id": "3.3-s5",
+              "heading_bn": "সূরা আল-কাফিরূন (১০৯:১-৬)",
+              "heading_en": "Surah Al-Kafirun (109:1-6)",
+              "body_bn": "1. বলুন, হে কাফেরকূল,\n2. আমি এবাদত করিনা, তোমরা যার এবাদত কর।\n3. এবং তোমরাও এবাদতকারী নও, যার এবাদত আমি করি\n4. এবং আমি এবাদতকারী নই, যার এবাদত তোমরা কর।\n5. তোমরা এবাদতকারী নও, যার এবাদত আমি করি।\n6. তোমাদের কর্ম ও কর্মফল তোমাদের জন্যে এবং আমার কর্ম ও কর্মফল আমার জন্যে।",
+              "body_en": "1. Say, \"O disbelievers,\n2. I do not worship what you worship.\n3. Nor are you worshippers of what I worship.\n4. Nor will I be a worshipper of what you worship.\n5. Nor will you be worshippers of what I worship.\n6. For you is your religion, and for me is my religion.\"",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ",
+                  "arabic_indopak": "قُلْ يٰٓاَيُّهَا الْكٰفِرُوْنَ",
+                  "global_number": 6208,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6208.mp3",
+                  "transliteration_en": "Qul yaa-ai yuhal kaafiroon",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "বলুন, হে কাফেরকূল,",
+                  "en": "Say, \"O disbelievers,"
+                },
+                {
+                  "number": 2,
+                  "arabic": "لَآ أَعْبُدُ مَا تَعْبُدُونَ",
+                  "arabic_indopak": "لَا͏ٓ اَعْبُدُ مَا تَعْبُدُوْنَ",
+                  "global_number": 6209,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6209.mp3",
+                  "transliteration_en": "Laa a'budu ma t'abudoon",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আমি এবাদত করিনা, তোমরা যার এবাদত কর।",
+                  "en": "I do not worship what you worship."
+                },
+                {
+                  "number": 3,
+                  "arabic": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+                  "arabic_indopak": "وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُ",
+                  "global_number": 6210,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6210.mp3",
+                  "transliteration_en": "Wa laa antum 'aabidoona maa a'bud",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং তোমরাও এবাদতকারী নও, যার এবাদত আমি করি",
+                  "en": "Nor are you worshippers of what I worship."
+                },
+                {
+                  "number": 4,
+                  "arabic": "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ",
+                  "arabic_indopak": "وَلَا͏ٓ اَنَا عَابِدٌ مَّا عَبَدْتُّمْ",
+                  "global_number": 6211,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6211.mp3",
+                  "transliteration_en": "Wa laa ana 'abidum maa 'abattum",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং আমি এবাদতকারী নই, যার এবাদত তোমরা কর।",
+                  "en": "Nor will I be a worshipper of what you worship."
+                },
+                {
+                  "number": 5,
+                  "arabic": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+                  "arabic_indopak": "وَلَا͏ٓ اَنْتُمْ عٰبِدُوْنَ مَا͏ٓ اَعْبُدُ",
+                  "global_number": 6212,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6212.mp3",
+                  "transliteration_en": "Wa laa antum 'aabidoona ma a'bud",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তোমরা এবাদতকারী নও, যার এবাদত আমি করি।",
+                  "en": "Nor will you be worshippers of what I worship."
+                },
+                {
+                  "number": 6,
+                  "arabic": "لَكُمْ دِينُكُمْ وَلِىَ دِينِ",
+                  "arabic_indopak": "لَكُمْ دِيْنُكُمْ وَلِيَ دِيْنِ",
+                  "global_number": 6213,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6213.mp3",
+                  "transliteration_en": "Lakum deenukum wa liya deen.",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তোমাদের কর্ম ও কর্মফল তোমাদের জন্যে এবং আমার কর্ম ও কর্মফল আমার জন্যে।",
+                  "en": "For you is your religion, and for me is my religion.\""
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s6",
+              "heading_bn": "সূরা আন-নাসর (১১০:১-৩)",
+              "heading_en": "Surah An-Nasr (110:1-3)",
+              "body_bn": "1. যখন আসবে আল্লাহর সাহায্য ও বিজয়\n2. এবং আপনি মানুষকে দলে দলে আল্লাহর দ্বীনে প্রবেশ করতে দেখবেন,\n3. তখন আপনি আপনার পালনকর্তার পবিত্রতা বর্ণনা করুন এবং তাঁর কাছে ক্ষমা প্রার্থনা করুন। নিশ্চয় তিনি ক্ষমাকারী।",
+              "body_en": "1. When the victory of Allah has come and the conquest,\n2. And you see the people entering into the religion of Allah in multitudes,\n3. Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ",
+                  "arabic_indopak": "اِذَا جَا࢜ءَ نَصْرُ اللّٰهِ وَالْفَتْحُ",
+                  "global_number": 6214,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6214.mp3",
+                  "transliteration_en": "Iza jaa-a nas rullahi walfath",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "যখন আসবে আল্লাহর সাহায্য ও বিজয়",
+                  "en": "When the victory of Allah has come and the conquest,"
+                },
+                {
+                  "number": 2,
+                  "arabic": "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا",
+                  "arabic_indopak": "وَرَاَيْتَ النَّاسَ يَدْخُلُوْنَ فِيْ دِيْنِ اللّٰهِ اَفْوَاجًا",
+                  "global_number": 6215,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6215.mp3",
+                  "transliteration_en": "Wa ra-aitan naasa yadkhuloona fee deenil laahi afwajah",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং আপনি মানুষকে দলে দলে আল্লাহর দ্বীনে প্রবেশ করতে দেখবেন,",
+                  "en": "And you see the people entering into the religion of Allah in multitudes,"
+                },
+                {
+                  "number": 3,
+                  "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا",
+                  "arabic_indopak": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُؕؔ اِنَّهٗ كَانَ تَوَّابًا",
+                  "global_number": 6216,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6216.mp3",
+                  "transliteration_en": "Fa sab bih bihamdi rabbika was taghfir, innahu kaana tawwaaba",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তখন আপনি আপনার পালনকর্তার পবিত্রতা বর্ণনা করুন এবং তাঁর কাছে ক্ষমা প্রার্থনা করুন। নিশ্চয় তিনি ক্ষমাকারী।",
+                  "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s7",
+              "heading_bn": "সূরা আল-মাসাদ (১১১:১-৫)",
+              "heading_en": "Surah Al-Masad (111:1-5)",
+              "body_bn": "1. আবু লাহাবের হস্তদ্বয় ধ্বংস হোক এবং ধ্বংস হোক সে নিজে,\n2. কোন কাজে আসেনি তার ধন-সম্পদ ও যা সে উপার্জন করেছে।\n3. সত্বরই সে প্রবেশ করবে লেলিহান অগ্নিতে\n4. এবং তার স্ত্রীও-যে ইন্ধন বহন করে,\n5. তার গলদেশে খর্জুরের রশি নিয়ে।",
+              "body_en": "1. May the hands of Abu Lahab be ruined, and ruined is he.\n2. His wealth will not avail him or that which he gained.\n3. He will [enter to] burn in a Fire of [blazing] flame\n4. And his wife [as well] - the carrier of firewood.\n5. Around her neck is a rope of [twisted] fiber.",
+              "ayahs": [
+                {
+                  "number": 1,
+                  "arabic": "تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ",
+                  "arabic_indopak": "تَبَّتْ يَدَا͏ٓ اَبِيْ لَهَبٍ وَّتَبَّ",
+                  "global_number": 6217,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6217.mp3",
+                  "transliteration_en": "Tab bat yadaa abee Lahabinw-wa tabb",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আবু লাহাবের হস্তদ্বয় ধ্বংস হোক এবং ধ্বংস হোক সে নিজে,",
+                  "en": "May the hands of Abu Lahab be ruined, and ruined is he."
+                },
+                {
+                  "number": 2,
+                  "arabic": "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ",
+                  "arabic_indopak": "مَا͏ٓ اَغْنٰي عَنْهُ مَالُهٗ وَمَا كَسَبَ",
+                  "global_number": 6218,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6218.mp3",
+                  "transliteration_en": "Maa aghna 'anhu maaluhu wa ma kasab",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "কোন কাজে আসেনি তার ধন-সম্পদ ও যা সে উপার্জন করেছে।",
+                  "en": "His wealth will not avail him or that which he gained."
+                },
+                {
+                  "number": 3,
+                  "arabic": "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ",
+                  "arabic_indopak": "سَيَصْلٰي نَارًا ذَاتَ لَهَبٍ",
+                  "global_number": 6219,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6219.mp3",
+                  "transliteration_en": "Sa yas laa naran zaata lahab",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "সত্বরই সে প্রবেশ করবে লেলিহান অগ্নিতে",
+                  "en": "He will [enter to] burn in a Fire of [blazing] flame"
+                },
+                {
+                  "number": 4,
+                  "arabic": "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ",
+                  "arabic_indopak": "وَّامْرَاَتُهٗؕ حَمَّالَةَ الْحَطَبِ",
+                  "global_number": 6220,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6220.mp3",
+                  "transliteration_en": "Wam ra-atuh hamma latal-hatab",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "এবং তার স্ত্রীও-যে ইন্ধন বহন করে,",
+                  "en": "And his wife [as well] - the carrier of firewood."
+                },
+                {
+                  "number": 5,
+                  "arabic": "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ",
+                  "arabic_indopak": "فِيْ جِيْدِهَا حَبْلٌ مِّنْ مَّسَدٍ",
+                  "global_number": 6221,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6221.mp3",
+                  "transliteration_en": "Fee jeediha hab lum mim-masad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "তার গলদেশে খর্জুরের রশি নিয়ে।",
+                  "en": "Around her neck is a rope of [twisted] fiber."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+            },
+            {
+              "id": "3.3-s8",
+              "heading_bn": "সূরা আল-ইখলাস (১১২:১-৪)",
+              "heading_en": "Surah Al-Ikhlas (112:1-4)",
               "body_bn": "বলুন, তিনি আল্লাহ, এক,\nআল্লাহ অমুখাপেক্ষী,\nতিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি\nএবং তার সমতুল্য কেউ নেই।",
               "body_en": "Say, \"He is Allah, [who is] One,\nAllah, the Eternal Refuge.\nHe neither begets nor is born,\nNor is there to Him any equivalent.\"",
               "arabic_placeholder": "قُلْ هُوَ ٱللَّهُ أَحَدٌ\nٱللَّهُ ٱلصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
@@ -492,9 +1024,9 @@
               "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
             },
             {
-              "id": "3.3-s3",
-              "heading_bn": "সূরা আল-ফালাক (১১৩:১–৫)",
-              "heading_en": "Surah Al-Falaq (113:1–5)",
+              "id": "3.3-s9",
+              "heading_bn": "সূরা আল-ফালাক (১১৩:১-৫)",
+              "heading_en": "Surah Al-Falaq (113:1-5)",
               "body_bn": "বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,\nতিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,\nঅন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,\nগ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে\nএবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।",
               "body_en": "Say, \"I seek refuge in the Lord of daybreak\nFrom the evil of that which He created\nAnd from the evil of darkness when it settles\nAnd from the evil of the blowers in knots\nAnd from the evil of an envier when he envies.\"",
               "arabic_placeholder": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
@@ -562,9 +1094,9 @@
               "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
             },
             {
-              "id": "3.3-s4",
-              "heading_bn": "সূরা আন-নাস (১১৪:১–৬)",
-              "heading_en": "Surah An-Nas (114:1–6)",
+              "id": "3.3-s10",
+              "heading_bn": "সূরা আন-নাস (১১৪:১-৬)",
+              "heading_en": "Surah An-Nas (114:1-6)",
               "body_bn": "বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,\nমানুষের অধিপতির,\nমানুষের মা’বুদের\nতার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,\nযে কুমন্ত্রণা দেয় মানুষের অন্তরে\nজ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।",
               "body_en": "Say, \"I seek refuge in the Lord of mankind,\nThe Sovereign of mankind.\nThe God of mankind,\nFrom the evil of the retreating whisperer -\nWho whispers [evil] into the breasts of mankind -\nFrom among the jinn and mankind.\"",
               "arabic_placeholder": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ\nمَلِكِ ٱلنَّاسِ\nإِلَٰهِ ٱلنَّاسِ\nمِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ\nٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ\nمِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
@@ -646,19 +1178,325 @@
         },
         {
           "id": "3.4",
-          "title_bn": "তাশাহহুদ, দরুদ ও সালাম",
-          "title_en": "Tashahhud, Durood & Closing",
-          "duration_min": 4,
+          "title_bn": "তাশাহহুদ, দরুদ ও দোয়া মাসূরা",
+          "title_en": "Tashahhud, Durood & Dua Before Salam",
+          "duration_min": 6,
           "steps": [
             {
               "id": "3.4-s1",
-              "heading_bn": "শেষ বৈঠকের দোয়া ও সালাম",
-              "heading_en": "Final Sitting & Salam",
-              "body_bn": "[PLACEHOLDER] আত্তাহিয়্যাতু, দরুদে ইব্রাহিম, দোয়া মাসূরা ও সালামের যাচাইকৃত পাঠ।",
-              "body_en": "[PLACEHOLDER] Verified Tashahhud, Durood Ibrahim, Dua Masurah, and Salam.",
-              "arabic_placeholder": "[PLACEHOLDER: Verified sitting recitations pending]",
-              "ikhtilaf_bn": "[PLACEHOLDER] তাশাহহুদে শাহাদাত আঙুল তোলা/নাড়ানো সংক্রান্ত মতামত।",
-              "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on finger movement in Tashahhud."
+              "heading_bn": "তাশাহহুদ (আত্তাহিয়্যাতু)",
+              "heading_en": "Tashahhud (At-Tahiyyat)",
+              "body_bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+              "body_en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+              "duas": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 22 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)",
+              "ikhtilaf_bn": "[PLACEHOLDER] তাশাহহুদে শাহাদাত আঙুল ইশারার পদ্ধতি সম্পর্কে তুলনামূলক মত (আলেম যাচাইয়ের অপেক্ষায়)।",
+              "ikhtilaf_en": "[PLACEHOLDER] Comparative note on finger gesture in Tashahhud (pending scholar review)."
+            },
+            {
+              "id": "3.4-s2",
+              "heading_bn": "দরুদ ইবরাহীম",
+              "heading_en": "Durood Ibrahim",
+              "body_bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+              "body_en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+              "duas": [
+                {
+                  "id": "dua-durood",
+                  "label_bn": "শেষ বৈঠকে তাশাহহুদের পর",
+                  "label_en": "After final Tashahhud",
+                  "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ، وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা সাল্লি ‘আলা মুহাম্মাদিউওয়া ‘আলা আ-লি মুহাম্মাদিন কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম মাজীদ। আল্লা-হুম্মা বারিক ‘আলা মুহাম্মাদিউওয়া ‘আলা আলি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইব্রাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম্ মাজীদ",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+                  "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 23 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.4-s3",
+              "heading_bn": "দোয়া মাসূরা (সালামের আগে)",
+              "heading_en": "Dua Masurah (Before Salam)",
+              "body_bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+              "body_en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+              "duas": [
+                {
+                  "id": "dua-masurah",
+                  "label_bn": "দরুদের পর সালামের আগে",
+                  "label_en": "After Durood, before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ، فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ، اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা। ওয়ালা ইয়াগফিরুয্ যুনূবা ইল্লা আনতা। ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+                  "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 24 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.4-s4",
+              "heading_bn": "চার ফিতনা থেকে আশ্রয়ের দোয়া",
+              "heading_en": "Refuge from Four Trials (Before Salam)",
+              "body_bn": "হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাচ্ছি কবরের আযাব থেকে, জাহান্নামের আযাব থেকে, জীবন-মৃত্যুর ফিতনা থেকে এবং মাসীহ দাজ্জালের ফিতনার অনিষ্টতা থেকে",
+              "body_en": "O Allah, I take refuge in You from the punishment of the grave, from the torment of the Fire, from the trials and tribulations of life and death and from the evil affliction of Al-Maseeh Ad-Dajjal.)(Al-Maseeh Ad-Dajjal: among the great signs of the last hour and the greatest trials to befall mankind, which every Prophet has warned about. Most of mankind will follow him. He will appear from Asbahan, Iran at the time when the Muslims will conquer Constantinople. He will be given special powers and will make the truth seem false and vice versa. He will claim to be righteous and then he will claim prophethood and finally, divinity. From his features is that he will be blind in his right eye which is a definite proof that contradicts his claim to be Allah as it is a sign of imperfection. The word Kafir will be written between his eyes which every believer, literate or illiterate will recognise.",
+              "duas": [
+                {
+                  "id": "dua-refuge-4",
+                  "label_bn": "সালামের আগে পড়ার সুন্নত দোয়া",
+                  "label_en": "Sunnah dua before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ اَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ اَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ جَهَنَّمَ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ شَرِّ فِتْنَةِ الْمَسِيْحِ الدَّجَّالِ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিন ‘আযা-বিল ক্বাবরি ওয়া মিন ‘আযা-বি জাহান্নামা, ওয়া মিন ফিতনাতিল মাহ্ইয়া ওয়াল মামা-তি, ওয়া মিন শাররি ফিতনাতিল মাসীহিদ দাজ্জা-ল",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাচ্ছি কবরের আযাব থেকে, জাহান্নামের আযাব থেকে, জীবন-মৃত্যুর ফিতনা থেকে এবং মাসীহ দাজ্জালের ফিতনার অনিষ্টতা থেকে",
+                  "en": "O Allah, I take refuge in You from the punishment of the grave, from the torment of the Fire, from the trials and tribulations of life and death and from the evil affliction of Al-Maseeh Ad-Dajjal.)(Al-Maseeh Ad-Dajjal: among the great signs of the last hour and the greatest trials to befall mankind, which every Prophet has warned about. Most of mankind will follow him. He will appear from Asbahan, Iran at the time when the Muslims will conquer Constantinople. He will be given special powers and will make the truth seem false and vice versa. He will claim to be righteous and then he will claim prophethood and finally, divinity. From his features is that he will be blind in his right eye which is a definite proof that contradicts his claim to be Allah as it is a sign of imperfection. The word Kafir will be written between his eyes which every believer, literate or illiterate will recognise.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 24 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "title_bn": "সালামের পরের যিকির ও আয়াতুল কুরসি",
+          "title_en": "Post-Salah Adhkar & Ayatul Kursi",
+          "duration_min": 5,
+          "steps": [
+            {
+              "id": "3.5-s1",
+              "heading_bn": "আয়াতুল কুরসি (সূরা বাকারা ২:২৫৫)",
+              "heading_en": "Ayatul Kursi (Al-Baqarah 2:255)",
+              "body_bn": "255. আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।",
+              "body_en": "255. Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+              "ayahs": [
+                {
+                  "number": 255,
+                  "arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+                  "arabic_indopak": "اَللّٰهُ لَا͏ٓ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ࣢ۚ لَا تَاْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌؕ لَهٗ مَا فِي السَّمٰوٰتِ وَمَا فِي الْاَرْضِؕ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖؕ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَا࢜ءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـٔ͏ُوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
+                  "global_number": 262,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/262.mp3",
+                  "transliteration_en": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "bn": "আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।",
+                  "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great."
+                }
+              ],
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)"
+            },
+            {
+              "id": "3.5-s2",
+              "heading_bn": "সালামের পর ইস্তিগফার ও সালামের দোয়া",
+              "heading_en": "Istighfar & Allahumma Antas-Salam",
+              "body_bn": "আমি আল্লাহ্‌র নিকট ক্ষমা প্রার্থনা করছি।",
+              "body_en": "I ask Allah for forgiveness.(three times) (O Allah, You are As-Salam and from You is all peace, blessed are You, O Possessor of majesty and honour.) (AS-Salam: The One Who is free from all defects and deficiencies.)",
+              "duas": [
+                {
+                  "id": "dua-post-istighfar",
+                  "label_bn": "সালামের পরপরই",
+                  "label_en": "Immediately after Salam",
+                  "arabic": "اَسْتَغْفِرُ اللّٰهَ",
+                  "arabic_indopak": "اَسْتَغْفِرُ اللّٰهَ",
+                  "transliteration_bn": "আস্তাগফিরুল্লা-হ",
+                  "transliteration_en": "",
+                  "bn": "আমি আল্লাহ্‌র নিকট ক্ষমা প্রার্থনা করছি।",
+                  "en": "I ask Allah for forgiveness.(three times) (O Allah, You are As-Salam and from You is all peace, blessed are You, O Possessor of majesty and honour.) (AS-Salam: The One Who is free from all defects and deficiencies.)",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 25 (pending scholar review)",
+                  "repeat_hint_bn": "৩ বার",
+                  "repeat_hint_en": "3x"
+                },
+                {
+                  "id": "dua-post-salam",
+                  "label_bn": "এরপর পড়ুন",
+                  "label_en": "Followed by",
+                  "arabic": "اَللّٰهُمَّ اَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+                  "arabic_indopak": "اَللّٰهُمَّ اَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْاِكْرَامِ",
+                  "transliteration_bn": "আল্লা-হুম্মা আনতাস্ সালা-মু ওয়া মিনকাস্ সালা-মু তাবা-রক্তা ইয়া যালজালা-লি ওয়াল-ইকরা-ম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি শান্তিময়। আপনার নিকট থেকেই শান্তি বর্ষিত হয়। আপনি বরকতময়, হে মহিমাময় ও সম্মানের অধিকারী!",
+                  "en": "I ask Allah for forgiveness.(three times) (O Allah, You are As-Salam and from You is all peace, blessed are You, O Possessor of majesty and honour.) (AS-Salam: The One Who is free from all defects and deficiencies.)",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 25 (pending scholar review)",
+                  "repeat_hint_bn": "১ বার",
+                  "repeat_hint_en": "1x"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.5-s3",
+              "heading_bn": "তাসবিহে ফাতেমী (৩৩×৩)",
+              "heading_en": "Tasbih Fatimi (33x3)",
+              "body_bn": "আল্লাহ কতই না পবিত্র-মহান। সকল প্রশংসা আল্লাহ্‌র জন্য। আল্লাহ সবচেয়ে বড়।",
+              "body_en": "How perfect Allah is, all praise is for Allah, and Allah is the greatest.(thirty-three times) (None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent.)",
+              "duas": [
+                {
+                  "id": "dua-tasbih-33",
+                  "label_bn": "প্রতিটি ৩৩ বার",
+                  "label_en": "33 times each",
+                  "arabic": "سُبْحَانَ اللّٰهِ، وَالْحَمْدُ لِلّٰهِ، وَاللّٰهُ اَكْبَرُ",
+                  "arabic_indopak": "سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَاللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "সুবহা-নাল্লাহ, আলহামদুলিল্লাহ, আল্লা-হু আকবার",
+                  "transliteration_en": "",
+                  "bn": "আল্লাহ কতই না পবিত্র-মহান। সকল প্রশংসা আল্লাহ্‌র জন্য। আল্লাহ সবচেয়ে বড়।",
+                  "en": "How perfect Allah is, all praise is for Allah, and Allah is the greatest.(thirty-three times) (None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent.)",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 25 (pending scholar review)",
+                  "repeat_hint_bn": "৩৩ বার করে",
+                  "repeat_hint_en": "33x each"
+                },
+                {
+                  "id": "dua-tasbih-100",
+                  "label_bn": "১০০ পূর্ণ করতে ১ বার",
+                  "label_en": "Once to complete 100",
+                  "arabic": "لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ",
+                  "arabic_indopak": "لَآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ",
+                  "transliteration_bn": "লা ইলা-হা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়ালাহুল হামদু ওয়াহুয়া ‘আলা কুল্লি শাই’ইন কাদীর",
+                  "transliteration_en": "",
+                  "bn": "একমাত্র আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই, তাঁর কোনো শরীক নেই, রাজত্ব তাঁরই, সকল প্রশংসা তাঁরই এবং তিনি সবকিছুর উপর ক্ষমতাবান।",
+                  "en": "How perfect Allah is, all praise is for Allah, and Allah is the greatest.(thirty-three times) (None has the right to be worshipped except Allah, alone, without partner, to Him belongs all sovereignty and praise and He is over all things omnipotent.)",
+                  "reference_bn": "যে ব্যক্তি প্রতি নামাযের পরে এটা বলবে, তার পাপরাশি ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনারাশির মত হয়।",
+                  "reference_en": "Hisnul Muslim Ch. 25 (pending scholar review)",
+                  "repeat_hint_bn": "১ বার",
+                  "repeat_hint_en": "1x"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "title_bn": "ওযু, আযান ও মসজিদের জরুরি দোয়া",
+          "title_en": "Wudu, Adhan & Mosque Essentials",
+          "duration_min": 4,
+          "steps": [
+            {
+              "id": "3.6-s1",
+              "heading_bn": "ওযুর শুরুর ও শেষের দোয়া",
+              "heading_en": "Before & After Wudu",
+              "body_bn": "আল্লাহ্‌র নামে",
+              "body_en": "In the name of Allah.",
+              "duas": [
+                {
+                  "id": "dua-wudu-before",
+                  "label_bn": "ওযুর শুরুতে",
+                  "label_en": "Before Wudu",
+                  "arabic": "بِسْمِ اللّٰهِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ",
+                  "transliteration_bn": "বিস্‌মিল্লা-হ্",
+                  "transliteration_en": "",
+                  "bn": "আল্লাহ্‌র নামে",
+                  "en": "In the name of Allah.",
+                  "reference_bn": "ওযুর পূর্বে “বিসমিল্লা-হ” অথবা “বিসমিল্লা-হির রাহমা-নির রাহীম” বলা সুন্নাত। একটি হাদীসে বর্ণিত হয়েছে: “ওযূর শুরুতে যে আল্লাহর নাম যিকর করল না তার ওযূ হবে না।” [১]",
+                  "reference_en": "Hisnul Muslim Ch. 8 (pending scholar review)"
+                },
+                {
+                  "id": "dua-wudu-after",
+                  "label_bn": "ওযু শেষ করার পর",
+                  "label_en": "After Wudu",
+                  "arabic": "اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আশ্‌হাদু আল্লা-ইলাহা ইল্লাল্লাহু ওয়াহ্‌দাহু লা- শারীকা লাহূ ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহূ ওয়া রাসূলুহূ",
+                  "transliteration_en": "",
+                  "bn": "আমি সাক্ষ্য দিচ্ছি যে, একমাত্র আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই, তাঁর কোনো শরীক নেই। আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মাদ তাঁর বান্দা ও রাসূল",
+                  "en": "I bear witness that none has the right to be worshipped except Allah, alone without partner, and I bear witness that Muhammad is His slave and Messenger.",
+                  "reference_bn": "উমার (রা) বলেন, রাসূলুল্লাহ (স) বলেছেন, “যদি কেউ সুন্দরভাবে এবং পরিপূর্ণভাবে ওযূ করে এরপর উক্ত যিকর পাঠ করে তাহলে জান্নাতের আটটি দরজাই তাঁর জন্য খুলে দেওয়া হবে, সে যে দরজা দিয়ে ইচ্ছা করবে জান্নাতে প্রবেশ করতে পারবে।”",
+                  "reference_en": "Hisnul Muslim Ch. 9 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.6-s2",
+              "heading_bn": "আযানের পরের দোয়া",
+              "heading_en": "Dua After Adhan",
+              "body_bn": "হে আল্লাহ! এই পরিপূর্ণ আহ্বান এবং প্রতিষ্ঠিত সালাতের রব্ব! মুহাম্মাদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) কে ওসীলা তথা জান্নাতের একটি স্তর এবং ফযীলত তথা সকল সৃষ্টির উপর অতিরিক্ত মর্যাদা দান করুন। আর তাঁকে মাকামে মাহমূদে (প্রশংসিত স্থানে) পৌঁছে দিন, যার প্রতিশ্রুতি আপনি তাঁকে দিয়েছেন। (নিশ্চয় আপনি প্রতিশ্রুতি ভঙ্গ করেন না।) [৩]",
+              "body_en": "‘O Allah, Owner of this perfect call and Owner of this prayer to be performed, bestow upon Muhammad al-waseelah and al-fadeelah and send him upon a praised platform which You have promised him. Verily, You never fail in Your promise.’al-waseelah: A station in paradise.al-fadeelah: A rank above the rest of creation.praised platform: One in which all of creation will praise him on, in order to bring about the account quickly and be relieved from the lengthy standing or the role of intercession.",
+              "duas": [
+                {
+                  "id": "dua-after-adhan",
+                  "label_bn": "আযান শেষে পড়ুন",
+                  "label_en": "Recite after Adhan",
+                  "arabic": "اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّاۤمَّةِ، وَالصَّلَاةِ الْقَاۤئِمَةِ، اٰتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدتَّهُ، اِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ",
+                  "arabic_indopak": "اَللّٰهُمَّ رَبَّ هٰذِهِ الدَّعْوَةِ التَّآمَّةِ وَالصَّلَاةِ الْقَآئِمَةِ اٰتِ مُحَمَّدًا الْوَسِيْلَةَ وَالْفَضِيْلَةَ وَابْعَثْهُ مَقَامًا مَحْمُوْدًا الَّذِيْ وَعَدتَّهُ اِنَّكَ لَا تُخْلِفُ الْمِيْعَادَ",
+                  "transliteration_bn": "আল্লা-হুম্মা রববা হা-যিহিদ্ দা‘ওয়াতিত্ তা-ম্মাতি ওয়াস সালা-তিল ক্বা-’ইমাতি আ-তি মুহাম্মাদানিল ওয়াসীলাতা ওয়াল ফাদীলাতা ওয়াব্‘আছহু মাক্বা-মাম মাহমূদানিল্লাযী ওয়া‘আদতাহ, (ইন্নাকা লা তুখলিফুল মী‘আদ)",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! এই পরিপূর্ণ আহ্বান এবং প্রতিষ্ঠিত সালাতের রব্ব! মুহাম্মাদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) কে ওসীলা তথা জান্নাতের একটি স্তর এবং ফযীলত তথা সকল সৃষ্টির উপর অতিরিক্ত মর্যাদা দান করুন। আর তাঁকে মাকামে মাহমূদে (প্রশংসিত স্থানে) পৌঁছে দিন, যার প্রতিশ্রুতি আপনি তাঁকে দিয়েছেন। (নিশ্চয় আপনি প্রতিশ্রুতি ভঙ্গ করেন না।) [৩]",
+                  "en": "‘O Allah, Owner of this perfect call and Owner of this prayer to be performed, bestow upon Muhammad al-waseelah and al-fadeelah and send him upon a praised platform which You have promised him. Verily, You never fail in Your promise.’al-waseelah: A station in paradise.al-fadeelah: A rank above the rest of creation.praised platform: One in which all of creation will praise him on, in order to bring about the account quickly and be relieved from the lengthy standing or the role of intercession.",
+                  "reference_bn": "আব্দুল্লাহ ইবনু আমর (রা) বলেন, রাসূলুল্লাহ স বলেছেন: “যখন তোমরা মুয়াযযিনকে আযান দিতে শুনবে, তখন সে যেরূপ বলে তদ্রƒপ বলবে। এরপর আমার উপর সালাত পাঠ করবে ; কারণ যে ব্যক্তি আমার উপর একবার সালাত পাঠ করবে, আল্লাহ তাঁকে দশবা...",
+                  "reference_en": "Hisnul Muslim Ch. 15 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.6-s3",
+              "heading_bn": "মসজিদে প্রবেশের দোয়া",
+              "heading_en": "Entering the Mosque",
+              "body_bn": "আমি মহান আল্লাহ্‌র কাছে তাঁর সম্মানিত চেহারা ও প্রাচীন ক্ষমতার ওসীলায় বিতাড়িত শয়তান থেকে আশ্রয় প্রার্থনা করছি। [২] আল্লাহ্‌র নামে (প্রবেশ করছি) [৩] সালাত ও সালাম আল্লাহ্‌র রাসূলের উপর। [৪] হে আল্লাহ! আপনি আমার জন্য আপনার রহমতের দরজাসমূহ খুলে দিন। [৫]",
+              "body_en": "I take refuge with Allah, The Supreme and with His Noble Face, and His eternal authority from the accursed devil. In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, open the gates of Your mercy for me.",
+              "duas": [
+                {
+                  "id": "dua-mosque-enter",
+                  "label_bn": "ডান পা দিয়ে প্রবেশের সময়",
+                  "label_en": "Entering with right foot",
+                  "arabic": "اَعُوْذُ بِاللّٰهِ الْعَظِيْمِ، وَبِوَجْهِهِ الْكَرِيْمِ، وَسُلْطَانِهِ الْقَدِيْمِ، مِنَ الشَّيْطَانِ الرَّجِيْمِ بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُوْلِ اللّٰهِ اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ",
+                  "arabic_indopak": "اَعُوْذُ بِاللّٰهِ الْعَظِيْمِ وَبِوَجْهِهِ الْكَرِيْمِ وَسُلْطَانِهِ الْقَدِيْمِ مِنَ الشَّيْطَانِ الرَّجِيْمِ بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُوْلِ اللّٰهِ اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ",
+                  "transliteration_bn": "আ‘ঊযু বিল্লা-হিল ‘আযীম, ওয়া বিওয়াজহিহিল কারীম, ওয়াসুলতা-নিহিল ক্বদীম, মিনাশ শাইত্বা-নির রাজীম। বিসমিল্লা-হি ওয়াসসালাতু ওয়াসসালা-মু ‘আলা রাসূলিল্লা-হি আল্লা-হুম্মাফ্‌তাহ লী আবওয়া-বা রাহ্‌মাতিকা",
+                  "transliteration_en": "",
+                  "bn": "আমি মহান আল্লাহ্‌র কাছে তাঁর সম্মানিত চেহারা ও প্রাচীন ক্ষমতার ওসীলায় বিতাড়িত শয়তান থেকে আশ্রয় প্রার্থনা করছি। [২] আল্লাহ্‌র নামে (প্রবেশ করছি) [৩] সালাত ও সালাম আল্লাহ্‌র রাসূলের উপর। [৪] হে আল্লাহ! আপনি আমার জন্য আপনার রহমতের দরজাসমূহ খুলে দিন। [৫]",
+                  "en": "I take refuge with Allah, The Supreme and with His Noble Face, and His eternal authority from the accursed devil. In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, open the gates of Your mercy for me.",
+                  "reference_bn": "আব্দুল্লাহ ইবনু আমর (রা) বলেন, রাসূলুল্লাহ (স) মসজিদে প্রবেশের সময় এ কথা বলতেন এবং তিনি বলেছেন, “যদি কেউ তা বলে তবে শয়তান বলে, সারাদিনের জন্য এ ব্যক্তি আমার খপ্পর থেকে রক্ষা পেল।” হাদীসটি সহীহ।",
+                  "reference_en": "Hisnul Muslim Ch. 13 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.6-s4",
+              "heading_bn": "মসজিদ থেকে বের হওয়ার দোয়া",
+              "heading_en": "Leaving the Mosque",
+              "body_bn": "আল্লাহ্‌র নামে (বের হচ্ছি)। আল্লাহ্‌র রাসুলের উপর শান্তি বর্ষিত হোক। হে আল্লাহ! আপনি আমার গুনাসমূহ মাফ করে দিন এবং আমার জন্য আপনার দয়ার দরজাগুলো খুলে দিন। হে আল্লাহ, আমাকে বিতাড়িত শয়তান থেকে হেফাযত করুন [২]",
+              "body_en": "In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, I ask You from Your favour. O Allah, guard me from the accursed devil.",
+              "duas": [
+                {
+                  "id": "dua-mosque-leave",
+                  "label_bn": "বাম পা দিয়ে বের হওয়ার সময়",
+                  "label_en": "Leaving with left foot",
+                  "arabic": "بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُوْلِ اللّٰهِ، اَللّٰهُمَّ اِنِّيْ اَسْاَلُكَ مِنْ فَضْلِكَ، اَللّٰهُمَّ اعْصِمْنِيْ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ وَالصَّلَاةُ وَالسَّلَامُ عَلٰى رَسُوْلِ اللّٰهِ اَللّٰهُمَّ اِنِّيْ اَسْاَلُكَ مِنْ فَضْلِكَ اَللّٰهُمَّ اعْصِمْنِيْ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "transliteration_bn": "বিস্‌মিল্লা-হি ওয়াস্‌সালা-তু ওয়াস্‌সালা-মু ‘আলা রাসূলিল্লাহ, আল্লা-হুম্মা ইন্নী আসআলুকা মিন ফাদ্বলিকা, আল্লা-হুম্মা আ‘সিমনি মিনাশ শাইত্বানির রাজীম।",
+                  "transliteration_en": "",
+                  "bn": "আল্লাহ্‌র নামে (বের হচ্ছি)। আল্লাহ্‌র রাসুলের উপর শান্তি বর্ষিত হোক। হে আল্লাহ! আপনি আমার গুনাসমূহ মাফ করে দিন এবং আমার জন্য আপনার দয়ার দরজাগুলো খুলে দিন। হে আল্লাহ, আমাকে বিতাড়িত শয়তান থেকে হেফাযত করুন [২]",
+                  "en": "In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, I ask You from Your favour. O Allah, guard me from the accursed devil.",
+                  "reference_bn": "হিসনুল মুসলিম (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "reference_en": "Hisnul Muslim Ch. 14 (pending scholar review)"
+                }
+              ],
+              "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
             }
           ]
         }

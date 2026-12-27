@@ -27,7 +27,7 @@ class SalahContentGuardTest {
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
-        assertEquals(12, allLessons.size)
+        assertEquals(14, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
@@ -38,8 +38,8 @@ class SalahContentGuardTest {
                     )
                 } else {
                     assertTrue(
-                        "API-imported Quran step ${step.id} must include structured ayahs",
-                        step.ayahs.isNotEmpty(),
+                        "API-imported step ${step.id} must include structured ayahs or duas",
+                        step.ayahs.isNotEmpty() || step.duas.isNotEmpty(),
                     )
                     step.ayahs.forEach { a ->
                         assertFalse("Ayah arabic must not contain BOM", a.arabic.startsWith("\ufeff"))
@@ -60,6 +60,15 @@ class SalahContentGuardTest {
                             a.transliterationBn.orEmpty().startsWith("[PLACEHOLDER]"),
                         )
                         assertTrue("Ayah ${a.number} must have Bangla & English meaning", a.bn.isNotBlank() && a.en.isNotBlank())
+                    }
+                    step.duas.forEach { d ->
+                        assertTrue("Dua ${d.id} must have Arabic & Indo-Pak Arabic", d.arabic.isNotBlank() && d.arabicIndopak.isNotBlank())
+                        assertFalse(
+                            "Dua ${d.id} Indo-Pak Arabic must never contain Private Use Area glyphs",
+                            d.arabicIndopak.any { it.code in 0xE000..0xF8FF },
+                        )
+                        assertTrue("Dua ${d.id} must have Bangla pronunciation", d.transliterationBn.isNotBlank())
+                        assertTrue("Dua ${d.id} must have Bangla & English meaning", d.bn.isNotBlank() && d.en.isNotBlank())
                     }
                 }
             }
@@ -107,6 +116,24 @@ class SalahContentGuardTest {
                     if (ch != ' ') {
                         assertTrue(
                             "Missing glyph U+${ch.code.toString(16)} in amiri_quran.ttf (${step.id}:${ayah.number})",
+                            ch.code in uthmaniCmap,
+                        )
+                    }
+                }
+            }
+            step.duas.forEach { dua ->
+                dua.arabicIndopak.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in indopak_quran.otf (dua ${dua.id})",
+                            ch.code in indoPakCmap,
+                        )
+                    }
+                }
+                dua.arabic.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in amiri_quran.ttf (dua ${dua.id})",
                             ch.code in uthmaniCmap,
                         )
                     }
