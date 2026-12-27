@@ -22,25 +22,38 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -69,28 +82,51 @@ enum class SurahStudyMode {
 fun SurahStudyView(
     step: SalahStep,
     isBn: Boolean,
+    isActivePage: Boolean,
+    scriptStyle: QuranScriptStyle,
+    onChangeScript: (QuranScriptStyle) -> Unit,
+    showPronunciation: Boolean,
+    onTogglePronunciation: () -> Unit,
     memorizedKeys: Set<String>,
     onToggleMemorized: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
-    val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
+    val scope = rememberCoroutineScope()
+
+    val indoPakFont = remember { FontFamily(Font(R.font.indopak_quran)) }
+    val uthmaniFont = remember { FontFamily(Font(R.font.amiri_quran)) }
+    val activeQuranFont = if (scriptStyle == QuranScriptStyle.INDOPAK) indoPakFont else uthmaniFont
+
+    val audioController = remember(step.id) {
+        SurahAudioController(context = context, ayahs = step.ayahs, scope = scope)
+    }
+    DisposableEffect(step.id) {
+        onDispose { audioController.release() }
+    }
+    LaunchedEffect(isActivePage) {
+        if (!isActivePage) audioController.stop()
+    }
+    val audioState = audioController.state
 
     var mode by remember(step.id) { mutableStateOf(SurahStudyMode.READ) }
-    var arabicSizeSp by remember { mutableFloatStateOf(28f) }
+    var arabicSizeSp by remember { mutableFloatStateOf(30f) }
     val revealedMap = remember(step.id, mode) { mutableStateMapOf<Int, Boolean>() }
     val repeatCounts = remember(step.id) { mutableStateMapOf<Int, Int>() }
 
     val totalAyahs = step.ayahs.size
     val memorizedInStep = step.ayahs.count { "${step.id}:${it.number}" in memorizedKeys }
+    val allOfflineCached = step.ayahs.isNotEmpty() &&
+        step.ayahs.all { it.globalNumber in audioState.cachedGlobalNumbers }
 
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Surah Title + Memorized Counter + Arabic Size Controls
+        // 1. Surah Title + Memorized Counter + Arabic Size Controls
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -118,7 +154,7 @@ fun SurahStudyView(
                 )
             }
 
-            // Live Mushaf Font Size Stepper (A- / A+)
+            // Live Mushaf Font Size Stepper (অ- / অ+)
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
@@ -134,7 +170,7 @@ fun SurahStudyView(
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
-                            if (arabicSizeSp > 22f) {
+                            if (arabicSizeSp > 24f) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 arabicSizeSp -= 2f
                             }
@@ -143,7 +179,7 @@ fun SurahStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ−" else "A−",
-                        color = if (arabicSizeSp > 22f) palette.onSurface else palette.disabledText,
+                        color = if (arabicSizeSp > 24f) palette.onSurface else palette.disabledText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -154,7 +190,7 @@ fun SurahStudyView(
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
-                            if (arabicSizeSp < 38f) {
+                            if (arabicSizeSp < 42f) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 arabicSizeSp += 2f
                             }
@@ -163,7 +199,7 @@ fun SurahStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ+" else "A+",
-                        color = if (arabicSizeSp < 38f) palette.onSurface else palette.disabledText,
+                        color = if (arabicSizeSp < 42f) palette.onSurface else palette.disabledText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -171,7 +207,94 @@ fun SurahStudyView(
             }
         }
 
-        // 3-Mode Pill Switcher: Read / Memorize / Meaning
+        // 2. Reading Script Switcher (Indo-Pak Hafezi default <-> Uthmani) + Pronunciation Toggle
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(palette.surfaceRecessed)
+                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(12.dp))
+                    .padding(3.dp),
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                val scriptOptions = listOf(
+                    QuranScriptStyle.INDOPAK to (if (isBn) "হাফেজী" else "Indo-Pak"),
+                    QuranScriptStyle.UTHMANI to (if (isBn) "উসমানি" else "Uthmani"),
+                )
+                scriptOptions.forEach { (style, label) ->
+                    val selected = style == scriptStyle
+                    val chipBg = if (selected) {
+                        if (theme.isDark) palette.onSurface.copy(alpha = 0.12f) else palette.surfaceCard
+                    } else {
+                        Color.Transparent
+                    }
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(chipBg)
+                            .then(
+                                if (selected) {
+                                    Modifier.border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(9.dp))
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .clickable(role = Role.RadioButton) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onChangeScript(style)
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = label,
+                            color = if (selected) palette.onSurface else palette.mutedText,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        )
+                    }
+                }
+            }
+
+            // Pronunciation Toggle Pill
+            Box(
+                modifier = Modifier
+                    .height(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (showPronunciation) palette.badgeSage else palette.surfaceRecessed)
+                    .border(
+                        BorderStroke(
+                            1.dp,
+                            if (showPronunciation) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
+                        ),
+                        RoundedCornerShape(12.dp),
+                    )
+                    .clickable(role = Role.Switch) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onTogglePronunciation()
+                    }
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = if (isBn) {
+                        if (showPronunciation) "উচ্চারণ: চালু" else "উচ্চারণ: বন্ধ"
+                    } else {
+                        if (showPronunciation) "Phonetic: On" else "Phonetic: Off"
+                    },
+                    color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
+                    fontSize = theme.sp(12.5f),
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+
+        // 3. 3-Mode Pill Switcher: Read / Memorize / Meaning
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -222,6 +345,263 @@ fun SurahStudyView(
             }
         }
 
+        // 4. Compact Surah Audio Player Deck (Sheikh Al-Husary, On-Demand + 1-Tap Offline Save)
+        SculptedCard(cornerRadius = 18.dp, contentPadding = 12.dp) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    // Play / Pause Full Surah Button
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(palette.onSurface)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.toggleFullSurah()
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (audioState.isLoading) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                                color = palette.surface,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = if (audioState.isPlaying) {
+                                    Icons.Rounded.Pause
+                                } else {
+                                    Icons.Rounded.PlayArrow
+                                },
+                                contentDescription = if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Play full surah",
+                                tint = palette.surface,
+                                modifier = Modifier.size(24.dp),
+                            )
+                        }
+                    }
+
+                    // Reciter + Live Status
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
+                    ) {
+                        Text(
+                            text = if (isBn) "ক্বারী আল-হুসারী" else "Sheikh Al-Husary",
+                            color = palette.onSurface,
+                            fontSize = theme.sp(13.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                        val statusText = when {
+                            audioState.downloadingProgress != null -> {
+                                val (done, total) = audioState.downloadingProgress
+                                if (isBn) {
+                                    "অফলাইনে সেভ হচ্ছে (${toBnDigitsSurah(done)}/${toBnDigitsSurah(total)})..."
+                                } else {
+                                    "Saving offline ($done/$total)..."
+                                }
+                            }
+                            audioState.isPlaying && audioState.activeAyahNumber != null -> {
+                                val n = audioState.activeAyahNumber
+                                if (isBn) "আয়াত ${toBnDigitsSurah(n)} চলছে" else "Playing Ayah $n"
+                            }
+                            audioState.isLoading -> if (isBn) "লোড হচ্ছে..." else "Loading..."
+                            allOfflineCached -> if (isBn) "অফলাইনে সংরক্ষিত" else "Saved offline"
+                            else -> if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Listen to full surah"
+                        }
+                        Text(
+                            text = statusText,
+                            color = if (allOfflineCached && !audioState.isPlaying) palette.brandPine else palette.mutedText,
+                            fontSize = theme.sp(12f),
+                            maxLines = 1,
+                        )
+                    }
+
+                    // Speed Control (1.0x / 0.75x)
+                    Box(
+                        modifier = Modifier
+                            .height(34.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
+                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.toggleSpeed()
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        val speedLabel = if (audioState.speed < 0.95f) {
+                            if (isBn) "০.৭৫×" else "0.75x"
+                        } else {
+                            if (isBn) "১×" else "1x"
+                        }
+                        Text(
+                            text = speedLabel,
+                            color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                            fontSize = theme.sp(12f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+
+                    // Repeat Control (1x -> 3x -> Loop)
+                    Box(
+                        modifier = Modifier
+                            .height(34.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(
+                                if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                    palette.badgeSage
+                                } else {
+                                    palette.surfaceRecessed
+                                },
+                            )
+                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.cycleRepeatMode()
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
+                                    Icons.Rounded.RepeatOne
+                                } else {
+                                    Icons.Rounded.Repeat
+                                },
+                                contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
+                                tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                    palette.onBadgeSage
+                                } else {
+                                    palette.secondaryText
+                                },
+                                modifier = Modifier.size(15.dp),
+                            )
+                            val repText = when (audioState.repeatMode) {
+                                AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                                AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                                AudioRepeatMode.LOOP_AYAH -> "∞"
+                            }
+                            Text(
+                                text = repText,
+                                color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                    palette.onBadgeSage
+                                } else {
+                                    palette.onSurface
+                                },
+                                fontSize = theme.sp(12f),
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+
+                    // 1-Tap Offline Save Surah Button
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (allOfflineCached) palette.badgeSage else palette.surfaceRecessed)
+                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                            .clickable(
+                                enabled = !allOfflineCached && audioState.downloadingProgress == null,
+                                role = Role.Button,
+                            ) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.downloadAllOffline()
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        when {
+                            audioState.downloadingProgress != null -> {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = palette.brandPine,
+                                )
+                            }
+                            allOfflineCached -> {
+                                Icon(
+                                    imageVector = Icons.Rounded.DownloadDone,
+                                    contentDescription = if (isBn) "অফলাইনে সংরক্ষিত" else "Saved offline",
+                                    tint = palette.onBadgeSage,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                            else -> {
+                                Icon(
+                                    imageVector = Icons.Rounded.Download,
+                                    contentDescription = if (isBn) "অফলাইনে সেভ করুন" else "Save surah offline",
+                                    tint = palette.onSurface,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Inline Offline/Playback Error Banner (graceful recovery)
+                val err = if (isBn) audioState.errorBn else audioState.errorEn
+                if (!err.isNullOrBlank()) {
+                    Text(
+                        text = err,
+                        color = palette.destructiveInk,
+                        fontSize = theme.sp(12f),
+                        lineHeight = theme.sp(18f),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(palette.destructiveBg)
+                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                    )
+                }
+            }
+        }
+
+        // Mandatory Audio-Preferred Notice when Pronunciation is enabled (CONTENT_SCHEMA.md §2.2)
+        if (showPronunciation) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(palette.surfaceRecessed.copy(alpha = 0.65f))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                    contentDescription = null,
+                    tint = palette.secondaryText,
+                    modifier = Modifier.size(16.dp),
+                )
+                Text(
+                    text = if (isBn) {
+                        "সঠিক মাখরাজের জন্য উচ্চারণ লেখার চেয়ে উপরের অডিও শুনে শেখাই উত্তম।"
+                    } else {
+                        "Listening to the audio above is best for accurate Arabic pronunciation."
+                    },
+                    color = palette.mutedText,
+                    style = TextStyle(
+                        fontSize = theme.sp(12f),
+                        lineHeight = theme.sp(18f),
+                        platformStyle = BanglaPlatformStyle,
+                    ),
+                )
+            }
+        }
+
         // Active-Recall Hint + Hide/Reveal All Bar (in Memorize & Meaning modes)
         if (mode != SurahStudyMode.READ) {
             val allRevealed = step.ayahs.all { revealedMap[it.number] == true }
@@ -267,29 +647,27 @@ fun SurahStudyView(
         }
 
         // Centered Mushaf Bismillah Header (for Surahs 108, 112, 113, 114)
-        val bismillah = step.bismillahArabic
-        if (!bismillah.isNullOrBlank()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                    Text(
-                        text = bismillah,
-                        color = palette.onSurface.copy(alpha = 0.92f),
-                        style = TextStyle(
-                            fontFamily = quranFont,
-                            fontSize = (arabicSizeSp * 0.88f).sp,
-                            lineHeight = (arabicSizeSp * 1.95f).sp,
-                            textAlign = TextAlign.Center,
-                            platformStyle = PlatformTextStyle(includeFontPadding = true),
-                        ),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+        val bismillahText = if (scriptStyle == QuranScriptStyle.INDOPAK) {
+            step.bismillahIndopak ?: step.bismillahArabic
+        } else {
+            step.bismillahArabic
+        }
+        if (!bismillahText.isNullOrBlank()) {
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                Text(
+                    text = bismillahText,
+                    color = palette.onSurface.copy(alpha = 0.92f),
+                    style = TextStyle(
+                        fontFamily = activeQuranFont,
+                        fontSize = (arabicSizeSp * 0.88f).sp,
+                        lineHeight = (arabicSizeSp * 2.0f).sp,
+                        textAlign = TextAlign.Center,
+                        platformStyle = PlatformTextStyle(includeFontPadding = true),
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                )
             }
         }
 
@@ -301,41 +679,109 @@ fun SurahStudyView(
             val reps = repeatCounts[ayah.number] ?: 0
             val hideArabic = mode == SurahStudyMode.MEMORIZE && !isRevealed
             val hideMeaning = mode == SurahStudyMode.MEANING && !isRevealed
+            val isThisAyahActive = audioState.activeAyahNumber == ayah.number
+            val isThisAyahPlaying = isThisAyahActive && audioState.isPlaying
+            val isThisAyahLoading = isThisAyahActive && audioState.isLoading
 
-            SculptedCard(
-                cornerRadius = 22.dp,
-                contentPadding = 16.dp,
-                modifier = if (mode != SurahStudyMode.READ) {
-                    Modifier.tactileClickable(pressedScale = 0.985f) {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        revealedMap[ayah.number] = !isRevealed
-                    }
+            val borderColor by animateColorAsState(
+                targetValue = if (isThisAyahActive) {
+                    palette.brandPine.copy(alpha = 0.55f)
                 } else {
-                    Modifier
+                    palette.hairline
                 },
+                label = "ayahActiveBorder",
+            )
+
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .then(
+                        if (mode != SurahStudyMode.READ) {
+                            Modifier.tactileClickable(pressedScale = 0.985f) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                revealedMap[ayah.number] = !isRevealed
+                            }
+                        } else {
+                            Modifier
+                        },
+                    ),
+                shape = RoundedCornerShape(22.dp),
+                color = palette.surfaceCard,
+                border = BorderStroke(if (isThisAyahActive) 1.5.dp else 1.dp, borderColor),
+                shadowElevation = 0.dp,
             ) {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    // Ayah Header Row: Badge + Repeat Counter + Memorized Toggle
+                    // Ayah Header Row: Badge + Ayah Audio Play + Repeat Counter + Memorized Toggle
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(if (isMemorized) palette.badgeSage else palette.surfaceRecessed)
-                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                text = if (isBn) "আয়াত ${toBnDigitsSurah(ayah.number)}" else "Ayah ${ayah.number}",
-                                color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
-                                fontSize = theme.sp(12.5f),
-                                fontWeight = FontWeight.Bold,
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (isMemorized) palette.badgeSage else palette.surfaceRecessed)
+                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                            ) {
+                                Text(
+                                    text = if (isBn) "আয়াত ${toBnDigitsSurah(ayah.number)}" else "Ayah ${ayah.number}",
+                                    color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
+                                    fontSize = theme.sp(12.5f),
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+
+                            // Per-Ayah Audio Play / Pause Pill
+                            Box(
+                                modifier = Modifier
+                                    .size(34.dp)
+                                    .clip(CircleShape)
+                                    .background(if (isThisAyahPlaying) palette.brandPine else palette.surfaceRecessed)
+                                    .border(
+                                        BorderStroke(
+                                            1.dp,
+                                            if (isThisAyahPlaying) palette.brandPine else palette.hairline,
+                                        ),
+                                        CircleShape,
+                                    )
+                                    .clickable(role = Role.Button) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        audioController.toggleAyah(ayah)
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (isThisAyahLoading) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier.size(16.dp),
+                                        strokeWidth = 2.dp,
+                                        color = palette.brandPine,
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = if (isThisAyahPlaying) {
+                                            Icons.Rounded.Pause
+                                        } else {
+                                            Icons.Rounded.PlayArrow
+                                        },
+                                        contentDescription = if (isBn) {
+                                            "আয়াত ${toBnDigitsSurah(ayah.number)} শুনুন"
+                                        } else {
+                                            "Play ayah ${ayah.number}"
+                                        },
+                                        tint = if (isThisAyahPlaying) palette.onBrandPine else palette.onSurface,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
                         }
 
                         Row(
@@ -348,7 +794,10 @@ fun SurahStudyView(
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(if (reps >= 3) palette.badgeSage else palette.surfaceRecessed)
                                         .border(
-                                            BorderStroke(1.dp, if (reps >= 3) palette.brandPine.copy(alpha = 0.35f) else palette.hairline),
+                                            BorderStroke(
+                                                1.dp,
+                                                if (reps >= 3) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
+                                            ),
                                             RoundedCornerShape(10.dp),
                                         )
                                         .clickable(role = Role.Button) {
@@ -407,7 +856,13 @@ fun SurahStudyView(
                         }
                     }
 
-                    // Mushaf Arabic Block (Amiri Quran Regular, generous 2.2x lineHeight, RTL)
+                    // Mushaf Arabic Block (Indo-Pak Hafezi default or Uthmani, RTL)
+                    val ayahArabicText = if (scriptStyle == QuranScriptStyle.INDOPAK && ayah.arabicIndopak.isNotBlank()) {
+                        ayah.arabicIndopak
+                    } else {
+                        ayah.arabic
+                    }
+
                     AnimatedContent(
                         targetState = hideArabic,
                         transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
@@ -439,15 +894,19 @@ fun SurahStudyView(
                                 )
                             }
                         } else {
-                            val ayahEndMark = " \uFD3F${toArabicIndicDigits(ayah.number)}\uFD3E"
+                            val ayahEndMark = if (scriptStyle == QuranScriptStyle.INDOPAK) {
+                                " \u06DD${toArabicIndicDigits(ayah.number)}"
+                            } else {
+                                " \uFD3F${toArabicIndicDigits(ayah.number)}\uFD3E"
+                            }
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                 Text(
-                                    text = ayah.arabic + ayahEndMark,
+                                    text = ayahArabicText + ayahEndMark,
                                     color = palette.onSurface,
                                     style = TextStyle(
-                                        fontFamily = quranFont,
+                                        fontFamily = activeQuranFont,
                                         fontSize = arabicSizeSp.sp,
-                                        lineHeight = (arabicSizeSp * 2.2f).sp,
+                                        lineHeight = (arabicSizeSp * 2.25f).sp,
                                         textAlign = TextAlign.Start,
                                         platformStyle = PlatformTextStyle(includeFontPadding = true),
                                     ),
@@ -455,6 +914,71 @@ fun SurahStudyView(
                                         .fillMaxWidth()
                                         .padding(vertical = 4.dp),
                                 )
+                            }
+                        }
+                    }
+
+                    // Pronunciation Line (hidden when Arabic is veiled in Memorize mode so recall isn't spoiled)
+                    if (showPronunciation && !hideArabic) {
+                        val bnPron = ayah.transliterationBn
+                        val enPron = ayah.transliterationEn
+                        val hasVerifiedBnPron = !bnPron.isNullOrBlank() && !bnPron.trimStart().startsWith("[PLACEHOLDER")
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(palette.surfaceRecessed.copy(alpha = 0.6f))
+                                .padding(horizontal = 12.dp, vertical = 9.dp),
+                            verticalArrangement = Arrangement.spacedBy(3.dp),
+                        ) {
+                            when {
+                                isBn && hasVerifiedBnPron -> {
+                                    Text(
+                                        text = "উচ্চারণ: $bnPron",
+                                        color = palette.onSurface.copy(alpha = 0.9f),
+                                        style = TextStyle(
+                                            fontSize = theme.sp(14f),
+                                            lineHeight = theme.sp(22f),
+                                            fontWeight = FontWeight.Medium,
+                                            platformStyle = BanglaPlatformStyle,
+                                        ),
+                                    )
+                                }
+                                isBn -> {
+                                    if (!enPron.isNullOrBlank()) {
+                                        Text(
+                                            text = "উচ্চারণ: $enPron",
+                                            color = palette.onSurface.copy(alpha = 0.88f),
+                                            style = TextStyle(
+                                                fontSize = theme.sp(13.5f),
+                                                lineHeight = theme.sp(21f),
+                                                fontWeight = FontWeight.Medium,
+                                                platformStyle = BanglaPlatformStyle,
+                                            ),
+                                        )
+                                    }
+                                    Text(
+                                        text = "বাংলা বানানে উচ্চারণ আলেম যাচাইয়ের অপেক্ষায়",
+                                        color = palette.mutedText,
+                                        style = TextStyle(
+                                            fontSize = theme.sp(11.5f),
+                                            lineHeight = theme.sp(17f),
+                                            platformStyle = BanglaPlatformStyle,
+                                        ),
+                                    )
+                                }
+                                else -> {
+                                    if (!enPron.isNullOrBlank()) {
+                                        Text(
+                                            text = enPron,
+                                            color = palette.onSurface.copy(alpha = 0.88f),
+                                            fontSize = theme.sp(13.5f),
+                                            lineHeight = theme.sp(21f),
+                                            fontWeight = FontWeight.Medium,
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -507,10 +1031,15 @@ fun SurahStudyView(
             }
         }
 
+        // Source & Audio Attribution Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
             Text(
-                text = if (isBn) "সূত্র: $src (আলেম যাচাইয়ের অপেক্ষায়)" else "Source: $src (pending scholar review)",
+                text = if (isBn) {
+                    "অডিও: ক্বারী আল-হুসারী (Islamic Network CDN) · পাঠ্য: আলেম যাচাইয়ের অপেক্ষায়"
+                } else {
+                    "Audio: Sheikh Al-Husary (Islamic Network CDN) · Text: pending scholar review"
+                },
                 color = palette.mutedText,
                 fontSize = theme.sp(11.5f),
                 textAlign = TextAlign.Center,

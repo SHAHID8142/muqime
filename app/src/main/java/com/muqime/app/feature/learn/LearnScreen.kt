@@ -88,6 +88,8 @@ fun LearnScreen(modifier: Modifier = Modifier) {
     var completedIds by remember { mutableStateOf(progressStore.completedLessonIds()) }
     var completedQuizUnits by remember { mutableStateOf(progressStore.completedQuizUnitIds()) }
     var memorizedAyahs by remember { mutableStateOf(progressStore.memorizedAyahKeys()) }
+    var scriptStyle by remember { mutableStateOf(progressStore.quranScriptStyle()) }
+    var showPronunciation by remember { mutableStateOf(progressStore.showPronunciation()) }
 
     var curriculum by remember { mutableStateOf<SalahCurriculum?>(null) }
     var loadError by remember { mutableStateOf(false) }
@@ -198,6 +200,15 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                         SurahStudyView(
                             step = step,
                             isBn = isBn,
+                            isActivePage = pagerState.currentPage == pageIdx,
+                            scriptStyle = scriptStyle,
+                            onChangeScript = { style ->
+                                scriptStyle = progressStore.setQuranScriptStyle(style)
+                            },
+                            showPronunciation = showPronunciation,
+                            onTogglePronunciation = {
+                                showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
+                            },
                             memorizedKeys = memorizedAyahs,
                             onToggleMemorized = { key ->
                                 memorizedAyahs = progressStore.toggleAyahMemorized(key)
@@ -248,7 +259,17 @@ fun LearnScreen(modifier: Modifier = Modifier) {
                                             )
                                         }
                                     } else {
-                                        val quranFont = remember { FontFamily(Font(R.font.amiri_quran)) }
+                                        val quranFont = remember(scriptStyle) {
+                                            FontFamily(
+                                                Font(
+                                                    if (scriptStyle == QuranScriptStyle.INDOPAK) {
+                                                        R.font.indopak_quran
+                                                    } else {
+                                                        R.font.amiri_quran
+                                                    },
+                                                ),
+                                            )
+                                        }
                                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                             Box(
                                                 modifier = Modifier

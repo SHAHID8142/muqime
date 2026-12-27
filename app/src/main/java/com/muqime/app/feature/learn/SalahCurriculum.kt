@@ -34,10 +34,20 @@ data class SalahLesson(
     val steps: List<SalahStep>,
 )
 
+enum class QuranScriptStyle {
+    INDOPAK,
+    UTHMANI,
+}
+
 @Serializable
 data class SurahAyah(
     val number: Int,
     val arabic: String,
+    @SerialName("arabic_indopak") val arabicIndopak: String = "",
+    @SerialName("global_number") val globalNumber: Int = 0,
+    @SerialName("audio_url") val audioUrl: String? = null,
+    @SerialName("transliteration_bn") val transliterationBn: String? = null,
+    @SerialName("transliteration_en") val transliterationEn: String? = null,
     val bn: String,
     val en: String,
 )
@@ -51,6 +61,7 @@ data class SalahStep(
     @SerialName("body_en") val bodyEn: String,
     @SerialName("arabic_placeholder") val arabicPlaceholder: String? = null,
     @SerialName("bismillah_arabic") val bismillahArabic: String? = null,
+    @SerialName("bismillah_indopak") val bismillahIndopak: String? = null,
     val ayahs: List<SurahAyah> = emptyList(),
     @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
     @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,
@@ -113,6 +124,24 @@ class LearnProgressStore(context: Context) {
         return updated
     }
 
+    fun quranScriptStyle(): QuranScriptStyle {
+        val raw = prefs.getString(KEY_QURAN_SCRIPT, QuranScriptStyle.INDOPAK.name)
+        return runCatching { QuranScriptStyle.valueOf(raw ?: QuranScriptStyle.INDOPAK.name) }
+            .getOrDefault(QuranScriptStyle.INDOPAK)
+    }
+
+    fun setQuranScriptStyle(style: QuranScriptStyle): QuranScriptStyle {
+        prefs.edit().putString(KEY_QURAN_SCRIPT, style.name).apply()
+        return style
+    }
+
+    fun showPronunciation(): Boolean = prefs.getBoolean(KEY_SHOW_PRONUNCIATION, true)
+
+    fun setShowPronunciation(show: Boolean): Boolean {
+        prefs.edit().putBoolean(KEY_SHOW_PRONUNCIATION, show).apply()
+        return show
+    }
+
     fun clearAll(): Set<String> {
         prefs.edit()
             .remove(KEY_COMPLETED)
@@ -126,5 +155,7 @@ class LearnProgressStore(context: Context) {
         const val KEY_COMPLETED = "completed_lesson_ids"
         const val KEY_QUIZ_COMPLETED = "completed_quiz_unit_ids"
         const val KEY_MEMORIZED_AYAHS = "memorized_ayah_keys"
+        const val KEY_QURAN_SCRIPT = "quran_script_style"
+        const val KEY_SHOW_PRONUNCIATION = "show_pronunciation"
     }
 }

@@ -298,48 +298,83 @@
                   "number": 1,
                   "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
                   "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
-                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "arabic_indopak": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ",
+                  "global_number": 1,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 2,
                   "arabic": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ",
                   "bn": "যাবতীয় প্রশংসা আল্লাহ তাআলার যিনি সকল সৃষ্টি জগতের পালনকর্তা।",
-                  "en": "[All] praise is [due] to Allah, Lord of the worlds -"
+                  "en": "[All] praise is [due] to Allah, Lord of the worlds -",
+                  "arabic_indopak": "اَلۡحَمۡدُ لِلّٰهِ رَبِّ الۡعٰلَمِيۡنَۙ‏",
+                  "global_number": 2,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/2.mp3",
+                  "transliteration_en": "Alhamdu lillaahi Rabbil 'aalameen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 3,
                   "arabic": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
                   "bn": "যিনি নিতান্ত মেহেরবান ও দয়ালু।",
-                  "en": "The Entirely Merciful, the Especially Merciful,"
+                  "en": "The Entirely Merciful, the Especially Merciful,",
+                  "arabic_indopak": "الرَّحۡمٰنِ الرَّحِيۡمِۙ‏",
+                  "global_number": 3,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/3.mp3",
+                  "transliteration_en": "Ar-Rahmaanir-Raheem",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 4,
                   "arabic": "مَٰلِكِ يَوْمِ ٱلدِّينِ",
                   "bn": "যিনি বিচার দিনের মালিক।",
-                  "en": "Sovereign of the Day of Recompense."
+                  "en": "Sovereign of the Day of Recompense.",
+                  "arabic_indopak": "مٰلِكِ يَوۡمِ الدِّيۡنِؕ‏",
+                  "global_number": 4,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/4.mp3",
+                  "transliteration_en": "Maaliki Yawmid-Deen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 5,
                   "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
                   "bn": "আমরা একমাত্র তোমারই ইবাদত করি এবং শুধুমাত্র তোমারই সাহায্য প্রার্থনা করি।",
-                  "en": "It is You we worship and You we ask for help."
+                  "en": "It is You we worship and You we ask for help.",
+                  "arabic_indopak": "اِيَّاكَ نَعۡبُدُ وَاِيَّاكَ نَسۡتَعِيۡنُؕ‏",
+                  "global_number": 5,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/5.mp3",
+                  "transliteration_en": "Iyyaaka na'budu wa lyyaaka nasta'een",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 6,
                   "arabic": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
                   "bn": "আমাদেরকে সরল পথ দেখাও,",
-                  "en": "Guide us to the straight path -"
+                  "en": "Guide us to the straight path -",
+                  "arabic_indopak": "اِهۡدِنَا الصِّرَاطَ الۡمُسۡتَقِيۡمَۙ‏",
+                  "global_number": 6,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6.mp3",
+                  "transliteration_en": "Ihdinas-Siraatal-Mustaqeem",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 7,
                   "arabic": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
                   "bn": "সে সমস্ত লোকের পথ, যাদেরকে তুমি নেয়ামত দান করেছ। তাদের পথ নয়, যাদের প্রতি তোমার গজব নাযিল হয়েছে এবং যারা পথভ্রষ্ট হয়েছে।",
-                  "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray."
+                  "en": "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+                  "arabic_indopak": "صِرَاطَ الَّذِيۡنَ اَنۡعَمۡتَ عَلَيۡهِمۡ ۙ‏ غَيۡرِ الۡمَغۡضُوۡبِ عَلَيۡهِمۡ وَلَا الضَّآلِّيۡنَ‏",
+                  "global_number": 7,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/7.mp3",
+                  "transliteration_en": "Siraatal-lazeena an'amta 'alaihim ghayril-maghdoobi 'alaihim wa lad-daaalleen",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 }
               ],
               "ikhtilaf_bn": "[PLACEHOLDER] আমীন নীরবে/জোরে বলা ও বিসমিল্লাহ সংক্রান্ত নির্ভরযোগ্য মতামত।",
               "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on Ameen and Bismillah.",
-              "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
+              "source_edition": "quran.com (indopak) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)"
             }
           ]
         },
@@ -362,24 +397,40 @@
                   "number": 1,
                   "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
                   "bn": "নিশ্চয় আমি আপনাকে কাওসার দান করেছি।",
-                  "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar."
+                  "en": "Indeed, We have granted you, [O Muhammad], al-Kawthar.",
+                  "arabic_indopak": "اِنَّاۤ اَعۡطَيۡنٰكَ الۡكَوۡثَرَؕ‏",
+                  "global_number": 6205,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6205.mp3",
+                  "transliteration_en": "Innaa a'taina kal kauthar",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 2,
                   "arabic": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
                   "bn": "অতএব আপনার পালনকর্তার উদ্দেশ্যে নামায পড়ুন এবং কোরবানী করুন।",
-                  "en": "So pray to your Lord and sacrifice [to Him alone]."
+                  "en": "So pray to your Lord and sacrifice [to Him alone].",
+                  "arabic_indopak": "فَصَلِّ لِرَبِّكَ وَانۡحَرۡ ؕ‏",
+                  "global_number": 6206,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6206.mp3",
+                  "transliteration_en": "Fa salli li rabbika wanhar",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 3,
                   "arabic": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
                   "bn": "যে আপনার শত্রু, সেই তো লেজকাটা, নির্বংশ।",
-                  "en": "Indeed, your enemy is the one cut off."
+                  "en": "Indeed, your enemy is the one cut off.",
+                  "arabic_indopak": "اِنَّ شَانِئَكَ هُوَ الۡاَبۡتَرُ‏",
+                  "global_number": 6207,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6207.mp3",
+                  "transliteration_en": "Inna shani-aka huwal abtar",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
-              "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
+              "source_edition": "quran.com (indopak) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_indopak": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ"
             },
             {
               "id": "3.3-s2",
@@ -394,30 +445,51 @@
                   "number": 1,
                   "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ",
                   "bn": "বলুন, তিনি আল্লাহ, এক,",
-                  "en": "Say, \"He is Allah, [who is] One,"
+                  "en": "Say, \"He is Allah, [who is] One,",
+                  "arabic_indopak": "قُلۡ هُوَ اللّٰهُ اَحَدٌ​ ۚ‏",
+                  "global_number": 6222,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6222.mp3",
+                  "transliteration_en": "Qul huwal laahu ahad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 2,
                   "arabic": "ٱللَّهُ ٱلصَّمَدُ",
                   "bn": "আল্লাহ অমুখাপেক্ষী,",
-                  "en": "Allah, the Eternal Refuge."
+                  "en": "Allah, the Eternal Refuge.",
+                  "arabic_indopak": "اَللّٰهُ الصَّمَدُ​ ۚ‏",
+                  "global_number": 6223,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6223.mp3",
+                  "transliteration_en": "Allah hus-samad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 3,
                   "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
                   "bn": "তিনি কাউকে জন্ম দেননি এবং কেউ তাকে জন্ম দেয়নি",
-                  "en": "He neither begets nor is born,"
+                  "en": "He neither begets nor is born,",
+                  "arabic_indopak": "لَمۡ يَلِدۡ   ۙ وَلَمۡ يُوۡلَدۡ ۙ‏",
+                  "global_number": 6224,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6224.mp3",
+                  "transliteration_en": "Lam yalid wa lam yoolad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 4,
                   "arabic": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
                   "bn": "এবং তার সমতুল্য কেউ নেই।",
-                  "en": "Nor is there to Him any equivalent.\""
+                  "en": "Nor is there to Him any equivalent.\"",
+                  "arabic_indopak": "وَلَمۡ يَكُنۡ لَّهٗ كُفُوًا اَحَدٌ‏",
+                  "global_number": 6225,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6225.mp3",
+                  "transliteration_en": "Wa lam yakul-lahu kufuwan ahad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
-              "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
+              "source_edition": "quran.com (indopak) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_indopak": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ"
             },
             {
               "id": "3.3-s3",
@@ -432,36 +504,62 @@
                   "number": 1,
                   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ",
                   "bn": "বলুন, আমি আশ্রয় গ্রহণ করছি প্রভাতের পালনকর্তার,",
-                  "en": "Say, \"I seek refuge in the Lord of daybreak"
+                  "en": "Say, \"I seek refuge in the Lord of daybreak",
+                  "arabic_indopak": "قُلۡ اَعُوۡذُ بِرَبِّ الۡفَلَقِۙ‏",
+                  "global_number": 6226,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6226.mp3",
+                  "transliteration_en": "Qul a'uzoo bi rabbil-falaq",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 2,
                   "arabic": "مِن شَرِّ مَا خَلَقَ",
                   "bn": "তিনি যা সৃষ্টি করেছেন, তার অনিষ্ট থেকে,",
-                  "en": "From the evil of that which He created"
+                  "en": "From the evil of that which He created",
+                  "arabic_indopak": "مِنۡ شَرِّ مَا خَلَقَۙ‏",
+                  "global_number": 6227,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6227.mp3",
+                  "transliteration_en": "Min sharri ma khalaq",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 3,
                   "arabic": "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",
                   "bn": "অন্ধকার রাত্রির অনিষ্ট থেকে, যখন তা সমাগত হয়,",
-                  "en": "And from the evil of darkness when it settles"
+                  "en": "And from the evil of darkness when it settles",
+                  "arabic_indopak": "وَمِنۡ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ‏",
+                  "global_number": 6228,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6228.mp3",
+                  "transliteration_en": "Wa min sharri ghasiqin iza waqab",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 4,
                   "arabic": "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ",
                   "bn": "গ্রন্থিতে ফুঁৎকার দিয়ে জাদুকারিনীদের অনিষ্ট থেকে",
-                  "en": "And from the evil of the blowers in knots"
+                  "en": "And from the evil of the blowers in knots",
+                  "arabic_indopak": "وَمِنۡ شَرِّ النَّفّٰثٰتِ فِى الۡعُقَدِۙ‏",
+                  "global_number": 6229,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6229.mp3",
+                  "transliteration_en": "Wa min sharrin-naffaa-thaati fil 'uqad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 5,
                   "arabic": "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
                   "bn": "এবং হিংসুকের অনিষ্ট থেকে যখন সে হিংসা করে।",
-                  "en": "And from the evil of an envier when he envies.\""
+                  "en": "And from the evil of an envier when he envies.\"",
+                  "arabic_indopak": "وَمِنۡ شَرِّ حَاسِدٍ اِذَا حَسَدَ‏",
+                  "global_number": 6230,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6230.mp3",
+                  "transliteration_en": "Wa min shar ri haasidin iza hasad",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
-              "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
+              "source_edition": "quran.com (indopak) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_indopak": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ"
             },
             {
               "id": "3.3-s4",
@@ -476,42 +574,73 @@
                   "number": 1,
                   "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ",
                   "bn": "বলুন, আমি আশ্রয় গ্রহণ করিতেছি মানুষের পালনকর্তার,",
-                  "en": "Say, \"I seek refuge in the Lord of mankind,"
+                  "en": "Say, \"I seek refuge in the Lord of mankind,",
+                  "arabic_indopak": "قُلۡ اَعُوۡذُ بِرَبِّ النَّاسِۙ‏",
+                  "global_number": 6231,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6231.mp3",
+                  "transliteration_en": "Qul a'uzu birabbin naas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 2,
                   "arabic": "مَلِكِ ٱلنَّاسِ",
                   "bn": "মানুষের অধিপতির,",
-                  "en": "The Sovereign of mankind."
+                  "en": "The Sovereign of mankind.",
+                  "arabic_indopak": "مَلِكِ النَّاسِۙ‏",
+                  "global_number": 6232,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6232.mp3",
+                  "transliteration_en": "Malikin naas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 3,
                   "arabic": "إِلَٰهِ ٱلنَّاسِ",
                   "bn": "মানুষের মা’বুদের",
-                  "en": "The God of mankind,"
+                  "en": "The God of mankind,",
+                  "arabic_indopak": "اِلٰهِ النَّاسِۙ‏",
+                  "global_number": 6233,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6233.mp3",
+                  "transliteration_en": "Ilaahin naas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 4,
                   "arabic": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ",
                   "bn": "তার অনিষ্ট থেকে, যে কুমন্ত্রণা দেয় ও আত্নগোপন করে,",
-                  "en": "From the evil of the retreating whisperer -"
+                  "en": "From the evil of the retreating whisperer -",
+                  "arabic_indopak": "مِنۡ شَرِّ الۡوَسۡوَاسِ  ۙ الۡخَـنَّاسِ ۙ‏",
+                  "global_number": 6234,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6234.mp3",
+                  "transliteration_en": "Min sharril was waasil khannaas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 5,
                   "arabic": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ",
                   "bn": "যে কুমন্ত্রণা দেয় মানুষের অন্তরে",
-                  "en": "Who whispers [evil] into the breasts of mankind -"
+                  "en": "Who whispers [evil] into the breasts of mankind -",
+                  "arabic_indopak": "الَّذِىۡ يُوَسۡوِسُ فِىۡ صُدُوۡرِ النَّاسِۙ‏",
+                  "global_number": 6235,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6235.mp3",
+                  "transliteration_en": "Al lazee yuwas wisu fee sudoorin naas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 },
                 {
                   "number": 6,
                   "arabic": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
                   "bn": "জ্বিনের মধ্য থেকে অথবা মানুষের মধ্য থেকে।",
-                  "en": "From among the jinn and mankind.\""
+                  "en": "From among the jinn and mankind.\"",
+                  "arabic_indopak": "مِنَ الۡجِنَّةِ وَالنَّاسِ‏",
+                  "global_number": 6236,
+                  "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6236.mp3",
+                  "transliteration_en": "Minal jinnati wan naas",
+                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
-              "source_edition": "api.alquran.cloud (quran-uthmani · bn.bengali · en.sahih)"
+              "source_edition": "quran.com (indopak) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "bismillah_indopak": "بِسۡمِ اللهِ الرَّحۡمٰنِ الرَّحِيۡمِ"
             }
           ]
         },

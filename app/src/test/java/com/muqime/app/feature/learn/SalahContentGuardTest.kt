@@ -43,10 +43,38 @@ class SalahContentGuardTest {
                     )
                     step.ayahs.forEach { a ->
                         assertFalse("Ayah arabic must not contain BOM", a.arabic.startsWith("\ufeff"))
+                        assertTrue("Ayah ${a.number} must have Indo-Pak Arabic script", a.arabicIndopak.isNotBlank())
+                        assertTrue("Ayah ${a.number} must have valid globalNumber", a.globalNumber in 1..6236)
+                        assertTrue("Ayah ${a.number} must have allowlisted HTTPS audioUrl", SurahAudioCache.isAllowedUrl(a.audioUrl))
+                        assertTrue("Ayah ${a.number} must have verified English transliteration", !a.transliterationEn.isNullOrBlank())
+                        assertTrue(
+                            "Unverified Bangla pronunciation must keep [PLACEHOLDER] until scholar signs off",
+                            a.transliterationBn.orEmpty().startsWith("[PLACEHOLDER]"),
+                        )
                         assertTrue("Ayah ${a.number} must have Bangla & English meaning", a.bn.isNotBlank() && a.en.isNotBlank())
                     }
                 }
             }
+        }
+    }
+
+    @Test
+    fun audioCacheEnforcesStrictHostAllowlistAndFileValidation() {
+        assertTrue(SurahAudioCache.isAllowedUrl("https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))
+        assertFalse(SurahAudioCache.isAllowedUrl("http://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))
+        assertFalse(SurahAudioCache.isAllowedUrl("https://evil.example.com/1.mp3"))
+        assertFalse(SurahAudioCache.isAllowedUrl("https://cdn.islamic.network/quran/audio/64/ar.husary/1.exe"))
+
+        val tmpDir = kotlin.io.path.createTempDirectory("muqime_audio_test").toFile()
+        try {
+            assertFalse(SurahAudioCache.isCached(tmpDir, 1))
+            val f = SurahAudioCache.fileFor(tmpDir, 1)
+            f.writeBytes(ByteArray(100)) // too small / corrupt
+            assertFalse("Files <= 1024 bytes must be treated as invalid cache", SurahAudioCache.isCached(tmpDir, 1))
+            f.writeBytes(ByteArray(2048)) // valid mp3 size
+            assertTrue("Files > 1024 bytes must be recognized as cached", SurahAudioCache.isCached(tmpDir, 1))
+        } finally {
+            tmpDir.deleteRecursively()
         }
     }
 }
