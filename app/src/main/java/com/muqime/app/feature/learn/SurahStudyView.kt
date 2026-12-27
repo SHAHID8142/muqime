@@ -570,13 +570,17 @@ fun SurahStudyView(
         }
 
         // Mandatory Audio-Preferred Notice when Pronunciation is enabled (CONTENT_SCHEMA.md §2.2)
+        val hasAnyVerifiedBnPron = step.ayahs.any { a ->
+            val p = a.transliterationBn
+            !p.isNullOrBlank() && !p.trimStart().startsWith("[PLACEHOLDER")
+        }
         if (showPronunciation) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.surfaceRecessed.copy(alpha = 0.65f))
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -588,7 +592,11 @@ fun SurahStudyView(
                 )
                 Text(
                     text = if (isBn) {
-                        "সঠিক মাখরাজের জন্য উচ্চারণ লেখার চেয়ে উপরের অডিও শুনে শেখাই উত্তম।"
+                        if (hasAnyVerifiedBnPron) {
+                            "সঠিক মাখরাজের জন্য উচ্চারণ লেখার চেয়ে উপরের অডিও শুনে শেখাই উত্তম।"
+                        } else {
+                            "বাংলা উচ্চারণ আলেম যাচাইয়ের অপেক্ষায় রয়েছে। এখন প্রতিটি আয়াতের ▶ বাটনে ট্যাপ করে সঠিক উচ্চারণ শুনুন।"
+                        }
                     } else {
                         "Listening to the audio above is best for accurate Arabic pronunciation."
                     },
@@ -918,67 +926,49 @@ fun SurahStudyView(
                         }
                     }
 
-                    // Pronunciation Line (hidden when Arabic is veiled in Memorize mode so recall isn't spoiled)
+                    // Pronunciation Line:
+                    // - Pure Bangla ONLY in Bangla mode (never leaks English Latin text into Bangla UI!)
+                    // - Verified English transliteration in English mode
+                    // - Hidden when Arabic is veiled in Memorize mode so recall isn't spoiled
                     if (showPronunciation && !hideArabic) {
                         val bnPron = ayah.transliterationBn
                         val enPron = ayah.transliterationEn
                         val hasVerifiedBnPron = !bnPron.isNullOrBlank() && !bnPron.trimStart().startsWith("[PLACEHOLDER")
 
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(palette.surfaceRecessed.copy(alpha = 0.6f))
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
-                            verticalArrangement = Arrangement.spacedBy(3.dp),
-                        ) {
-                            when {
-                                isBn && hasVerifiedBnPron -> {
-                                    Text(
-                                        text = "উচ্চারণ: $bnPron",
-                                        color = palette.onSurface.copy(alpha = 0.9f),
-                                        style = TextStyle(
-                                            fontSize = theme.sp(14f),
-                                            lineHeight = theme.sp(22f),
-                                            fontWeight = FontWeight.Medium,
-                                            platformStyle = BanglaPlatformStyle,
-                                        ),
-                                    )
-                                }
-                                isBn -> {
-                                    if (!enPron.isNullOrBlank()) {
-                                        Text(
-                                            text = "উচ্চারণ: $enPron",
-                                            color = palette.onSurface.copy(alpha = 0.88f),
-                                            style = TextStyle(
-                                                fontSize = theme.sp(13.5f),
-                                                lineHeight = theme.sp(21f),
-                                                fontWeight = FontWeight.Medium,
-                                                platformStyle = BanglaPlatformStyle,
-                                            ),
-                                        )
-                                    }
-                                    Text(
-                                        text = "বাংলা বানানে উচ্চারণ আলেম যাচাইয়ের অপেক্ষায়",
-                                        color = palette.mutedText,
-                                        style = TextStyle(
-                                            fontSize = theme.sp(11.5f),
-                                            lineHeight = theme.sp(17f),
-                                            platformStyle = BanglaPlatformStyle,
-                                        ),
-                                    )
-                                }
-                                else -> {
-                                    if (!enPron.isNullOrBlank()) {
-                                        Text(
-                                            text = enPron,
-                                            color = palette.onSurface.copy(alpha = 0.88f),
-                                            fontSize = theme.sp(13.5f),
-                                            lineHeight = theme.sp(21f),
-                                            fontWeight = FontWeight.Medium,
-                                        )
-                                    }
-                                }
+                        if (isBn && hasVerifiedBnPron) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(palette.surfaceRecessed.copy(alpha = 0.6f))
+                                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                            ) {
+                                Text(
+                                    text = "উচ্চারণ: $bnPron",
+                                    color = palette.onSurface.copy(alpha = 0.9f),
+                                    style = TextStyle(
+                                        fontSize = theme.sp(14f),
+                                        lineHeight = theme.sp(22f),
+                                        fontWeight = FontWeight.Medium,
+                                        platformStyle = BanglaPlatformStyle,
+                                    ),
+                                )
+                            }
+                        } else if (!isBn && !enPron.isNullOrBlank()) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(palette.surfaceRecessed.copy(alpha = 0.6f))
+                                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                            ) {
+                                Text(
+                                    text = enPron,
+                                    color = palette.onSurface.copy(alpha = 0.88f),
+                                    fontSize = theme.sp(13.5f),
+                                    lineHeight = theme.sp(21f),
+                                    fontWeight = FontWeight.Medium,
+                                )
                             }
                         }
                     }
