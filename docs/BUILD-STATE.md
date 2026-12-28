@@ -5,7 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** Goal 2 In Progress — **Salah Lessons & Surah Hifz UX (`feature/learn/`)**
+- **Current Phase:** Pivot Review — **MUQIME Product, UX & UI Improvement Specification** (Roadmapping after verified UI Polish & 9-Asset checkpoint)
+- **Last Verified Checkpoint:** `sads-checkpoint-ui-polish-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Light/Dark visual QA passed)
 - **Latest Audit Release:** `v0.9.0-audit` (`versionCode = 9`, GitHub Releases)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
@@ -18,6 +19,7 @@
 3. **Friend-Audit Staging & In-App Updater** — `staging` (`-audit`) build variant checking GitHub Releases `version.json` (`v0.2.0-audit` → `v0.6.0-audit`).
 4. **Multi-Calendar Browser** — Tri-date grid (Arabic/Hijri, English, Bangla/বঙ্গাব্দ in harmonized mineral tones), Fri/Sat weekends & Bangladesh national/Islamic holidays, and scrollable Year/Month/Day jump sheet.
 5. **Qibla Compass (`feature/qibla/`)** — Hardware-inspired Islamic compass dial with real 3D Kaaba icon (`kaaba_qibla_clay.webp`), `GeomagneticField` declination, 2-axis tilt level crosshair, and haptic Qibla lock.
+6. **Home, More, Navigation & Learn Canvas Polish (`sads-checkpoint-ui-polish-20261228`)** — Restored Home `PrayerHeroCard` (Luminous Edge Glow), bespoke radial Qibla & full-month Bangla Tri-Date cards, authentic Light & Dark `ic_brand_logo` vectors, opaque Shared-Axis navigation transitions, standalone Home/More push routes with active-tab reselection reset on `শিখুন`, open canvas `More` & `LearnHub` lists, and 9 unique Unit 1–2 illustrations integrated into `lessons.json`.
 
 ---
 

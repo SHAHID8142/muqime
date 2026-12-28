@@ -52,6 +52,18 @@ Generated in official MUQIME Google Flow project, manually background-removed by
 - [x] `lesson_complete_trophy_clay.webp` (`30.4 KB`) — Lesson & Quiz completion celebration screen
 - [x] `offline_audio_ready_clay.webp` (`23.7 KB`) — Home Surah & Audio quick shortcut
 
+## Batch 6 — Unit 1 & Lesson 2.5 Distinct Step Visuals (2026-12-28)
+
+- [x] `lesson_1_1_purity.webp` (`15.6 KB`) — 1.1-s1 Purity of Body, Clothes & Place
+- [x] `lesson_1_1_satr.webp` (`28.0 KB`) — 1.1-s2 Covering Awrah (Satr)
+- [x] `lesson_1_1_niyyah.webp` (`22.1 KB`) — 1.1-s4 Niyyah (Intention)
+- [x] `lesson_1_2_mouth_nose.webp` (`15.6 KB`) — 1.2-s2 Rinsing Mouth & Nose
+- [x] `lesson_1_2_wash_limbs.webp` (`21.8 KB`) — 1.2-s3 Washing Face & Arms
+- [x] `lesson_1_2_masah.webp` (`21.2 KB`) — 1.2-s4 Wiping Head & Ears
+- [x] `lesson_1_3_sleep.webp` (`21.0 KB`) — 1.3-s2 Deep Sleep & Unconsciousness
+- [x] `lesson_1_3_valid_shield.webp` (`26.1 KB`) — 1.3-s3 What Does NOT Break Wudu
+- [x] `lesson_2_5_scale_sahw.webp` (`28.4 KB`) — 2.5-s2 Fard vs. Wajib & Sajdah al-Sahw
+
 ## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
 Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.
 - [x] `prayer_hero_clay.webp` — Raw Generated 2026-12-25, BG removed + cropped by agent 2026-12-25, WebP in assets/illustrations/ pending founder approval — mosque dome/minaret hero

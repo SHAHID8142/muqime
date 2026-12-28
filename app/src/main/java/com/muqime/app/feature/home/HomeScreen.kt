@@ -2,9 +2,9 @@ package com.muqime.app.feature.home
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -26,8 +28,8 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -36,8 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -52,38 +57,38 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
-import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.banglaStyle
-import com.muqime.app.core.designsystem.tactileClickable
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
 
 data class HomeDashboardState(
     val loaded: Boolean,
     val hijriDate: String,
     val secondaryDates: String,
     val cityDisplay: String,
-    val currentWaqtLine: String,
-    val nextPrayerName: String,
-    val nextPrayerTime: String,
-    val countdownLabel: String,
-    val waqtProgress: Float,
-    @DrawableRes val nextPrayerIconRes: Int,
-    val sunriseTime: String,
-    val dhuhrTime: String,
-    val maghribTime: String,
-    val qiblaSummary: String,
-    val calendarSummary: String,
+    val qiblaBearingFloat: Float,
+    val qiblaDegLabel: String,
+    val qiblaCardinal: String,
+    val calHijriDay: String,
+    val calHijriMonth: String,
+    val calBanglaShort: String,
+    val calGregShort: String,
     val completedLessons: Int,
     val totalLessons: Int,
     val nextLessonTitle: String?,
+    val nextLessonSubtitle: String?,
     val nextLessonId: String?,
+    @DrawableRes val nextLessonIconRes: Int,
 )
 
 @Composable
 fun HomeScreen(
     state: HomeDashboardState,
+    listState: LazyListState = rememberLazyListState(),
+    heroContent: @Composable () -> Unit,
     onPickCity: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenPrayers: () -> Unit,
     onOpenQibla: () -> Unit,
     onOpenCalendar: () -> Unit,
     onOpenLearn: () -> Unit,
@@ -108,7 +113,7 @@ fun HomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(210.dp)
+                    .height(215.dp)
                     .clip(RoundedCornerShape(MuqimeRadius.card))
                     .background(palette.surfaceRecessed),
             )
@@ -119,14 +124,14 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .height(126.dp)
+                        .height(132.dp)
                         .clip(RoundedCornerShape(MuqimeRadius.card))
                         .background(palette.surfaceCard),
                 )
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .height(126.dp)
+                        .height(132.dp)
                         .clip(RoundedCornerShape(MuqimeRadius.card))
                         .background(palette.surfaceCard),
                 )
@@ -134,7 +139,7 @@ fun HomeScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(170.dp)
+                    .height(110.dp)
                     .clip(RoundedCornerShape(MuqimeRadius.card))
                     .background(palette.surfaceCard),
             )
@@ -143,14 +148,15 @@ fun HomeScreen(
     }
 
     LazyColumn(
+        state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             horizontal = MuqimeSpacing.base,
             vertical = MuqimeSpacing.base,
         ),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // 1. Calm Sanctuary Top Bar: Hijri Date + City Pill + 1-Tap Settings
+        // 1. Calm Sanctuary Editorial Header (Seamless on background, zero enclosing box)
         item(key = "home_header") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -252,200 +258,37 @@ fun HomeScreen(
             }
         }
 
-        // 2. Live Next-Prayer Hero Card (Deep Pine Sanctuary — 1 tap opens dedicated Prayers screen)
+        // 2. Signature Luminous Edge Glow Hero Card (exact shared mood engine across Home & Prayers)
         item(key = "home_prayer_hero") {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(MuqimeRadius.card))
-                    .background(
-                        Brush.verticalGradient(
-                            colors = listOf(palette.heroTop, palette.heroBottom),
-                        ),
-                    )
-                    .border(
-                        BorderStroke(1.dp, Color.White.copy(alpha = 0.14f)),
-                        shape = RoundedCornerShape(MuqimeRadius.card),
-                    )
-                    .tactileClickable {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onOpenPrayers()
-                    },
-            ) {
-                Box(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .background(
-                            Brush.radialGradient(
-                                colors = listOf(
-                                    palette.primary.copy(alpha = 0.22f),
-                                    Color.Transparent,
-                                ),
-                                center = Offset(880f, 60f),
-                                radius = 560f,
-                            ),
-                        ),
-                )
-
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                text = state.currentWaqtLine,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = Color.White.copy(alpha = 0.76f),
-                                        fontSize = theme.sp(13f),
-                                        fontWeight = FontWeight.Medium,
-                                    ),
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = strings.nextPrayerLabel,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.primary,
-                                        fontSize = theme.sp(13f),
-                                        fontWeight = FontWeight.Bold,
-                                    ),
-                                ),
-                            )
-                        }
-
-                        Image(
-                            painter = painterResource(id = state.nextPrayerIconRes),
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(48.dp),
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Bottom,
-                    ) {
-                        Text(
-                            text = state.nextPrayerName,
-                            style = banglaStyle(
-                                TextStyle(
-                                    color = Color.White,
-                                    fontSize = theme.sp(30f),
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            ),
-                        )
-                        Text(
-                            text = state.nextPrayerTime,
-                            style = banglaStyle(
-                                TextStyle(
-                                    color = palette.primary,
-                                    fontSize = theme.sp(22f),
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            ),
-                        )
-                    }
-
-                    Text(
-                        text = state.countdownLabel,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = Color.White.copy(alpha = 0.88f),
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.Medium,
-                            ),
-                        ),
-                    )
-
-                    LinearProgressIndicator(
-                        progress = { state.waqtProgress.coerceIn(0.03f, 1f) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(CircleShape),
-                        color = palette.primary,
-                        trackColor = Color.White.copy(alpha = 0.16f),
-                        drawStopIndicator = {},
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = "${strings.sunriseLabel} ${state.sunriseTime}  ·  ${strings.maghribLabel} ${state.maghribTime}",
-                            style = banglaStyle(
-                                TextStyle(
-                                    color = Color.White.copy(alpha = 0.72f),
-                                    fontSize = theme.sp(12.5f),
-                                ),
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                text = if (isBn) "সব ওয়াক্ত" else "All times",
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.primary,
-                                        fontSize = theme.sp(13f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
-                                ),
-                            )
-                            Icon(
-                                imageVector = Icons.Rounded.ChevronRight,
-                                contentDescription = null,
-                                tint = palette.primary,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
-                    }
-                }
-            }
+            heroContent()
         }
 
-        // 3. Quick Tools Bento Row: Qibla Compass + Multi-Calendar
-        item(key = "home_quick_tools") {
+        // 3. Bespoke Dual Utility Instruments: Mini Qibla Bearing Dial + Live Tri-Date Tear Sheet
+        item(key = "home_instruments") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                QuickToolCard(
-                    iconRes = R.drawable.kaaba_qibla_clay,
+                QiblaMiniInstrumentCard(
+                    bearingDeg = state.qiblaBearingFloat,
+                    degLabel = state.qiblaDegLabel,
+                    cardinal = state.qiblaCardinal,
+                    cityDisplay = state.cityDisplay,
                     title = strings.tabQibla,
-                    subtitle = state.qiblaSummary,
+                    isBn = isBn,
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenQibla()
                     },
                     modifier = Modifier.weight(1f),
                 )
-                QuickToolCard(
-                    iconRes = R.drawable.calendar_hijri_clay,
+
+                TriDateEditorialCard(
+                    hijriDay = state.calHijriDay,
+                    hijriMonth = state.calHijriMonth,
+                    banglaShort = state.calBanglaShort,
+                    gregShort = state.calGregShort,
                     title = strings.tabCalendar,
-                    subtitle = state.calendarSummary,
                     onClick = {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onOpenCalendar()
@@ -455,178 +298,209 @@ fun HomeScreen(
             }
         }
 
-        // 4. Continue Learning & Quick Surah/Dua Sanctuary Card
-        item(key = "home_learn_card") {
+        // 4. Seamless "Continue Learning & Quick Study" Section (Zero Box-in-Box Nesting!)
+        item(key = "home_learn_section_header") {
             val allDone = state.totalLessons > 0 && state.completedLessons >= state.totalLessons
             val progress = if (state.totalLessons == 0) 0f else {
                 state.completedLessons.toFloat() / state.totalLessons.toFloat()
             }
 
-            SculptedCard(cornerRadius = MuqimeRadius.card, contentPadding = 16.dp) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onOpenLearn()
-                            },
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Image(
-                            painter = painterResource(
-                                id = if (allDone) {
-                                    R.drawable.lesson_complete_trophy_clay
-                                } else {
-                                    R.drawable.surah_library_mushaf_clay
-                                },
-                            ),
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(46.dp),
-                        )
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                text = strings.learnTitle,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.onSurface,
-                                        fontSize = theme.sp(16.5f),
-                                        fontWeight = FontWeight.Bold,
-                                    ),
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = if (isBn) {
-                                    "${toBn(state.completedLessons)} / ${toBn(state.totalLessons)} পাঠ সম্পন্ন"
-                                } else {
-                                    "${state.completedLessons} of ${state.totalLessons} lessons done"
-                                },
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.mutedText,
-                                        fontSize = theme.sp(13f),
-                                    ),
-                                ),
-                            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenLearn()
                         }
+                        .padding(vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = strings.learnTitle,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(17.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        Text(
+                            text = if (isBn) {
+                                "${toBn(state.completedLessons)}/${toBn(state.totalLessons)} সম্পন্ন"
+                            } else {
+                                "${state.completedLessons}/${state.totalLessons} done"
+                            },
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.sp(13f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
                         Icon(
                             imageVector = Icons.Rounded.ChevronRight,
                             contentDescription = null,
-                            tint = palette.mutedText,
+                            tint = palette.brandPine,
+                            modifier = Modifier.size(16.dp),
                         )
                     }
+                }
 
-                    LinearProgressIndicator(
-                        progress = { progress.coerceIn(0f, 1f) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(CircleShape),
-                        color = palette.brandPine,
-                        trackColor = palette.surfaceRecessed,
-                        drawStopIndicator = {},
-                    )
-
-                    if (!state.nextLessonTitle.isNullOrBlank() && !state.nextLessonId.isNullOrBlank()) {
-                        Surface(
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onOpenNextLesson(state.nextLessonId)
-                            },
-                            shape = RoundedCornerShape(14.dp),
-                            color = palette.surfaceRecessed,
-                            border = BorderStroke(1.dp, palette.hairline),
-                            shadowElevation = 0.dp,
-                            modifier = Modifier.fillMaxWidth(),
+                // Single clean spotlight card for the active next lesson (no nested borders inside!)
+                if (!state.nextLessonTitle.isNullOrBlank() && !state.nextLessonId.isNullOrBlank()) {
+                    Surface(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenNextLesson(state.nextLessonId)
+                        },
+                        shape = RoundedCornerShape(MuqimeRadius.card),
+                        color = palette.surfaceCard,
+                        border = BorderStroke(1.dp, palette.hairline),
+                        shadowElevation = 0.dp,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                                modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                Text(
-                                    text = if (isBn) {
-                                        "চালিয়ে যান: ${state.nextLessonTitle}"
-                                    } else {
-                                        "Continue: ${state.nextLessonTitle}"
-                                    },
-                                    style = banglaStyle(
-                                        TextStyle(
-                                            color = palette.onSurface,
-                                            fontSize = theme.sp(14f),
-                                            fontWeight = FontWeight.SemiBold,
-                                        ),
+                                Image(
+                                    painter = painterResource(
+                                        id = if (allDone) {
+                                            R.drawable.lesson_complete_trophy_clay
+                                        } else {
+                                            state.nextLessonIconRes
+                                        },
                                     ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(46.dp),
                                 )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    Text(
+                                        text = if (allDone) {
+                                            if (isBn) "সব পাঠ সম্পন্ন!" else "Course Complete!"
+                                        } else {
+                                            if (isBn) "পরবর্তী পাঠ" else "Up Next"
+                                        },
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.brandPine,
+                                                fontSize = theme.sp(12f),
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                        ),
+                                    )
+                                    Text(
+                                        text = state.nextLessonTitle,
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.onSurface,
+                                                fontSize = theme.sp(16f),
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    if (!state.nextLessonSubtitle.isNullOrBlank()) {
+                                        Text(
+                                            text = state.nextLessonSubtitle,
+                                            style = banglaStyle(
+                                                TextStyle(
+                                                    color = palette.mutedText,
+                                                    fontSize = theme.sp(12.5f),
+                                                ),
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
                                 Icon(
                                     imageVector = Icons.Rounded.ChevronRight,
                                     contentDescription = null,
-                                    tint = palette.brandPine,
-                                    modifier = Modifier.size(18.dp),
+                                    tint = palette.mutedText,
                                 )
                             }
+
+                            LinearProgressIndicator(
+                                progress = { progress.coerceIn(0.02f, 1f) },
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(5.dp)
+                                    .clip(CircleShape),
+                                color = palette.brandPine,
+                                trackColor = palette.surfaceRecessed,
+                                drawStopIndicator = {},
+                            )
                         }
                     }
+                }
 
-                    // 2 Direct Study Shortcuts: Surah Library + Duas & Adhkar
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        StudyShortcutChip(
-                            iconRes = R.drawable.offline_audio_ready_clay,
-                            label = if (isBn) "সূরা ও অডিও" else "Surahs & Audio",
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onOpenSurahLibrary()
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
-                        StudyShortcutChip(
-                            iconRes = R.drawable.learn_3_5_post_salah_clay,
-                            label = if (isBn) "জরুরি দোয়া" else "Essential Duas",
-                            onClick = {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onOpenDuaLibrary()
-                            },
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
+                // Seamless Editorial Shortcut Rows directly on Canvas (no card box!)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    SeamlessQuickRow(
+                        iconRes = R.drawable.surah_library_mushaf_clay,
+                        title = if (isBn) "সূরা লাইব্রেরি ও অফলাইন অডিও" else "Surah Library & Offline Audio",
+                        subtitle = if (isBn) "সূরা ফাতিহা, আয়াতুল কুরসি ও ১০টি ছোট সূরা" else "Al-Fatihah, Ayatul Kursi & 10 short surahs",
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenSurahLibrary()
+                        },
+                    )
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                    SeamlessQuickRow(
+                        iconRes = R.drawable.learn_3_5_post_salah_clay,
+                        title = if (isBn) "জরুরি দোয়া ও তাসবিহ" else "Essential Duas & Adhkar",
+                        subtitle = if (isBn) "নামাজ, ওযু, আযান ও মসজিদের ১৯টি দোয়া" else "19 authentic Salah, Wudu & Mosque duas",
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenDuaLibrary()
+                        },
+                    )
                 }
             }
         }
 
-        // 5. Quiet Sanctuary Footer
-        item(key = "home_footer") {
+        // 5. Authentic Brand Footer with Founder's Original مقيم Vector Calligraphy
+        item(key = "home_brand_footer") {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp),
+                    .padding(top = 4.dp, bottom = 6.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.home_sanctuary_lantern_clay),
-                    contentDescription = null,
+                    painter = painterResource(
+                        id = if (theme.isDark) R.drawable.ic_brand_logo_dark else R.drawable.ic_brand_logo,
+                    ),
+                    contentDescription = "MUQIME",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(22.dp),
+                    modifier = Modifier.size(width = 30.dp, height = 27.dp),
                 )
-                Spacer(Modifier.width(7.dp))
+                Spacer(Modifier.width(8.dp))
                 Text(
                     text = if (isBn) {
                         "মুক্বীম · ১০০% অফলাইন ও বিজ্ঞাপনমুক্ত"
@@ -646,15 +520,22 @@ fun HomeScreen(
 }
 
 @Composable
-private fun QuickToolCard(
-    @DrawableRes iconRes: Int,
+private fun QiblaMiniInstrumentCard(
+    bearingDeg: Float,
+    degLabel: String,
+    cardinal: String,
+    cityDisplay: String,
     title: String,
-    subtitle: String,
+    isBn: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
+    val dialRingColor = palette.hairline
+    val dialTickColor = palette.mutedText.copy(alpha = 0.45f)
+    val dialNeedleColor = palette.brandPine
+    val dialCoreGlow = palette.primary
 
     Surface(
         onClick = onClick,
@@ -667,7 +548,7 @@ private fun QuickToolCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
@@ -675,12 +556,62 @@ private fun QuickToolCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top,
             ) {
-                Image(
-                    painter = painterResource(id = iconRes),
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.size(44.dp),
-                )
+                // Live Calibrated Mini Compass Dial showing exact Qibla azimuth for current district
+                Box(
+                    modifier = Modifier.size(52.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val r = size.minDimension / 2f
+                        val c = center
+                        drawCircle(
+                            color = dialRingColor,
+                            radius = r - 2.dp.toPx(),
+                            style = Stroke(width = 1.2.dp.toPx()),
+                        )
+                        for (i in 0 until 12) {
+                            val angleRad = (i * 30.0) * PI / 180.0
+                            val inner = r - (if (i % 3 == 0) 7.dp.toPx() else 4.5.dp.toPx())
+                            val outer = r - 2.5.dp.toPx()
+                            drawLine(
+                                color = if (i == 0) dialNeedleColor else dialTickColor,
+                                start = Offset(
+                                    c.x + (inner * cos(angleRad)).toFloat(),
+                                    c.y + (inner * sin(angleRad)).toFloat(),
+                                ),
+                                end = Offset(
+                                    c.x + (outer * cos(angleRad)).toFloat(),
+                                    c.y + (outer * sin(angleRad)).toFloat(),
+                                ),
+                                strokeWidth = if (i % 3 == 0) 1.6.dp.toPx() else 1.dp.toPx(),
+                                cap = StrokeCap.Round,
+                            )
+                        }
+                        rotate(degrees = bearingDeg, pivot = c) {
+                            val tipY = c.y - (r - 8.dp.toPx())
+                            val arrow = Path().apply {
+                                moveTo(c.x, tipY)
+                                lineTo(c.x - 4.5.dp.toPx(), c.y + 4.dp.toPx())
+                                lineTo(c.x, c.y + 1.dp.toPx())
+                                lineTo(c.x + 4.5.dp.toPx(), c.y + 4.dp.toPx())
+                                close()
+                            }
+                            drawPath(arrow, color = dialNeedleColor)
+                            drawCircle(
+                                color = dialCoreGlow,
+                                radius = 3.dp.toPx(),
+                                center = Offset(c.x, tipY),
+                            )
+                        }
+                    }
+                    Image(
+                        painter = painterResource(id = R.drawable.kaaba_qibla_clay),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
+
                 Icon(
                     imageVector = Icons.Rounded.ChevronRight,
                     contentDescription = null,
@@ -688,21 +619,36 @@ private fun QuickToolCard(
                     modifier = Modifier.size(18.dp),
                 )
             }
+
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = title,
-                    style = banglaStyle(
-                        TextStyle(
-                            color = palette.onSurface,
-                            fontSize = theme.sp(16f),
-                            fontWeight = FontWeight.Bold,
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Text(
+                        text = "$degLabel°",
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(21f),
+                                fontWeight = FontWeight.Bold,
+                            ),
                         ),
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                    )
+                    Text(
+                        text = cardinal,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.brandPine,
+                                fontSize = theme.sp(13f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                        modifier = Modifier.padding(bottom = 2.dp),
+                    )
+                }
                 Text(
-                    text = subtitle,
+                    text = "$title · $cityDisplay",
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
@@ -718,49 +664,192 @@ private fun QuickToolCard(
 }
 
 @Composable
-private fun StudyShortcutChip(
-    @DrawableRes iconRes: Int,
-    label: String,
+private fun TriDateEditorialCard(
+    hijriDay: String,
+    hijriMonth: String,
+    banglaShort: String,
+    gregShort: String,
+    title: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
+    val gregTint = if (theme.isDark) Color(0xFF8FA8B8) else Color(0xFF476072)
+    val banglaTint = if (theme.isDark) Color(0xFFC9A678) else Color(0xFF8C6239)
 
     Surface(
         onClick = onClick,
         modifier = modifier,
-        shape = RoundedCornerShape(14.dp),
-        color = palette.surface,
+        shape = RoundedCornerShape(MuqimeRadius.card),
+        color = palette.surfaceCard,
         border = BorderStroke(1.dp, palette.hairline),
         shadowElevation = 0.dp,
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Image(
-                painter = painterResource(id = iconRes),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(24.dp),
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top,
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(palette.surfaceRecessed),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = hijriDay,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.sp(22f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
+                    }
+                    Text(
+                        text = hijriMonth,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(13.5f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Rounded.ChevronRight,
+                    contentDescription = null,
+                    tint = palette.mutedText,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text(
+                    text = title,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(15.5f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = banglaShort,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = banglaTint,
+                                fontSize = theme.sp(12f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = "·",
+                        color = palette.mutedText,
+                        fontSize = theme.sp(12f),
+                    )
+                    Text(
+                        text = gregShort,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = gregTint,
+                                fontSize = theme.sp(12f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SeamlessQuickRow(
+    @DrawableRes iconRes: Int,
+    title: String,
+    subtitle: String,
+    onClick: () -> Unit,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Image(
+            painter = painterResource(id = iconRes),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(38.dp),
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
             Text(
-                text = label,
+                text = title,
                 style = banglaStyle(
                     TextStyle(
                         color = palette.onSurface,
-                        fontSize = theme.sp(13f),
+                        fontSize = theme.sp(15f),
                         fontWeight = FontWeight.SemiBold,
                     ),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+            Text(
+                text = subtitle,
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.mutedText,
+                        fontSize = theme.sp(12.5f),
+                    ),
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = palette.mutedText,
+            modifier = Modifier.size(18.dp),
+        )
     }
 }
 

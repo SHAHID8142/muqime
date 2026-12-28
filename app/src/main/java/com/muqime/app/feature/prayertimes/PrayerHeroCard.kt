@@ -15,7 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -95,6 +99,7 @@ fun PrayerHeroCard(
     schedule: DailyPrayerSchedule,
     now: Instant,
     onPressNextPrayer: (PrayerKey) -> Unit,
+    actionLabel: String? = null,
 ) {
     val theme = LocalMuqimeTheme.current
     val strings = LocalMuqimeStrings.current
@@ -273,37 +278,73 @@ fun PrayerHeroCard(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = Color.White.copy(alpha = 0.78f),
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.Medium,
+                    if (actionLabel != null) {
+                        Text(
+                            text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}  ·  ${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color.White.copy(alpha = 0.78f),
+                                    fontSize = theme.sp(13.5f),
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            ),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            Text(
+                                text = actionLabel,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = mood.accentText,
+                                        fontSize = theme.sp(13.5f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
-                        ),
-                    )
-                    Text(
-                        text = "${strings.dhuhrLabel} ${formatLocalizedClockOnly(schedule.dhuhr, strings.lang, zoneId)}",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = Color.White.copy(alpha = 0.78f),
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.Medium,
+                            Icon(
+                                imageVector = Icons.Rounded.ChevronRight,
+                                contentDescription = null,
+                                tint = mood.accentText,
+                                modifier = Modifier.size(16.dp),
                             )
-                        ),
-                    )
-                    Text(
-                        text = "${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = Color.White.copy(alpha = 0.78f),
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.Medium,
-                            )
-                        ),
-                    )
+                        }
+                    } else {
+                        Text(
+                            text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color.White.copy(alpha = 0.78f),
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            ),
+                        )
+                        Text(
+                            text = "${strings.dhuhrLabel} ${formatLocalizedClockOnly(schedule.dhuhr, strings.lang, zoneId)}",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color.White.copy(alpha = 0.78f),
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            ),
+                        )
+                        Text(
+                            text = "${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color.White.copy(alpha = 0.78f),
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            ),
+                        )
+                    }
                 }
             }
         }
