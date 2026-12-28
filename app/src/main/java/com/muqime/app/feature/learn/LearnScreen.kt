@@ -414,36 +414,48 @@ fun LearnHubScreen(
                         }
 
                         LearnCategory.SALAH -> {
-                            val unit2 = data.units.firstOrNull { it.number == 2 }
-                            if (unit2 != null) {
+                            val prayerUnits = data.units.filter { it.number == 2 || it.number == 4 }
+                            if (prayerUnits.isNotEmpty()) {
+                                val prayerLessons = prayerUnits.flatMap { it.lessons }
                                 item(key = "salah_banner") {
                                     Column {
                                         CategoryFocusBanner(
                                             iconRes = R.drawable.fard_salah_unit_clay,
-                                            title = if (isBn) unit2.titleBn else unit2.titleEn,
-                                            subtitle = if (isBn) unit2.subtitleBn else unit2.subtitleEn,
-                                            done = unit2.lessons.count { it.id in completedIds },
-                                            total = unit2.lessons.size,
+                                            title = if (isBn) "ফরজ ও সুন্নত নামাজের নিয়ম" else "Fard & Sunnah Salah Guides",
+                                            subtitle = if (isBn) {
+                                                "২/৩/৪ রাকআত ফরজ, জামাতে মাসবুক, ১২ রাকআত সুন্নতে মুআক্কাদাহ ও গাইরে মুআক্কাদাহ"
+                                            } else {
+                                                "2/3/4 rak'ah Fard + Masbuq rules, and 2/4 rak'ah Sunnah Mu'akkadah & Ghayr Mu'akkadah"
+                                            },
+                                            done = prayerLessons.count { it.id in completedIds },
+                                            total = prayerLessons.size,
                                             isBn = isBn,
                                         )
                                         Spacer(Modifier.height(10.dp))
                                     }
                                 }
-                                unitCurriculumItems(
-                                    unit = unit2,
-                                    completedIds = completedIds,
-                                    quizDone = unit2.id in completedQuizUnits,
-                                    isBn = isBn,
-                                    showUnitHeader = false,
-                                    onOpenLesson = { lessonId ->
-                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onOpenLesson(lessonId, 0)
-                                    },
-                                    onOpenQuiz = {
-                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onOpenQuiz(unit2.id)
-                                    },
-                                )
+                                prayerUnits.forEachIndexed { idx, pUnit ->
+                                    unitCurriculumItems(
+                                        unit = pUnit,
+                                        completedIds = completedIds,
+                                        quizDone = pUnit.id in completedQuizUnits,
+                                        isBn = isBn,
+                                        showUnitHeader = true,
+                                        onOpenLesson = { lessonId ->
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            onOpenLesson(lessonId, 0)
+                                        },
+                                        onOpenQuiz = {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            onOpenQuiz(pUnit.id)
+                                        },
+                                    )
+                                    if (idx < prayerUnits.lastIndex) {
+                                        item(key = "${pUnit.id}_salah_gap") {
+                                            Spacer(Modifier.height(10.dp))
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -2209,8 +2221,9 @@ private fun MasbuqScenarioSection(
                             ),
                         ),
                     )
+                    val pLabel = if (isBn) (rStep.primaryLabelBn ?: "কিরাত") else (rStep.primaryLabelEn ?: "Recitation")
                     Text(
-                        text = if (isBn) "কিরাত: ${rStep.qiraatBn}" else "Recitation: ${rStep.qiraatEn}",
+                        text = "$pLabel: ${if (isBn) rStep.qiraatBn else rStep.qiraatEn}",
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.onSurface,
@@ -2227,8 +2240,9 @@ private fun MasbuqScenarioSection(
                             )
                             .padding(horizontal = 10.dp, vertical = 5.dp),
                     ) {
+                        val bLabel = if (isBn) (rStep.badgeLabelBn ?: "বৈঠক") else (rStep.badgeLabelEn ?: "Sitting")
                         Text(
-                            text = if (isBn) "বৈঠক: ${rStep.qadahBn}" else "Sitting: ${rStep.qadahEn}",
+                            text = "$bLabel: ${if (isBn) rStep.qadahBn else rStep.qadahEn}",
                             style = banglaStyle(
                                 TextStyle(
                                     color = if (rStep.mustSit) palette.onBadgePeach else palette.secondaryText,
@@ -2611,6 +2625,7 @@ private fun unitIconRes(unitNumber: Int): Int = when (unitNumber) {
     1 -> R.drawable.wudu_hero_clay
     2 -> R.drawable.fard_salah_unit_clay
     3 -> R.drawable.surah_library_mushaf_clay
+    4 -> R.drawable.sunrise_clay
     else -> R.drawable.wudu_hero_clay
 }
 
@@ -2630,6 +2645,10 @@ private fun lessonIconRes(lessonId: String): Int = when (lessonId) {
     "3.4" -> R.drawable.learn_3_4_closing
     "3.5" -> R.drawable.learn_3_5_post_salah_clay
     "3.6" -> R.drawable.learn_3_6_daily_duas_clay
+    "4.1" -> R.drawable.sunrise_clay
+    "4.2" -> R.drawable.learn_2_2_fajr_2rakah
+    "4.3" -> R.drawable.learn_2_4_four_rakah
+    "4.4" -> R.drawable.lesson_2_5_scale_sahw
     else -> R.drawable.wudu_hero_clay
 }
 
@@ -2658,6 +2677,7 @@ private fun stepIllustrationOrNull(assetName: String): Int? = when (assetName) {
     "learn_2_2_fajr_2rakah" -> R.drawable.learn_2_2_fajr_2rakah
     "learn_2_1_postures" -> R.drawable.learn_2_1_postures
     "learn_2_4_four_rakah" -> R.drawable.learn_2_4_four_rakah
+    "sunrise_clay" -> R.drawable.sunrise_clay
     "learn_2_5_mistakes" -> R.drawable.learn_2_5_mistakes
     "lesson_2_5_scale_sahw" -> R.drawable.lesson_2_5_scale_sahw
     "learn_3_5_post_salah_clay" -> R.drawable.learn_3_5_post_salah_clay

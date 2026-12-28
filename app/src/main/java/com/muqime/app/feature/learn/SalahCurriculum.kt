@@ -104,6 +104,10 @@ data class MasbuqRakahStep(
     @SerialName("qiraat_en") val qiraatEn: String,
     @SerialName("qadah_bn") val qadahBn: String,
     @SerialName("qadah_en") val qadahEn: String,
+    @SerialName("primary_label_bn") val primaryLabelBn: String? = null,
+    @SerialName("primary_label_en") val primaryLabelEn: String? = null,
+    @SerialName("badge_label_bn") val badgeLabelBn: String? = null,
+    @SerialName("badge_label_en") val badgeLabelEn: String? = null,
     @SerialName("must_sit") val mustSit: Boolean = false,
 )
 

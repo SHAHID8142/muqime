@@ -4048,6 +4048,1459 @@
           "explanation_en": "Correct! Surah Al-Ikhlas declares the pure oneness and uniqueness of Allah (Quran 112:1-4)."
         }
       ]
+    },
+    {
+      "id": "unit-4-sunnah",
+      "number": 4,
+      "title_bn": "সুন্নত নামাজ (২ ও ৪ রাকআত)",
+      "title_en": "Sunnah Prayers (2 & 4 Rak'ah)",
+      "subtitle_bn": "দৈনিক ১২ রাকআত সুন্নতে মুআক্কাদাহ, গাইরে মুআক্কাদাহ ও ফরজ থেকে মূল পার্থক্য",
+      "subtitle_en": "Daily 12 Sunnah Mu'akkadah, Ghayr Mu'akkadah, and exact prayer structures",
+      "lessons": [
+        {
+          "id": "4.1",
+          "title_bn": "দৈনিক সুন্নতে মুআক্কাদাহ ও গাইরে মুআক্কাদাহ",
+          "title_en": "Daily 12 Sunnah Mu'akkadah & Ghayr Mu'akkadah",
+          "duration_min": 6,
+          "steps": [
+            {
+              "id": "4.1-s1",
+              "heading_bn": "প্রতিদিনের ১২ রাকআত সুন্নতে মুআক্কাদাহ",
+              "heading_en": "The 12 Daily Sunnah Mu'akkadah Rak'ahs",
+              "rule_badge_bn": "সুন্নতে মুআক্কাদাহ",
+              "rule_badge_en": "Sunnah Mu'akkadah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "sunrise_clay",
+              "body_bn": "রাসূলুল্লাহ (সা.) ফরজের আগে ও পরে যেসব সুন্নত নিয়মিত আদায় করতেন সেগুলো হলো 'সুন্নতে মুআক্কাদাহ'। বিনা ওজরে এগুলো অভ্যাসগতভাবে ত্যাগ করা গুনাহ/মাকরূহ; নিচের ক্রমে ৫ ওয়াক্তে মোট ১২ রাকআত রয়েছে:",
+              "body_en": "Sunnah Mu'akkadah are the emphasized prayers the Prophet (peace be upon him) regularly performed before and after the Fard prayers, totaling 12 daily rak'ahs:",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "ফজর",
+                  "cue_tag_en": "Fajr",
+                  "title_bn": "ফরজের আগে ২ রাকআত (সর্বোত্তম সুন্নত)",
+                  "title_en": "2 Rak'ahs Before Fajr Fard",
+                  "detail_bn": "সহীহ মুসলিম ৭২৫: 'ফজরের দুই রাকআত সুন্নত দুনিয়া ও তার মধ্যকার সবকিছুর চেয়েও উত্তম।' জামাত বাদে একাকী পড়বেন।",
+                  "detail_en": "Sahih Muslim 725: 'The two rak'ahs of Fajr are better than the world and everything in it.'"
+                },
+                {
+                  "cue_tag_bn": "যোহর ও জুমাআহ",
+                  "cue_tag_en": "Dhuhr & Jumu'ah",
+                  "title_bn": "ফরজের আগে ৪ রাকআত ও পরে ২ রাকআত",
+                  "title_en": "4 Before & 2 After Dhuhr Fard",
+                  "detail_bn": "যোহরে ৪+২ মোট ৬ রাকআত। আর জুমার দিন হানাফি মতে ফরজের আগে ৪ এবং পরে ৪ রাকআত সুন্নতে মুআক্কাদাহ।",
+                  "detail_en": "Dhuhr has 4 before and 2 after (total 6). On Jumu'ah in Hanafi fiqh, 4 before and 4 after are emphasized."
+                },
+                {
+                  "cue_tag_bn": "মাগরিব",
+                  "cue_tag_en": "Maghrib",
+                  "title_bn": "ফরজের পরে ২ রাকআত",
+                  "title_en": "2 Rak'ahs After Maghrib Fard",
+                  "detail_bn": "মাগরিবের ৩ রাকআত ফরজ শেষ করেই দেরি না করে ২ রাকআত সুন্নত আদায় করুন।",
+                  "detail_en": "Perform the 2 emphasized rak'ahs calmly right after finishing Maghrib Fard."
+                },
+                {
+                  "cue_tag_bn": "এশা",
+                  "cue_tag_en": "Isha",
+                  "title_bn": "ফরজের পরে ২ রাকআত (মোট ১২ রাকআত পূর্ণ)",
+                  "title_en": "2 Rak'ahs After Isha Fard (Completing 12)",
+                  "detail_bn": "সহীহ মুসলিম ৭২৮: প্রতিদিন ১২ রাকআত সুন্নতে মুআক্কাদাহ আদায়কারীর জন্য জান্নাতে একটি ঘর নির্মাণ করা হয়।",
+                  "detail_en": "Sahih Muslim 728 promises a house in Jannah for whoever steadfastly guards these 12 daily rak'ahs."
+                }
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট (যোহর ও জুমাআর সুন্নত): হানাফি মাজহাবে যোহরের আগের ৪ রাকআত এক সালামে পড়া হয়; শাফিয়ি ও হাম্বলি মাজহাবে ৪ রাকআত সাধারণত ২+২ রাকআত করে দুই সালামে পড়া হয়। জুমাআর পর ইমাম শাফিয়ি ও ইমাম আবু ইউসুফ (রহ.) ২+২ বা ৪ রাকআতের পাশাপাশি ২ বা ৪ রাকআতের বর্ণনাও রয়েছে (সহীহ মুসলিম ৮৮১)।",
+              "ikhtilaf_en": "Scholarly Note: Hanafi fiqh prays the 4 before Dhuhr with a single Salam, whereas Shafi'i and Hanbali fiqh typically pray them as two units of 2. After Jumu'ah, narrations mention both 2 and 4 rak'ahs (Sahih Muslim 881).",
+              "source_edition": "Sahih Muslim 725, 728, 881 · Jami' at-Tirmidhi 415 · Nur al-Idah"
+            },
+            {
+              "id": "4.1-s2",
+              "heading_bn": "সুন্নাতে গাইরে মুআক্কাদাহ ও একাকী আদায়ের নিয়ম",
+              "heading_en": "Sunnah Ghayr Mu'akkadah & Solo-Prayer Principle",
+              "rule_badge_bn": "গাইরে মুআক্কাদাহ",
+              "rule_badge_en": "Ghayr Mu'akkadah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "lesson_2_5_scale_sahw",
+              "body_bn": "যেসব সুন্নত নবীজি (সা.) উৎসাহ দিয়েছেন কিন্তু নিয়মিত তাগিদের সাথে পড়েননি—বা মাঝে মাঝে ছেড়ে দিয়েছেন—তা হলো 'সুন্নাতে গাইরে মুআক্কাদাহ' (বা যায়দাহ)।",
+              "body_en": "Recommended Sunnahs (Ghayr Mu'akkadah / Mustahabb) carry great reward when performed, without blame if missed due to time or travel.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "আসর ও এশা",
+                  "cue_tag_en": "Asr & Isha",
+                  "title_bn": "আসরের আগে ৪ ও এশার আগে ৪ রাকআত",
+                  "title_en": "4 Before Asr & 4 Before Isha",
+                  "detail_bn": "তিরমিযী ৪৩০: 'আসরের আগে যে ৪ রাকআত পড়ে, আল্লাহ তার ওপর রহম করুন।' এশার ফরজের আগেও ৪ রাকআত এবং ফরজ+২ সুন্নতের পর ২ নফল পড়া যায়।",
+                  "detail_en": "Tirmidhi 430 praises 4 rak'ahs before Asr. 4 before Isha is also virtuous and counts as Ghayr Mu'akkadah."
+                },
+                {
+                  "cue_tag_bn": "মাসবুক নেই",
+                  "cue_tag_en": "No Congregation",
+                  "title_bn": "দৈনিক সুন্নত একাকী পড়া হয় (জামাতে নয়)",
+                  "title_en": "Prayed Solo — Never in Jama'at",
+                  "detail_bn": "রমজানের তারাবীহ ছাড়া দৈনিক সুন্নত ও নফল নামাজ একা একা নীরবে পড়তে হয়; তাই এখানে ইমামের পেছনে মাসবুক হওয়ার নিয়ম প্রযোজ্য নয়।",
+                  "detail_en": "Aside from Ramadan Tarawih, daily Sunnahs are recited silently alone—so latecomer (Masbuq) congregation rules do not apply."
+                }
+              ],
+              "source_edition": "Jami' at-Tirmidhi 430 · Nur al-Idah · SeekersGuidance"
+            },
+            {
+              "id": "4.1-s3",
+              "heading_bn": "ফরজ জামাত শুরু হলে বা সুন্নত ছুটে গেলে করণীয়",
+              "heading_en": "When Jama'at Starts or Pre-Fard Sunnah Is Missed",
+              "rule_badge_bn": "ব্যবহারিক মাসআলা",
+              "rule_badge_en": "Practical Rulings",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "মসজিদে গিয়ে দেখলেন ফজর বা যোহরের জামাত দাঁড়িয়ে গেছে—এখন সুন্নত পড়বেন না জামাতে ঢুকবেন? নিচের পরিস্থিতি অনুযায়ী সঠিক সমাধান দেখে নিন:",
+              "body_en": "If you arrive at the masjid after Fard congregational prayer has already started, tap the exact situation below to see the authentic Hanafi guidance:",
+              "masbuq_scenarios": [
+                {
+                  "id": "sunnah-fajr-jamaat",
+                  "tab_bn": "ফজরের জামাত চলছে (সুন্নত পড়া হয়নি)",
+                  "tab_en": "Fajr Jama'at Started",
+                  "summary_bn": "ফজরের সুন্নতের অসাধারণ ফজিলতের কারণে শেষ বৈঠকের আগেও জামাত ধরার আশা থাকলে দ্রুত সুন্নত পড়ে যোগ দিন।",
+                  "summary_en": "Because of Fajr Sunnah's unique status, if you reasonably expect to catch even the final sitting, pray 2 Sunnah quickly aside.",
+                  "wait_rule_bn": "কাতারের মাঝখানে নয়—পিলারের আড়ালে বা পেছনে সরে পড়ে দ্রুত জামাতে যোগ দিন। আর শেষ বৈঠকও ছুটে যাওয়ার ভয় থাকলে সরাসরি জামাতে ঢুকে যান!",
+                  "wait_rule_en": "Never pray inside the active prayer rows; step behind a pillar/side space. If fearing missing Jama'at completely, join Fard at once!",
+                  "steps": [
+                    {
+                      "title_bn": "যদি ইমাম সালাম দেওয়ার আগেই যোগ দেওয়া যায়",
+                      "title_en": "If You Can Catch the Imam (Even Final Sitting)",
+                      "qiraat_bn": "মূল কাতার থেকে সরে গিয়ে সংক্ষেপে ২ রাকআত সুন্নত আদায় করুন",
+                      "qiraat_en": "Pray 2 Sunnah briskly away from the active congregation rows",
+                      "qadah_bn": "সুন্নত শেষ করেই সাথে সাথে ফরজ জামাতে শরিক হন",
+                      "qadah_en": "Immediately join the Fard Jama'at right after Salam",
+                      "must_sit": true,
+                      "primary_label_bn": "করণীয়",
+                      "primary_label_en": "Action",
+                      "badge_label_bn": "মাসআলা",
+                      "badge_label_en": "Ruling"
+                    },
+                    {
+                      "title_bn": "যদি ফজরের ২ সুন্নত পড়তেই না পারেন",
+                      "title_en": "If You Joined Fard Directly & Missed Fajr Sunnah",
+                      "qiraat_bn": "ফজরের ফরজের পর এবং সূর্যোদয়ের সময় সুন্নত বা নফল পড়বেন না (মাকরূহ ওয়াক্ত)",
+                      "qiraat_en": "Do NOT pray the 2 Sunnah right after Fard or at sunrise",
+                      "qadah_bn": "শুধু সূর্যোদয়ের ১৫–২০ মিনিট পর (ইশরাক হলে) ফজরের ফরজ ও সুন্নত একসাথে কাজা হলে বা ইমাম মুহাম্মদের মতানুযায়ী জাওয়ালের আগে আদায়যোগ্য; সূর্য ওঠার পর শুধু সুন্নতের কাজা আবু হানিফার মতে হয় না (নফল/ইশরাক পড়া উত্তম)।",
+                      "qadah_en": "If Fard was prayed on time, Hanafi scholars differ (Imam Muhammad allows makeup after sunrise until Zawal; Abu Hanifa does not—or pray general Nafl after sunrise).",
+                      "must_sit": false,
+                      "primary_label_bn": "করণীয়",
+                      "primary_label_en": "Action",
+                      "badge_label_bn": "মাসআলা",
+                      "badge_label_en": "Ruling"
+                    }
+                  ]
+                },
+                {
+                  "id": "sunnah-zuhr-missed",
+                  "tab_bn": "যোহরের আগের ৪ সুন্নত ছুটে গেছে",
+                  "tab_en": "Missed 4 Before Dhuhr",
+                  "summary_bn": "যোহরের জামাত ধরতে গিয়ে আগের ৪ সুন্নত না পড়তে পারলে সেটি ফরজের পর পড়ে নেওয়া সুন্নত!",
+                  "summary_en": "If you missed the 4 Sunnah before Dhuhr to catch Jama'at, pray them later within Dhuhr time!",
+                  "wait_rule_bn": "প্রথমে জামাতে যোহরের ৪ রাকআত ফরজ পড়ুন; সালামের পরের ক্রম নিয়ে হানাফি ওলামায়ের সহজ আমল:",
+                  "wait_rule_en": "First join the 4 Dhuhr Fard; then complete the missed 4 Sunnah within the Dhuhr window:",
+                  "steps": [
+                    {
+                      "title_bn": "ফরজ ও পরের ২ সুন্নতের পর ৪ সুন্নত আদায়",
+                      "title_en": "After Dhuhr Fard & 2 Post-Sunnah",
+                      "qiraat_bn": "যোহরের ফরজ → পরের ২ রাকআত সুন্নত → এরপর ছুটে যাওয়া ৪ রাকআত সুন্নত আদায় করুন (প্রচলিত ফতোয়া অনুযায়ী)",
+                      "qiraat_en": "Dhuhr Fard → 2 post-Fard Sunnah → then pray the missed 4 Sunnah before Asr time enters",
+                      "qadah_bn": "আসরের ওয়াক্ত শুরু হয়ে গেলে যোহরের ওই সুন্নত আর কাজা করতে হয় না।",
+                      "qadah_en": "Once Asr time starts, missed Dhuhr Sunnahs lapse (no Qada after time expires).",
+                      "must_sit": true,
+                      "primary_label_bn": "করণীয়",
+                      "primary_label_en": "Action",
+                      "badge_label_bn": "মাসআলা",
+                      "badge_label_en": "Ruling"
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance · Al-Hidayah (Hanafi)"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title_bn": "২ রাকআত সুন্নত নামাজ (সম্পূর্ণ ধাপ ও অডিও)",
+          "title_en": "2-Rak'ah Sunnah Prayer (Complete Flow & Audio)",
+          "duration_min": 6,
+          "steps": [
+            {
+              "id": "4.2-s1",
+              "heading_bn": "১. নিয়ত ও তাকবীরে তাহরিমা (২ রাকআত সুন্নত)",
+              "heading_en": "1. Intention & Opening Takbir (2-Rak'ah Sunnah)",
+              "rule_badge_bn": "২ রাকআত সুন্নত",
+              "rule_badge_en": "2-Rak'ah Sunnah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_takbir",
+              "body_bn": "ফজরের আগে, যোহর-মাগরিব-এশার পরে যে ২ রাকআত সুন্নতে মুআক্কাদাহ পড়া হয়, সবার নিয়ম এক—শুধু অন্তরের নিয়ত নির্দিষ্ট ওয়াক্ত অনুযায়ী আলাদা হয়।",
+              "body_en": "Fajr (before), Dhuhr, Maghrib, and Isha (after) 2-rak'ah Sunnahs share the exact same physical sequence—only the heart intention names the specific prayer.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "অন্তরের নিয়ত",
+                  "cue_tag_en": "Intention",
+                  "title_bn": "'অমুক ওয়াক্তের ২ রাকআত সুন্নত আদায় করছি'",
+                  "title_en": "Set Heart Intention for the 2-Rak'ah Sunnah",
+                  "detail_bn": "একাকী কিবলামুখী দাঁড়িয়ে মনে মনে ওয়াক্তটি স্মরণ করে হাত কান/কাঁধ বরাবর তুলে 'আল্লাহু আকবার' বলুন ও হাত বাঁধুন।",
+                  "detail_en": "Face Qibla alone, intend the specific Sunnah in the heart, say 'Allahu Akbar', and fold hands cleanly."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "তাকবীর (শুরু ও অবস্থান্তর)",
+                  "label_en": "Takbir (Opening & Transition)",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                }
+              ],
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 757"
+            },
+            {
+              "id": "4.2-s2",
+              "heading_bn": "২. ১ম রাকআত — নীরব কিয়াম, ছানা, ফাতিহা ও সূরা",
+              "heading_en": "2. 1st Rak'ah — Silent Qiyam, Thana, Al-Fatihah & Surah",
+              "rule_badge_bn": "১ম রাকআত · সিররি",
+              "rule_badge_en": "1st Rak'ah · Silent",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "দিনের বা রাতের সব ২ রাকআত সুন্নতেই তিলাওয়াত নীরবে (সিররি — নিজে শোনার মতো আওয়াজে) পড়বেন। ছানা, আউজুবিল্লাহ, বিসমিল্লাহর পর সূরা ফাতিহা ও একটি সূরা পড়ুন।",
+              "body_en": "All daily 2-rak'ah Sunnah prayers are recited silently/quietly. Recite Thana, Ta'awwudh, Bismillah, Surah Al-Fatihah, and an additional surah.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "নীরবে",
+                  "cue_tag_en": "Silent Qira'ah",
+                  "title_bn": "ছানা → আউজুবিল্লাহ → বিসমিল্লাহ → ফাতিহা + সূরা",
+                  "title_en": "Thana → Ta'awwudh → Bismillah → Al-Fatihah + Surah",
+                  "detail_bn": "ফজরের ২ সুন্নতে ১ম রাকআতে সূরা আল-কাফিরুন ও ২য় রাকআতে সূরা আল-ইখলাস পড়া প্রিয় সুন্নত (সহীহ মুসলিম ৭২৬); অথবা যেকোনো ছোট সূরা পড়তে পারেন।",
+                  "detail_en": "In Fajr 2 Sunnah, reciting Al-Kafirun (1st) and Al-Ikhlas (2nd) is reported in Sahih Muslim 726; any short surah is valid."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-thana",
+                  "label_bn": "ছানা (শুধু ১ম রাকআতে)",
+                  "label_en": "Thana (1st Rak'ah Only)",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "audio_asset": "dua-thana",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 16"
+                },
+                {
+                  "id": "phrase-taawwudh",
+                  "label_bn": "আউজুবিল্লাহ (তাআউয)",
+                  "label_en": "Ta'awwudh (Seeking Refuge)",
+                  "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                  "arabic_indopak": "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "transliteration_bn": "আ‘ঊযু বিল্লা-হি মিনাশ-শাইত্বা-নির রাজীম",
+                  "transliteration_en": "A'udhu billahi minash-shaytanir-rajim",
+                  "bn": "বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় প্রার্থনা করছি।",
+                  "en": "I seek refuge in Allah from the accursed Satan.",
+                  "audio_asset": "phrase-taawwudh",
+                  "reference_bn": "সূরা আন-নাহল ১৬:৯৮",
+                  "reference_en": "Quran 16:98"
+                },
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Sahih Muslim 726 · Nur al-Idah"
+            },
+            {
+              "id": "4.2-s3",
+              "heading_bn": "৩. ১ম রাকআত — রুকু, কওমা ও দুই সিজদা",
+              "heading_en": "3. 1st Rak'ah — Ruku, Qawmah & Two Sujuds",
+              "rule_badge_bn": "১ম রাকআত",
+              "rule_badge_en": "1st Rak'ah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_ruku",
+              "body_bn": "রুকু, কওমা এবং দুই সিজদা ঠিক ফরজের মতোই প্রশান্তি ও স্থিরতা (তুম'আনিনাহ) বজায় রেখে আদায় করুন।",
+              "body_en": "Perform Ruku, Qawmah, Jalsah, and two Sujuds with the exact same stillness and recitations as Fard prayer.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "তাসবিহ ক্রম",
+                  "cue_tag_en": "Posture Sequence",
+                  "title_bn": "রুকু → কওমা → ১ম সিজদা → জলসা → ২য় সিজদা → ২য় রাকআতে দাঁড়ান",
+                  "title_en": "Ruku → Qawmah → 1st Sujud → Jalsah → 2nd Sujud → Stand",
+                  "detail_bn": "প্রতিটি ভঙ্গিমায় ন্যূনতম ৩ বার তাসবিহ পড়ে ২য় সিজদার পর 'আল্লাহু আকবার' বলে দাঁড়িয়ে যান।",
+                  "detail_en": "Recite each posture's tasbih calmly 3x before transitioning with 'Allahu Akbar' into the 2nd rak'ah."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-ruku",
+                  "label_bn": "রুকুতে পড়ুন",
+                  "label_en": "In Ruku",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল ‘আযীম",
+                  "transliteration_en": "",
+                  "bn": "আমার মহান রব্বের পবিত্রতা ও মহিমা ঘোষণা করছি",
+                  "en": "How perfect my Lord is, The Supreme.’(three times)",
+                  "audio_asset": "dua-ruku",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 17"
+                },
+                {
+                  "id": "dua-qawmah-1",
+                  "label_bn": "সোজা হয়ে দাঁড়াতে দাঁড়াতে",
+                  "label_en": "While rising",
+                  "arabic": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "arabic_indopak": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "transliteration_bn": "সামি‘আল্লা-হু লিমান হামিদাহ",
+                  "transliteration_en": "",
+                  "bn": "যে আল্লাহর হামদ-প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন (কবুল করুন)",
+                  "en": "May Allah answer he who praises Him.)(This supplication is to be made while rising.",
+                  "audio_asset": "dua-qawmah-1",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                },
+                {
+                  "id": "dua-qawmah-2",
+                  "label_bn": "দাঁড়ানো অবস্থায়",
+                  "label_en": "Once standing",
+                  "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "arabic_indopak": "رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "transliteration_bn": "রব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান ত্বায়্যিবান মুবা-রাকান ফীহি",
+                  "transliteration_en": "",
+                  "bn": "হে আমাদের রব্ব! আর আপনার জন্যই সমস্ত প্রশংসা; অঢেল, পবিত্র ও বরকত-রয়েছে-এমন প্রশংসা।",
+                  "en": "Our Lord, for You is all praise, an abundant beautiful blessed praise.",
+                  "audio_asset": "dua-qawmah-2",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                },
+                {
+                  "id": "dua-sujud",
+                  "label_bn": "সিজদায় পড়ুন",
+                  "label_en": "In Sujud",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল আ‘লা",
+                  "transliteration_en": "",
+                  "bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+                  "en": "How perfect my Lord is, The Most High.’(three times)",
+                  "audio_asset": "dua-sujud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 19"
+                },
+                {
+                  "id": "dua-jalsah",
+                  "label_bn": "দুই সিজদার মাঝে (জলসা)",
+                  "label_en": "Between two Sujuds",
+                  "arabic": "رَبِّ اغْفِرْ لِيْ، رَبِّ اغْفِرْ لِيْ",
+                  "arabic_indopak": "رَبِّ اغْفِرْ لِيْ رَبِّ اغْفِرْ لِيْ",
+                  "transliteration_bn": "রব্বিগফির লী, রব্বিগফির লী",
+                  "transliteration_en": "",
+                  "bn": "হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন। হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন।",
+                  "en": "My Lord forgive me, My Lord forgive me.",
+                  "audio_asset": "dua-jalsah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 20"
+                }
+              ],
+              "source_edition": "Nur al-Idah · Sahih Muslim 490"
+            },
+            {
+              "id": "4.2-s4",
+              "heading_bn": "৪. ২য় রাকআত — কিরাত থেকে ২য় সিজদা",
+              "heading_en": "4. 2nd Rak'ah — Qira'ah to 2nd Sujud",
+              "rule_badge_bn": "২য় রাকআত",
+              "rule_badge_en": "2nd Rak'ah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_sujud",
+              "body_bn": "২য় রাকআতে ছানা বা আউজুবিল্লাহ না পড়ে সরাসরি বিসমিল্লাহ, সূরা ফাতিহা এবং অন্য একটি সূরা (যেমন: সূরা আল-ইখলাস) পাঠ করুন, এরপর রুকু-সিজদা শেষ করে বসুন।",
+              "body_en": "Begin the 2nd rak'ah with silent Bismillah, Surah Al-Fatihah, and another surah (e.g., Al-Ikhlas), complete Ruku and two Sujuds, then sit upright.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "২য় রাকআত",
+                  "cue_tag_en": "2nd Rak'ah",
+                  "title_bn": "বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → ২ সিজদা → শেষ বৈঠকে বসুন",
+                  "title_en": "Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds → Sit",
+                  "detail_bn": "২য় সিজদা থেকে উঠে ডান পা খাড়া রেখে বাম পায়ের ওপর শান্তভাবে শেষ বৈঠকে বসে পড়ুন।",
+                  "detail_en": "After the 2nd Sujud, sit comfortably for the final sitting."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                },
+                {
+                  "id": "surah-ikhlas",
+                  "label_bn": "ছোট সূরার উদাহরণ · সূরা আল-ইখলাস (১১২:১-৪)",
+                  "label_en": "Short Surah Example · Al-Ikhlas (112:1-4)",
+                  "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ  ٱللَّهُ ٱلصَّمَدُ  لَمْ يَلِدْ وَلَمْ يُولَدْ  وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+                  "arabic_indopak": "قُلْ هُوَ اللّٰهُ اَحَدٌ  اَللّٰهُ الصَّمَدُ  لَمْ يَلِدْ࣢ۙ وَلَمْ يُوْلَدْ  وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ • আল্লা-হুস সামাদ • লাম ইয়ালিদ ওয়া লাম ইউলাদ • ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ",
+                  "transliteration_en": "Qul huwa Allahu ahad • Allahus-samad • Lam yalid wa lam yulad • Wa lam yakun lahu kufuwan ahad",
+                  "bn": "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমতুল্য কেউ নেই।",
+                  "en": "Say, He is Allah, One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+                  "audio_asset": "surah-ikhlas",
+                  "reference_bn": "সূরা আল-ইখলাস (১১২:১-৪) · ফজরের সুন্নতে ২য় রাকাআতে পড়ার উত্তম সুন্নত (সহীহ মুসলিম ৭২৬)",
+                  "reference_en": "Surah Al-Ikhlas (112:1-4) · Sunnah to recite in 2nd rak'ah of Fajr Sunnah (Muslim 726)"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Nur al-Idah · Sahih Muslim 726"
+            },
+            {
+              "id": "4.2-s5",
+              "heading_bn": "৫. শেষ বৈঠক ও সালাম",
+              "heading_en": "5. Final Sitting & Closing Salam",
+              "rule_badge_bn": "সমাপ্তি",
+              "rule_badge_en": "Conclusion",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_salam",
+              "body_bn": "তাশাহহুদ, দরুদ ইব্রাহীম ও দোয়া মাসূরা পড়ে ডানে এবং বামে সালাম ফিরিয়ে ২ রাকআত সুন্নত সম্পন্ন করুন।",
+              "body_en": "Complete Tashahhud, Durood Ibrahim, and Dua Masurah, then exit with Salam to right and left.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "সমাপ্তি",
+                  "cue_tag_en": "Completion",
+                  "title_bn": "তাশাহহুদ + দরুদ + মাসূরা → ডান-বাম সালাম",
+                  "title_en": "Tashahhud → Durood → Masurah → Right & Left Salam",
+                  "detail_bn": "একাকী পড়লে নীরবে সবগুলো দোয়া পড়ে শান্তভাবে সালাম দিন।",
+                  "detail_en": "Finish all three quietly before turning your face right and left in Salam."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "dua-durood",
+                  "label_bn": "শেষ বৈঠকে তাশাহহুদের পর",
+                  "label_en": "After final Tashahhud",
+                  "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ، وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা সাল্লি ‘আলা মুহাম্মাদিউওয়া ‘আলা আ-লি মুহাম্মাদিন কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম মাজীদ। আল্লা-হুম্মা বারিক ‘আলা মুহাম্মাদিউওয়া ‘আলা আলি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইব্রাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম্ মাজীদ",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+                  "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+                  "audio_asset": "dua-durood",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 23"
+                },
+                {
+                  "id": "dua-masurah",
+                  "label_bn": "দরুদের পর সালামের আগে",
+                  "label_en": "After Durood, before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ، فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ، اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা। ওয়ালা ইয়াগফিরুয্ যুনূবা ইল্লা আনতা। ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+                  "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+                  "audio_asset": "dua-masurah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 24"
+                },
+                {
+                  "id": "phrase-salam",
+                  "label_bn": "ডানে ও বামে সালাম (সমাপ্তি)",
+                  "label_en": "Closing Salam (Right then Left)",
+                  "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+                  "arabic_indopak": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+                  "transliteration_bn": "আস-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হ",
+                  "transliteration_en": "As-salamu 'alaykum wa rahmatullah",
+                  "bn": "আপনাদের ওপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",
+                  "en": "Peace and the mercy of Allah be upon you.",
+                  "audio_asset": "phrase-salam",
+                  "reference_bn": "সহীহ মুসলিম: ৫৮২",
+                  "reference_en": "Sahih Muslim 582"
+                }
+              ],
+              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title_bn": "৪ রাকআত সুন্নতে মুআক্কাদাহ (যোহর ও জুমাআহ)",
+          "title_en": "4-Rak'ah Sunnah Mu'akkadah (Dhuhr & Jumu'ah)",
+          "duration_min": 8,
+          "steps": [
+            {
+              "id": "4.3-s1",
+              "heading_bn": "১. জরুরি নিয়ম: সকল ৪ রাকআতেই ফাতিহার সাথে সূরা!",
+              "heading_en": "1. Key Rule: Surah Added in ALL 4 Rak'ahs!",
+              "rule_badge_bn": "ফরজ থেকে বড় পার্থক্য",
+              "rule_badge_en": "Key Difference from Fard",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "learn_2_4_four_rakah",
+              "body_bn": "অনেকে ৪ রাকআত ফরজের মতো ৩য় ও ৪র্থ রাকআতে শুধু ফাতিহা পড়েন—এটি সুন্নতে ভুল! ৪ রাকআত সুন্নতে মুআক্কাদাহ (যোহরের আগে ৪ ও জুমাআর আগে-পরে ৪) নামাজে ১ম, ২য়, ৩য় ও ৪র্থ—সকল ৪ রাকআতেই সূরা ফাতিহার সাথে আরেকটি সূরা মিলাতে হয়!",
+              "body_en": "Do not confuse 4-rak'ah Sunnah with 4-rak'ah Fard! In 4-rak'ah Sunnah Mu'akkadah (4 before Dhuhr, before/after Jumu'ah), you recite Al-Fatihah PLUS another surah in ALL four rak'ahs.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "নিয়ত ও তাকবীর",
+                  "cue_tag_en": "Intention & Start",
+                  "title_bn": "এক সালামে ৪ রাকআত (হানাফি)",
+                  "title_en": "4 Continuous Rak'ahs with One Salam",
+                  "detail_bn": "যোহর বা জুমাআর ৪ রাকআত সুন্নতে মুআক্কাদাহর নিয়ত করে 'আল্লাহু আকবার' বলে হাত বাঁধুন।",
+                  "detail_en": "Set intention for 4 Sunnah Mu'akkadah of Dhuhr/Jumu'ah, pronounce 'Allahu Akbar', and fold hands."
+                },
+                {
+                  "cue_tag_bn": "মূল বৈশিষ্ট্য",
+                  "cue_tag_en": "Structural Rule",
+                  "title_bn": "১ম বৈঠকে শুধু তাশাহহুদ, আর ৩য়-৪র্থ রাকআতেও ফাতিহা+সূরা",
+                  "title_en": "Tashahhud Only in 1st Sitting; Fatihah + Surah in 3rd & 4th",
+                  "detail_bn": "১ম বৈঠকে দরুদ পড়বেন না এবং ৩য় রাকআতে উঠে ছানা পড়বেন না—শুধু প্রতিটি রাকআতেই ফাতিহার পর অতিরিক্ত সূরা পড়বেন।",
+                  "detail_en": "Recite only Tashahhud in the 1st sitting, skip Thana in the 3rd, and keep adding a surah after Al-Fatihah in 3rd & 4th."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "তাকবীর (শুরু ও অবস্থান্তর)",
+                  "label_en": "Takbir (Opening & Transition)",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                }
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট (২+২ বনাম ৪ রাকআত): হানাফি মাজহাবে যোহরের আগের ৪ রাকআত একটানা এক সালামে আদায় করা হয় (আবু দাউদ ১২৭০, তিরমিযী ৪২৪)। অন্যদিকে শাফিয়ি ও হাম্বলি মাজহাবে ২+২ রাকআত করে মাঝে সালাম দিয়ে পড়া উত্তম বলা হয়েছে ('সালাতুল লাইলি ওয়ান নাহারি মাসনা মাসনা' হাদিস অনুসারে)। উভয় পদ্ধতিই স্বীকৃত।",
+              "ikhtilaf_en": "Scholarly Note: Hanafi fiqh performs the 4 rak'ahs with a single Salam at the end (Abu Dawud 1270), whereas Shafi'i and Hanbali schools typically pray them as 2+2 with a Salam after every two rak'ahs.",
+              "source_edition": "SeekersGuidance Hanafi Fiqh · Abu Dawud 1270 · Radd al-Muhtar"
+            },
+            {
+              "id": "4.3-s2",
+              "heading_bn": "২. ১ম ও ২য় রাকআত (ছানা, ফাতিহা, সূরা ও রুকু-সিজদা)",
+              "heading_en": "2. 1st & 2nd Rak'ahs (Thana, Al-Fatihah & Surah)",
+              "rule_badge_bn": "১ম–২য় রাকআত",
+              "rule_badge_en": "Rak'ahs 1–2",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "১ম ও ২য় রাকআতের শুরুতে এবং রুকু-সিজদায় স্বাভাবিক সুন্নত নিয়ম অনুসরণ করুন—সব তিলাওয়াত নীরবে হবে।",
+              "body_en": "Pray the 1st and 2nd rak'ahs silently with complete calm before entering the First Sitting.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "১ম রাকআত",
+                  "cue_tag_en": "1st Rak'ah",
+                  "title_bn": "ছানা + আউজু + বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → ২ সিজদা",
+                  "title_en": "Thana + Ta'awwudh + Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                  "detail_bn": "১ম রাকআতের ২য় সিজদা শেষে দাঁড়িয়ে ২য় রাকআত শুরু করুন।",
+                  "detail_en": "Complete all postures calmly and rise for the 2nd rak'ah."
+                },
+                {
+                  "cue_tag_bn": "২য় রাকআত",
+                  "cue_tag_en": "2nd Rak'ah",
+                  "title_bn": "বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → ২ সিজদা → বসুন",
+                  "title_en": "Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds → Sit",
+                  "detail_bn": "২য় রাকআতের পর ১ম বৈঠকে বসুন।",
+                  "detail_en": "Sit calmly after the 2nd Sujud of the 2nd rak'ah."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-thana",
+                  "label_bn": "ছানা",
+                  "label_en": "Thana",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "audio_asset": "dua-thana",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 16"
+                },
+                {
+                  "id": "phrase-taawwudh",
+                  "label_bn": "আউজুবিল্লাহ (তাআউয)",
+                  "label_en": "Ta'awwudh (Seeking Refuge)",
+                  "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                  "arabic_indopak": "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "transliteration_bn": "আ‘ঊযু বিল্লা-হি মিনাশ-শাইত্বা-নির রাজীম",
+                  "transliteration_en": "A'udhu billahi minash-shaytanir-rajim",
+                  "bn": "বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় প্রার্থনা করছি।",
+                  "en": "I seek refuge in Allah from the accursed Satan.",
+                  "audio_asset": "phrase-taawwudh",
+                  "reference_bn": "সূরা আন-নাহল ১৬:৯৮",
+                  "reference_en": "Quran 16:98"
+                },
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                },
+                {
+                  "id": "dua-ruku",
+                  "label_bn": "রুকুতে পড়ুন",
+                  "label_en": "In Ruku",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْعَظِيْمِ",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল ‘আযীম",
+                  "transliteration_en": "",
+                  "bn": "আমার মহান রব্বের পবিত্রতা ও মহিমা ঘোষণা করছি",
+                  "en": "How perfect my Lord is, The Supreme.’(three times)",
+                  "audio_asset": "dua-ruku",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 17"
+                },
+                {
+                  "id": "dua-sujud",
+                  "label_bn": "সিজদায় পড়ুন",
+                  "label_en": "In Sujud",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল আ‘লা",
+                  "transliteration_en": "",
+                  "bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+                  "en": "How perfect my Lord is, The Most High.’(three times)",
+                  "audio_asset": "dua-sujud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 19"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "4.3-s3",
+              "heading_bn": "৩. প্রথম বৈঠক (শুধু তাশাহহুদ — দরুদ নয়!)",
+              "heading_en": "3. First Sitting (Tashahhud Only — No Durood!)",
+              "rule_badge_bn": "মুআক্কাদাহর মূল নিয়ম",
+              "rule_badge_en": "Mu'akkadah Rule",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_tashahhud",
+              "body_bn": "যেহেতু এটি ৪ রাকআত সুন্নতে মুআক্কাদাহ, তাই ২য় রাকআত শেষের ১ম বৈঠকে শুধুমাত্র তাশাহহুদ (আত্তাহিয়্যাতু) পড়বেন—দরুদ নয়! শেষ হলেই 'আল্লাহু আকবার' বলে ৩য় রাকআতে দাঁড়িয়ে যান।",
+              "body_en": "In 4-rak'ah Sunnah Mu'akkadah, recite ONLY Tashahhud in the first sitting—do NOT add Durood. Stand straight with 'Allahu Akbar' as soon as Tashahhud completes.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "সতর্কতা",
+                  "cue_tag_en": "Important",
+                  "title_bn": "তাশাহহুদের পরপরই দাঁড়িয়ে যাওয়া (ভুলে দরুদ নয়)",
+                  "title_en": "Stand Immediately After Tashahhud",
+                  "detail_bn": "ভুলে দরুদের কিছু অংশ ('আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ') পড়ে ফেললে হানাফি মতে শেষে সিজদায়ে সাহু দিতে হয়।",
+                  "detail_en": "Unlike Ghayr Mu'akkadah, continuing inadvertently into Durood here requires Sajdah al-Sahw in Hanafi fiqh."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "তাকবীর (শুরু ও অবস্থান্তর)",
+                  "label_en": "Takbir (Opening & Transition)",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                }
+              ],
+              "source_edition": "Nur al-Idah · Radd al-Muhtar"
+            },
+            {
+              "id": "4.3-s4",
+              "heading_bn": "৪. ৩য় রাকআত — সরাসরি বিসমিল্লাহ থেকে ফাতিহা + সূরা",
+              "heading_en": "4. 3rd Rak'ah — No Thana; Bismillah, Al-Fatihah & Surah",
+              "rule_badge_bn": "৩য় রাকআত",
+              "rule_badge_en": "3rd Rak'ah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_qawmah",
+              "body_bn": "৩য় রাকআতে দাঁড়িয়ে ছানা বা আউজুবিল্লাহ পড়বেন না—সরাসরি বিসমিল্লাহ পড়ে সূরা ফাতিহা এবং অবশ্যই আরেকটি সূরা পাঠ করুন! এরপর রুকু, কওমা ও ২ সিজদা করে দাঁড়ান।",
+              "body_en": "In the 3rd rak'ah, go directly to silent Bismillah (no Thana/Ta'awwudh), recite Al-Fatihah, and add another surah! Perform Ruku, Qawmah, and two Sujuds.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "৩য় রাকআত",
+                  "cue_tag_en": "3rd Rak'ah",
+                  "title_bn": "বিসমিল্লাহ + ফাতিহা + অতিরিক্ত সূরা → রুকু → ২ সিজদা → দাঁড়ান",
+                  "title_en": "Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds → Stand",
+                  "detail_bn": "৩য় রাকআতে বসবেন না; ২য় সিজদার পর সরাসরি ৪র্থ রাকআতে দাঁড়ান।",
+                  "detail_en": "Do not sit after the 3rd rak'ah; stand straight for the 4th."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                },
+                {
+                  "id": "surah-ikhlas",
+                  "label_bn": "ছোট সূরার উদাহরণ · সূরা আল-ইখলাস (১১২:১-৪)",
+                  "label_en": "Short Surah Example · Al-Ikhlas (112:1-4)",
+                  "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ  ٱللَّهُ ٱلصَّمَدُ  لَمْ يَلِدْ وَلَمْ يُولَدْ  وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+                  "arabic_indopak": "قُلْ هُوَ اللّٰهُ اَحَدٌ  اَللّٰهُ الصَّمَدُ  لَمْ يَلِدْ࣢ۙ وَلَمْ يُوْلَدْ  وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ • আল্লা-হুস সামাদ • লাম ইয়ালিদ ওয়া লাম ইউলাদ • ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ",
+                  "transliteration_en": "Qul huwa Allahu ahad • Allahus-samad • Lam yalid wa lam yulad • Wa lam yakun lahu kufuwan ahad",
+                  "bn": "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমতুল্য কেউ নেই।",
+                  "en": "Say, He is Allah, One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+                  "audio_asset": "surah-ikhlas",
+                  "reference_bn": "সূরা আল-ইখলাস (১১২:১-৪) · ফজরের সুন্নতে ২য় রাকাআতে পড়ার উত্তম সুন্নত (সহীহ মুসলিম ৭২৬)",
+                  "reference_en": "Surah Al-Ikhlas (112:1-4) · Sunnah to recite in 2nd rak'ah of Fajr Sunnah (Muslim 726)"
+                },
+                {
+                  "id": "dua-qawmah-1",
+                  "label_bn": "সোজা হয়ে দাঁড়াতে দাঁড়াতে",
+                  "label_en": "While rising",
+                  "arabic": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "arabic_indopak": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "transliteration_bn": "সামি‘আল্লা-হু লিমান হামিদাহ",
+                  "transliteration_en": "",
+                  "bn": "যে আল্লাহর হামদ-প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন (কবুল করুন)",
+                  "en": "May Allah answer he who praises Him.)(This supplication is to be made while rising.",
+                  "audio_asset": "dua-qawmah-1",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                },
+                {
+                  "id": "dua-qawmah-2",
+                  "label_bn": "দাঁড়ানো অবস্থায়",
+                  "label_en": "Once standing",
+                  "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "arabic_indopak": "رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "transliteration_bn": "রব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান ত্বায়্যিবান মুবা-রাকান ফীহি",
+                  "transliteration_en": "",
+                  "bn": "হে আমাদের রব্ব! আর আপনার জন্যই সমস্ত প্রশংসা; অঢেল, পবিত্র ও বরকত-রয়েছে-এমন প্রশংসা।",
+                  "en": "Our Lord, for You is all praise, an abundant beautiful blessed praise.",
+                  "audio_asset": "dua-qawmah-2",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "SeekersGuidance · Radd al-Muhtar"
+            },
+            {
+              "id": "4.3-s5",
+              "heading_bn": "৫. ৪র্থ রাকআত — এতেও ফাতিহা + সূরা মিলিয়ে রুকু-সিজদা",
+              "heading_en": "5. 4th Rak'ah — Al-Fatihah + Surah, Ruku & Two Sujuds",
+              "rule_badge_bn": "৪র্থ রাকআত",
+              "rule_badge_en": "4th Rak'ah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_ruku",
+              "body_bn": "৪র্থ রাকআতেও নীরবে বিসমিল্লাহ, সূরা ফাতিহা এবং আরেকটি সূরা পাঠ করে রুকু, কওমা ও ২টি সিজদা শেষে বৈঠকে বসুন।",
+              "body_en": "In the 4th rak'ah as well, recite silent Bismillah, Surah Al-Fatihah, and another surah before Ruku, Qawmah, two Sujuds, and sitting for the final sitting.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "৪র্থ রাকআত",
+                  "cue_tag_en": "4th Rak'ah",
+                  "title_bn": "বিসমিল্লাহ + ফাতিহা + অতিরিক্ত সূরা → রুকু → ২ সিজদা → শেষ বৈঠক",
+                  "title_en": "Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds → Final Sitting",
+                  "detail_bn": "মনে রাখবেন—৪ রাকআত ফরজের তুলনায় সুন্নতের ৩য় ও ৪র্থ রাকআতে সূরা মেলানোই প্রধান পার্থক্য।",
+                  "detail_en": "Adding a surah in both the 3rd and 4th rak'ahs completes the Sunnah Mu'akkadah structure cleanly."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                },
+                {
+                  "id": "dua-jalsah",
+                  "label_bn": "দুই সিজদার মাঝে (জলসা)",
+                  "label_en": "Between two Sujuds",
+                  "arabic": "رَبِّ اغْفِرْ لِيْ، رَبِّ اغْفِرْ لِيْ",
+                  "arabic_indopak": "رَبِّ اغْفِرْ لِيْ رَبِّ اغْفِرْ لِيْ",
+                  "transliteration_bn": "রব্বিগফির লী, রব্বিগফির লী",
+                  "transliteration_en": "",
+                  "bn": "হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন। হে আমার রব্ব! আপনি আমাকে ক্ষমা করুন।",
+                  "en": "My Lord forgive me, My Lord forgive me.",
+                  "audio_asset": "dua-jalsah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 20"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Nur al-Idah · SeekersGuidance"
+            },
+            {
+              "id": "4.3-s6",
+              "heading_bn": "৬. শেষ বৈঠক ও সালাম",
+              "heading_en": "6. Final Sitting & Closing Salam",
+              "rule_badge_bn": "সমাপ্তি",
+              "rule_badge_en": "Conclusion",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_salam",
+              "body_bn": "তাশাহহুদ, দরুদ ইব্রাহীম ও দোয়া মাসূরা পড়ে ডানে-বামে সালাম ফিরিয়ে ৪ রাকআত সুন্নতে মুআক্কাদাহ সম্পন্ন করুন।",
+              "body_en": "Recite Tashahhud, Durood Ibrahim, and Dua Masurah, then exit with Salam to the right and left.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "সমাপ্তি",
+                  "cue_tag_en": "Exit",
+                  "title_bn": "তাশাহহুদ + দরুদ + মাসূরা → ডান-বাম সালাম",
+                  "title_en": "Tashahhud + Durood → Masurah → Both Salams",
+                  "detail_bn": "এরপর ফরজের পরের ২ রাকআত সুন্নতের আগে বা পরে সংক্ষিপ্ত দোয়া-যিকির পড়তে পারেন।",
+                  "detail_en": "Conclude calmly with Salam to both shoulders."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "dua-durood",
+                  "label_bn": "শেষ বৈঠকে তাশাহহুদের পর",
+                  "label_en": "After final Tashahhud",
+                  "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ، وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা সাল্লি ‘আলা মুহাম্মাদিউওয়া ‘আলা আ-লি মুহাম্মাদিন কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম মাজীদ। আল্লা-হুম্মা বারিক ‘আলা মুহাম্মাদিউওয়া ‘আলা আলি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইব্রাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম্ মাজীদ",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+                  "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+                  "audio_asset": "dua-durood",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 23"
+                },
+                {
+                  "id": "dua-masurah",
+                  "label_bn": "দরুদের পর সালামের আগে",
+                  "label_en": "After Durood, before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ، فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ، اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা। ওয়ালা ইয়াগফিরুয্ যুনূবা ইল্লা আনতা। ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+                  "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+                  "audio_asset": "dua-masurah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 24"
+                },
+                {
+                  "id": "phrase-salam",
+                  "label_bn": "ডানে ও বামে সালাম (সমাপ্তি)",
+                  "label_en": "Closing Salam (Right then Left)",
+                  "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+                  "arabic_indopak": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+                  "transliteration_bn": "আস-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হ",
+                  "transliteration_en": "As-salamu 'alaykum wa rahmatullah",
+                  "bn": "আপনাদের ওপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",
+                  "en": "Peace and the mercy of Allah be upon you.",
+                  "audio_asset": "phrase-salam",
+                  "reference_bn": "সহীহ মুসলিম: ৫৮২",
+                  "reference_en": "Sahih Muslim 582"
+                }
+              ],
+              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582"
+            }
+          ]
+        },
+        {
+          "id": "4.4",
+          "title_bn": "৪ রাকআত সুন্নতে গাইরে মুআক্কাদাহ (আসর ও এশার পূর্বে)",
+          "title_en": "4-Rak'ah Sunnah Ghayr Mu'akkadah (Before Asr & Isha)",
+          "duration_min": 7,
+          "steps": [
+            {
+              "id": "4.4-s1",
+              "heading_bn": "১. তিনটি ৪ রাকআত নামাজের পার্থক্য এক নজরে",
+              "heading_en": "1. All Three 4-Rak'ah Structures Side-by-Side",
+              "rule_badge_bn": "গাইরে মুআক্কাদাহ · তুলনা",
+              "rule_badge_en": "Ghayr Mu'akkadah · Comparison",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "lesson_2_5_scale_sahw",
+              "body_bn": "আসরের ও এশার আগের ৪ রাকআত (এবং সব ৪ রাকআত নফল) এক সালামে পড়লেও হানাফি ফিকহে এর প্রতি ২ রাকআত স্বতন্ত্র ২ রাকআতের মর্যাদা রাখে। নিচের ট্যাবে তিনটি ৪-রাকআত নামাজের পার্থক্য দেখুন:",
+              "body_en": "Although 4-rak'ah Sunnah Ghayr Mu'akkadah (before Asr & Isha) concludes with one Salam, Hanafi fiqh treats each pair of 2 rak'ahs like an independent prayer. Compare all three:",
+              "masbuq_scenarios": [
+                {
+                  "id": "four-ghayr-muakkadah",
+                  "tab_bn": "গাইরে মুআক্কাদাহ (আসর/এশার পূর্বে)",
+                  "tab_en": "Ghayr Mu'akkadah (Asr/Isha Pre)",
+                  "summary_bn": "প্রতি ২ রাকআত পূর্ণ ২ রাকআতের মতো পড়া হয় (১ সালামে)।",
+                  "summary_en": "Each 2-rak'ah half functions as a complete unit under one Salam.",
+                  "wait_rule_bn": "প্রথম বৈঠকে দরুদ-মাসূরা পড়া এবং ৩য় রাকআতে আবার ছানা-আউজুবিল্লাহ দিয়ে শুরু করাই উত্তম (মুস্তাহাব) পদ্ধতি!",
+                  "wait_rule_en": "Adding Durood/Dua in the 1st sitting and restarting the 3rd rak'ah with Thana & Ta'awwudh is recommended!",
+                  "steps": [
+                    {
+                      "title_bn": "১ম বৈঠক (২য় রাকআতের পর)",
+                      "title_en": "1st Sitting (After 2nd Rak'ah)",
+                      "qiraat_bn": "তাশাহহুদ + দরুদ ইব্রাহীম + দোয়া মাসূরা পড়বেন (উত্তম)",
+                      "qiraat_en": "Recite Tashahhud + Durood Ibrahim + Dua Masurah",
+                      "qadah_bn": "সালাম ফেরাবেন না — এরপর 'আল্লাহু আকবার' বলে দাঁড়ান",
+                      "qadah_en": "Do not give Salam — rise with 'Allahu Akbar'",
+                      "must_sit": true
+                    },
+                    {
+                      "title_bn": "৩য় ও ৪র্থ রাকআতের শুরু ও কিরাত",
+                      "title_en": "3rd & 4th Rak'ahs Opening & Recitation",
+                      "qiraat_bn": "৩য় রাকআতের শুরুতে আবার ছানা + আউজুবিল্লাহ + বিসমিল্লাহ, এবং ৩য়-৪র্থ দুটোতেই ফাতিহা + সূরা!",
+                      "qiraat_en": "Restart 3rd with Thana + Ta'awwudh + Bismillah; recite Al-Fatihah + Surah in both 3rd & 4th!",
+                      "qadah_bn": "৪র্থ শেষে শেষ বৈঠক → সালাম",
+                      "qadah_en": "Final Sitting after 4th → Salam",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "four-muakkadah-ref",
+                  "tab_bn": "মুআক্কাদাহ (যোহর পূর্বে)",
+                  "tab_en": "Mu'akkadah (Before Dhuhr)",
+                  "summary_bn": "৪ রাকআত একসাথে বাঁধা সুন্নত।",
+                  "summary_en": "4 linked rak'ahs as one unified emphasized prayer.",
+                  "wait_rule_bn": "১ম বৈঠকে শুধু তাশাহহুদ ও ৩য় রাকআতে ছানা নয়—তবে সব ৪ রাকআতেই ফাতিহা+সূরা!",
+                  "wait_rule_en": "Tashahhud only in 1st sitting, no Thana in 3rd, and Fatihah + Surah in all 4.",
+                  "steps": [
+                    {
+                      "title_bn": "১ম বৈঠক এবং ৩য়-৪র্থ রাকআত",
+                      "title_en": "1st Sitting & Rak'ahs 3–4",
+                      "qiraat_bn": "১ম বৈঠকে শুধু তাশাহহুদ; ৩য় ও ৪র্থ রাকআতে সরাসরি বিসমিল্লাহ থেকে ফাতিহা + সূরা",
+                      "qiraat_en": "Tashahhud only in 1st sitting; Bismillah + Al-Fatihah + Surah in 3rd & 4th",
+                      "qadah_bn": "৪র্থ শেষে শেষ বৈঠক → সালাম",
+                      "qadah_en": "Final Sitting after 4th → Salam",
+                      "must_sit": false
+                    }
+                  ]
+                },
+                {
+                  "id": "four-fard-ref",
+                  "tab_bn": "৪ রাকআত ফরজ (যোহর/আসর/এশা)",
+                  "tab_en": "4-Rak'ah Fard",
+                  "summary_bn": "ফরজ নামাজের কাঠামো।",
+                  "summary_en": "Standard obligatory 4-rak'ah structure.",
+                  "wait_rule_bn": "৩য় ও ৪র্থ রাকআতে অতিরিক্ত সূরা মেলানো হয় না—শুধু সূরা ফাতিহা পড়া হয়।",
+                  "wait_rule_en": "No extra surah in the 3rd & 4th rak'ahs — Al-Fatihah only.",
+                  "steps": [
+                    {
+                      "title_bn": "১ম বৈঠক এবং ৩য়-৪র্থ রাকআত",
+                      "title_en": "1st Sitting & Rak'ahs 3–4",
+                      "qiraat_bn": "১ম বৈঠকে শুধু তাশাহহুদ; ৩য় ও ৪র্থ রাকআতে শুধু সূরা ফাতিহা (সূরা ছাড়া)",
+                      "qiraat_en": "Tashahhud only in 1st; Al-Fatihah ONLY in 3rd & 4th",
+                      "qadah_bn": "৪র্থ শেষে শেষ বৈঠক → সালাম",
+                      "qadah_en": "Final Sitting after 4th → Salam",
+                      "must_sit": false
+                    }
+                  ]
+                }
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট: ২ রাকআত করে পড়াও জায়েয! গাইরে মুআক্কাদাহ বা নফল নামাজ কেউ ৪ রাকআতের বদলে ২+২ রাকআত করে পড়লেও সম্পূর্ণ শুদ্ধ। এছাড়া কেউ গাইরে মুআক্কাদাহর ১ম বৈঠকে দরুদ ভুলে বা সময় বাঁচাতে শুধু তাশাহহুদ পড়ে দাঁড়িয়ে গেলেও নামাজ হয়ে যাবে (মুআক্কাদাহর মতো কোনো সাহু সিজদা নয়)।",
+              "ikhtilaf_en": "Scholarly Note: Praying Ghayr Mu'akkadah as 2+2 with Salam after 2 rak'ahs is also completely valid. Even within 4 continuous rak'ahs, omitting Durood in the 1st sitting does not require Sajdah al-Sahw.",
+              "source_edition": "SeekersGuidance Hanafi Fiqh · Radd al-Muhtar · Nur al-Idah"
+            },
+            {
+              "id": "4.4-s2",
+              "heading_bn": "২. ১ম ও ২য় রাকআত (নিয়ত থেকে ২ সিজদা)",
+              "heading_en": "2. 1st & 2nd Rak'ahs (Intention to 2nd Sujud)",
+              "rule_badge_bn": "১ম–২য় রাকআত",
+              "rule_badge_en": "Rak'ahs 1–2",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_takbir",
+              "body_bn": "আসর বা এশার আগের ৪ রাকআত সুন্নতের নিয়ত করে 'আল্লাহু আকবার' বলুন এবং স্বাভাবিক সুন্নত নিয়মে ১ম ও ২য় রাকআত নীরবে আদায় করুন।",
+              "body_en": "Set your heart intention for the 4 Sunnah before Asr or Isha, enter with Takbir, and silently perform the 1st & 2nd rak'ahs.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "১ম ও ২য় রাকআত",
+                  "cue_tag_en": "Rak'ahs 1–2",
+                  "title_bn": "১মে ছানা + ফাতিহা + সূরা → ২য়ে বিসমিল্লাহ + ফাতিহা + সূরা",
+                  "title_en": "1st: Thana + Fatihah + Surah → 2nd: Bismillah + Fatihah + Surah",
+                  "detail_bn": "২য় রাকআতের ২য় সিজদার পর প্রথম বৈঠকে বসুন।",
+                  "detail_en": "Complete Ruku, Qawmah, and two Sujuds in both rak'ahs before sitting."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "তাকবীর (শুরু ও অবস্থান্তর)",
+                  "label_en": "Takbir (Opening & Transition)",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                },
+                {
+                  "id": "dua-thana",
+                  "label_bn": "ছানা",
+                  "label_en": "Thana",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "audio_asset": "dua-thana",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 16"
+                },
+                {
+                  "id": "phrase-taawwudh",
+                  "label_bn": "আউজুবিল্লাহ (তাআউয)",
+                  "label_en": "Ta'awwudh (Seeking Refuge)",
+                  "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                  "arabic_indopak": "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "transliteration_bn": "আ‘ঊযু বিল্লা-হি মিনাশ-শাইত্বা-নির রাজীম",
+                  "transliteration_en": "A'udhu billahi minash-shaytanir-rajim",
+                  "bn": "বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় প্রার্থনা করছি।",
+                  "en": "I seek refuge in Allah from the accursed Satan.",
+                  "audio_asset": "phrase-taawwudh",
+                  "reference_bn": "সূরা আন-নাহল ১৬:৯৮",
+                  "reference_en": "Quran 16:98"
+                },
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Nur al-Idah · SeekersGuidance"
+            },
+            {
+              "id": "4.4-s3",
+              "heading_bn": "৩. প্রথম বৈঠক — তাশাহহুদ, দরুদ ও দোয়া মাসূরা!",
+              "heading_en": "3. First Sitting — Tashahhud, Durood & Dua Masurah!",
+              "rule_badge_bn": "গাইরে মুআক্কাদাহ বৈশিষ্ট্য",
+              "rule_badge_en": "Ghayr Mu'akkadah Feature",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_tashahhud",
+              "body_bn": "গাইরে মুআক্কাদাহ ও নফলের প্রথম বৈঠকে (২য় রাকআত শেষে) তাশাহহুদের পরে দরুদ ইব্রাহীম এবং দোয়া মাসূরা পড়ে তারপর 'আল্লাহু আকবার' বলে ৩য় রাকআতের জন্য দাঁড়ানো সুন্নত/মুস্তাহাব!",
+              "body_en": "In 4-rak'ah Ghayr Mu'akkadah & Nafl prayers, recite Tashahhud, Durood Ibrahim, and Dua Masurah in the first sitting before standing for the 3rd rak'ah!",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "পূর্ণ বৈঠক (সালাম ছাড়া)",
+                  "cue_tag_en": "Full Sitting (No Salam)",
+                  "title_bn": "তাশাহহুদ + দরুদ + দোয়া মাসূরা → তারপর দাঁড়ান",
+                  "title_en": "Tashahhud + Durood + Masurah → Rise with Takbir",
+                  "detail_bn": "সব তিনটি দোয়া এখানেই অডিওসহ রয়েছে—পড়ে নিয়ে 'আল্লাহু আকবার' বলে দাঁড়িয়ে যান।",
+                  "detail_en": "Listen and review all three recitations inline below, then rise saying 'Allahu Akbar' without giving Salam."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "dua-durood",
+                  "label_bn": "শেষ বৈঠকে তাশাহহুদের পর",
+                  "label_en": "After final Tashahhud",
+                  "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ، وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা সাল্লি ‘আলা মুহাম্মাদিউওয়া ‘আলা আ-লি মুহাম্মাদিন কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম মাজীদ। আল্লা-হুম্মা বারিক ‘আলা মুহাম্মাদিউওয়া ‘আলা আলি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইব্রাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম্ মাজীদ",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+                  "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+                  "audio_asset": "dua-durood",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 23"
+                },
+                {
+                  "id": "dua-masurah",
+                  "label_bn": "দরুদের পর সালামের আগে",
+                  "label_en": "After Durood, before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ، فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ، اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা। ওয়ালা ইয়াগফিরুয্ যুনূবা ইল্লা আনতা। ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+                  "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+                  "audio_asset": "dua-masurah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 24"
+                }
+              ],
+              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "4.4-s4",
+              "heading_bn": "৪. ৩য় রাকআত — আবার ছানা ও আউজুবিল্লাহ দিয়ে শুরু!",
+              "heading_en": "4. 3rd Rak'ah — Restart with Thana & Ta'awwudh!",
+              "rule_badge_bn": "৩য় রাকআত বৈশিষ্ট্য",
+              "rule_badge_en": "3rd Rak'ah Feature",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "প্রথম বৈঠকে দরুদ পড়ার পর যখন ৩য় রাকআতের জন্য দাঁড়িয়ে হাত বাঁধবেন, তখন নতুন করে আবার ছানা, আউজুবিল্লাহ ও বিসমিল্লাহ পড়ে সূরা ফাতিহা ও আরেকটি সূরা পড়ুন!",
+              "body_en": "When you stand up for the 3rd rak'ah, restart cleanly with Thana ('Subhanaka'), Ta'awwudh, Bismillah, Surah Al-Fatihah, and an additional surah!",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "আবার শুরু",
+                  "cue_tag_en": "Restarting Cycle",
+                  "title_bn": "ছানা → আউজুবিল্লাহ → বিসমিল্লাহ → ফাতিহা + সূরা",
+                  "title_en": "Thana → Ta'awwudh → Bismillah → Al-Fatihah + Surah",
+                  "detail_bn": "রুকু ও ২ সিজদা শেষ করে সরাসরি ৪র্থ রাকআতে দাঁড়িয়ে যান।",
+                  "detail_en": "Perform Ruku, Qawmah, and two Sujuds, then rise directly for the 4th rak'ah."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "তাকবীর (শুরু ও অবস্থান্তর)",
+                  "label_en": "Takbir (Opening & Transition)",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                },
+                {
+                  "id": "dua-thana",
+                  "label_bn": "৩য় রাকআতে পুনরায় ছানা",
+                  "label_en": "Thana Repeated in 3rd Rak'ah",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "audio_asset": "dua-thana",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 16"
+                },
+                {
+                  "id": "phrase-taawwudh",
+                  "label_bn": "আউজুবিল্লাহ (তাআউয)",
+                  "label_en": "Ta'awwudh (Seeking Refuge)",
+                  "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                  "arabic_indopak": "اَعُوْذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+                  "transliteration_bn": "আ‘ঊযু বিল্লা-হি মিনাশ-শাইত্বা-নির রাজীম",
+                  "transliteration_en": "A'udhu billahi minash-shaytanir-rajim",
+                  "bn": "বিতাড়িত শয়তান থেকে আমি আল্লাহর আশ্রয় প্রার্থনা করছি।",
+                  "en": "I seek refuge in Allah from the accursed Satan.",
+                  "audio_asset": "phrase-taawwudh",
+                  "reference_bn": "সূরা আন-নাহল ১৬:৯৮",
+                  "reference_en": "Quran 16:98"
+                },
+                {
+                  "id": "phrase-bismillah-full",
+                  "label_bn": "বিসমিল্লাহ (তাসমিয়া)",
+                  "label_en": "Bismillah (Tasmiyah)",
+                  "arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "transliteration_en": "Bismillaahir Rahmaanir Raheem",
+                  "bn": "শুরু করছি আল্লাহর নামে যিনি পরম করুণাময়, অতি দয়ালু।",
+                  "en": "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+                  "audio_asset": "phrase-bismillah-full",
+                  "reference_bn": "সূরা ফাতিহা ১:১ · প্রতি রাকআতে নীরবে পড়া সুন্নত (হানাফি)",
+                  "reference_en": "Al-Fatihah 1:1 · Silent before Al-Fatihah in every rak'ah (Hanafi)"
+                },
+                {
+                  "id": "surah-ikhlas",
+                  "label_bn": "ছোট সূরার উদাহরণ · সূরা আল-ইখলাস (১১২:১-৪)",
+                  "label_en": "Short Surah Example · Al-Ikhlas (112:1-4)",
+                  "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ  ٱللَّهُ ٱلصَّمَدُ  لَمْ يَلِدْ وَلَمْ يُولَدْ  وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+                  "arabic_indopak": "قُلْ هُوَ اللّٰهُ اَحَدٌ  اَللّٰهُ الصَّمَدُ  لَمْ يَلِدْ࣢ۙ وَلَمْ يُوْلَدْ  وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ",
+                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ • আল্লা-হুস সামাদ • লাম ইয়ালিদ ওয়া লাম ইউলাদ • ওয়া লাম ইয়াকুল্লাহু কুফুওয়ান আহাদ",
+                  "transliteration_en": "Qul huwa Allahu ahad • Allahus-samad • Lam yalid wa lam yulad • Wa lam yakun lahu kufuwan ahad",
+                  "bn": "বলুন, তিনি আল্লাহ, এক ও অদ্বিতীয়। আল্লাহ অমুখাপেক্ষী। তিনি কাউকে জন্ম দেননি এবং তাঁকেও জন্ম দেওয়া হয়নি। আর তাঁর সমতুল্য কেউ নেই।",
+                  "en": "Say, He is Allah, One. Allah, the Eternal Refuge. He neither begets nor is born, nor is there to Him any equivalent.",
+                  "audio_asset": "surah-ikhlas",
+                  "reference_bn": "সূরা আল-ইখলাস (১১২:১-৪) · ফজরের সুন্নতে ২য় রাকাআতে পড়ার উত্তম সুন্নত (সহীহ মুসলিম ৭২৬)",
+                  "reference_en": "Surah Al-Ikhlas (112:1-4) · Sunnah to recite in 2nd rak'ah of Fajr Sunnah (Muslim 726)"
+                }
+              ],
+              "inline_surah_step_id": "3.2-s1",
+              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "4.4-s5",
+              "heading_bn": "৫. ৪র্থ রাকআত, শেষ বৈঠক ও সালাম",
+              "heading_en": "5. 4th Rak'ah, Final Sitting & Closing Salam",
+              "rule_badge_bn": "সমাপ্তি",
+              "rule_badge_en": "Conclusion",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_salam",
+              "body_bn": "৪র্থ রাকআতে বিসমিল্লাহ, সূরা ফাতিহা ও আরেকটি সূরা পড়ে রুকু-সিজদা শেষ করুন; এরপর শেষ বৈঠকে তাশাহহুদ, দরুদ ও দোয়া মাসূরা পড়ে সালাম ফিরিয়ে নিন।",
+              "body_en": "Recite silent Bismillah, Surah Al-Fatihah, and another surah in the 4th rak'ah, complete Ruku and two Sujuds, then sit for final Tashahhud, Durood, Masurah, and Salam.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "সমাপ্তি",
+                  "cue_tag_en": "Final Step",
+                  "title_bn": "৪র্থ রাকআতে ফাতিহা+সূরা → রুকু → ২ সিজদা → শেষ বৈঠক ও সালাম",
+                  "title_en": "4th: Al-Fatihah+Surah → Ruku → 2 Sujuds → Final Sitting & Salam",
+                  "detail_bn": "ডানে ও বামে সালামের মাধ্যমে ৪ রাকআত সুন্নতে গাইরে মুআক্কাদাহ সম্পন্ন হবে।",
+                  "detail_en": "Conclude calmly with Salam to both right and left."
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "বৈঠকে পড়ুন",
+                  "label_en": "Recite in Qa'dah",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "dua-durood",
+                  "label_bn": "শেষ বৈঠকে তাশাহহুদের পর",
+                  "label_en": "After final Tashahhud",
+                  "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ، وَعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ، وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ، اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ، اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا صَلَّيتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيْمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَّعَلٰٓى اٰلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰٓى اِبْرَاهِيمَ وَعَلٰٓى اٰلِ اِبْرَاهِيمَ اِنَّكَ حَمِيْدٌ مَجِيْدٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা সাল্লি ‘আলা মুহাম্মাদিউওয়া ‘আলা আ-লি মুহাম্মাদিন কামা সাল্লাইতা ‘আলা ইবরাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম মাজীদ। আল্লা-হুম্মা বারিক ‘আলা মুহাম্মাদিউওয়া ‘আলা আলি মুহাম্মাদিন, কামা বা-রাকতা ‘আলা ইব্রাহীমা ওয়া ‘আলা আ-লি ইব্রাহীমা ইন্নাকা হামীদুম্ মাজীদ",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
+                  "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
+                  "audio_asset": "dua-durood",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 23"
+                },
+                {
+                  "id": "dua-masurah",
+                  "label_bn": "দরুদের পর সালামের আগে",
+                  "label_en": "After Durood, before Salam",
+                  "arabic": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ، فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ، اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنِّيْ ظَلَمْتُ نَفْسِيْ ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوْبَ اِلَّآ اَنْتَ فَاغْفِرْ لِيْ مَغْفِرَةً مِّنْ عِنْدِكَ وَارْحَمْنِيْ اِنَّكَ اَنْتَ الْغَفُوْرُ الرَّحِيْمُ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্নী যলামতু নাফসী যুলমান কাসীরা। ওয়ালা ইয়াগফিরুয্ যুনূবা ইল্লা আনতা। ফাগফির লী মাগফিরাতাম মিন ‘ইনদিকা ওয়ারহামনী ইন্নাকা আনতাল গাফূরুর রাহীম",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
+                  "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
+                  "audio_asset": "dua-masurah",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 24"
+                },
+                {
+                  "id": "phrase-salam",
+                  "label_bn": "ডানে ও বামে সালাম (সমাপ্তি)",
+                  "label_en": "Closing Salam (Right then Left)",
+                  "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+                  "arabic_indopak": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+                  "transliteration_bn": "আস-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হ",
+                  "transliteration_en": "As-salamu 'alaykum wa rahmatullah",
+                  "bn": "আপনাদের ওপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",
+                  "en": "Peace and the mercy of Allah be upon you.",
+                  "audio_asset": "phrase-salam",
+                  "reference_bn": "সহীহ মুসলিম: ৫৮২",
+                  "reference_en": "Sahih Muslim 582"
+                }
+              ],
+              "source_edition": "Nur al-Idah · Sahih Muslim 582"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q4-1",
+          "question_bn": "প্রতিদিন ৫ ওয়াক্তে মোট কত রাকআত 'সুন্নতে মুআক্কাদাহ' রয়েছে?",
+          "question_en": "How many daily 'Sunnah Mu'akkadah' rak'ahs are emphasized across the 5 prayers?",
+          "options_bn": [
+            "৮ রাকআত",
+            "১২ রাকআত (ফজর ২, যোহর ৪+২, মাগরিব ২, এশা ২)",
+            "১০ রাকআত",
+            "১৬ রাকআত"
+          ],
+          "options_en": [
+            "8 rak'ahs",
+            "12 rak'ahs (Fajr 2, Dhuhr 4+2, Maghrib 2, Isha 2)",
+            "10 rak'ahs",
+            "16 rak'ahs"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সহীহ মুসলিম ৭২৮ ও তিরমিযী ৪১৫ অনুযায়ী ফজর ২, যোহর আগে ৪ ও পরে ২, মাগরিব ২ এবং এশা ২ — মোট ১২ রাকআত সুন্নতে মুআক্কাদাহ।",
+          "explanation_en": "According to Sahih Muslim 728 and Tirmidhi 415, the daily total is 12 rak'ahs: 2 before Fajr, 4 before & 2 after Dhuhr, 2 after Maghrib, and 2 after Isha."
+        },
+        {
+          "id": "q4-2",
+          "question_bn": "৪ রাকআত ফরজ বনাম ৪ রাকআত সুন্নতের ৩য় ও ৪র্থ রাকআতের কিরাতে মূল পার্থক্য কী?",
+          "question_en": "What is the key difference in recitation during the 3rd & 4th rak'ahs between 4-rak'ah Fard and 4-rak'ah Sunnah?",
+          "options_bn": [
+            "কোনো পার্থক্য নেই, উভয়েই শুধু ফাতিহা পড়তে হয়",
+            "৪ রাকআত সুন্নতের ৩য় ও ৪র্থ রাকআতেও সূরা ফাতিহার সাথে আরেকটি সূরা মিলাতে হয়",
+            "সুন্নতের ৪র্থ রাকআতে ফাতিহা পড়তে হয় না",
+            "সুন্নতে ১ম ও ২য় রাকআতে উচ্চস্বরে পড়তে হয়"
+          ],
+          "options_en": [
+            "No difference — both recite Al-Fatihah only",
+            "In 4-rak'ah Sunnah, you must add another surah after Al-Fatihah in ALL 4 rak'ahs",
+            "No Al-Fatihah is recited in the 4th rak'ah of Sunnah",
+            "1st and 2nd rak'ahs of Sunnah are always aloud"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "ফরজের শেষ ২ রাকআতে শুধু ফাতিহা পড়া হয়; কিন্তু যেকোনো ৪ রাকআত সুন্নত বা নফলের প্রতিটি রাকআতেই (১, ২, ৩ ও ৪) ফাতিহার সাথে সূরা মেলাতে হয়।",
+          "explanation_en": "In 4-rak'ah Fard, only Al-Fatihah is recited in the 3rd & 4th rak'ahs; in 4-rak'ah Sunnah and Nafl, an extra surah follows Al-Fatihah in every single rak'ah."
+        },
+        {
+          "id": "q4-3",
+          "question_bn": "হানাফি মতে আসর বা এশার আগের ৪ রাকআত সুন্নতে গাইরে মুআক্কাদাহর ১ম বৈঠকে কী পড়া উত্তম?",
+          "question_en": "In Hanafi fiqh, what is recommended in the 1st sitting of 4-rak'ah Sunnah Ghayr Mu'akkadah (e.g., before Asr/Isha)?",
+          "options_bn": [
+            "শুধু আত্তাহিয়্যাতু পড়ে দাঁড়িয়ে যাওয়া",
+            "তাশাহহুদের পর দরুদ ও দোয়া মাসূরা পড়া, এবং ৩য় রাকআতে উঠে আবার ছানা-আউজুবিল্লাহ পড়া",
+            "প্রথম বৈঠকেই সালাম ফিরিয়ে ফেলা বাধ্যতামূলক",
+            "সূরা ফাতিহা পড়া"
+          ],
+          "options_en": [
+            "Recite only Tashahhud and rise",
+            "Recite Tashahhud + Durood + Dua Masurah, and restart the 3rd rak'ah with Thana & Ta'awwudh",
+            "Exit with Salam in the first sitting unconditionally",
+            "Recite Surah Al-Fatihah"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সুন্নতে গাইরে মুআক্কাদাহর প্রতি ২ রাকআত স্বতন্ত্র ইউনিট হিসেবে গণ্য হয়—তাই ১ম বৈঠকে দরুদ-মাসূরা পড়ে ৩য় রাকআতে ছানা ও আউজুবিল্লাহ দিয়ে শুরু করা উত্তম।",
+          "explanation_en": "Because each half of Ghayr Mu'akkadah is treated as a standalone 2-rak'ah cycle under one Salam, reciting Durood/Dua and restarting the 3rd with Thana & Ta'awwudh is recommended."
+        },
+        {
+          "id": "q4-4",
+          "question_bn": "যোহরের জামাত ধরতে গিয়ে আগের ৪ রাকআত সুন্নত না পড়তে পারলে কখন আদায় করা উত্তম?",
+          "question_en": "If you skipped the 4 pre-Fard Sunnah to catch the Dhuhr congregation, when should you perform them?",
+          "options_bn": [
+            "কখনোই পড়া যাবে না",
+            "আসরের ওয়াক্ত আসার পর",
+            "যোহরের ফরজ ও পরের ২ সুন্নত শেষে, আসরের ওয়াক্ত হওয়ার আগেই",
+            "জামাত ভেঙে দিয়ে আগে পড়তে হবে"
+          ],
+          "options_en": [
+            "They can never be prayed later",
+            "After Asr prayer",
+            "After Dhuhr Fard and the 2 post-Sunnahs, before Asr time enters",
+            "Must leave the congregation"
+          ],
+          "correct_index": 2,
+          "explanation_bn": "হানাফি ফতোয়া অনুযায়ী যোহরের আগের ছুটে যাওয়া ৪ রাকআত সুন্নত ফরজ ও পরের ২ রাকআত সুন্নতের পর আসরের ওয়াক্ত শুরু হওয়ার আগেই পড়ে নেওয়া উত্তম।",
+          "explanation_en": "In Hanafi fiqh, the 4 pre-Dhuhr Sunnahs missed to join Jama'at are performed after Dhuhr Fard and its 2 post-Sunnahs before Asr begins."
+        },
+        {
+          "id": "q4-5",
+          "question_bn": "মসজিদে প্রবেশ করে দেখলেন ফজরের ফরজ জামাত শুরু হয়েছে—আপনার ২ সুন্নত বাকি আছে, কী করবেন?",
+          "question_en": "You enter the masjid while Fajr Fard congregation has begun and haven't prayed the 2 Sunnah. What is the guidance?",
+          "options_bn": [
+            "মূল কাতারের মাঝখানেই সুন্নত পড়া",
+            "শেষ বৈঠকের আগে জামাত ধরার আশা থাকলে কাতার থেকে সরে দ্রুত ২ সুন্নত পড়ে জামাতে যোগ দেওয়া; ভয় থাকলে সরাসরি ফরজে শরিক হওয়া",
+            "বাড়িতে ফিরে গিয়ে নামাজ পড়া",
+            "জামাতের সাথে শুধু সুন্নতের নিয়ত করা"
+          ],
+          "options_en": [
+            "Pray Sunnah inside the main congregation row",
+            "If expecting to catch the Imam (even final sitting), pray 2 Sunnah briskly aside first; otherwise join Fard directly",
+            "Return home",
+            "Make Sunnah intention behind the Imam"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "ফজরের ২ সুন্নতের বিশেষ মর্যাদার কারণে জামাতের শেষ বৈঠকের আগে ধরার নিশ্চয়তা থাকলে মূল কাতার থেকে দূরে সরে পিলারের আড়ালে দ্রুত আদায় করে জামাতে যোগ দেবেন; অন্যথায় সরাসরি ফরজ জামাতে শরিক হবেন।",
+          "explanation_en": "Due to Fajr Sunnah's emphasis, pray it briskly aside only if confident of catching the Jama'at before Salam; otherwise join the Fard congregation immediately."
+        }
+      ]
     }
   ]
 }

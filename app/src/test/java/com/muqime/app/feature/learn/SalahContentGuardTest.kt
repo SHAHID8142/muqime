@@ -20,7 +20,7 @@ class SalahContentGuardTest {
         val curriculum = SalahContentRepository.parse(file.readText())
         assertEquals("draft_curated", curriculum.contentStatus)
         assertFalse("Must remain false until human scholar signs off", curriculum.scholarVerified)
-        assertEquals(3, curriculum.units.size)
+        assertEquals(4, curriculum.units.size)
 
         val drawableDir = listOf(
             File("src/main/res/drawable-nodpi"),
@@ -44,7 +44,7 @@ class SalahContentGuardTest {
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
-        assertEquals(14, allLessons.size)
+        assertEquals(18, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
@@ -106,19 +106,21 @@ class SalahContentGuardTest {
             }
         }
         val lessonsById = curriculum.units.flatMap { it.lessons }.associateBy { it.id }
-        listOf("2.2", "2.3", "2.4").forEach { fid ->
-            val fLesson = lessonsById[fid]!!
+        listOf("2.2", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4").forEach { pid ->
+            val pLesson = lessonsById[pid]!!
+            if (pid in setOf("2.2", "2.3", "2.4")) {
+                assertTrue(
+                    "Fard lesson $pid must include inline Masbuq latecomer scenarios",
+                    pLesson.steps.any { it.masbuqScenarios.isNotEmpty() },
+                )
+            }
             assertTrue(
-                "Fard lesson $fid must include inline Masbuq latecomer scenarios",
-                fLesson.steps.any { it.masbuqScenarios.isNotEmpty() },
+                "Prayer lesson $pid must include chronological visual action_stages",
+                pLesson.steps.all { it.actionStages.isNotEmpty() || it.masbuqScenarios.isNotEmpty() },
             )
-            assertTrue(
-                "Fard lesson $fid must include chronological visual action_stages",
-                fLesson.steps.all { it.actionStages.isNotEmpty() || it.masbuqScenarios.isNotEmpty() },
-            )
-            fLesson.steps.forEach { st ->
+            pLesson.steps.forEach { st ->
                 assertFalse(
-                    "Fard step ${st.id} must keep all content inline without cross-nav redirects",
+                    "Prayer step ${st.id} must keep all content inline without cross-nav redirects",
                     st.bodyBn.contains("পাঠে রয়েছে") || st.bodyBn.contains("পাঠে দেখুন"),
                 )
             }
