@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Download
@@ -32,6 +33,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -81,6 +83,7 @@ fun SettingsScreen(
     uiState: PrayerTimesUiState,
     store: PrayerTimesStore,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     val theme = LocalMuqimeTheme.current
     val strings = LocalMuqimeStrings.current
@@ -102,16 +105,30 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(MuqimeSpacing.base),
     ) {
         item {
-            Text(
-                text = strings.settingsTitle,
-                style = banglaStyle(
-                    TextStyle(
-                        color = palette.onSurface,
-                        fontSize = theme.sp(22f),
-                        fontWeight = FontWeight.Bold,
-                    )
-                ),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (onBack != null) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = if (strings.lang == AppLanguage.BN) "ফিরে যান" else "Back",
+                            tint = palette.onSurface,
+                        )
+                    }
+                }
+                Text(
+                    text = strings.settingsTitle,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(22f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    ),
+                )
+            }
         }
 
         // Unified Clean Preferences Card (Language · Appearance · Text Size)

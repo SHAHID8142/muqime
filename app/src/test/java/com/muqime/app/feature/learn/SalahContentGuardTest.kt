@@ -18,12 +18,23 @@ class SalahContentGuardTest {
             ?: error("Could not locate lessons.json in ${candidates.map { it.absolutePath }}")
 
         val curriculum = SalahContentRepository.parse(file.readText())
-        assertEquals("placeholder", curriculum.contentStatus)
+        assertEquals("draft_curated", curriculum.contentStatus)
         assertFalse("Must remain false until human scholar signs off", curriculum.scholarVerified)
         assertEquals(3, curriculum.units.size)
 
+        val drawableDir = listOf(
+            File("src/main/res/drawable-nodpi"),
+            File("app/src/main/res/drawable-nodpi"),
+        ).first { it.exists() }
+
         curriculum.units.forEach { unit ->
-            assertTrue("Unit ${unit.number} must have quiz questions", unit.quiz.isNotEmpty())
+            assertTrue("Unit ${unit.number} must have at least 5 quiz questions", unit.quiz.size >= 5)
+            unit.quiz.forEach { q ->
+                assertFalse("Quiz ${q.id} must not contain [PLACEHOLDER]", q.questionBn.contains("[PLACEHOLDER]") || q.questionEn.contains("[PLACEHOLDER]"))
+                assertFalse("Quiz ${q.id} options must not contain [PLACEHOLDER]", q.optionsBn.any { it.contains("[PLACEHOLDER]") } || q.optionsEn.any { it.contains("[PLACEHOLDER]") })
+                assertFalse("Quiz ${q.id} explanation must not contain [PLACEHOLDER]", q.explanationBn.contains("[PLACEHOLDER]") || q.explanationEn.contains("[PLACEHOLDER]"))
+                assertTrue("Quiz ${q.id} correctIndex out of range", q.correctIndex in q.optionsBn.indices && q.correctIndex in q.optionsEn.indices)
+            }
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
@@ -31,16 +42,15 @@ class SalahContentGuardTest {
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
-                if (step.sourceEdition == null) {
+                assertFalse("Step ${step.id} must not contain [PLACEHOLDER]", step.bodyBn.contains("[PLACEHOLDER]") || step.bodyEn.contains("[PLACEHOLDER]"))
+                assertTrue("Step ${step.id} must cite a real sourceEdition", !step.sourceEdition.isNullOrBlank())
+                step.illustrationAsset?.let { asset ->
                     assertTrue(
-                        "Unverified non-API step ${step.id} must carry [PLACEHOLDER] prefix",
-                        step.bodyBn.startsWith("[PLACEHOLDER]") && step.bodyEn.startsWith("[PLACEHOLDER]"),
+                        "Illustration drawable $asset.webp missing in drawable-nodpi/",
+                        File(drawableDir, "$asset.webp").exists(),
                     )
-                } else {
-                    assertTrue(
-                        "API-imported step ${step.id} must include structured ayahs or duas",
-                        step.ayahs.isNotEmpty() || step.duas.isNotEmpty(),
-                    )
+                }
+                if (step.ayahs.isNotEmpty() || step.duas.isNotEmpty()) {
                     step.ayahs.forEach { a ->
                         assertFalse("Ayah arabic must not contain BOM", a.arabic.startsWith("\ufeff"))
                         assertTrue("Ayah ${a.number} must have Indo-Pak Arabic script", a.arabicIndopak.isNotBlank())

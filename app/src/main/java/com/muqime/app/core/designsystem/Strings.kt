@@ -14,10 +14,12 @@ enum class AppLanguage(val labelNative: String) {
 data class MuqimeStrings(
     val lang: AppLanguage,
     // Tabs
+    val tabHome: String,
     val tabPrayer: String,
     val tabQibla: String,
     val tabCalendar: String,
     val tabLearn: String,
+    val tabMore: String,
     val tabSettings: String,
     // Calendar
     val calendarTitle: String,
@@ -200,10 +202,12 @@ data class MuqimeStrings(
 
 val BnStrings = MuqimeStrings(
     lang = AppLanguage.BN,
+    tabHome = "হোম",
     tabPrayer = "নামাজ",
     tabQibla = "কিবলা",
     tabCalendar = "ক্যালেন্ডার",
     tabLearn = "শিখুন",
+    tabMore = "আরও",
     tabSettings = "সেটিংস",
     calendarTitle = "ক্যালেন্ডার",
     calendarTodayBtn = "আজ",
@@ -316,10 +320,12 @@ val BnStrings = MuqimeStrings(
 
 val EnStrings = MuqimeStrings(
     lang = AppLanguage.EN,
+    tabHome = "Home",
     tabPrayer = "Prayers",
     tabQibla = "Qibla",
     tabCalendar = "Calendar",
     tabLearn = "Learn",
+    tabMore = "More",
     tabSettings = "Settings",
     calendarTitle = "Calendar",
     calendarTodayBtn = "Today",

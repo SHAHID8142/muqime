@@ -30,14 +30,27 @@ Checked -> Approved in assets/illustrations/
   Subject: a small empty ceramic bowl, calm and minimal.
   - [x] Requested  - [x] Raw Generated (2026-12-25, raw JPG kept locally; BG removed + cropped by agent, WebP pending founder approval)  - [ ] BG Removed & Halo Checked  - [ ] Approved
 
-## Batch 2 — Tier 3 posture PoC (3 poses only)
+## Batch 2 — Tier 3 Faceless 2D Salah Posture Diagrams (2026-12-28)
 
-Pending Scholar & Anatomical Review. Faceless only. Do NOT generate the
-full posture set until these pass; fallback is 2D faceless line-art.
+Generated in official MUQIME Google Flow project, manually background-removed by founder in Photoshop, compressed to transparent `.webp` (< 33 KB each). Pending human scholar fiqh verification before Play Store launch.
 
-- [ ] `poc_ruku` — Pending Scholar & Anatomical Review
-- [ ] `poc_sujud` — Pending Scholar & Anatomical Review
-- [ ] `poc_tashahhud` — Pending Scholar & Anatomical Review
+- [x] `pose_ruku.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`25.5 KB`) — Pending Scholar Sign-Off
+- [x] `pose_sujud.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`21.8 KB`, updated right-facing posture) — Pending Scholar Sign-Off
+- [x] `pose_tashahhud.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`26.9 KB`) — Pending Scholar Sign-Off
+- [x] `pose_takbir.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`30.5 KB`) — Pending Scholar Sign-Off
+- [x] `pose_qiyam.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`25.3 KB`) — Pending Scholar Sign-Off
+- [x] `pose_qawmah.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`23.4 KB`) — Pending Scholar Sign-Off
+- [x] `pose_salam.webp` — Raw JPG & BG-removed PNG archived, WebP bundled (`32.1 KB`) — Pending Scholar Sign-Off
+
+## Batch 5 — Home Dashboard, More Hub & Learn Sanctuary Academy Clay Assets (2026-12-28)
+
+- [x] `calendar_hijri_clay.webp` (`18.7 KB`) — Home Quick Card & Calendar tool row
+- [x] `surah_library_mushaf_clay.webp` (`24.1 KB`) — Surah Library banner & Home Learn card
+- [x] `learn_3_5_post_salah_clay.webp` (`28.5 KB`) — Post-Salah Adhkar & Dua Library banner
+- [x] `learn_3_6_daily_duas_clay.webp` (`29.0 KB`) — Wudu, Adhan & Mosque Duas lesson
+- [x] `home_sanctuary_lantern_clay.webp` (`28.2 KB`) — Home footer & More brand banner
+- [x] `lesson_complete_trophy_clay.webp` (`30.4 KB`) — Lesson & Quiz completion celebration screen
+- [x] `offline_audio_ready_clay.webp` (`23.7 KB`) — Home Surah & Audio quick shortcut
 
 ## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
 Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.

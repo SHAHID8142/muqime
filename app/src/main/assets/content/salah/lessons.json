@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "content_status": "placeholder",
+  "content_status": "draft_curated",
   "scholar_verified": false,
   "units": [
     {
       "id": "unit-1-wudu",
       "number": 1,
-      "title_bn": "পবিত্রতা ও অজু",
+      "title_bn": "পবিত্রতা ও ওযু",
       "title_en": "Taharah & Wudu",
-      "subtitle_bn": "নামাজের শর্ত, অজুর ফরজ-সুন্নত ও অজু ভঙ্গের কারণ",
-      "subtitle_en": "Prerequisites, Wudu steps, and nullifiers",
+      "subtitle_bn": "নামাজের শর্ত, ওযুর ফরজ-সুন্নত ও ওযু ভঙ্গের কারণ",
+      "subtitle_en": "Prerequisites, step-by-step Wudu, and nullifiers",
       "lessons": [
         {
           "id": "1.1",
@@ -19,59 +19,283 @@
           "steps": [
             {
               "id": "1.1-s1",
-              "heading_bn": "পবিত্রতা ও স্থান",
+              "heading_bn": "শরীর, পোশাক ও স্থানের পবিত্রতা",
               "heading_en": "Purity of Body, Clothes & Place",
-              "body_bn": "[PLACEHOLDER] শরীর, পোশাক ও নামাজের স্থান পবিত্র রাখার যাচাইকৃত নির্দেশনা এখানে যুক্ত হবে।",
-              "body_en": "[PLACEHOLDER] Scholar-verified guidance on purity of body, clothes, and prayer space.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজ শুরু করার আগে পবিত্রতা অর্জন করা বাধ্যতামূলক শর্ত। কোনো একটি শর্ত অনুপস্থিত থাকলে নামাজ শুদ্ধ হয় না। পবিত্রতা দুই ধরনের: অদৃশ্য অপবিত্রতা (ওযু বা গোসলের প্রয়োজন) থেকে পবিত্র হওয়া এবং দৃশ্যমান নাপাকি থেকে শরীর, পোশাক ও নামাজের জায়গা পবিত্র রাখা।",
+              "body_en": "Achieving ritual and physical purity before beginning Salah is an obligatory prerequisite (shart). If any prerequisite is missing, the prayer is not valid. Purity covers both ritual purity (wudu or ghusl) and physical cleanliness from tangible impurities (najasah).",
+              "key_points_bn": [
+                "ওযু না থাকলে ওযু করুন; গোসল ফরজ হলে আগে গোসল সম্পন্ন করুন।",
+                "শরীর ও পরিহিত পোশাকে কোনো দৃশ্যমান নাপাকি থাকলে ধুয়ে পবিত্র করুন।",
+                "যে স্থানে দাঁড়িয়ে ও সিজদা করে নামাজ পড়বেন, সেই জায়গাটি পবিত্র হতে হবে।"
+              ],
+              "key_points_en": [
+                "Perform Wudu if without ablution, or Ghusl if in a state of major ritual impurity.",
+                "Ensure your body and clothing are free from tangible impurities (najasah).",
+                "Confirm that the prayer space where your feet, knees, hands, and forehead rest is pure."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
             },
             {
               "id": "1.1-s2",
-              "heading_bn": "সতর, কিবলা ও সময়",
-              "heading_en": "Satr, Qibla & Prayer Time",
-              "body_bn": "[PLACEHOLDER] সতর ঢাকা, কিবলামুখী হওয়া এবং সঠিক ওয়াক্ত ও নিয়ত সম্পর্কে যাচাইকৃত পাঠ।",
-              "body_en": "[PLACEHOLDER] Verified lesson on covering Satr, facing Qibla, prayer time, and Niyyah.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "সতর ঢাকা (আওরাহ)",
+              "heading_en": "Covering the Awrah (Satr)",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজে শরীরের নির্ধারিত অংশ (সতর) অস্বচ্ছ ও শালীন পোশাকে ঢেকে রাখা ফরজ। পোশাক যেন এতটা পাতলা না হয় যে ভেতরের চামড়ার রং দেখা যায়।",
+              "body_en": "Concealing the mandatory area of the body (awrah) with opaque, modest clothing is obligatory throughout Salah. Garments must not be sheer or transparent.",
+              "key_points_bn": [
+                "পুরুষের সতর: নাভির নিচ থেকে হাঁটুর নিচ পর্যন্ত (হাঁটুসহ) ঢেকে রাখা।",
+                "নারীর সতর: মুখমণ্ডল, কবজি পর্যন্ত দুই হাত ও গোড়ালির নিচ থেকে দুই পায়ের পাতা ছাড়া সম্পূর্ণ শরীর ঢেকে রাখা।",
+                "নামাজের সময় সতর খুলে গেলে দ্রুত ঢেকে নিতে হবে।"
+              ],
+              "key_points_en": [
+                "For men: from below the navel down to and including the knees.",
+                "For women (Hanafi school): the entire body except the face, hands up to the wrists, and feet.",
+                "Wear loose, non-transparent clothing that remains secure while bowing and prostrating."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.1-s3",
+              "heading_bn": "কিবলামুখী হওয়া ও সঠিক ওয়াক্ত",
+              "heading_en": "Facing Qibla & Prescribed Time",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজ আদায়ের জন্য বুক পবিত্র কাবা শরীফের দিকে ফিরিয়ে দাঁড়ানো এবং নির্দিষ্ট নামাজের ওয়াক্ত শুরু হওয়া জরুরি। ওয়াক্ত শুরু হওয়ার আগে নামাজ পড়লে তা আদায় হয় না।",
+              "body_en": "Your chest must face the direction of the Kaaba in Makkah (Qibla), and the prescribed time window (waqt) for that prayer must have entered before starting.",
+              "key_points_bn": [
+                "মুক্বীম অ্যাপের কিবলা কম্পাস ব্যবহার করে আপনার শহরের সঠিক কিবলা দিক নিশ্চিত করুন।",
+                "অজানা জায়গায় দিক নির্ণয় করতে না পারলে সাধ্যমতো অনুসন্ধান করে যে দিকটি সঠিক মনে হয় সেদিকে মুখ করে নামাজ পড়বেন।",
+                "সূর্যোদয়, দ্বিপ্রহর (ঠিক দুপুর) ও সূর্যাস্তের নিষিদ্ধ সময়ে নামাজ পড়া থেকে বিরত থাকুন।"
+              ],
+              "key_points_en": [
+                "Direct your chest toward the Kaaba using MUQIME's built-in Qibla Compass.",
+                "If traveling and unable to verify Qibla, make an honest effort (taharri) and pray toward your best determination.",
+                "Confirm the prayer's time window has started, and avoid prohibited times (sunrise, zenith, sunset)."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.1-s4",
+              "heading_bn": "নিয়ত (অন্তরের দৃঢ় সংকল্প)",
+              "heading_en": "Niyyah (Intention of the Heart)",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নিয়ত হলো অন্তরের সংকল্প—অর্থাৎ মনে মনে স্পষ্ট জানা যে আপনি কোন ওয়াক্তের ফরজ বা সুন্নত নামাজ আল্লাহর সন্তুষ্টির জন্য পড়তে দাঁড়াচ্ছেন। মুখে কোনো নির্দিষ্ট আরবি বাক্য উচ্চারণ করা আবশ্যক নয়।",
+              "body_en": "Niyyah is an inward resolve of the heart—knowing clearly which specific prayer (for example, today's Dhuhr Fard) you are standing to perform for Allah. Verbalizing a set formula is not required.",
+              "key_points_bn": [
+                "ফরজ নামাজে কোন ওয়াক্তের নামাজ পড়ছেন (যেমন: আজকের যোহরের ফরজ) তা অন্তরে স্থির করুন।",
+                "জামাতে ইমামের পেছনে পড়লে ইমামের ইকতিদা (অনুসরণ) করার সংকল্প রাখুন।",
+                "তাকবীরে তাহরিমা ('আল্লাহু আকবার') বলার সময় নিয়ত অন্তরে উপস্থিত থাকাই যথেষ্ট।"
+              ],
+              "key_points_en": [
+                "For Fard prayers, specify inwardly which daily prayer you are offering (e.g., today's Asr Fard).",
+                "When praying in congregation, intend to follow the Imam.",
+                "Having this clear awareness in your heart as you say the opening Takbir is completely sufficient."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
             }
           ]
         },
         {
           "id": "1.2",
-          "title_bn": "অজুর পূর্ণ নিয়ম",
+          "title_bn": "ওযুর পূর্ণ নিয়ম",
           "title_en": "Wudu Step-by-Step",
           "duration_min": 4,
           "steps": [
             {
               "id": "1.2-s1",
-              "heading_bn": "অজুর ফরজ ও সুন্নত",
-              "heading_en": "Fard & Sunnah Acts of Wudu",
-              "body_bn": "[PLACEHOLDER] ধাপে ধাপে অজুর ৪টি ফরজ ও সুন্নত আমলের যাচাইকৃত বাংলা ও ইংরেজি ব্যাখ্যা।",
-              "body_en": "[PLACEHOLDER] Verified step-by-step guide distinguishing Fard and Sunnah acts of Wudu.",
-              "arabic_placeholder": "[PLACEHOLDER: Verified Arabic dua pending]",
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "ওযুর ৪টি ফরজ (কুরআনের নির্দেশ)",
+              "heading_en": "The 4 Obligatory (Fard) Acts of Wudu",
+              "rule_badge_bn": "ফরজ · বাধ্যতামূলক",
+              "rule_badge_en": "Fard · Obligatory",
+              "rule_badge_tone": "fard",
+              "body_bn": "সূরা আল-মায়েদার ৬ নম্বর আয়াত অনুযায়ী ওযুতে ৪টি কাজ ফরজ। এই ৪টির যেকোনো একটি বাদ পড়লে বা চুল পরিমাণ জায়গা শুকনো থাকলে ওযু শুদ্ধ হবে না।",
+              "body_en": "Derived directly from Surah Al-Ma'idah (5:6), four acts are strictly obligatory (fard) in Hanafi fiqh. If any one of these is missed or even a tiny spot remains dry, Wudu is invalid.",
+              "key_points_bn": [
+                "১. সম্পূর্ণ মুখমণ্ডল একবার ধোয়া (কপালের চুলের গোড়া থেকে থুতনির নিচ এবং এক কানের লতি থেকে অপর কানের লতি পর্যন্ত)।",
+                "২. কনুইসহ উভয় হাত একবার ধোয়া।",
+                "৩. মাথার কমপক্ষে এক-চতুর্থাংশ (চার ভাগের এক ভাগ) ভেজা হাতে মাসেহ করা।",
+                "৪. টাখনুসহ (গোড়ালির উপরের গাঁট) উভয় পা একবার ধোয়া।"
+              ],
+              "key_points_en": [
+                "1. Wash the entire face once (hairline to chin, earlobe to earlobe).",
+                "2. Wash both arms up to and including the elbows once.",
+                "3. Wipe (masah) at least one-fourth of the head with wet hands.",
+                "4. Wash both feet up to and including the ankles once."
+              ],
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.2-s2",
+              "heading_bn": "শুরু: নিয়ত, বিসমিল্লাহ, হাত, কুলি ও নাকে পানি",
+              "heading_en": "Start: Intention, Bismillah, Hands, Mouth & Nose",
+              "rule_badge_bn": "সুন্নত",
+              "rule_badge_en": "Sunnah",
+              "rule_badge_tone": "sunnah",
+              "body_bn": "পবিত্রতা অর্জনের নিয়ত করে 'বিসমিল্লাহ' বলে ওযু শুরু করুন (ওযুর শুরু ও শেষের পূর্ণ আরবি দোয়া শিখুন → দোয়া লাইব্রেরির ৩.৬ পাঠে রয়েছে)। প্রথমে কবজি পর্যন্ত হাত, তারপর কুলি ও নাকে পানি দিন।",
+              "body_en": "Begin Wudu with the intention of purification and saying Bismillah (the complete Arabic Wudu duas are in Lesson 3.6). Wash the hands to the wrists, then rinse the mouth and nose.",
+              "key_points_bn": [
+                "উভয় হাত কবজি পর্যন্ত তিনবার ভালো করে ধুয়ে নিন এবং আঙুলের ফাঁক খেলাল করুন।",
+                "ডান হাতে পানি নিয়ে তিনবার ভালোভাবে কুলি করুন (রোজা না থাকলে গড়গড়া করা সুন্নত)।",
+                "ডান হাতে নাকে তিনবার পানি দিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে নাক পরিষ্কার করুন।"
+              ],
+              "key_points_en": [
+                "Wash both hands up to the wrists 3 times, rubbing between the fingers.",
+                "Rinse the mouth thoroughly 3 times (gargle gently if not fasting).",
+                "Sniff water gently into the nostrils 3 times with the right hand and clear with the left."
+              ],
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.2-s3",
+              "heading_bn": "মুখমণ্ডল ও কনুইসহ দুই হাত ধোয়া",
+              "heading_en": "Washing the Face & Both Arms to Elbows",
+              "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
+              "rule_badge_en": "Fard (1x) · Sunnah (3x)",
+              "rule_badge_tone": "fard",
+              "body_bn": "এবার মুখমণ্ডল ও কনুইসহ উভয় হাত ভালোভাবে ধুয়ে নিন। একবার ধোয়া ফরজ এবং তিনবার ধোয়া সুন্নত। আংটি বা ঘড়ি আঁটসাঁট হলে নাড়িয়ে নিচে পানি পৌঁছানো নিশ্চিত করুন।",
+              "body_en": "Wash the entire face and then both arms up to and including the elbows. Washing once fulfills the Fard; washing three times fulfills the Sunnah. Move tight rings or watches so water reaches underneath.",
+              "key_points_bn": [
+                "সম্পূর্ণ মুখমণ্ডল তিনবার ধোন; ঘন দাড়ি থাকলে ভেজা আঙুল দিয়ে নিচ থেকে খেলাল করুন।",
+                "প্রথমে ডান হাত, তারপর বাম হাত কনুইসহ তিনবার ধোন।",
+                "আঙুলের ফাঁকগুলো ভালোভাবে খেলাল করে নিন এবং পানির অপচয় এড়িয়ে চলুন।"
+              ],
+              "key_points_en": [
+                "Wash the entire face 3 times; pass wet fingers through a thick beard (takhleel).",
+                "Wash the right arm, then the left arm, up to and including the elbows 3 times.",
+                "Interlace fingers to ensure water reaches between them while conserving water."
+              ],
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.2-s4",
+              "heading_bn": "মাথা ও কান মাসেহ করা",
+              "heading_en": "Wiping the Head & Ears (Masah)",
+              "rule_badge_bn": "ফরজ (১/৪) · সুন্নত (সম্পূর্ণ মাথা)",
+              "rule_badge_en": "Fard (1/4) · Sunnah (Full Head)",
+              "rule_badge_tone": "sunnah",
+              "body_bn": "নতুন পানিতে হাত ভিজিয়ে একবার সম্পূর্ণ মাথা মাসেহ করুন (কমপক্ষে এক-চতুর্থাংশ মাসেহ করা ফরজ, আর সম্পূর্ণ মাথা মাসেহ করা সুন্নত)। একই ভেজা হাতে দুই কানও মাসেহ করুন।",
+              "body_en": "Wet your hands and wipe over your entire head once (at least one-fourth is Fard; wiping the full head is Sunnah). Use the remaining wetness to wipe both ears inside and out.",
+              "key_points_bn": [
+                "দুই হাতের ভেজা তালু কপালের দিক থেকে পেছনে ঘাড়ের শুরু পর্যন্ত এবং পুনরায় সামনে ফিরিয়ে আনুন।",
+                "তর্জনী আঙুল দিয়ে কানের ভেতরের ভাঁজ এবং বৃদ্ধাঙ্গুলি দিয়ে কানের পেছন ভাগ মুছে নিন।",
+                "মাসেহ একবারই করতে হয়—বারবার পানি নেওয়ার প্রয়োজন নেই।"
+              ],
+              "key_points_en": [
+                "Draw wet palms from the front hairline to the back of the head and smoothly back forward.",
+                "Wipe inside the folds of the ears with index fingers and behind the ears with thumbs.",
+                "Wiping the head and ears is performed once only."
+              ],
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.2-s5",
+              "heading_bn": "টাখনুসহ পা ধোয়া ও ধারাবাহিকতা",
+              "heading_en": "Washing Feet to Ankles & Continuity",
+              "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
+              "rule_badge_en": "Fard (1x) · Sunnah (3x)",
+              "rule_badge_tone": "fard",
+              "body_bn": "শেষে প্রথমে ডান পা এবং তারপর বাম পা টাখনুসহ (উভয় পাশের উঁচু হাড়সহ) তিনবার ধুয়ে নিন। একটি অঙ্গ শুকানোর আগেই পরের অঙ্গ ধোয়া (ধারাবাহিকতা) সুন্নত।",
+              "body_en": "Finish by washing the right foot and then the left foot up to and including the ankles 3 times. Maintain continuity (wila') so each limb is washed before the previous one dries.",
+              "key_points_bn": [
+                "পায়ের গোড়ালি ও তলায় যেন শুকনো জায়গা না থাকে সেদিকে বিশেষ খেয়াল রাখুন।",
+                "বাম হাতের কনিষ্ঠা আঙুল দিয়ে পায়ের আঙুলের ফাঁকগুলো খেলাল করুন।",
+                "ওযু শেষে কালেমা শাহাদাত ও ওযুর পরের দোয়া পড়ুন (দোয়া লাইব্রেরির ৩.৬ পাঠে রয়েছে)।"
+              ],
+              "key_points_en": [
+                "Pay close attention to the heels and soles so no dry spots remain.",
+                "Interlace between the toes using the little finger of the left hand.",
+                "Conclude with the Shahadah and post-Wudu supplication (available in Lesson 3.6)."
+              ],
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             }
           ]
         },
         {
           "id": "1.3",
-          "title_bn": "অজু ভঙ্গের কারণসমূহ",
+          "title_bn": "ওযু ভঙ্গের কারণসমূহ",
           "title_en": "What Invalidates Wudu",
           "duration_min": 3,
           "steps": [
             {
               "id": "1.3-s1",
-              "heading_bn": "মূল কারণসমূহ",
-              "heading_en": "Core Nullifiers",
-              "body_bn": "[PLACEHOLDER] অজু ভঙ্গের কারণ ও দৈনন্দিন উদাহরণসমূহের যাচাইকৃত তালিকা এখানে থাকবে।",
-              "body_en": "[PLACEHOLDER] Scholar-verified list of Wudu nullifiers with everyday examples.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": "[PLACEHOLDER] হানাফি ও অন্যান্য মাজহাবের তুলনামূলক ফিকহি নোট (রেফারেন্সসহ যাচাইয়ের পর যুক্ত হবে)।",
-              "ikhtilaf_en": "[PLACEHOLDER] Comparative scholarly note (to be populated with verified citations)."
+              "heading_bn": "মলমূত্র, বায়ু, প্রবাহিত রক্ত ও মুখভর্তি বমি",
+              "heading_en": "Excretions, Flowing Blood & Mouthful Vomit",
+              "rule_badge_bn": "ওযু ভেঙে যায়",
+              "rule_badge_en": "Breaks Wudu",
+              "rule_badge_tone": "warning",
+              "body_bn": "হানাফি ফিকহ অনুযায়ী নিচের যেকোনো একটি ঘটলে ওযু ভেঙে যায় এবং নামাজের আগে পুনরায় ওযু করতে হয়:",
+              "body_en": "According to Hanafi fiqh (Nur al-Idah), any of the following events breaks Wudu and requires renewing ablution before Salah:",
+              "key_points_bn": [
+                "পেশাব, পায়খানা, বায়ু বা লজ্জাস্থান দিয়ে অন্য কোনো তরল বের হওয়া।",
+                "শরীরের ক্ষত থেকে রক্ত বা পুঁজ বের হয়ে ক্ষতস্থান থেকে গড়িয়ে পড়া (শুধু ক্ষতের মুখে জমে থাকলে ওযু ভাঙে না)।",
+                "মুখভর্তি বমি হওয়া (অর্থাৎ যা কষ্ট ছাড়া মুখে আটকে রাখা সম্ভব নয়)।",
+                "মুখ বা গলা থেকে এমন রক্ত আসা যা থুথুর সমান বা তার চেয়ে বেশি (থুথু লালচে হলে ওযু ভাঙবে, হালকা হলুদাভ হলে নয়)।"
+              ],
+              "key_points_en": [
+                "Anything exiting the front or back passages (urine, stool, wind, or other discharge).",
+                "Blood or pus exiting a wound and flowing beyond its exit point (pooled blood that does not flow does not break wudu).",
+                "Vomiting a full mouthful (an amount that cannot be held back without difficulty).",
+                "Blood from the mouth or gums equal to or exceeding saliva (reddish spit breaks wudu; faint yellow does not)."
+              ],
+              "ikhtilaf_bn": "তুলনামূলক ফিকহি নোট: মলমূত্র ও বায়ুতে সব মাজহাব একমত। তবে ক্ষত থেকে প্রবাহিত রক্ত ও মুখভর্তি বমিতে হানাফি ও হাম্বলি (অধিক হলে) মতে ওযু ভাঙে; শাফিয়ি ও মালিকি মতে রক্ত বা বমিতে ওযু ভাঙে না—শুধু নাপাকি ধুয়ে ফেলা যথেষ্ট। সবগুলোই গ্রহণযোগ্য ফিকহি মত।",
+              "ikhtilaf_en": "Scholarly Note: All four schools agree on excretions and wind. Regarding flowing blood and mouthful vomit, Hanafi (and Hanbali for copious amounts) holds they break Wudu, whereas Shafi'i and Maliki hold they do not break Wudu (only washing the impurity is required). Both are recognized Sunni positions.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "1.3-s2",
+              "heading_bn": "গভীর ঘুম, অচেতনতা ও নামাজে অট্টহাসি",
+              "heading_en": "Deep Sleep, Unconsciousness & Loud Laughter in Salah",
+              "rule_badge_bn": "ওযু ভেঙে যায়",
+              "rule_badge_en": "Breaks Wudu",
+              "rule_badge_tone": "warning",
+              "body_bn": "সচেতনতা হারিয়ে ফেলা বা হেলান দিয়ে/শুয়ে ঘুমিয়ে পড়লে শরীরের নিয়ন্ত্রণ শিথিল হয়ে যায়, ফলে ওযু ভেঙে যায়।",
+              "body_en": "Losing conscious awareness or sleeping in a posture where body support is relaxed invalidates Wudu.",
+              "key_points_bn": [
+                "চিত, কাত বা কোনো কিছুতে এমনভাবে হেলান দিয়ে ঘুমানো যে অবলম্বন সরালে পড়ে যাওয়ার সম্ভাবনা থাকে।",
+                "তবে মাটিতে দৃঢ়ভাবে বসে থাকা অবস্থায় হালকা তন্দ্রা এলে ওযু ভাঙে না।",
+                "অজ্ঞান হওয়া, পাগল হয়ে যাওয়া বা নেশাগ্রস্ত হওয়া।",
+                "প্রাপ্তবয়স্ক ব্যক্তি রুকু-সিজদাবিশিষ্ট নামাজের ভেতরে শব্দ করে (পাশের মানুষ শোনার মতো) হাসলে নামাজ ও ওযু উভয়ই ভেঙে যায়।"
+              ],
+              "key_points_en": [
+                "Sleeping lying down or reclining such that removing the support would cause one to fall.",
+                "Light dozing while firmly seated on the ground does NOT break Wudu.",
+                "Fainting, temporary loss of sanity, or intoxication.",
+                "Audible laughter (qahqaha, heard by nearby people) by an adult during a prayer with Ruku and Sujud breaks both Salah and Wudu (Hanafi school)."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.3-s3",
+              "heading_bn": "যেসব কাজে ওযু ভাঙে না (ভুল ধারণা দূর করুন)",
+              "heading_en": "What Does NOT Break Wudu (Common Misconceptions)",
+              "rule_badge_bn": "জেনে রাখুন",
+              "rule_badge_en": "Good to Know",
+              "rule_badge_tone": "sunnah",
+              "body_bn": "দৈনন্দিন জীবনে অনেক সময় অহেতুক সন্দেহের কারণে মানুষ বারবার ওযু করেন। হানাফি ফিকহ অনুযায়ী নিচের কাজগুলোতে ওযু ভাঙে না:",
+              "body_en": "Many beginners repeat Wudu unnecessarily due to misconceptions or doubts. Under Hanafi fiqh, the following do NOT break Wudu:",
+              "key_points_bn": [
+                "নখ বা চুল কাটা, কিংবা পোশাক পরিবর্তন করা।",
+                "ক্ষত থেকে সামান্য রক্ত উঁকি দেওয়া কিন্তু গড়িয়ে না পড়া।",
+                "স্বামী-স্ত্রী বা বিপরীত লিঙ্গের কারও সঙ্গে সাধারণ স্পর্শ লাগা।",
+                "নিজের শরীর স্পর্শ করা বা নিশ্চিত প্রমাণ ছাড়া শুধু মনের সন্দেহ (ওয়াসওয়াসা) আসা।"
+              ],
+              "key_points_en": [
+                "Trimming nails, cutting hair, or changing clothes.",
+                "A tiny bead of blood appearing in a cut without flowing out.",
+                "Casual skin-to-skin touch with a spouse or member of the opposite sex.",
+                "Touching one's body or experiencing baseless doubts (waswasa) without certainty."
+              ],
+              "ikhtilaf_bn": "তুলনামূলক ফিকহি নোট: সরাসরি লজ্জাস্থান স্পর্শ করলে শাফিয়ি ও হাম্বলি মতে ওযু ভাঙে এবং মালিকি মতে কামভাবসহ স্পর্শে ভাঙে; হানাফি মতে এতে ওযু ভাঙে না। তেমনি বিপরীত লিঙ্গের গায়রে-মাহরামের সাথে সরাসরি চামড়ার স্পর্শে শাফিয়ি মতে ওযু ভাঙে, কিন্তু হানাফি ও মালিকি মতে সাধারণ স্পর্শে ওযু ভাঙে না।",
+              "ikhtilaf_en": "Scholarly Note: Direct bare-hand touching of the private parts breaks Wudu in Shafi'i and Hanbali fiqh (and Maliki if with desire), while Hanafi fiqh views it as not breaking Wudu. Similarly, bare skin contact with a non-mahram breaks Wudu in Shafi'i fiqh (and Hanbali if with desire), whereas Hanafi and Maliki hold mere physical touch does not break Wudu.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
             }
           ]
         }
@@ -79,39 +303,93 @@
       "quiz": [
         {
           "id": "u1-q1",
-          "question_bn": "[PLACEHOLDER] অজুতে কয়টি ফরজ কাজ রয়েছে? (আলেম যাচাইয়ের পর প্রশ্ন যুক্ত হবে)",
-          "question_en": "[PLACEHOLDER] How many Fard acts are in Wudu? (Pending scholar verification)",
+          "question_bn": "সূরা আল-মায়েদা (৫:৬) অনুযায়ী ওযুতে কয়টি কাজ ফরজ?",
+          "question_en": "According to Surah Al-Ma'idah (5:6) in Hanafi fiqh, how many acts are Fard in Wudu?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "৪টি (মুখ ধোয়া, কনুইসহ হাত ধোয়া, মাথার ১/৪ মাসেহ, টাখনুসহ পা ধোয়া)",
+            "৩টি (হাত, মুখ ও পা ধোয়া)",
+            "৬টি (কুলি ও নাকে পানিসহ)"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "4 (Face, arms to elbows, wiping 1/4 of head, feet to ankles)",
+            "3 (Hands, face, and feet only)",
+            "6 (Including rinsing mouth and nose)"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] সঠিক উত্তরের রেফারেন্স ও ব্যাখ্যা আলেম কর্তৃক যুক্ত হবে।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation and citation pending."
+          "explanation_bn": "সঠিক! ওযুতে ৪টি কাজ ফরজ। কুলি করা ও নাকে পানি দেওয়া গুরুত্বপূর্ণ সুন্নত, তবে ফরজ ৪টি (সূরা আল-মায়েদা ৫:৬; নূরুল ইজাহ)।",
+          "explanation_en": "Correct! Wudu has 4 Fard acts derived from Quran 5:6. Rinsing the mouth and nose are emphasized Sunnahs in Hanafi fiqh (Nur al-Idah)."
         },
         {
           "id": "u1-q2",
-          "question_bn": "[PLACEHOLDER] নামাজের বাইরের শর্তসমূহ সংক্রান্ত অনুশীলন প্রশ্ন।",
-          "question_en": "[PLACEHOLDER] Practice question on prerequisites of Salah.",
+          "question_bn": "নামাজের আগে নিয়ত কীভাবে করতে হয়?",
+          "question_en": "How is Niyyah (intention) made before starting Salah?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "অন্তরে নির্দিষ্ট নামাজের দৃঢ় সংকল্প থাকাই যথেষ্ট",
+            "উচ্চস্বরে দীর্ঘ আরবি বাক্য মুখস্থ পড়া ফরজ",
+            "নিয়ত না করেই তাকবীর বললে নামাজ হয়ে যায়"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "A clear inward resolve in the heart for that specific prayer is sufficient",
+            "Reciting a long Arabic formula aloud is obligatory",
+            "No intention is needed at all"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] যাচাইকৃত ব্যাখ্যা।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation pending."
+          "explanation_bn": "সঠিক! নিয়তের স্থান হলো অন্তর। কোন ওয়াক্তের নামাজ পড়ছেন তা মনে স্থির থাকলেই নিয়ত আদায় হয়ে যায় (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! Niyyah resides in the heart; knowing clearly which prayer you are standing to offer fulfills the condition (Nur al-Idah)."
+        },
+        {
+          "id": "u1-q3",
+          "question_bn": "হাত সামান্য কেটে গিয়ে এক ফোঁটা রক্ত জমে আছে কিন্তু গড়িয়ে পড়েনি—হানাফি মতে ওযুর কী হবে?",
+          "question_en": "A small cut has a bead of blood that stays pooled and does not flow—under Hanafi fiqh, is Wudu broken?",
+          "options_bn": [
+            "ওযু ভাঙবে না, কারণ রক্ত গড়িয়ে পড়েনি",
+            "সামান্য রক্ত দেখলেই ওযু ভেঙে যায়",
+            "গোসল ফরজ হয়ে যাবে"
+          ],
+          "options_en": [
+            "No, Wudu remains valid because the blood did not flow beyond the cut",
+            "Yes, any visible drop immediately breaks Wudu",
+            "Ghusl becomes required"
+          ],
+          "correct_index": 0,
+          "explanation_bn": "সঠিক! হানাফি ফিকহ অনুযায়ী রক্ত বা পুঁজ ক্ষতস্থান থেকে গড়িয়ে পড়লেই কেবল ওযু ভাঙে; জমে থাকলে ভাঙে না (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! In Hanafi fiqh, blood only invalidates Wudu if it flows past the point of exit onto surrounding skin (Nur al-Idah)."
+        },
+        {
+          "id": "u1-q4",
+          "question_bn": "নিচের কোন অবস্থায় ঘুমিয়ে পড়লে ওযু ভেঙে যায়?",
+          "question_en": "In which sleeping posture does Wudu break?",
+          "options_bn": [
+            "মাটিতে দৃঢ়ভাবে বসে থাকা অবস্থায় হালকা তন্দ্রা এলে",
+            "শুয়ে বা কোনো কিছুতে পুরোপুরি হেলান দিয়ে গভীর ঘুমে পড়লে",
+            "চোখ বন্ধ করে জেগে থাকলে"
+          ],
+          "options_en": [
+            "Light dozing while firmly seated on the floor",
+            "Sleeping lying down or reclining heavily on a support",
+            "Closing one's eyes while staying awake"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সঠিক! শুয়ে বা হেলান দিয়ে ঘুমালে শরীরের নিয়ন্ত্রণ শিথিল হয়ে ওযু ভেঙে যায়; দৃঢ়ভাবে বসে তন্দ্রা এলে ভাঙে না (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! Sleeping while lying down or reclining breaks Wudu, whereas firmly seated dozing does not (Nur al-Idah)."
+        },
+        {
+          "id": "u1-q5",
+          "question_bn": "নামাজ শুরু করার আগে কোনটি বাধ্যতামূলক শর্ত?",
+          "question_en": "Which of the following is an obligatory prerequisite before starting Salah?",
+          "options_bn": [
+            "নতুন জায়নামাজ কেনা",
+            "পবিত্রতা, সতর ঢাকা, কিবলামুখী হওয়া এবং সঠিক ওয়াক্ত হওয়া",
+            "শুধু মসজিদে যাওয়া"
+          ],
+          "options_en": [
+            "Using a brand-new prayer mat",
+            "Purity, covering Awrah, facing Qibla, and the prayer time having entered",
+            "Praying only inside a mosque"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সঠিক! পবিত্রতা, সতর ঢাকা, কিবলামুখী হওয়া, সঠিক ওয়াক্ত ও নিয়ত—এগুলো নামাজ শুদ্ধ হওয়ার মৌলিক শর্ত (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! Ritual & physical purity, covering Awrah, facing Qibla, prescribed time, and Niyyah are core conditions of Salah (Nur al-Idah)."
         }
       ]
     },
@@ -121,23 +399,177 @@
       "title_bn": "৫ ওয়াক্ত ফরজ নামাজ",
       "title_en": "5 Daily Fard Prayers",
       "subtitle_bn": "রুকন, ভঙ্গিমা এবং ২, ৩ ও ৪ রাকাত নামাজের ধাপ",
-      "subtitle_en": "Core postures and 2, 3, and 4 rak'ah flows",
+      "subtitle_en": "Illustrated postures, pillars, and 2, 3, and 4 rak'ah flows",
       "lessons": [
         {
           "id": "2.1",
           "title_bn": "নামাজের রুকন ও ভঙ্গিমা",
           "title_en": "Core Postures & Pillars",
-          "duration_min": 4,
+          "duration_min": 5,
           "steps": [
             {
               "id": "2.1-s1",
-              "heading_bn": "কিয়াম, রুকু ও সিজদা",
-              "heading_en": "Qiyam, Ruku & Sujud",
-              "body_bn": "[PLACEHOLDER] কিয়াম, রুকু, কওমা, সিজদা, জলসা, কা'দা ও সালামের যাচাইকৃত নিয়ম।",
-              "body_en": "[PLACEHOLDER] Verified walkthrough of Qiyam, Ruku, Qawmah, Sujud, Jalsah, Qa'dah, and Salam.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": "[PLACEHOLDER] হাত বাঁধা ও রফউল ইয়াদাইন সংক্রান্ত নির্ভরযোগ্য মতপার্থক্যের নোট।",
-              "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on hand placement and Raf' al-Yadayn."
+              "heading_bn": "তাকবীরে তাহরিমা (নামাজ শুরু)",
+              "heading_en": "Takbirat al-Ihram (Opening Takbir)",
+              "rule_badge_bn": "ফরজ · রুকন",
+              "rule_badge_en": "Fard · Pillar",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_takbir",
+              "body_bn": "কিবলামুখী হয়ে সোজা দাঁড়িয়ে অন্তরে নিয়ত রেখে 'আল্লাহু আকবার' বলে নামাজ শুরু করুন। এটি নামাজের প্রথম রুকন—এর মাধ্যমে নামাজের বাইরের সব কথা ও কাজ নিষিদ্ধ হয়ে যায়।",
+              "body_en": "Stand upright facing the Qibla with clear intention in your heart and say 'Allahu Akbar' to enter the prayer. This opening Takbir is an obligatory pillar without which Salah does not begin.",
+              "key_points_bn": [
+                "পুরুষেরা উভয় হাতের তালু কিবলামুখী রেখে কানের লতি বরাবর তুলবেন।",
+                "নারীরা হাত কাঁধ বরাবর তুলবেন (হানাফি ফিকহের উত্তম নিয়ম)।",
+                "'আল্লাহু আকবার' উচ্চারণ করেই হাত বেঁধে নিন।"
+              ],
+              "key_points_en": [
+                "Men raise both open palms facing Qibla up to the level of the earlobes.",
+                "Women raise hands to shoulder height (recommended Hanafi practice for concealment).",
+                "Pronounce 'Allahu Akbar' clearly, then lower hands into Qiyam."
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট (রফউল ইয়াদাইন): হানাফি ও মালিকি মাজহাবে শুধু শুরুতে (তাকবীরে তাহরিমায়) হাত তোলা সুন্নত। শাফিয়ি ও হাম্বলি মাজহাবে ৪ স্থানে হাত তোলা সুন্নত—শুরুতে, রুকুতে যাওয়ার আগে, রুকু থেকে ওঠার সময় এবং প্রথম বৈঠক থেকে ৩য় রাকাতে দাঁড়ানোর সময়। উভয় মতই সহীহ হাদীসসম্মত।",
+              "ikhtilaf_en": "Scholarly Note (Raf' al-Yadayn): In Hanafi and Maliki fiqh, hands are raised only at the opening Takbir. In Shafi'i and Hanbali fiqh, hands are raised at four points: opening Takbir, before Ruku, rising from Ruku, and rising after the first Tashahhud. Both practices are grounded in authentic narrations.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "2.1-s2",
+              "heading_bn": "কিয়াম ও কিরাত (দাঁড়ানো ও তিলাওয়াত)",
+              "heading_en": "Qiyam & Qira'ah (Standing & Recitation)",
+              "rule_badge_bn": "ফরজ · রুকন",
+              "rule_badge_en": "Fard · Pillar",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "সক্ষম ব্যক্তির জন্য ফরজ নামাজে সোজা দাঁড়ানো (কিয়াম) এবং কুরআন তিলাওয়াত করা (কিরাত) ফরজ। দৃষ্টি সিজদার স্থানে নিবদ্ধ রাখুন।",
+              "body_en": "Standing upright (if physically able) and reciting from the Quran are obligatory pillars of Salah. Keep your gaze peacefully fixed on the place of prostration.",
+              "key_points_bn": [
+                "হাত বাঁধা (হানাফি): পুরুষেরা নাভির নিচে বাম হাতের ওপর ডান হাত রাখবেন; নারীরা বুকের ওপর হাত রাখবেন।",
+                "১ম রাকাতে ছানা, আউজুবিল্লাহ ও বিসমিল্লাহ নীরবে পড়ে সূরা ফাতিহা (ওয়াজিব) ও অন্য একটি সূরা মিলান।",
+                "সূরা ফাতিহা শেষে নীরবে 'আমিন' বলুন।"
+              ],
+              "key_points_en": [
+                "Hand placement (Hanafi): Men fold right hand over left below the navel; women place hands on the chest.",
+                "In the 1st rak'ah, recite Thana, Ta'awwudh, Bismillah silently, then Surah Al-Fatihah (Wajib) + another short surah.",
+                "Say 'Ameen' softly after completing Surah Al-Fatihah."
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট (হাত বাঁধা, বিসমিল্লাহ ও আমিন): (১) হাত বাঁধা: হানাফি মতে পুরুষেরা নাভির নিচে, শাফিয়ি ও হাম্বলি মতে বুকের ওপর/নিচে এবং মালিকি ঐতিহ্যে হাত ছেড়ে রাখা (সাদল) বা বাঁধা প্রচলিত। (২) বিসমিল্লাহ ও আমিন: হানাফি ও মালিকি মতে উচ্চস্বরের নামাজে বিসমিল্লাহ ও আমিন নীরবে বলা সুন্নত; শাফিয়ি ও হাম্বলি মতে আমিন (এবং শাফিয়ি মতে বিসমিল্লাহ) উচ্চস্বরে বলা সুন্নত। সবগুলোই গ্রহণযোগ্য আহলুস সুন্নাহর মত।",
+              "ikhtilaf_en": "Scholarly Note (Hand Placement, Bismillah & Ameen): (1) Hands: Below the navel for men in Hanafi fiqh, on/below the chest in Shafi'i/Hanbali, and resting at the sides (sadl) or folded in Maliki. (2) Bismillah & Ameen: Recited silently in Hanafi/Maliki audible prayers, whereas Shafi'i/Hanbali recommend saying Ameen aloud (and Shafi'i recites Bismillah aloud). All are valid mainstream views.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "2.1-s3",
+              "heading_bn": "রুকু (মাথা নত করা)",
+              "heading_en": "Ruku (Bowing)",
+              "rule_badge_bn": "ফরজ · রুকন",
+              "rule_badge_en": "Fard · Pillar",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_ruku",
+              "body_bn": "'আল্লাহু আকবার' বলে রুকুতে ঝুঁকে পড়ুন। পিঠ ও মাথা এক সমান্তরালে সোজা রাখুন এবং উভয় হাতের আঙুল ফাঁক করে হাঁটু দৃঢ়ভাবে ধরুন।",
+              "body_en": "Say 'Allahu Akbar' and bow smoothly into Ruku. Keep your back flat and horizontal, head aligned with the spine, legs straight, and palms firmly gripping the knees.",
+              "key_points_bn": [
+                "রুকুতে স্থিরতা (তুম'আনিনাহ) বজায় রাখা ওয়াজিব—তাড়াহুড়ো করবেন না।",
+                "কমপক্ষে তিনবার 'সুবহানা রাব্বিয়াল আযীম' (রুকুর তাসবিহ) নীরবে পাঠ করুন।",
+                "দৃষ্টি পায়ের পাতার দিকে রাখুন।"
+              ],
+              "key_points_en": [
+                "Pause calmly in Ruku with stillness (tuma'ninah)—avoid rushing.",
+                "Recite 'Subhana Rabbiyal Azim' at least 3 times silently (see Lesson 3.1).",
+                "Keep your gaze directed toward your feet."
+              ],
+              "ikhtilaf_bn": "নারীর ভঙ্গিমা নোট: রুকন ও ফরজ নারী-পুরুষ সবার জন্য অভিন্ন। হানাফি ও শাফিয়ি ঐতিহ্যে শালীনতা ও সতর রক্ষার লক্ষ্যে নারীদের জন্য রুকুতে সামান্য কম ঝোঁকা ও হাত পাঁজরের সাথে মিলিয়ে রাখা সুন্নত ধরা হয়; অপরদিকে অনেক আলেম সাধারণ হাদীসের আলোকে নারী-পুরুষের একই ভঙ্গিমার মত অনুসরণ করেন। উভয় মতই সম্মানজনক।",
+              "ikhtilaf_en": "Women's Posture Note: Core pillars are identical for men and women. Classical Hanafi and Shafi'i scholars recommend a slightly more compact posture for women out of modesty (arms close to sides), while other respected scholars hold postures are identical for men and women based on general prophetic narrations. Both views are respected.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "2.1-s4",
+              "heading_bn": "কওমা (রুকু থেকে সোজা হয়ে দাঁড়ানো)",
+              "heading_en": "Qawmah (Standing Upright After Ruku)",
+              "rule_badge_bn": "ওয়াজিব · স্থিরতা",
+              "rule_badge_en": "Wajib · Stillness",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_qawmah",
+              "body_bn": "'সামিআল্লাহু লিমান হামিদাহ' বলে রুকু থেকে সম্পূর্ণ সোজা হয়ে দাঁড়ান। হাত দুপাশে স্বাভাবিকভাবে ছেড়ে দিয়ে মুহূর্তকাল স্থির হয়ে 'রাব্বানা ওয়া লাকাল হামদ' বলুন।",
+              "body_en": "Rise fully upright from Ruku saying 'Sami'allahu liman hamidah'. Let your arms rest calmly at your sides, pause until your spine settles straight, and say 'Rabbana wa lakal hamd'.",
+              "key_points_bn": [
+                "পুরোপুরি সোজা না হয়েই সরাসরি সিজদায় চলে যাওয়া অনেক নতুনদের সাধারণ ভুল—এটি এড়িয়ে চলুন।",
+                "ইমামের পেছনে থাকলে শুধু 'রাব্বানা ওয়া লাকাল হামদ' বলবেন।",
+                "একা নামাজ পড়লে দুটোই ('সামিআল্লাহু...' ও 'রাব্বানা...') বলুন।"
+              ],
+              "key_points_en": [
+                "Avoid dropping straight to Sujud before standing fully upright—this stillness is Wajib.",
+                "When following an Imam, say only 'Rabbana wa lakal hamd'.",
+                "When praying alone, say both 'Sami'allahu liman hamidah' and 'Rabbana wa lakal hamd'."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "2.1-s5",
+              "heading_bn": "দুই সিজদা ও জলসা (মাঝের বৈঠক)",
+              "heading_en": "Two Prostrations (Sujud) & Brief Sitting (Jalsah)",
+              "rule_badge_bn": "ফরজ · রুকন",
+              "rule_badge_en": "Fard · Pillar",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_sujud",
+              "body_bn": "প্রতিটি রাকাতে দুটি করে সিজদা করা ফরজ। 'আল্লাহু আকবার' বলে প্রথমে হাঁটু, তারপর হাত, তারপর নাক ও কপাল মাটিতে রাখুন। দুই সিজদার মাঝখানে সোজা হয়ে বসা (জলসা) ওয়াজিব।",
+              "body_en": "Performing two prostrations in every rak'ah is Fard. Say 'Allahu Akbar' and descend cleanly: knees first, then palms, then nose and forehead firmly on the mat. Sit calmly upright (Jalsah) between the two prostrations.",
+              "key_points_bn": [
+                "সিজদায় ৭টি অঙ্গ মাটিতে লাগান: কপাল ও নাক, দুই হাতের তালু, দুই হাঁটু এবং দুই পায়ের আঙুলের পেট কিবলামুখী।",
+                "পুরুষেরা কনুই মাটি থেকে উঁচু ও পেট উরু থেকে আলাদা রাখবেন; নীরবে ৩ বার 'সুবহানা রাব্বিয়াল আ'লা' পড়ুন।",
+                "প্রথম সিজদা শেষে 'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা), সংক্ষিপ্ত দোয়া ('রাব্বিগফিরলী') পড়ে ২য় সিজদা করুন।"
+              ],
+              "key_points_en": [
+                "Ground the 7 points firmly: forehead & nose, both palms beside the head, both knees, and toes pointing toward Qibla.",
+                "Men keep elbows raised off the floor and torso clear of thighs; recite 'Subhana Rabbiyal A'la' 3 times.",
+                "Rise with 'Allahu Akbar' into brief sitting (Jalsah), pause calmly ('Rabbighfir li'), then perform the 2nd Sujud."
+              ],
+              "ikhtilaf_bn": "নারীর সিজদা নোট: হানাফি ও শাফিয়ি মাজহাবে নারীদের জন্য সিজদায় কনুই মাটিতে লাগিয়ে ও শরীর গুটিয়ে (সংকুচিত হয়ে) সিজদা করা পর্দা ও শালীনতার কারণে সুন্নত বলা হয়েছে; অন্যদিকে অন্যান্য অনেক আলেমের মতে নারী-পুরুষ উভয়ের সিজদার নিয়ম অভিন্ন।",
+              "ikhtilaf_en": "Women's Sujud Note: Traditional Hanafi and Shafi'i fiqh recommends women adopt a compact posture in Sujud (forearms resting down and body drawn inward) for greater concealment, while other scholars hold men and women share the exact same prostration posture.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "2.1-s6",
+              "heading_bn": "বৈঠক ও তাশাহহুদ (কা'দা)",
+              "heading_en": "Sitting Posture (Qa'dah) & Tashahhud",
+              "rule_badge_bn": "ফরজ (শেষ বৈঠক) · ওয়াজিব (১ম বৈঠক)",
+              "rule_badge_en": "Fard (Final) · Wajib (First)",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_tashahhud",
+              "body_bn": "দ্বিতীয় রাকাতের পর এবং নামাজের শেষ রাকাতে বসে তাশাহহুদ (আত্তাহিয়্যাতু) পড়া হয়। শেষ বৈঠকে তাশাহহুদ পরিমাণ সময় বসা ফরজ এবং এরপর দরুদ ইব্রাহীম ও দোয়া মাসূরা পড়া সুন্নত।",
+              "body_en": "Sit upright after the 2nd rak'ah (in 3/4-rak'ah prayers) and at the end of the final rak'ah. Sitting for the length of Tashahhud at the end of Salah is Fard; reciting Tashahhud is Wajib, followed by Durood Ibrahim and Dua Masurah in the final sitting.",
+              "key_points_bn": [
+                "পুরুষের বসার নিয়ম (ইফতির‍্যাশ): বাম পা বিছিয়ে তার ওপর বসুন, ডান পা খাড়া রেখে আঙুল কিবলামুখী রাখুন।",
+                "দুই হাতের তালু স্বাভাবিকভাবে দুই উরুর ওপর হাঁটুর কাছে রাখুন।",
+                "শেষ বৈঠকে তাশাহহুদ, দরুদ ইব্রাহীম ও দোয়া মাসূরা পড়ুন (পূর্ণ আরবি ও অর্থ ৩.৪ পাঠে রয়েছে)।"
+              ],
+              "key_points_en": [
+                "Men's sitting (Iftirash): Sit on the folded left foot with the right foot propped upright, toes pointing toward Qibla.",
+                "Rest both hands comfortably on the thighs near the knees.",
+                "In the final sitting, recite Tashahhud, Durood Ibrahim, and Dua Masurah (full text in Lesson 3.4)."
+              ],
+              "ikhtilaf_bn": "ইখতিলাফ নোট (তাশাহহুদে শাহাদাত আঙুল): হানাফি মতে 'লা ইলাহা' বলার সময় ডান হাতের তর্জনী আঙুল তুলে 'ইল্লাল্লাহ' বলার সময় নামিয়ে নেওয়া হয়। শাফিয়ি মতে 'ইল্লাল্লাহ'-তে তুলে শেষ পর্যন্ত ধরে রাখা হয়, হাম্বলি মতে আল্লাহর নামের সাথে তোলা হয়, আর মালিকি মতে তাশাহহুদে মৃদু নাড়ানো হয়। নারীর বসার ক্ষেত্রে হানাফি মতে বাম নিতম্বে বসে উভয় পা ডান পাশে বের করে দেওয়া (তাওয়াররুক) উত্তম।",
+              "ikhtilaf_en": "Scholarly Note (Index Finger in Tashahhud): Hanafi raises the right index finger at 'La ilaha' and lowers it at 'illallah'; Shafi'i raises it once at 'illallah' and holds it steady; Hanbali points when mentioning Allah; Maliki moves it gently throughout. For women, Hanafi recommends sitting on the left hip with legs drawn out to the right.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com"
+            },
+            {
+              "id": "2.1-s7",
+              "heading_bn": "সালাম (নামাজ সমাপ্ত করা)",
+              "heading_en": "Salam (Concluding the Prayer)",
+              "rule_badge_bn": "ওয়াজিব · সমাপ্তি",
+              "rule_badge_en": "Wajib · Closing",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_salam",
+              "body_bn": "দোয়া মাসূরা শেষ করে প্রথমে ডান কাঁধের দিকে এবং পরে বাম কাঁধের দিকে মুখ ফিরিয়ে 'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ' বলে নামাজ শেষ করুন।",
+              "body_en": "After finishing Dua Masurah, turn your head calmly toward your right shoulder saying 'Assalamu Alaikum wa Rahmatullah', then turn to your left shoulder repeating the greeting to conclude Salah.",
+              "key_points_bn": [
+                "ডান ও বাম দিকে সালাম ফেরানোর সময় ডান ও বামের ফেরেশতা ও মুসল্লিদের উদ্দেশ্যে শান্তির নিয়ত রাখুন।",
+                "সালামের শব্দ উচ্চারণ করা ওয়াজিব।",
+                "সালাম শেষে ৩ বার আস্তাগফিরুল্লাহ, আয়াতুল কুরসি ও তাসবিহ ফাতিমী পড়া সুন্নত (৩.৫ পাঠে দেখুন)।"
+              ],
+              "key_points_en": [
+                "Intend greetings of peace to the angels and fellow worshippers on your right and left.",
+                "Pronouncing the words of Salam is Wajib to exit Salah properly.",
+                "Follow with Istighfar (3x), Ayatul Kursi, and Tasbih Fatimi (Lesson 3.5)."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
             }
           ]
         },
@@ -149,13 +581,75 @@
           "steps": [
             {
               "id": "2.2-s1",
-              "heading_bn": "তাকবীরে তাহরিমা থেকে সালাম",
-              "heading_en": "Takbir Tahrimah to Salam",
-              "body_bn": "[PLACEHOLDER] ফজরের ২ রাকাত ফরজ নামাজের শুরু থেকে শেষ পর্যন্ত ধারাবাহিক ধাপ।",
-              "body_en": "[PLACEHOLDER] Step-by-step 2-rak'ah Fajr Fard sequence.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "প্রথম রাকাত (শুরু থেকে ২ সিজদা)",
+              "heading_en": "First Rak'ah (Takbir to 2nd Sujud)",
+              "rule_badge_bn": "ফজর · ২ রাকাত ফরজ",
+              "rule_badge_en": "Fajr · 2 Rak'ahs Fard",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_qiyam",
+              "body_bn": "ফজরের ফরজ ২ রাকাত। জামাতে ইমাম প্রথম ও দ্বিতীয় উভয় রাকাতেই উচ্চস্বরে (জাহরি) কিরাত পড়বেন; আর একা পড়লে নীরবে বা মৃদু স্বরে পড়ার অবকাশ আছে।",
+              "body_en": "Fajr Fard consists of 2 rak'ahs. In congregation, the Imam recites aloud (jahri) in both rak'ahs; praying solo allows either soft or quiet recitation.",
+              "key_points_bn": [
+                "১. কিবলামুখী হয়ে ফজর ফরজের নিয়ত করে 'আল্লাহু আকবার' বলে হাত বাঁধুন।",
+                "২. নীরবে ছানা, আউজুবিল্লাহ ও বিসমিল্লাহ পড়ুন।",
+                "৩. সূরা ফাতিহা পড়ুন, 'আমিন' বলুন এবং আরেকটি সূরা (বা অন্তত ৩টি ছোট আয়াত) মিলান।",
+                "৪. রুকু, কওমা (সোজা দাঁড়ানো) এবং দুটি সিজদা সম্পন্ন করে 'আল্লাহু আকবার' বলে ২য় রাকাতের জন্য দাঁড়িয়ে যান।"
+              ],
+              "key_points_en": [
+                "1. Face Qibla, make intention for Fajr Fard, say 'Allahu Akbar', and fold hands.",
+                "2. Recite Thana, Ta'awwudh, and Bismillah silently.",
+                "3. Recite Surah Al-Fatihah, say Ameen, and add another short surah (or 3 short ayahs).",
+                "4. Perform Ruku, rise straight (Qawmah), complete two Sujuds, then stand with 'Allahu Akbar'."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.2-s2",
+              "heading_bn": "দ্বিতীয় রাকাত (কিরাত থেকে ২ সিজদা)",
+              "heading_en": "Second Rak'ah (Qira'ah to 2nd Sujud)",
+              "rule_badge_bn": "২য় রাকাত",
+              "rule_badge_en": "2nd Rak'ah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_ruku",
+              "body_bn": "দ্বিতীয় রাকাতে আর নতুন করে ছানা বা আউজুবিল্লাহ পড়তে হয় না। সরাসরি বিসমিল্লাহ পড়ে কিরাত শুরু করুন।",
+              "body_en": "In the 2nd rak'ah, you do not repeat Thana or Ta'awwudh. Start straight with silent Bismillah and Surah Al-Fatihah.",
+              "key_points_bn": [
+                "১. নীরবে 'বিসমিল্লাহ' পড়ে সূরা ফাতিহা ও অন্য একটি সূরা পাঠ করুন।",
+                "২. 'আল্লাহু আকবার' বলে রুকু করুন (৩ বার তাসবিহ)।",
+                "৩. কওমায় সোজা দাঁড়িয়ে 'সামিআল্লাহু...' ও 'রাব্বানা ওয়া লাকাল হামদ' বলুন।",
+                "৪. দুটি সিজদা সম্পন্ন করে 'আল্লাহু আকবার' বলে শেষ বৈঠকে বসুন।"
+              ],
+              "key_points_en": [
+                "1. Recite silent Bismillah, Surah Al-Fatihah, and another short surah.",
+                "2. Bow in Ruku saying its tasbih 3 times.",
+                "3. Rise upright in Qawmah, then perform two complete Sujuds.",
+                "4. After the 2nd Sujud, sit upright for the final sitting (Qa'dah Akhirah)."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.2-s3",
+              "heading_bn": "শেষ বৈঠক ও সালাম",
+              "heading_en": "Final Sitting & Closing Salam",
+              "rule_badge_bn": "সমাপ্তি",
+              "rule_badge_en": "Closing",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_salam",
+              "body_bn": "২ রাকাত নামাজে একবারই বৈঠক হয়—সেটিই শেষ বৈঠক। ধীরস্থিরভাবে সব দোয়া পড়ে সালাম ফিরিয়ে নামাজ শেষ করুন।",
+              "body_en": "A 2-rak'ah prayer has only one sitting—the final sitting. Complete the three closing recitations calmly and conclude with Salam.",
+              "key_points_bn": [
+                "১. তাশাহহুদ (আত্তাহিয়্যাতু) পাঠ করুন।",
+                "২. দরুদ ইব্রাহীম পাঠ করুন।",
+                "৩. দোয়া মাসূরা পাঠ করুন।",
+                "৪. ডানে ও বামে 'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ' বলে সালাম ফিরিয়ে ফজর ফরজ সমাপ্ত করুন।"
+              ],
+              "key_points_en": [
+                "1. Recite Tashahhud (At-Tahiyyat).",
+                "2. Recite Durood Ibrahim.",
+                "3. Recite Dua Masurah.",
+                "4. Turn right and left saying 'Assalamu Alaikum wa Rahmatullah' to complete Fajr."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
             }
           ]
         },
@@ -167,31 +661,141 @@
           "steps": [
             {
               "id": "2.3-s1",
-              "heading_bn": "প্রথম বৈঠক ও তৃতীয় রাকাত",
-              "heading_en": "Qa'dah Ula & 3rd Rak'ah",
-              "body_bn": "[PLACEHOLDER] মাগরিবের প্রথম বৈঠক (তাশাহহুদ) ও তৃতীয় রাকাতের নিয়মের যাচাইকৃত পাঠ।",
-              "body_en": "[PLACEHOLDER] Verified lesson on Qa'dah Ula and 3rd rak'ah structure.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "প্রথম ও দ্বিতীয় রাকাত (উচ্চস্বরে কিরাত)",
+              "heading_en": "First Two Rak'ahs (Audible Recitation)",
+              "rule_badge_bn": "মাগরিব · ৩ রাকাত ফরজ",
+              "rule_badge_en": "Maghrib · 3 Rak'ahs Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "মাগরিবের ফরজ ৩ রাকাত। এর প্রথম দুই রাকাত ঠিক ফজরের মতোই (প্রতি রাকাতে সূরা ফাতিহা + অন্য সূরা)। জামাতে ইমাম প্রথম ২ রাকাত উচ্চস্বরে পড়বেন।",
+              "body_en": "Maghrib Fard has 3 rak'ahs. The first two rak'ahs follow the exact same sequence as Fajr (Surah Al-Fatihah + an additional surah in each, recited aloud by the Imam).",
+              "key_points_bn": [
+                "১ম রাকাত: তাকবীর → ছানা → ফাতিহা + সূরা → রুকু → কওমা → ২ সিজদা।",
+                "২য় রাকাত: বিসমিল্লাহ → ফাতিহা + সূরা → রুকু → কওমা → ২ সিজদা।",
+                "২য় রাকাতের ২য় সিজদা শেষে প্রথম বৈঠকে (কা'দা উলা) বসুন।"
+              ],
+              "key_points_en": [
+                "1st Rak'ah: Takbir → Thana → Al-Fatihah + Surah → Ruku → Qawmah → 2 Sujuds.",
+                "2nd Rak'ah: Bismillah → Al-Fatihah + Surah → Ruku → Qawmah → 2 Sujuds.",
+                "After the 2nd Sujud of the 2nd rak'ah, sit for the First Sitting (Qa'dah Ula)."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.3-s2",
+              "heading_bn": "প্রথম বৈঠক (কা'দা উলা — শুধু তাশাহহুদ)",
+              "heading_en": "First Sitting (Qa'dah Ula — Tashahhud Only)",
+              "rule_badge_bn": "ওয়াজিব · গুরুত্বপূর্ণ",
+              "rule_badge_en": "Wajib · Key Rule",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_tashahhud",
+              "body_bn": "৩ ও ৪ রাকাত নামাজের ২য় রাকাত শেষে প্রথম বৈঠক করা ওয়াজিব। এখানে শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়বেন—দরুদ পড়বেন না!",
+              "body_en": "Sitting after the 2nd rak'ah is Wajib in 3- and 4-rak'ah prayers. Recite ONLY the Tashahhud here—do not continue into Durood Ibrahim.",
+              "key_points_bn": [
+                "তাশাহহুদ (আত্তাহিয়্যাতু) শেষ হওয়ার সাথে সাথেই 'আল্লাহু আকবার' বলে ৩য় রাকাতের জন্য দাঁড়িয়ে যান।",
+                "প্রথম বৈঠকে ভুলে দরুদের কিছু অংশ পড়ে ফেললে হানাফি মতে সিজদায়ে সাহু ওয়াজিব হয়।",
+                "৩য় রাকাতে দাঁড়িয়ে আবার হাত বেঁধে নিন।"
+              ],
+              "key_points_en": [
+                "Stand up immediately with 'Allahu Akbar' as soon as Tashahhud finishes.",
+                "In Hanafi fiqh, inadvertently reciting into Durood during the first sitting necessitates Sajdah al-Sahw.",
+                "Fold your hands again for the 3rd rak'ah."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.3-s3",
+              "heading_bn": "৩য় রাকাত (শুধু সূরা ফাতিহা) ও শেষ বৈঠক",
+              "heading_en": "3rd Rak'ah (Al-Fatihah Only) & Final Sitting",
+              "rule_badge_bn": "নীরব কিরাত",
+              "rule_badge_en": "Silent Recitation",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_salam",
+              "body_bn": "মাগরিবের ৩য় রাকাতে নীরবে (সিররি) শুধু সূরা ফাতিহা পাঠ করা সুন্নত—এর সাথে অন্য কোনো সূরা মিলাতে হয় না।",
+              "body_en": "In the 3rd rak'ah of Maghrib, recite ONLY Surah Al-Fatihah silently—no extra surah is added after it.",
+              "key_points_bn": [
+                "নীরবে বিসমিল্লাহ ও সূরা ফাতিহা পড়ে 'আমিন' বলুন এবং সরাসরি রুকুতে চলে যান।",
+                "রুকু, কওমা ও ২ সিজদা সম্পন্ন করে শেষ বৈঠকে বসুন।",
+                "শেষ বৈঠকে তাশাহহুদ, দরুদ ইব্রাহীম ও দোয়া মাসূরা পড়ে ডানে-বামে সালাম ফিরিয়ে নামাজ শেষ করুন।"
+              ],
+              "key_points_en": [
+                "Recite silent Bismillah and Surah Al-Fatihah only, say Ameen, then bow into Ruku.",
+                "Complete Ruku, Qawmah, and two Sujuds, then sit for the Final Sitting.",
+                "Recite Tashahhud, Durood Ibrahim, Dua Masurah, and conclude with Salam to both sides."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
             }
           ]
         },
         {
           "id": "2.4",
           "title_bn": "৪ রাকাত ফরজ (যোহর, আসর, এশা)",
-          "title_en": "4-Rak'ah Fard Flow",
+          "title_en": "4-Rak'ah Fard Flow (Dhuhr, Asr, Isha)",
           "duration_min": 4,
           "steps": [
             {
               "id": "2.4-s1",
-              "heading_bn": "জাহরি বনাম সিররি কিরাত",
-              "heading_en": "Audible vs. Silent Recitation",
-              "body_bn": "[PLACEHOLDER] ৪ রাকাত ফরজ নামাজে উচ্চস্বরে ও নীরবে তেলাওয়াত এবং শেষ দুই রাকাতের নিয়ম।",
-              "body_en": "[PLACEHOLDER] Verified rules for Jahri vs. Sirri recitation and 3rd/4th rak'ah.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "জাহরি (উচ্চস্বরে) বনাম সিররি (নীরবে) কিরাত",
+              "heading_en": "Audible (Jahri) vs. Silent (Sirri) Recitation",
+              "rule_badge_bn": "তিলাওয়াতের নিয়ম",
+              "rule_badge_en": "Recitation Rules",
+              "rule_badge_tone": "wajib",
+              "body_bn": "যোহর, আসর ও এশা—তিনটি ফরজ নামাজই ৪ রাকাত। তবে তিলাওয়াতের আওয়াজের দিক থেকে দিনের ও রাতের নামাজে সুন্দর পার্থক্য রয়েছে:",
+              "body_en": "Dhuhr, Asr, and Isha each have 4 Fard rak'ahs, with a clear distinction between silent daytime and audible nighttime recitation:",
+              "key_points_bn": [
+                "যোহর ও আসর (সিররি): ৪টি রাকাতেই নীরবে তিলাওয়াত করবেন (ঠোঁট ও জিহ্বা নেড়ে নিজে শোনার মতো)।",
+                "এশা (জাহরি): জামাতে ইমাম ১ম ও ২য় রাকাত উচ্চস্বরে এবং ৩য় ও ৪র্থ রাকাত নীরবে পড়বেন।",
+                "একা নামাজ পড়লে এশার ১ম-২য় রাকাত মৃদু স্বরে বা নীরবে পড়তে পারেন; আর জামাতে মুক্তাদি (ইমামের পেছনে) নীরবে ইমামের কিরাত শুনবেন (হানাফি ফিকহ)।"
+              ],
+              "key_points_en": [
+                "Dhuhr & Asr (Sirri): All 4 rak'ahs are recited silently (moving lips softly without projecting aloud).",
+                "Isha (Jahri): The Imam recites the 1st and 2nd rak'ahs aloud, and the 3rd and 4th rak'ahs silently.",
+                "Solo worshippers may recite Isha's first two rak'ahs quietly or softly; in Hanafi fiqh, followers behind an Imam listen silently."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.4-s2",
+              "heading_bn": "১ম ও ২য় রাকাত + প্রথম বৈঠক",
+              "heading_en": "1st & 2nd Rak'ah + First Sitting",
+              "rule_badge_bn": "প্রথম অর্ধেক",
+              "rule_badge_en": "First Half",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_tashahhud",
+              "body_bn": "প্রথম দুই রাকাতে সূরা ফাতিহার সাথে অন্য একটি সূরা মেলানো ওয়াজিব। দ্বিতীয় রাকাত শেষে প্রথম বৈঠকে শুধু তাশাহহুদ পড়ে দাঁড়িয়ে যাবেন।",
+              "body_en": "In the first two rak'ahs, pairing Surah Al-Fatihah with another surah is Wajib. Sit after the 2nd rak'ah for Tashahhud only, then rise immediately.",
+              "key_points_bn": [
+                "১ম রাকাত: তাকবীর → ছানা → ফাতিহা + সূরা → রুকু → কওমা → ২ সিজদা।",
+                "২য় রাকাত: বিসমিল্লাহ → ফাতিহা + সূরা → রুকু → কওমা → ২ সিজদা।",
+                "প্রথম বৈঠক: শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়েই 'আল্লাহু আকবার' বলে ৩য় রাকাতে দাঁড়ান।"
+              ],
+              "key_points_en": [
+                "1st Rak'ah: Takbir → Thana → Al-Fatihah + Surah → Ruku → Qawmah → 2 Sujuds.",
+                "2nd Rak'ah: Bismillah → Al-Fatihah + Surah → Ruku → Qawmah → 2 Sujuds.",
+                "First Sitting: Recite Tashahhud only, then stand with 'Allahu Akbar' for the 3rd rak'ah."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
+            },
+            {
+              "id": "2.4-s3",
+              "heading_bn": "৩য় ও ৪র্থ রাকাত (শুধু ফাতিহা) ও শেষ বৈঠক",
+              "heading_en": "3rd & 4th Rak'ah (Al-Fatihah Only) & Final Sitting",
+              "rule_badge_bn": "দ্বিতীয় অর্ধেক",
+              "rule_badge_en": "Second Half",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_salam",
+              "body_bn": "৪ রাকাত ফরজ নামাজের ৩য় ও ৪র্থ রাকাতে নীরবে শুধু সূরা ফাতিহা পড়তে হয়—কোনো অতিরিক্ত সূরা মিলাতে হয় না।",
+              "body_en": "In both the 3rd and 4th rak'ahs of a Fard prayer, recite ONLY Surah Al-Fatihah silently with no extra surah attached.",
+              "key_points_bn": [
+                "৩য় রাকাত: নীরবে বিসমিল্লাহ ও সূরা ফাতিহা → রুকু → কওমা → ২ সিজদা → সরাসরি ৪র্থ রাকাতে দাঁড়ান।",
+                "৪র্থ রাকাত: নীরবে বিসমিল্লাহ ও সূরা ফাতিহা → রুকু → কওমা → ২ সিজদা → শেষ বৈঠকে বসুন।",
+                "শেষ বৈঠক: তাশাহহুদ + দরুদ ইব্রাহীম + দোয়া মাসূরা → ডানে ও বামে সালাম।"
+              ],
+              "key_points_en": [
+                "3rd Rak'ah: Silent Bismillah + Al-Fatihah only → Ruku → Qawmah → 2 Sujuds → stand for 4th rak'ah.",
+                "4th Rak'ah: Silent Bismillah + Al-Fatihah only → Ruku → Qawmah → 2 Sujuds → Final Sitting.",
+                "Final Sitting: Tashahhud + Durood Ibrahim + Dua Masurah → Salam right and left."
+              ],
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh · Darul Ifta Deoband"
             }
           ]
         },
@@ -203,13 +807,72 @@
           "steps": [
             {
               "id": "2.5-s1",
-              "heading_bn": "সতর্কতা ও মূল ভঙ্গকারী",
-              "heading_en": "Key Warnings & Nullifiers",
-              "body_bn": "[PLACEHOLDER] নতুনদের সাধারণ ভুল এবং নামাজ ভঙ্গের মূল কারণসমূহের যাচাইকৃত পাঠ।",
-              "body_en": "[PLACEHOLDER] Verified list of common beginner mistakes and Salah invalidators.",
-              "arabic_placeholder": null,
-              "ikhtilaf_bn": null,
-              "ikhtilaf_en": null
+              "heading_bn": "নামাজ ভঙ্গের মূল কারণসমূহ (মুফসিদাত)",
+              "heading_en": "What Invalidates Salah (Mufsidat)",
+              "rule_badge_bn": "নামাজ ভেঙে যায়",
+              "rule_badge_en": "Invalidates Salah",
+              "rule_badge_tone": "warning",
+              "body_bn": "নামাজের ভেতরে নিচের যেকোনো একটি ঘটলে নামাজ ভেঙে যায় এবং নতুন করে আদায় করতে হয়:",
+              "body_en": "If any of the following occurs inside Salah, the prayer is nullified and must be restarted:",
+              "key_points_bn": [
+                "মানুষের সাথে কথা বলা (এমনকি একটি শব্দ বা সালামের উত্তর দেওয়া)।",
+                "কোনো কিছু খাওয়া বা পান করা।",
+                "অতিরিক্ত নড়াচড়া (আমলে কাসীর): দূর থেকে কেউ দেখলে মনে হবে তিনি নামাজে নেই।",
+                "বিনা ওজরে বুক কিবলা থেকে পুরোপুরি ঘুরে যাওয়া, বা ৩ তাসবিহ পরিমাণ সময় সতর খোলা থাকা।",
+                "নামাজে ওযু ভেঙে যাওয়া, বা শব্দ করে অট্টহাসি দেওয়া (এতে ওযু ও নামাজ দুটোই ভাঙে)।"
+              ],
+              "key_points_en": [
+                "Intentional human speech (even a single conversational word or returning a greeting).",
+                "Eating or drinking anything during prayer.",
+                "Excessive continuous movement (amal kathir) that makes an observer think you are not praying.",
+                "Turning the chest away from Qibla without excuse, or uncovering Awrah for the duration of 3 tasbihs.",
+                "Breaking Wudu during prayer, or audible laughter (breaks both Salah and Wudu)."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "2.5-s2",
+              "heading_bn": "ফরজ বনাম ওয়াজিব ছুটে গেলে কী করবেন?",
+              "heading_en": "Missing a Fard vs. Forgetting a Wajib",
+              "rule_badge_bn": "ফিকহি মূলনীতি",
+              "rule_badge_en": "Key Fiqh Principle",
+              "rule_badge_tone": "wajib",
+              "body_bn": "ভুল হলেই সবসময় নামাজ ভেঙে যায় না! ফরজ আর ওয়াজিবের পার্থক্য জানলে নামাজে মানসিক প্রশান্তি থাকবে:",
+              "body_en": "Not every slip invalidates your prayer! Understanding the difference between a Pillar (Fard) and a Necessary Act (Wajib) brings calm confidence:",
+              "key_points_bn": [
+                "কোনো ফরজ/রুকন (যেমন: রুকু বা সিজদা) বাদ পড়লে নামাজ শুদ্ধ হয় না—পুনরায় পড়তে হবে।",
+                "ভুলে কোনো ওয়াজিব (যেমন: প্রথম বৈঠক) ছুটে গেলে নামাজ ভাঙে না—শেষে সিজদায়ে সাহু (ভুলের সিজদা) দিয়ে নামাজ পূর্ণ করতে হয়।",
+                "তিলাওয়াতে অনিচ্ছাকৃত সামান্য উচ্চারণ ত্রুটিতে নামাজ ভাঙে না—তবে বিশুদ্ধ তিলাওয়াত শেখার চেষ্টা চালিয়ে যাবেন।"
+              ],
+              "key_points_en": [
+                "Omitting a Pillar/Fard (like Ruku or Sujud) cannot be fixed by Sajdah al-Sahw—the prayer must be repeated.",
+                "Forgetting a Wajib (like the first sitting) does NOT break Salah; compensate with Sajdah al-Sahw at the end.",
+                "Minor unintentional pronunciation slips do not invalidate Salah (Ibn Abidin / SeekersGuidance), while steadily improving Tajweed."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "2.5-s3",
+              "heading_bn": "নতুনদের সাধারণ ভুল ও ওয়াসওয়াসা এড়ানো",
+              "heading_en": "Avoiding Beginner Errors & Doubts (Waswasa)",
+              "rule_badge_bn": "অনুশীলন টিপস",
+              "rule_badge_en": "Practice Tips",
+              "rule_badge_tone": "sunnah",
+              "body_bn": "ধীরস্থিরতা ও একাগ্রতাই নামাজের প্রাণ। নতুন অবস্থায় এই সাধারণ ভুলগুলো এড়িয়ে চলুন:",
+              "body_en": "Calmness (tuma'ninah) and focus are the spirit of Salah. Keep an eye out for these common beginner habits:",
+              "key_points_bn": [
+                "রুকু, কওমা, সিজদা ও জলসায় তাড়াহুড়ো করবেন না—প্রতিটি ভঙ্গিমায় স্থির হয়ে তাসবিহ পড়ুন।",
+                "সিজদায় পুরুষেরা কনুই মাটিতে বিছিয়ে দেবেন না—হাত মাটি থেকে উঁচু রাখুন।",
+                "এদিক-ওদিক তাকাবেন না; দাঁড়ানো অবস্থায় সিজদার স্থানে দৃষ্টি রাখুন।",
+                "অহেতুক সন্দেহ (ওয়াসওয়াসা) উপেক্ষা করুন: ইসলামের মূলনীতি হলো, নিছক সন্দেহের কারণে নিশ্চিত বিষয় বাতিল হয় না।"
+              ],
+              "key_points_en": [
+                "Never rush through Ruku, Qawmah, Sujud, or Jalsah—settle calmly in every posture.",
+                "Men should keep elbows lifted off the floor during Sujud rather than flat on the mat.",
+                "Avoid glancing around; keep eyes fixed peacefully on the place of prostration.",
+                "Ignore baseless doubts (waswasa): certainty is never removed by mere doubt."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh"
             }
           ]
         }
@@ -217,39 +880,93 @@
       "quiz": [
         {
           "id": "u2-q1",
-          "question_bn": "[PLACEHOLDER] ৫ ওয়াক্ত ফরজ নামাজের রাকাত ও রুকন সংক্রান্ত প্রশ্ন।",
-          "question_en": "[PLACEHOLDER] Practice question on 5 daily Fard rak'ah structure.",
+          "question_bn": "নামাজের ভেতরের ৬টি ফরজ (রুকন)-এর কোনো একটি বাদ পড়লে কী হয়?",
+          "question_en": "What happens if one of the 6 core Pillars (Fard) of Salah is omitted?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "নামাজ বাতিল হয়ে যায় এবং পুনরায় আদায় করতে হয়",
+            "শুধু সিজদায়ে সাহু দিলেই হয়ে যায়",
+            "কোনো সমস্যা নেই, নামাজ হয়ে যায়"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "The prayer is invalid and must be repeated",
+            "Sajdah al-Sahw alone repairs it",
+            "Nothing happens; the prayer remains valid"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] যাচাইকৃত ব্যাখ্যা।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation pending."
+          "explanation_bn": "সঠিক! ফরজ/রুকন বাদ পড়লে সিজদায়ে সাহুতে তা পূরণ হয় না—নামাজ পুনরায় পড়তে হয়। ওয়াজিব ভুলে ছুটে গেলেই কেবল সিজদায়ে সাহু হয় (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! An omitted Pillar (Fard) cannot be compensated by Sajdah al-Sahw; the prayer must be repeated (Nur al-Idah)."
         },
         {
           "id": "u2-q2",
-          "question_bn": "[PLACEHOLDER] নামাজ ভঙ্গের কারণ সংক্রান্ত অনুশীলন প্রশ্ন।",
-          "question_en": "[PLACEHOLDER] Practice question on Salah nullifiers.",
+          "question_bn": "মাগরিবের ৩য় রাকাতে এবং যোহর/আসর/এশার ৩য় ও ৪র্থ রাকাতে কিরাত কীভাবে পড়তে হয়?",
+          "question_en": "What is recited in the 3rd rak'ah of Maghrib and the 3rd & 4th rak'ahs of Dhuhr, Asr, and Isha?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "সূরা ফাতিহা ও আরেকটি বড় সূরা উচ্চস্বরে",
+            "নীরবে শুধু সূরা ফাতিহা (অতিরিক্ত সূরা ছাড়া)",
+            "কিছুই পড়তে হয় না"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "Surah Al-Fatihah plus another surah aloud",
+            "Surah Al-Fatihah only, silently (no extra surah)",
+            "Nothing is recited"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সঠিক! ফরজ নামাজের ৩য় ও ৪র্থ রাকাতে নীরবে শুধু সূরা ফাতিহা পড়া সুন্নত—অন্য কোনো সূরা মিলাতে হয় না (নূরুল ইজাহ)।",
+          "explanation_en": "Correct! In the 3rd and 4th rak'ahs of Fard prayers, reciting Surah Al-Fatihah alone silently is the Sunnah (Nur al-Idah)."
+        },
+        {
+          "id": "u2-q3",
+          "question_bn": "৩ বা ৪ রাকাত নামাজের প্রথম বৈঠকে (২য় রাকাত শেষে) কী পড়তে হয়?",
+          "question_en": "What should you recite during the First Sitting (after the 2nd rak'ah) of a 3- or 4-rak'ah prayer?",
+          "options_bn": [
+            "শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়েই ৩য় রাকাতে দাঁড়িয়ে যাবেন",
+            "তাশাহহুদ, দরুদ ইব্রাহীম ও দোয়া মাসূরা সবই পড়বেন",
+            "শুধু দরুদ শরীফ পড়বেন"
+          ],
+          "options_en": [
+            "Tashahhud only, then rise immediately for the 3rd rak'ah",
+            "Tashahhud, Durood Ibrahim, and Dua Masurah together",
+            "Durood Ibrahim only"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] যাচাইকৃত ব্যাখ্যা।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation pending."
+          "explanation_bn": "সঠিক! প্রথম বৈঠকে শুধু তাশাহহুদ পড়ে সাথে সাথেই ৩য় রাকাতে দাঁড়াতে হয়; দরুদ ও দোয়া মাসূরা শেষ বৈঠকে পড়তে হয়।",
+          "explanation_en": "Correct! Recite only Tashahhud in the first sitting and rise immediately; Durood and Dua Masurah belong to the final sitting."
+        },
+        {
+          "id": "u2-q4",
+          "question_bn": "জামাতে কোন দুই ওয়াক্তের ফরজ নামাজে সব রাকাত নীরবে (সিররি) পড়া হয়?",
+          "question_en": "Which two daily Fard prayers are recited completely silently (Sirri) in all rak'ahs?",
+          "options_bn": [
+            "ফজর ও মাগরিব",
+            "যোহর ও আসর",
+            "মাগরিব ও এশা"
+          ],
+          "options_en": [
+            "Fajr and Maghrib",
+            "Dhuhr and Asr",
+            "Maghrib and Isha"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সঠিক! দিনের নামাজ যোহর ও আসর সব রাকাতেই নীরবে (সিররি) পড়া হয়। ফজর, মাগরিব ও এশার প্রথম ২ রাকাত ইমাম উচ্চস্বরে পড়েন।",
+          "explanation_en": "Correct! Dhuhr and Asr are silent (Sirri) in all 4 rak'ahs, whereas the Imam recites aloud in the first two rak'ahs of Fajr, Maghrib, and Isha."
+        },
+        {
+          "id": "u2-q5",
+          "question_bn": "নিচের কোন কাজটিতে নামাজ ভেঙে যায়?",
+          "question_en": "Which of the following actions invalidates Salah?",
+          "options_bn": [
+            "অনিচ্ছাকৃত সামান্য চুলকানো (একবার হাত নড়ানো)",
+            "নামাজের ভেতরে কারও কথার জবাব দেওয়া বা কথা বলা",
+            "রুকুতে ৩ বারের জায়গায় ৫ বার তাসবিহ পড়া"
+          ],
+          "options_en": [
+            "A single minor adjustment or scratch",
+            "Speaking intentionally to someone during prayer",
+            "Reciting the Ruku tasbih 5 times instead of 3"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সঠিক! নামাজের মধ্যে মানুষের সাথে কথা বললে নামাজ ভেঙে যায়। একবার সামান্য হাত নড়াচড়া বা বেশি তাসবিহ পড়ায় নামাজ ভাঙে না।",
+          "explanation_en": "Correct! Intentional human speech invalidates Salah, whereas a single minor adjustment or extra tasbih does not."
         }
       ]
     },
@@ -258,8 +975,8 @@
       "number": 3,
       "title_bn": "প্রয়োজনীয় সূরা, দোয়া ও তাসবিহ",
       "title_en": "Essential Surahs, Duas & Adhkar",
-      "subtitle_bn": "ছানা, তাসবিহ, সূরা ফাতিহা, ১০টি ছোট সূরা, তাশাহহুদ, দরুদ, আয়াতুল কুরসি ও জরুরি দোয়া",
-      "subtitle_en": "Thana, Tasbih, Al-Fatihah, 10 Short Surahs, Tashahhud, Durood, Ayatul Kursi & essentials",
+      "subtitle_bn": "অফলাইন অডিও, ইন্দো-পাক ও উসমানি স্ক্রিপ্ট, বাংলা অর্থসহ",
+      "subtitle_en": "Offline audio, Indo-Pak & Uthmani script, and clear translation",
       "lessons": [
         {
           "id": "3.1",
@@ -1504,39 +2221,93 @@
       "quiz": [
         {
           "id": "u3-q1",
-          "question_bn": "[PLACEHOLDER] সূরা ফাতিহা ও ছোট সূরার অর্থ সংক্রান্ত প্রশ্ন।",
-          "question_en": "[PLACEHOLDER] Practice question on Surah Al-Fatihah & short surahs.",
+          "question_bn": "রুকুতে এবং সিজদায় কোন দুটি তাসবিহ পড়া হয়?",
+          "question_en": "Which tasbih is recited in Ruku versus Sujud?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "রুকুতে 'সুবহানা রাব্বিয়াল আযীম', সিজদায় 'সুবহানা রাব্বিয়াল আ'লা'",
+            "রুকুতে 'সুবহানা রাব্বিয়াল আ'লা', সিজদায় 'সুবহানা রাব্বিয়াল আযীম'",
+            "উভয় স্থানেই শুধু আত্তাহিয়্যাতু"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "'Subhana Rabbiyal Azim' in Ruku, and 'Subhana Rabbiyal A'la' in Sujud",
+            "'Subhana Rabbiyal A'la' in Ruku, and 'Subhana Rabbiyal Azim' in Sujud",
+            "At-Tahiyyat in both"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] যাচাইকৃত ব্যাখ্যা।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation pending."
+          "explanation_bn": "সঠিক! রুকুতে 'সুবহানা রাব্বিয়াল আযীম' (মহান প্রতিপালকের পবিত্রতা) এবং সিজদায় 'সুবহানা রাব্বিয়াল আ'লা' (সর্বোচ্চ প্রতিপালকের পবিত্রতা) কমপক্ষে ৩ বার পড়া সুন্নত (হিসনুল মুসলিম)।",
+          "explanation_en": "Correct! Recite 'Subhana Rabbiyal Azim' (Glory to my Lord, the Supreme) in Ruku and 'Subhana Rabbiyal A'la' (the Most High) in Sujud at least 3 times (Hisnul Muslim)."
         },
         {
           "id": "u3-q2",
-          "question_bn": "[PLACEHOLDER] রুকু-সিজদার তাসবিহ ও তাশাহহুদ সংক্রান্ত প্রশ্ন।",
-          "question_en": "[PLACEHOLDER] Practice question on postural adhkar and Tashahhud.",
+          "question_bn": "সূরা আল-ফাতিহার 'ইয়্যাকা না'বুদু ওয়া ইয়্যাকা নাস্তাঈন' আয়াতের অর্থ কী?",
+          "question_en": "What is the meaning of 'Iyyaka na'budu wa iyyaka nasta'in' in Surah Al-Fatihah?",
           "options_bn": [
-            "[PLACEHOLDER] বিকল্প ১",
-            "[PLACEHOLDER] বিকল্প ২",
-            "[PLACEHOLDER] বিকল্প ৩"
+            "আমরা একমাত্র আপনারই ইবাদত করি এবং একমাত্র আপনারই সাহায্য চাই",
+            "সমস্ত প্রশংসা জগতসমূহের প্রতিপালক আল্লাহর জন্য",
+            "আমাদের সরল পথ প্রদর্শন করুন"
           ],
           "options_en": [
-            "[PLACEHOLDER] Option 1",
-            "[PLACEHOLDER] Option 2",
-            "[PLACEHOLDER] Option 3"
+            "It is You we worship and You we ask for help",
+            "All praise belongs to Allah, Lord of the worlds",
+            "Guide us to the straight path"
           ],
           "correct_index": 0,
-          "explanation_bn": "[PLACEHOLDER] যাচাইকৃত ব্যাখ্যা।",
-          "explanation_en": "[PLACEHOLDER] Verified explanation pending."
+          "explanation_bn": "সঠিক! সূরা আল-ফাতিহার ৫ নম্বর আয়াতে আমরা একমাত্র আল্লাহর ইবাদত ও সাহায্য প্রার্থনার অঙ্গীকার করি (কুরআন ১:৫)।",
+          "explanation_en": "Correct! In verse 5 of Surah Al-Fatihah, we affirm worship and seeking help exclusively from Allah (Quran 1:5)."
+        },
+        {
+          "id": "u3-q3",
+          "question_bn": "শেষ বৈঠকে দোয়াগুলোর সঠিক ধারাবাহিকতা কোনটি?",
+          "question_en": "What is the correct order of recitations in the Final Sitting before Salam?",
+          "options_bn": [
+            "তাশাহহুদ → দরুদ ইব্রাহীম → দোয়া মাসূরা → সালাম",
+            "দরুদ ইব্রাহীম → তাশাহহুদ → সালাম",
+            "ছানা → সূরা ফাতিহা → সালাম"
+          ],
+          "options_en": [
+            "Tashahhud → Durood Ibrahim → Dua Masurah → Salam",
+            "Durood Ibrahim → Tashahhud → Salam",
+            "Thana → Al-Fatihah → Salam"
+          ],
+          "correct_index": 0,
+          "explanation_bn": "সঠিক! শেষ বৈঠকে প্রথমে তাশাহহুদ (আত্তাহিয়্যাতু), তারপর দরুদ ইব্রাহীম, তারপর দোয়া মাসূরা পড়ে ডানে-বামে সালাম ফেরাতে হয়।",
+          "explanation_en": "Correct! Recite Tashahhud, then Durood Ibrahim, then Dua Masurah, and conclude with Salam."
+        },
+        {
+          "id": "u3-q4",
+          "question_bn": "ফরজ নামাজের সালামের পর তাসবিহ ফাতিমী কীভাবে পড়া সুন্নত?",
+          "question_en": "How is Tasbih Fatimi recited after completing a Fard prayer?",
+          "options_bn": [
+            "সুবহানাল্লাহ ৩৩ বার, আলহামদুলিল্লাহ ৩৩ বার, আল্লাহু আকবার ৩৩ বা ৩৪ বার",
+            "প্রতিটি ৫ বার করে",
+            "শুধু একবার বিসমিল্লাহ"
+          ],
+          "options_en": [
+            "SubhanAllah 33x, Alhamdulillah 33x, Allahu Akbar 33x (or 34x)",
+            "5 times each",
+            "Bismillah once"
+          ],
+          "correct_index": 0,
+          "explanation_bn": "সঠিক! ফরজ নামাজের পর ৩৩ বার সুবহানাল্লাহ, ৩৩ বার আলহামদুলিল্লাহ এবং ৩৩ বার আল্লাহু আকবার (+ একবার লা ইলাহা ইল্লাল্লাহ... অথবা ৩৪ বার আল্লাহু আকবার) পড়া মহান সুন্নত (হিসনুল মুসলিম)।",
+          "explanation_en": "Correct! Reciting SubhanAllah 33x, Alhamdulillah 33x, and Allahu Akbar 33x (completed with the Tahleel to 100, or 34x) is a blessed post-Salah Sunnah (Hisnul Muslim)."
+        },
+        {
+          "id": "u3-q5",
+          "question_bn": "সূরা আল-ইখলাস (১১২) মূলত কোন বিষয়ের ঘোষণা দেয়?",
+          "question_en": "What is the central theme of Surah Al-Ikhlas (112)?",
+          "options_bn": [
+            "আল্লাহর একত্ববাদ (তাওহীদ) — তিনি এক, অমুখাপেক্ষী এবং তাঁর সমতুল্য কেউ নেই",
+            "হজের বিস্তারিত নিয়ম",
+            "যাকাতের হিসাব"
+          ],
+          "options_en": [
+            "Pure monotheism (Tawhid) — Allah is One, Eternal, with none comparable to Him",
+            "The detailed rituals of Hajj",
+            "Zakat calculation rules"
+          ],
+          "correct_index": 0,
+          "explanation_bn": "সঠিক! সূরা আল-ইখলাস মহান আল্লাহর নিখুঁত একত্ববাদের (তাওহীদ) চিরন্তন ঘোষণা (কুরআন ১১২:১-৪)।",
+          "explanation_en": "Correct! Surah Al-Ikhlas declares the pure oneness and uniqueness of Allah (Quran 112:1-4)."
         }
       ]
     }

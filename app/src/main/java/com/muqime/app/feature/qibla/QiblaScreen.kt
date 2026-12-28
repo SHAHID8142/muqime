@@ -30,12 +30,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -86,6 +88,7 @@ import kotlin.math.sin
 fun QiblaScreen(
     city: CityPreset,
     modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val theme = LocalMuqimeTheme.current
@@ -184,28 +187,48 @@ fun QiblaScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Serene Centered Header (San Francisco Light + Native Heading aesthetic)
+        // Serene Centered Header (with optional native Back button when pushed from Home/More)
+        Box(modifier = Modifier.fillMaxWidth()) {
+            if (onBack != null) {
+                IconButton(
+                    onClick = onBack,
+                    modifier = Modifier.align(Alignment.CenterStart),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = if (isBn) "ফিরে যান" else "Back",
+                        tint = palette.onSurface,
+                    )
+                }
+            }
+            Column(
+                modifier = Modifier.align(Alignment.Center),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.LocationOn,
+                        contentDescription = null,
+                        tint = palette.mutedText,
+                        modifier = Modifier.size(15.dp),
+                    )
+                    Text(
+                        text = cityName,
+                        color = palette.mutedText,
+                        fontSize = theme.sp(14f),
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+            }
+        }
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.LocationOn,
-                    contentDescription = null,
-                    tint = palette.mutedText,
-                    modifier = Modifier.size(15.dp),
-                )
-                Text(
-                    text = cityName,
-                    color = palette.mutedText,
-                    fontSize = theme.sp(14f),
-                    fontWeight = FontWeight.Medium,
-                )
-            }
 
             // Big Crisp Native-Style Heading Readout (e.g. ২৭৮° পশ্চিম)
             Row(
