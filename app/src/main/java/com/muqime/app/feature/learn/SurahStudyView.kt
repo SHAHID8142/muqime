@@ -69,7 +69,6 @@ import androidx.compose.ui.unit.sp
 import com.muqime.app.R
 import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
-import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.tactileClickable
 
 enum class SurahStudyMode {
@@ -345,8 +344,15 @@ fun SurahStudyView(
             }
         }
 
-        // 4. Compact Surah Audio Player Deck (Sheikh Al-Husary, On-Demand + 1-Tap Offline Save)
-        SculptedCard(cornerRadius = 18.dp, contentPadding = 12.dp) {
+        // 4. Compact Surah Audio Player Bar directly on tonal wash (zero box card border)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(palette.surfaceRecessed.copy(alpha = 0.65f))
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -679,8 +685,8 @@ fun SurahStudyView(
             }
         }
 
-        // Paired Ayah-by-Ayah Cards
-        step.ayahs.forEach { ayah ->
+        // Seamless Mushaf Ayah Sections directly on canvas (borderless illumination ONLY when playing!)
+        step.ayahs.forEachIndexed { idx, ayah ->
             val memKey = "${step.id}:${ayah.number}"
             val isMemorized = memKey in memorizedKeys
             val isRevealed = revealedMap[ayah.number] == true
@@ -691,37 +697,38 @@ fun SurahStudyView(
             val isThisAyahPlaying = isThisAyahActive && audioState.isPlaying
             val isThisAyahLoading = isThisAyahActive && audioState.isLoading
 
-            val borderColor by animateColorAsState(
+            val rowBg by animateColorAsState(
                 targetValue = if (isThisAyahActive) {
-                    palette.brandPine.copy(alpha = 0.55f)
+                    palette.surfaceRecessed.copy(alpha = 0.72f)
                 } else {
-                    palette.hairline
+                    Color.Transparent
                 },
-                label = "ayahActiveBorder",
+                label = "ayahActiveBg",
             )
 
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (mode != SurahStudyMode.READ) {
-                            Modifier.tactileClickable(pressedScale = 0.985f) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                revealedMap[ayah.number] = !isRevealed
-                            }
-                        } else {
-                            Modifier
-                        },
-                    ),
-                shape = RoundedCornerShape(22.dp),
-                color = palette.surfaceCard,
-                border = BorderStroke(if (isThisAyahActive) 1.5.dp else 1.dp, borderColor),
-                shadowElevation = 0.dp,
-            ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (idx > 0 && !isThisAyahActive) {
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(rowBg)
+                        .then(
+                            if (mode != SurahStudyMode.READ) {
+                                Modifier.tactileClickable(pressedScale = 0.99f) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    revealedMap[ayah.number] = !isRevealed
+                                }
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(
+                            horizontal = if (isThisAyahActive) 12.dp else 2.dp,
+                            vertical = 14.dp,
+                        ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     // Ayah Header Row: Badge + Ayah Audio Play + Repeat Counter + Memorized Toggle
@@ -936,44 +943,26 @@ fun SurahStudyView(
                         val hasVerifiedBnPron = !bnPron.isNullOrBlank() && !bnPron.trimStart().startsWith("[PLACEHOLDER")
 
                         if (isBn && hasVerifiedBnPron) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(palette.surfaceRecessed.copy(alpha = 0.6f))
-                                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                            ) {
-                                Text(
-                                    text = "উচ্চারণ: $bnPron",
-                                    color = palette.onSurface.copy(alpha = 0.9f),
-                                    style = TextStyle(
-                                        fontSize = theme.sp(14f),
-                                        lineHeight = theme.sp(22f),
-                                        fontWeight = FontWeight.Medium,
-                                        platformStyle = BanglaPlatformStyle,
-                                    ),
-                                )
-                            }
-                        } else if (!isBn && !enPron.isNullOrBlank()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(palette.surfaceRecessed.copy(alpha = 0.6f))
-                                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                            ) {
-                                Text(
-                                    text = enPron,
-                                    color = palette.onSurface.copy(alpha = 0.88f),
-                                    fontSize = theme.sp(13.5f),
-                                    lineHeight = theme.sp(21f),
+                            Text(
+                                text = "উচ্চারণ: $bnPron",
+                                color = palette.onSurface.copy(alpha = 0.85f),
+                                style = TextStyle(
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(22f),
                                     fontWeight = FontWeight.Medium,
-                                )
-                            }
+                                    platformStyle = BanglaPlatformStyle,
+                                ),
+                            )
+                        } else if (!isBn && !enPron.isNullOrBlank()) {
+                            Text(
+                                text = enPron,
+                                color = palette.onSurface.copy(alpha = 0.84f),
+                                fontSize = theme.sp(13.5f),
+                                lineHeight = theme.sp(21f),
+                                fontWeight = FontWeight.Medium,
+                            )
                         }
                     }
-
-                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
                     // Paired Bangla / English Meaning directly below its exact Ayah
                     AnimatedContent(

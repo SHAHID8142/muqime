@@ -9,9 +9,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,6 +35,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -263,42 +266,55 @@ fun HomeScreen(
             heroContent()
         }
 
-        // 3. Bespoke Dual Utility Instruments: Mini Qibla Bearing Dial + Live Tri-Date Tear Sheet
+        // 3. Bespoke Seamless Qibla & Tri-Calendar Instrument Band (Zero Boxed Cards!)
         item(key = "home_instruments") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                QiblaMiniInstrumentCard(
-                    bearingDeg = state.qiblaBearingFloat,
-                    degLabel = state.qiblaDegLabel,
-                    cardinal = state.qiblaCardinal,
-                    cityDisplay = state.cityDisplay,
-                    title = strings.tabQibla,
-                    isBn = isBn,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onOpenQibla()
-                    },
-                    modifier = Modifier.weight(1f),
-                )
-
-                TriDateEditorialCard(
-                    hijriDay = state.calHijriDay,
-                    hijriMonth = state.calHijriMonth,
-                    banglaShort = state.calBanglaShort,
-                    gregShort = state.calGregShort,
-                    title = strings.tabCalendar,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onOpenCalendar()
-                    },
-                    modifier = Modifier.weight(1f),
-                )
+            val hijriYearText = state.hijriDate.substringAfter(state.calHijriMonth, "").trim()
+            Column(modifier = Modifier.fillMaxWidth()) {
+                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    QiblaOpenInstrument(
+                        bearingDeg = state.qiblaBearingFloat,
+                        degLabel = state.qiblaDegLabel,
+                        cardinal = state.qiblaCardinal,
+                        cityDisplay = state.cityDisplay,
+                        title = strings.tabQibla,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenQibla()
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    VerticalDivider(
+                        thickness = 1.dp,
+                        color = palette.hairline,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .padding(vertical = 14.dp),
+                    )
+                    TriDateOpenInstrument(
+                        hijriDay = state.calHijriDay,
+                        hijriMonth = state.calHijriMonth,
+                        hijriYear = hijriYearText,
+                        banglaShort = state.calBanglaShort,
+                        gregShort = state.calGregShort,
+                        title = strings.tabCalendar,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onOpenCalendar()
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
             }
         }
 
-        // 4. Seamless "Continue Learning & Quick Study" Section (Zero Box-in-Box Nesting!)
+        // 4. Seamless "Continue Learning & Quick Study" Section directly on Canvas
         item(key = "home_learn_section_header") {
             val allDone = state.totalLessons > 0 && state.completedLessons >= state.totalLessons
             val progress = if (state.totalLessons == 0) 0f else {
@@ -307,7 +323,7 @@ fun HomeScreen(
 
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
                     modifier = Modifier
@@ -357,24 +373,19 @@ fun HomeScreen(
                     }
                 }
 
-                // Single clean spotlight card for the active next lesson (no nested borders inside!)
-                if (!state.nextLessonTitle.isNullOrBlank() && !state.nextLessonId.isNullOrBlank()) {
-                    Surface(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onOpenNextLesson(state.nextLessonId)
-                        },
-                        shape = RoundedCornerShape(MuqimeRadius.card),
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
+                // Seamless Editorial Study List directly on Canvas (Next Lesson -> Surah Library -> Duas)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    if (!state.nextLessonTitle.isNullOrBlank() && !state.nextLessonId.isNullOrBlank()) {
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onOpenNextLesson(state.nextLessonId)
+                                }
+                                .padding(vertical = 12.dp, horizontal = 2.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -391,7 +402,7 @@ fun HomeScreen(
                                     ),
                                     contentDescription = null,
                                     contentScale = ContentScale.Fit,
-                                    modifier = Modifier.size(46.dp),
+                                    modifier = Modifier.size(42.dp),
                                 )
                                 Column(
                                     modifier = Modifier.weight(1f),
@@ -441,6 +452,7 @@ fun HomeScreen(
                                     imageVector = Icons.Rounded.ChevronRight,
                                     contentDescription = null,
                                     tint = palette.mutedText,
+                                    modifier = Modifier.size(18.dp),
                                 )
                             }
 
@@ -448,18 +460,16 @@ fun HomeScreen(
                                 progress = { progress.coerceIn(0.02f, 1f) },
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(5.dp)
+                                    .height(4.dp)
                                     .clip(CircleShape),
                                 color = palette.brandPine,
                                 trackColor = palette.surfaceRecessed,
                                 drawStopIndicator = {},
                             )
                         }
+                        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
                     }
-                }
 
-                // Seamless Editorial Shortcut Rows directly on Canvas (no card box!)
-                Column(modifier = Modifier.fillMaxWidth()) {
                     SeamlessQuickRow(
                         iconRes = R.drawable.surah_library_mushaf_clay,
                         title = if (isBn) "সূরা লাইব্রেরি ও অফলাইন অডিও" else "Surah Library & Offline Audio",
@@ -520,143 +530,167 @@ fun HomeScreen(
 }
 
 @Composable
-private fun QiblaMiniInstrumentCard(
+private fun QiblaOpenInstrument(
     bearingDeg: Float,
     degLabel: String,
     cardinal: String,
     cityDisplay: String,
     title: String,
-    isBn: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val dialRingColor = palette.hairline
-    val dialTickColor = palette.mutedText.copy(alpha = 0.45f)
+    val dialTickColor = palette.mutedText.copy(alpha = 0.42f)
+    val dialMajorTickColor = palette.secondaryText.copy(alpha = 0.72f)
     val dialNeedleColor = palette.brandPine
-    val dialCoreGlow = palette.primary
+    val dialArcColor = palette.primary.copy(alpha = if (theme.isDark) 0.42f else 0.75f)
+    val dialPlateColor = palette.surfaceRecessed.copy(alpha = if (theme.isDark) 0.72f else 0.65f)
 
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        shape = RoundedCornerShape(MuqimeRadius.card),
-        color = palette.surfaceCard,
-        border = BorderStroke(1.dp, palette.hairline),
-        shadowElevation = 0.dp,
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(top = 14.dp, bottom = 14.dp, end = 14.dp, start = 2.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.weight(1f),
             ) {
-                // Live Calibrated Mini Compass Dial showing exact Qibla azimuth for current district
                 Box(
-                    modifier = Modifier.size(52.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Canvas(modifier = Modifier.fillMaxSize()) {
-                        val r = size.minDimension / 2f
-                        val c = center
-                        drawCircle(
-                            color = dialRingColor,
-                            radius = r - 2.dp.toPx(),
-                            style = Stroke(width = 1.2.dp.toPx()),
-                        )
-                        for (i in 0 until 12) {
-                            val angleRad = (i * 30.0) * PI / 180.0
-                            val inner = r - (if (i % 3 == 0) 7.dp.toPx() else 4.5.dp.toPx())
-                            val outer = r - 2.5.dp.toPx()
-                            drawLine(
-                                color = if (i == 0) dialNeedleColor else dialTickColor,
-                                start = Offset(
-                                    c.x + (inner * cos(angleRad)).toFloat(),
-                                    c.y + (inner * sin(angleRad)).toFloat(),
-                                ),
-                                end = Offset(
-                                    c.x + (outer * cos(angleRad)).toFloat(),
-                                    c.y + (outer * sin(angleRad)).toFloat(),
-                                ),
-                                strokeWidth = if (i % 3 == 0) 1.6.dp.toPx() else 1.dp.toPx(),
-                                cap = StrokeCap.Round,
-                            )
-                        }
-                        rotate(degrees = bearingDeg, pivot = c) {
-                            val tipY = c.y - (r - 8.dp.toPx())
-                            val arrow = Path().apply {
-                                moveTo(c.x, tipY)
-                                lineTo(c.x - 4.5.dp.toPx(), c.y + 4.dp.toPx())
-                                lineTo(c.x, c.y + 1.dp.toPx())
-                                lineTo(c.x + 4.5.dp.toPx(), c.y + 4.dp.toPx())
-                                close()
-                            }
-                            drawPath(arrow, color = dialNeedleColor)
-                            drawCircle(
-                                color = dialCoreGlow,
-                                radius = 3.dp.toPx(),
-                                center = Offset(c.x, tipY),
-                            )
-                        }
-                    }
-                    Image(
-                        painter = painterResource(id = R.drawable.kaaba_qibla_clay),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(18.dp),
-                    )
-                }
-
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = null,
-                    tint = palette.mutedText,
-                    modifier = Modifier.size(18.dp),
+                    modifier = Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(palette.brandPine),
                 )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Row(
-                    verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    Text(
-                        text = "$degLabel°",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.onSurface,
-                                fontSize = theme.sp(21f),
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        ),
-                    )
-                    Text(
-                        text = cardinal,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.brandPine,
-                                fontSize = theme.sp(13f),
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        ),
-                        modifier = Modifier.padding(bottom = 2.dp),
-                    )
-                }
                 Text(
                     text = "$title · $cityDisplay",
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
                             fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.SemiBold,
                         ),
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = palette.mutedText,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+
+        Spacer(Modifier.height(10.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(72.dp)
+                    .clip(CircleShape)
+                    .background(dialPlateColor),
+                contentAlignment = Alignment.Center,
+            ) {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    val r = size.minDimension / 2f
+                    val c = center
+                    val arcInset = 5.dp.toPx()
+
+                    drawCircle(
+                        color = dialRingColor,
+                        radius = r - 1.5.dp.toPx(),
+                        style = Stroke(width = 1.dp.toPx()),
+                    )
+
+                    drawArc(
+                        color = dialArcColor,
+                        startAngle = -90f,
+                        sweepAngle = bearingDeg,
+                        useCenter = false,
+                        topLeft = Offset(arcInset, arcInset),
+                        size = androidx.compose.ui.geometry.Size(
+                            size.width - arcInset * 2f,
+                            size.height - arcInset * 2f,
+                        ),
+                        style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round),
+                    )
+
+                    for (i in 0 until 24) {
+                        val isCardinal = i % 6 == 0
+                        val angleRad = (i * 15.0) * PI / 180.0
+                        val inner = r - (if (isCardinal) 7.5.dp.toPx() else 4.5.dp.toPx())
+                        val outer = r - 2.dp.toPx()
+                        drawLine(
+                            color = if (i == 18) dialNeedleColor else if (isCardinal) dialMajorTickColor else dialTickColor,
+                            start = Offset(
+                                c.x + (inner * cos(angleRad)).toFloat(),
+                                c.y + (inner * sin(angleRad)).toFloat(),
+                            ),
+                            end = Offset(
+                                c.x + (outer * cos(angleRad)).toFloat(),
+                                c.y + (outer * sin(angleRad)).toFloat(),
+                            ),
+                            strokeWidth = if (isCardinal) 1.5.dp.toPx() else 0.9.dp.toPx(),
+                            cap = StrokeCap.Round,
+                        )
+                    }
+
+                    rotate(degrees = bearingDeg, pivot = c) {
+                        val tipY = c.y - (r - 6.dp.toPx())
+                        val pointer = Path().apply {
+                            moveTo(c.x, tipY)
+                            lineTo(c.x - 4.2.dp.toPx(), c.y + 3.dp.toPx())
+                            lineTo(c.x, c.y - 1.dp.toPx())
+                            lineTo(c.x + 4.2.dp.toPx(), c.y + 3.dp.toPx())
+                            close()
+                        }
+                        drawPath(pointer, color = dialNeedleColor)
+                    }
+                }
+                Image(
+                    painter = painterResource(id = R.drawable.kaaba_qibla_clay),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(21.dp),
+                )
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(
+                    text = "$degLabel°",
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(24f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
+                )
+                Text(
+                    text = cardinal,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.brandPine,
+                            fontSize = theme.sp(13.5f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                 )
             }
         }
@@ -664,9 +698,10 @@ private fun QiblaMiniInstrumentCard(
 }
 
 @Composable
-private fun TriDateEditorialCard(
+private fun TriDateOpenInstrument(
     hijriDay: String,
     hijriMonth: String,
+    hijriYear: String,
     banglaShort: String,
     gregShort: String,
     title: String,
@@ -678,71 +713,73 @@ private fun TriDateEditorialCard(
     val gregTint = if (theme.isDark) Color(0xFF8FA8B8) else Color(0xFF476072)
     val banglaTint = if (theme.isDark) Color(0xFFC9A678) else Color(0xFF8C6239)
 
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        shape = RoundedCornerShape(MuqimeRadius.card),
-        color = palette.surfaceCard,
-        border = BorderStroke(1.dp, palette.hairline),
-        shadowElevation = 0.dp,
+    Column(
+        modifier = modifier
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
+            .padding(top = 14.dp, bottom = 14.dp, start = 14.dp, end = 2.dp),
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(52.dp)
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(palette.surfaceRecessed),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = hijriDay,
-                            style = banglaStyle(
-                                TextStyle(
-                                    color = palette.brandPine,
-                                    fontSize = theme.sp(22f),
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            ),
-                        )
-                    }
-                    Text(
-                        text = hijriMonth,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.secondaryText,
-                                fontSize = theme.sp(13.5f),
-                                fontWeight = FontWeight.SemiBold,
-                            ),
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = null,
-                    tint = palette.mutedText,
-                    modifier = Modifier.size(18.dp),
+                Box(
+                    modifier = Modifier
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(banglaTint),
                 )
-            }
-
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
                     text = title,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.mutedText,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Icon(
+                imageVector = Icons.Rounded.ChevronRight,
+                contentDescription = null,
+                tint = palette.mutedText,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.Bottom,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = hijriDay,
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.brandPine,
+                        fontSize = theme.sp(38f),
+                        fontWeight = FontWeight.Bold,
+                    ),
+                ),
+            )
+            Column(
+                modifier = Modifier.padding(bottom = 5.dp),
+                verticalArrangement = Arrangement.spacedBy(0.dp),
+            ) {
+                Text(
+                    text = hijriMonth,
                     style = banglaStyle(
                         TextStyle(
                             color = palette.onSurface,
@@ -753,40 +790,69 @@ private fun TriDateEditorialCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
+                if (hijriYear.isNotBlank()) {
                     Text(
-                        text = banglaShort,
+                        text = hijriYear,
                         style = banglaStyle(
                             TextStyle(
-                                color = banglaTint,
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.SemiBold,
+                                color = palette.mutedText,
+                                fontSize = theme.sp(11.5f),
                             ),
                         ),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = "·",
-                        color = palette.mutedText,
-                        fontSize = theme.sp(12f),
-                    )
-                    Text(
-                        text = gregShort,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = gregTint,
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.SemiBold,
-                            ),
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
+            }
+        }
+
+        Spacer(Modifier.height(6.dp))
+
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(5.dp)
+                        .clip(CircleShape)
+                        .background(banglaTint),
+                )
+                Text(
+                    text = banglaShort,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = banglaTint,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(5.dp)
+                        .clip(CircleShape)
+                        .background(gregTint),
+                )
+                Text(
+                    text = gregShort,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = gregTint,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

@@ -351,8 +351,8 @@ fun DuaStudyView(
             }
         }
 
-        // 4. Dua Cards
-        step.duas.forEach { dua ->
+        // 4. Seamless Open-Canvas Dua Entries (zero stacked boxed cards)
+        step.duas.forEachIndexed { idx, dua ->
             val memKey = "${step.id}:${dua.id}"
             val isMemorized = memKey in memorizedKeys
             val isRevealed = revealedMap[dua.id] == true
@@ -360,28 +360,24 @@ fun DuaStudyView(
             val hideArabic = mode == SurahStudyMode.MEMORIZE && !isRevealed
             val hideMeaning = mode == SurahStudyMode.MEANING && !isRevealed
 
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (mode != SurahStudyMode.READ) {
-                            Modifier.tactileClickable(pressedScale = 0.985f) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                revealedMap[dua.id] = !isRevealed
-                            }
-                        } else {
-                            Modifier
-                        },
-                    ),
-                shape = RoundedCornerShape(22.dp),
-                color = palette.surfaceCard,
-                border = BorderStroke(1.dp, palette.hairline),
-                shadowElevation = 0.dp,
-            ) {
+            Column(modifier = Modifier.fillMaxWidth()) {
+                if (idx > 0) {
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
+                        .then(
+                            if (mode != SurahStudyMode.READ) {
+                                Modifier.tactileClickable(pressedScale = 0.99f) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    revealedMap[dua.id] = !isRevealed
+                                }
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(horizontal = 2.dp, vertical = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     // Card Header Row
@@ -559,28 +555,18 @@ fun DuaStudyView(
                     if (showPronunciation && !hideArabic) {
                         val pron = if (isBn) dua.transliterationBn else dua.transliterationEn
                         if (pron.isNotBlank()) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(palette.surfaceRecessed.copy(alpha = 0.65f))
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                            ) {
-                                Text(
-                                    text = if (isBn) "উচ্চারণ: $pron" else pron,
-                                    color = palette.onSurface.copy(alpha = 0.9f),
-                                    style = TextStyle(
-                                        fontSize = theme.sp(14f),
-                                        lineHeight = theme.sp(22f),
-                                        fontWeight = FontWeight.Medium,
-                                        platformStyle = BanglaPlatformStyle,
-                                    ),
-                                )
-                            }
+                            Text(
+                                text = if (isBn) "উচ্চারণ: $pron" else pron,
+                                color = palette.onSurface.copy(alpha = 0.85f),
+                                style = TextStyle(
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(22f),
+                                    fontWeight = FontWeight.Medium,
+                                    platformStyle = BanglaPlatformStyle,
+                                ),
+                            )
                         }
                     }
-
-                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
                     // Paired Bangla / English Meaning
                     AnimatedContent(

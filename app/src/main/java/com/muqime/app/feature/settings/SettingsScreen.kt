@@ -64,7 +64,6 @@ import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeRadius
-import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.tactileClickable
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.TextSizeMode
@@ -602,26 +601,23 @@ private fun SettingsCard(
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
 
-    SculptedCard(
-        cornerRadius = 24.dp,
-        contentPadding = MuqimeSpacing.base,
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(MuqimeSpacing.md),
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(MuqimeSpacing.md),
-        ) {
-            Text(
-                text = title,
-                style = banglaStyle(
-                    TextStyle(
-                        color = palette.onSurface,
-                        fontSize = theme.sp(16.5f),
-                        fontWeight = FontWeight.Bold,
-                    )
+        Text(
+            text = title,
+            style = banglaStyle(
+                TextStyle(
+                    color = palette.brandPine,
+                    fontSize = theme.sp(13.5f),
+                    fontWeight = FontWeight.Bold,
                 ),
-            )
-            content()
-        }
+            ),
+        )
+        content()
+        Spacer(Modifier.height(2.dp))
+        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
     }
 }
 

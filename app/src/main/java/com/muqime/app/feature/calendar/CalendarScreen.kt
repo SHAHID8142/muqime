@@ -488,12 +488,13 @@ fun CalendarScreen(
             }
         }
 
-        // Selected Day Tri-Calendar Breakdown Card (sculpted ceramic surface)
-        SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
+        // Selected Day Tri-Calendar Breakdown directly on Open Canvas
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
                 val isWeekend = selectedDate.dayOfWeek == DayOfWeek.FRIDAY ||
                     selectedDate.dayOfWeek == DayOfWeek.SATURDAY
                 Row(
@@ -709,72 +710,73 @@ fun CalendarScreen(
                     }
                 }
             }
-        }
+        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
-        // Holidays & Notable Dates This Month (sculpted ceramic surface)
+        // Holidays & Notable Dates This Month directly on Open Canvas
         if (monthHolidays.isNotEmpty()) {
-            SculptedCard(cornerRadius = 24.dp, contentPadding = 16.dp) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = strings.calMonthMilestonesTitle,
-                        color = palette.mutedText,
-                        fontSize = theme.sp(13f),
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    monthHolidays.forEachIndexed { idx, (holidayDate, holiday) ->
-                        val tri = remember(holidayDate) { TriCalendar.fromGregorian(holidayDate) }
-                        val isSel = holidayDate == selectedDate
-                        if (idx > 0) {
-                            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
-                        }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(if (isSel) palette.surfaceRecessed else Color.Transparent)
-                                .clickable(role = Role.Button) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    selectedDate = holidayDate
-                                }
-                                .padding(horizontal = 6.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(7.dp)
-                                    .clip(CircleShape)
-                                    .background(holidayColor),
-                            )
-                            Column(
-                                modifier = Modifier.weight(1f),
-                                verticalArrangement = Arrangement.spacedBy(2.dp),
-                            ) {
-                                Text(
-                                    text = holiday.title,
-                                    color = palette.onSurface,
-                                    fontSize = theme.sp(14.5f),
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                                Text(
-                                    text = "${TriCalendar.formatGregorianFull(tri.gregorian, strings.lang)}  ·  ${TriCalendar.formatBanglaFull(tri.bangla, strings.lang)}",
-                                    color = palette.mutedText,
-                                    fontSize = theme.sp(12f),
-                                )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = strings.calMonthMilestonesTitle,
+                    color = palette.brandPine,
+                    fontSize = theme.sp(13.5f),
+                    fontWeight = FontWeight.Bold,
+                )
+                monthHolidays.forEachIndexed { idx, (holidayDate, holiday) ->
+                    val tri = remember(holidayDate) { TriCalendar.fromGregorian(holidayDate) }
+                    val isSel = holidayDate == selectedDate
+                    if (idx > 0) {
+                        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isSel) palette.surfaceRecessed else Color.Transparent)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                selectedDate = holidayDate
                             }
+                            .padding(horizontal = 6.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(holidayColor),
+                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
                             Text(
-                                text = TriCalendar.formatHijriFull(tri.hijri, strings.lang),
-                                color = palette.brandPine,
-                                fontSize = theme.sp(12.5f),
+                                text = holiday.title,
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14.5f),
                                 fontWeight = FontWeight.SemiBold,
                             )
+                            Text(
+                                text = "${TriCalendar.formatGregorianFull(tri.gregorian, strings.lang)}  ·  ${TriCalendar.formatBanglaFull(tri.bangla, strings.lang)}",
+                                color = palette.mutedText,
+                                fontSize = theme.sp(12f),
+                            )
                         }
+                        Text(
+                            text = TriCalendar.formatHijriFull(tri.hijri, strings.lang),
+                            color = palette.brandPine,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.SemiBold,
+                        )
                     }
                 }
             }
+            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
         }
 
         Text(
