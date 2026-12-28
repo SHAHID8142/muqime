@@ -105,6 +105,24 @@ class SalahContentGuardTest {
                 }
             }
         }
+        val lessonsById = curriculum.units.flatMap { it.lessons }.associateBy { it.id }
+        listOf("2.2", "2.3", "2.4").forEach { fid ->
+            val fLesson = lessonsById[fid]!!
+            assertTrue(
+                "Fard lesson $fid must include inline Masbuq latecomer scenarios",
+                fLesson.steps.any { it.masbuqScenarios.isNotEmpty() },
+            )
+            assertTrue(
+                "Fard lesson $fid must include chronological visual action_stages",
+                fLesson.steps.all { it.actionStages.isNotEmpty() || it.masbuqScenarios.isNotEmpty() },
+            )
+            fLesson.steps.forEach { st ->
+                assertFalse(
+                    "Fard step ${st.id} must keep all content inline without cross-nav redirects",
+                    st.bodyBn.contains("পাঠে রয়েছে") || st.bodyBn.contains("পাঠে দেখুন"),
+                )
+            }
+        }
     }
 
     @Test

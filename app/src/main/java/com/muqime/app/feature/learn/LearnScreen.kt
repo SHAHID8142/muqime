@@ -12,14 +12,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -1094,9 +1097,11 @@ fun LearnLessonPlayerScreen(
     var scriptStyle by remember { mutableStateOf(progressStore.quranScriptStyle()) }
     var showPronunciation by remember { mutableStateOf(progressStore.showPronunciation()) }
 
-    val lesson = remember(context, lessonId) {
-        runCatching { SalahContentRepository.loadFromAssets(context) }
-            .getOrNull()
+    val curriculum = remember(context) {
+        runCatching { SalahContentRepository.loadFromAssets(context) }.getOrNull()
+    }
+    val lesson = remember(curriculum, lessonId) {
+        curriculum
             ?.units
             ?.flatMap { it.lessons }
             ?.firstOrNull { it.id == lessonId }
@@ -1357,9 +1362,19 @@ fun LearnLessonPlayerScreen(
                             .verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
+                        val inlineSurahStep = remember<SalahStep?>(curriculum, step.inlineSurahStepId) {
+                            step.inlineSurahStepId?.let { targetId ->
+                                curriculum
+                                    ?.units
+                                    ?.flatMap { it.lessons }
+                                    ?.flatMap { it.steps }
+                                    ?.firstOrNull { it.id == targetId }
+                            }
+                        }
                         GuidedStepCard(
                             lessonId = lesson.id,
                             step = step,
+                            inlineSurahStep = inlineSurahStep,
                             isBn = isBn,
                             isActivePage = pagerState.currentPage == pageIdx,
                             scriptStyle = scriptStyle,
@@ -1432,6 +1447,7 @@ fun LearnLessonPlayerScreen(
 private fun GuidedStepCard(
     lessonId: String,
     step: SalahStep,
+    inlineSurahStep: SalahStep?,
     isBn: Boolean,
     isActivePage: Boolean,
     scriptStyle: QuranScriptStyle,
@@ -1472,35 +1488,46 @@ private fun GuidedStepCard(
     val phraseAudio = remember(step.id, phraseTracks) {
         DuaAudioController(context = context, tracks = phraseTracks)
     }
+    val surahScope = rememberCoroutineScope()
+    val inlineSurahAudio = remember(step.id, inlineSurahStep?.id) {
+        inlineSurahStep?.let { SurahAudioController(context = context, ayahs = it.ayahs, scope = surahScope) }
+    }
     DisposableEffect(step.id) {
-        onDispose { phraseAudio.release() }
+        onDispose {
+            phraseAudio.release()
+            inlineSurahAudio?.release()
+        }
     }
     LaunchedEffect(isActivePage) {
-        if (!isActivePage) phraseAudio.stop()
+        if (!isActivePage) {
+            phraseAudio.stop()
+            inlineSurahAudio?.stop()
+        }
     }
     val audioState = phraseAudio.state
+    var showInlineSurah by rememberSaveable(step.id) { mutableStateOf(false) }
 
-    // Seamless Sanctuary Editorial Reading Flow directly on background canvas (zero outer box or nested card!)
+    // Seamless Sanctuary Editorial Reading Flow directly on open canvas (zero nested card boxes!)
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 2.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // 1. Generous Focal Visual Stage (explains the step visually before text!)
+        // 1. Generous Focal Visual Stage (unobstructed visual-first illustration!)
         val stageBg = if (isPostureDiagram) {
             if (theme.isDark) Color(0xFF1F2722) else Color(0xFFEEF2EC)
         } else {
-            palette.surfaceRecessed.copy(alpha = 0.65f)
+            palette.surfaceRecessed.copy(alpha = 0.50f)
         }
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(if (isPostureDiagram) 220.dp else 178.dp)
-                .clip(RoundedCornerShape(24.dp))
+                .clip(RoundedCornerShape(22.dp))
                 .background(stageBg)
-                .padding(if (isPostureDiagram) 14.dp else 20.dp),
+                .padding(if (isPostureDiagram) 14.dp else 18.dp),
             contentAlignment = Alignment.Center,
         ) {
             Image(
@@ -1509,8 +1536,10 @@ private fun GuidedStepCard(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
             )
+        }
 
-            // Classification Badge tucked cleanly inside top-left of visual stage
+        // 2. Eyebrow Classification Pill + Crisp Editorial Heading & Body Copy on Open Canvas
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val badgeText = if (isBn) step.ruleBadgeBn else step.ruleBadgeEn
             if (!badgeText.isNullOrBlank()) {
                 val (badgeBg, badgeFg) = when (step.ruleBadgeTone) {
@@ -1521,7 +1550,6 @@ private fun GuidedStepCard(
                 }
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopStart)
                         .clip(RoundedCornerShape(10.dp))
                         .background(badgeBg)
                         .padding(horizontal = 10.dp, vertical = 4.dp),
@@ -1534,10 +1562,6 @@ private fun GuidedStepCard(
                     )
                 }
             }
-        }
-
-        // 2. Crisp Editorial Heading & Comfortable Body Copy on Open Canvas
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = if (isBn) step.headingBn else step.headingEn,
                 style = banglaStyle(
@@ -1561,16 +1585,35 @@ private fun GuidedStepCard(
             )
         }
 
+        // 2A. Visual Chronological Action Timeline (for step-by-step Salah flows)
+        if (step.actionStages.isNotEmpty()) {
+            ActionStagesTimeline(
+                stages = step.actionStages,
+                isBn = isBn,
+            )
+        }
+
+        // 2B. Interactive Masbuq (Congregation Latecomer) Switcher & Rak'ah Breakdown
+        if (step.masbuqScenarios.isNotEmpty()) {
+            MasbuqScenarioSection(
+                stepId = step.id,
+                scenarios = step.masbuqScenarios,
+                isBn = isBn,
+            )
+        }
+
         val arabic = step.arabicPlaceholder
         if (!arabic.isNullOrBlank() && !arabic.trimStart().startsWith("[PLACEHOLDER")) {
             val stepTrack = phraseTracks.firstOrNull { it.id == "step_${step.id}" }
             val isStepPlaying = stepTrack != null && audioState.activeTrackId == stepTrack.id && audioState.isPlaying
+            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(palette.surfaceRecessed.copy(alpha = 0.72f))
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .background(
+                        if (isStepPlaying) palette.surfaceRecessed.copy(alpha = 0.52f) else Color.Transparent,
+                    )
+                    .padding(vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (stepTrack != null) {
@@ -1581,12 +1624,13 @@ private fun GuidedStepCard(
                         Row(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(999.dp))
-                                .background(if (isStepPlaying) palette.brandPine else palette.surfaceCard)
+                                .background(if (isStepPlaying) palette.brandPine else palette.surfaceRecessed)
                                 .clickable(role = Role.Button) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    inlineSurahAudio?.stop()
                                     phraseAudio.toggleTrack(stepTrack)
                                 }
-                                .padding(horizontal = 10.dp, vertical = 5.dp),
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
@@ -1626,27 +1670,24 @@ private fun GuidedStepCard(
             }
         }
 
-        // Inline Arabic Phrases & Duas (with built-in audio, zero cross-navigation redirect!)
+        // 3. Inline Arabic Phrases & Duas (open-canvas hairline rhythm, zero nested card boxes!)
         if (step.inlinePhrases.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth()) {
-                step.inlinePhrases.forEachIndexed { idx, phrase ->
+                step.inlinePhrases.forEach { phrase ->
                     val phraseTrack = phraseTracks.firstOrNull { it.id == phrase.id }
                     val isPlayingPhrase = phraseTrack != null && audioState.activeTrackId == phraseTrack.id && audioState.isPlaying
-                    if (idx > 0) {
-                        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
-                    }
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
                             .background(
                                 if (isPlayingPhrase) {
-                                    palette.surfaceRecessed.copy(alpha = 0.72f)
+                                    palette.surfaceRecessed.copy(alpha = 0.52f)
                                 } else {
-                                    palette.surfaceRecessed.copy(alpha = 0.42f)
+                                    Color.Transparent
                                 },
                             )
-                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                            .padding(vertical = 14.dp, horizontal = 2.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Row(
@@ -1654,37 +1695,25 @@ private fun GuidedStepCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(palette.badgeSage)
-                                    .padding(horizontal = 9.dp, vertical = 4.dp),
-                            ) {
-                                Text(
-                                    text = if (isBn) phrase.labelBn else phrase.labelEn,
-                                    color = palette.onBadgeSage,
-                                    fontSize = theme.sp(12f),
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
+                            Text(
+                                text = if (isBn) phrase.labelBn else phrase.labelEn,
+                                color = palette.brandPine,
+                                fontSize = theme.sp(13f),
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.weight(1f).padding(end = 8.dp),
+                            )
 
                             if (phraseTrack != null) {
                                 Row(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(999.dp))
-                                        .background(if (isPlayingPhrase) palette.brandPine else palette.surfaceCard)
-                                        .border(
-                                            BorderStroke(
-                                                1.dp,
-                                                if (isPlayingPhrase) palette.brandPine else palette.hairline,
-                                            ),
-                                            RoundedCornerShape(999.dp),
-                                        )
+                                        .background(if (isPlayingPhrase) palette.brandPine else palette.surfaceRecessed)
                                         .clickable(role = Role.Button) {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            inlineSurahAudio?.stop()
                                             phraseAudio.toggleTrack(phraseTrack)
                                         }
-                                        .padding(horizontal = 11.dp, vertical = 6.dp),
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 ) {
@@ -1763,14 +1792,164 @@ private fun GuidedStepCard(
                             )
                         }
                     }
-                    if (idx < step.inlinePhrases.lastIndex) {
-                        Spacer(Modifier.height(10.dp))
+                }
+            }
+        }
+
+        // 4. Inline Expandable Surah (e.g. Surah Al-Fatihah inside Qiyam — zero redirect!)
+        if (inlineSurahStep != null && inlineSurahAudio != null) {
+            val sState = inlineSurahAudio.state
+            val isFatihahPlaying = sState.isPlaying || sState.isLoading
+            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            showInlineSurah = !showInlineSurah
+                        }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                        Text(
+                            text = if (isBn) "সূরা আল-ফাতিহা (৭ আয়াত)" else "Surah Al-Fatihah (7 Ayahs)",
+                            color = palette.onSurface,
+                            fontSize = theme.sp(15.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            text = if (showInlineSurah) {
+                                if (isBn) "লুকান" else "Collapse"
+                            } else {
+                                if (isBn) "পূর্ণ আরবি, অর্থ ও তিলাওয়াত এখানেই খুলুন" else "Tap to expand full text & recitation inline"
+                            },
+                            color = palette.brandPine,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.Medium,
+                        )
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(if (isFatihahPlaying) palette.brandPine else palette.surfaceRecessed)
+                                .clickable(role = Role.Button) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    phraseAudio.stop()
+                                    if (!isFatihahPlaying) {
+                                        showInlineSurah = true
+                                    }
+                                    inlineSurahAudio.toggleFullSurah()
+                                }
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (isFatihahPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isBn) "ফাতিহা শুনুন" else "Play Al-Fatihah",
+                                tint = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = if (sState.isLoading) {
+                                    if (isBn) "লোড..." else "Loading"
+                                } else if (sState.isPlaying) {
+                                    if (isBn) "চলছে" else "Playing"
+                                } else {
+                                    if (isBn) "শুনুন" else "Play"
+                                },
+                                color = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
+                                fontSize = theme.sp(12f),
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                        Icon(
+                            imageVector = if (showInlineSurah) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = palette.mutedText,
+                        )
+                    }
+                }
+
+                AnimatedVisibility(visible = showInlineSurah) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        val err = if (isBn) sState.errorBn else sState.errorEn
+                        if (!err.isNullOrBlank()) {
+                            Text(
+                                text = err,
+                                color = palette.destructiveInk,
+                                fontSize = theme.sp(12.5f),
+                            )
+                        }
+                        inlineSurahStep.ayahs.forEach { ayah ->
+                            val isActiveAyah = sState.activeAyahNumber == ayah.number && sState.isPlaying
+                            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .background(
+                                        if (isActiveAyah) palette.surfaceRecessed.copy(alpha = 0.52f) else Color.Transparent,
+                                    )
+                                    .clickable {
+                                        phraseAudio.stop()
+                                        inlineSurahAudio.toggleAyah(ayah)
+                                    }
+                                    .padding(vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                val ayahArabic = if (scriptStyle == QuranScriptStyle.INDOPAK && ayah.arabicIndopak.isNotBlank()) {
+                                    ayah.arabicIndopak
+                                } else {
+                                    ayah.arabic
+                                }
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                    Text(
+                                        text = "${ayahArabic} ﴿${if (isBn) toBnDigits(ayah.number) else ayah.number}﴾",
+                                        color = if (isActiveAyah) palette.brandPine else palette.onSurface,
+                                        style = TextStyle(
+                                            fontFamily = quranFont,
+                                            fontSize = theme.sp(23f),
+                                            lineHeight = theme.sp(48f),
+                                            textAlign = TextAlign.Start,
+                                            platformStyle = PlatformTextStyle(includeFontPadding = true),
+                                        ),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                Text(
+                                    text = if (isBn) ayah.bn else ayah.en,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.secondaryText,
+                                            fontSize = theme.sp(13.5f),
+                                            lineHeight = theme.sp(21f),
+                                        ),
+                                    ),
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
 
-        // 3. Seamless Contextual Icon-Led Takeaways (zero 1/2/3 circles, zero nested boxes!)
+        // 5. Seamless Open-Spine Takeaways (for Unit 1 & Lesson 2.5 — zero square icon boxes!)
         val points = if (isBn) step.keyPointsBn else step.keyPointsEn
         if (points.isNotEmpty()) {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -1785,25 +1964,16 @@ private fun GuidedStepCard(
                         verticalAlignment = Alignment.Top,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .padding(top = 2.dp)
-                                .size(36.dp)
-                                .clip(RoundedCornerShape(11.dp))
-                                .background(palette.surfaceRecessed),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = takeawayIconFor(step.id, idx, step.ruleBadgeTone),
-                                contentDescription = null,
-                                tint = if (step.ruleBadgeTone == "warning") {
-                                    palette.destructiveInk
-                                } else {
-                                    palette.brandPine
-                                },
-                                modifier = Modifier.size(19.dp),
-                            )
-                        }
+                        Icon(
+                            imageVector = takeawayIconFor(step.id, idx, step.ruleBadgeTone),
+                            contentDescription = null,
+                            tint = if (step.ruleBadgeTone == "warning") {
+                                palette.destructiveInk
+                            } else {
+                                palette.brandPine
+                            },
+                            modifier = Modifier.padding(top = 2.dp).size(20.dp),
+                        )
                         Text(
                             text = pt,
                             style = banglaStyle(
@@ -1828,6 +1998,249 @@ private fun GuidedStepCard(
                 fontSize = theme.sp(12f),
                 lineHeight = theme.sp(18f),
             )
+        }
+    }
+}
+
+@Composable
+private fun ActionStagesTimeline(
+    stages: List<SalahActionStage>,
+    isBn: Boolean,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        stages.forEachIndexed { idx, stage ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min)
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .background(palette.brandPine),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        val numLabel = if (isBn) toBnDigits(idx + 1) else "${idx + 1}"
+                        Text(
+                            text = numLabel,
+                            color = palette.onBrandPine,
+                            fontSize = theme.sp(12.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    if (idx < stages.lastIndex) {
+                        Box(
+                            modifier = Modifier
+                                .padding(top = 6.dp)
+                                .width(1.5.dp)
+                                .weight(1f)
+                                .background(palette.hairline),
+                        )
+                    }
+                }
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(bottom = if (idx < stages.lastIndex) 10.dp else 2.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    val cue = if (isBn) stage.cueTagBn else stage.cueTagEn
+                    if (!cue.isNullOrBlank()) {
+                        Text(
+                            text = cue,
+                            color = palette.brandPine,
+                            fontSize = theme.sp(11.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Text(
+                        text = if (isBn) stage.titleBn else stage.titleEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(15.5f),
+                                fontWeight = FontWeight.Bold,
+                                lineHeight = theme.sp(22f),
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = if (isBn) stage.detailBn else stage.detailEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(14.5f),
+                                lineHeight = theme.sp(22f),
+                            ),
+                        ),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MasbuqScenarioSection(
+    stepId: String,
+    scenarios: List<MasbuqScenario>,
+    isBn: Boolean,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val haptics = LocalHapticFeedback.current
+    var selectedIdx by rememberSaveable(stepId) { mutableIntStateOf(0) }
+    val active = scenarios.getOrElse(selectedIdx) { scenarios.first() }
+
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            scenarios.forEachIndexed { idx, sc ->
+                val isSelected = idx == selectedIdx
+                Surface(
+                    onClick = {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        selectedIdx = idx
+                    },
+                    shape = RoundedCornerShape(MuqimeRadius.pill),
+                    color = if (isSelected) palette.brandPine else palette.surfaceCard,
+                    border = BorderStroke(1.dp, if (isSelected) palette.brandPine else palette.hairline),
+                    shadowElevation = 0.dp,
+                ) {
+                    Text(
+                        text = if (isBn) sc.tabBn else sc.tabEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (isSelected) palette.onBrandPine else palette.secondaryText,
+                                fontSize = theme.sp(12.5f),
+                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            ),
+                        ),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                    )
+                }
+            }
+        }
+
+        // Open tonal callout band with left pine accent bar (no nested card border!)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .background(palette.surfaceRecessed.copy(alpha = 0.55f))
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .fillMaxHeight()
+                    .clip(CircleShape)
+                    .background(palette.brandPine),
+            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = if (isBn) active.summaryBn else active.summaryEn,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(14.5f),
+                            fontWeight = FontWeight.SemiBold,
+                            lineHeight = theme.sp(21.5f),
+                        ),
+                    ),
+                )
+                Text(
+                    text = if (isBn) active.waitRuleBn else active.waitRuleEn,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.secondaryText,
+                            fontSize = theme.sp(14f),
+                            lineHeight = theme.sp(21f),
+                        ),
+                    ),
+                )
+            }
+        }
+
+        Column(modifier = Modifier.fillMaxWidth()) {
+            active.steps.forEachIndexed { rIdx, rStep ->
+                if (rIdx > 0) {
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                }
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = if (isBn) rStep.titleBn else rStep.titleEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.brandPine,
+                                fontSize = theme.sp(15f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = if (isBn) "কিরাত: ${rStep.qiraatBn}" else "Recitation: ${rStep.qiraatEn}",
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                lineHeight = theme.sp(21f),
+                            ),
+                        ),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(
+                                if (rStep.mustSit) palette.badgePeach else palette.surfaceRecessed,
+                            )
+                            .padding(horizontal = 10.dp, vertical = 5.dp),
+                    ) {
+                        Text(
+                            text = if (isBn) "বৈঠক: ${rStep.qadahBn}" else "Sitting: ${rStep.qadahEn}",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (rStep.mustSit) palette.onBadgePeach else palette.secondaryText,
+                                    fontSize = theme.sp(13f),
+                                    fontWeight = FontWeight.SemiBold,
+                                    lineHeight = theme.sp(19f),
+                                ),
+                            ),
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -2242,6 +2655,8 @@ private fun stepIllustrationOrNull(assetName: String): Int? = when (assetName) {
     "lesson_1_3_sleep" -> R.drawable.lesson_1_3_sleep
     "lesson_1_3_valid_shield" -> R.drawable.lesson_1_3_valid_shield
     "learn_2_3_maghrib_3rakah" -> R.drawable.learn_2_3_maghrib_3rakah
+    "learn_2_2_fajr_2rakah" -> R.drawable.learn_2_2_fajr_2rakah
+    "learn_2_1_postures" -> R.drawable.learn_2_1_postures
     "learn_2_4_four_rakah" -> R.drawable.learn_2_4_four_rakah
     "learn_2_5_mistakes" -> R.drawable.learn_2_5_mistakes
     "lesson_2_5_scale_sahw" -> R.drawable.lesson_2_5_scale_sahw

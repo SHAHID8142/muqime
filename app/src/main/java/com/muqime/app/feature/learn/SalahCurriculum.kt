@@ -87,6 +87,39 @@ data class InlineArabicPhrase(
 )
 
 @Serializable
+data class SalahActionStage(
+    @SerialName("title_bn") val titleBn: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("detail_bn") val detailBn: String,
+    @SerialName("detail_en") val detailEn: String,
+    @SerialName("cue_tag_bn") val cueTagBn: String? = null,
+    @SerialName("cue_tag_en") val cueTagEn: String? = null,
+)
+
+@Serializable
+data class MasbuqRakahStep(
+    @SerialName("title_bn") val titleBn: String,
+    @SerialName("title_en") val titleEn: String,
+    @SerialName("qiraat_bn") val qiraatBn: String,
+    @SerialName("qiraat_en") val qiraatEn: String,
+    @SerialName("qadah_bn") val qadahBn: String,
+    @SerialName("qadah_en") val qadahEn: String,
+    @SerialName("must_sit") val mustSit: Boolean = false,
+)
+
+@Serializable
+data class MasbuqScenario(
+    val id: String,
+    @SerialName("tab_bn") val tabBn: String,
+    @SerialName("tab_en") val tabEn: String,
+    @SerialName("summary_bn") val summaryBn: String,
+    @SerialName("summary_en") val summaryEn: String,
+    @SerialName("wait_rule_bn") val waitRuleBn: String,
+    @SerialName("wait_rule_en") val waitRuleEn: String,
+    val steps: List<MasbuqRakahStep> = emptyList(),
+)
+
+@Serializable
 data class SalahStep(
     val id: String,
     @SerialName("heading_bn") val headingBn: String,
@@ -100,6 +133,9 @@ data class SalahStep(
     @SerialName("body_en") val bodyEn: String,
     @SerialName("key_points_bn") val keyPointsBn: List<String> = emptyList(),
     @SerialName("key_points_en") val keyPointsEn: List<String> = emptyList(),
+    @SerialName("action_stages") val actionStages: List<SalahActionStage> = emptyList(),
+    @SerialName("masbuq_scenarios") val masbuqScenarios: List<MasbuqScenario> = emptyList(),
+    @SerialName("inline_surah_step_id") val inlineSurahStepId: String? = null,
     @SerialName("arabic_placeholder") val arabicPlaceholder: String? = null,
     @SerialName("audio_asset") val audioAsset: String? = null,
     @SerialName("inline_phrases") val inlinePhrases: List<InlineArabicPhrase> = emptyList(),
