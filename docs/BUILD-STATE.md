@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** Pivot Review — **MUQIME Product, UX & UI Improvement Specification** (Roadmapping after verified UI Polish & 9-Asset checkpoint)
 - **Last Verified Checkpoint:** `sads-checkpoint-ui-polish-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Light/Dark visual QA passed)
-- **Latest Audit Release:** `v0.9.0-audit` (`versionCode = 9`, GitHub Releases)
+- **Latest Audit Release:** `v0.10.0-audit` (`versionCode = 10`, GitHub Releases)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
