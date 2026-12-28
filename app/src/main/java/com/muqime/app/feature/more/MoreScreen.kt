@@ -198,9 +198,9 @@ fun MoreScreen(
                 iconRes = R.drawable.learn_3_5_post_salah_clay,
                 title = if (isBn) "দোয়া ও তাসবিহ" else "Duas & Adhkar",
                 subtitle = if (isBn) {
-                    "নামাজ, ওযু, আযান ও মসজিদের ১৯টি দোয়া"
+                    "নামাজ, ওযু, দোয়া-এ-কুনূত ও মসজিদের ২২টি দোয়া"
                 } else {
-                    "19 authentic Salah, Wudu, Adhan & Mosque duas"
+                    "22 authentic Salah, Wudu, Qunoot & Mosque duas"
                 },
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)

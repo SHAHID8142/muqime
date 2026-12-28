@@ -1,10 +1,13 @@
 package com.muqime.app.feature.learn
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -28,14 +31,22 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -47,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -56,6 +68,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -68,6 +81,7 @@ import com.muqime.app.core.designsystem.tactileClickable
 fun DuaStudyView(
     step: SalahStep,
     isBn: Boolean,
+    isActivePage: Boolean,
     scriptStyle: QuranScriptStyle,
     onChangeScript: (QuranScriptStyle) -> Unit,
     showPronunciation: Boolean,
@@ -77,6 +91,7 @@ fun DuaStudyView(
     footerContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
@@ -86,6 +101,29 @@ fun DuaStudyView(
     val uthmaniFont = remember { FontFamily(Font(R.font.amiri_quran)) }
     val activeFont = if (scriptStyle == QuranScriptStyle.INDOPAK) indoPakFont else uthmaniFont
 
+    val tracks = remember(step.duas) {
+        step.duas.mapNotNull { dua ->
+            dua.audioAsset?.takeIf { it.isNotBlank() }?.let { asset ->
+                AssetAudioTrack(
+                    id = dua.id,
+                    assetKey = asset,
+                    labelBn = dua.labelBn,
+                    labelEn = dua.labelEn,
+                )
+            }
+        }
+    }
+    val audioController = remember(step.id, tracks) {
+        DuaAudioController(context = context, tracks = tracks)
+    }
+    DisposableEffect(step.id) {
+        onDispose { audioController.release() }
+    }
+    LaunchedEffect(isActivePage) {
+        if (!isActivePage) audioController.stop()
+    }
+    val audioState = audioController.state
+
     var mode by remember(step.id) { mutableStateOf(SurahStudyMode.READ) }
     var arabicSizeSp by remember { mutableFloatStateOf(28f) }
     val revealedMap = remember(step.id, mode) { mutableStateMapOf<String, Boolean>() }
@@ -93,12 +131,36 @@ fun DuaStudyView(
 
     val totalDuas = step.duas.size
     val memorizedInStep = step.duas.count { "${step.id}:${it.id}" in memorizedKeys }
+    val showAudioDock = audioState.activeTrackId != null ||
+        audioState.isPlaying ||
+        !audioState.errorBn.isNullOrBlank() ||
+        !audioState.errorEn.isNullOrBlank()
+
+    LaunchedEffect(audioState.activeTrackId, audioState.isPlaying, mode) {
+        val activeId = audioState.activeTrackId ?: return@LaunchedEffect
+        if (!audioState.isPlaying) return@LaunchedEffect
+        val duaIdx = step.duas.indexOfFirst { it.id == activeId }
+        if (duaIdx < 0) return@LaunchedEffect
+        val prefixCount = 1 + (if (mode != SurahStudyMode.READ) 1 else 0)
+        val targetIndex = prefixCount + duaIdx
+
+        val layoutInfo = listState.layoutInfo
+        val viewportHeight = (layoutInfo.viewportEndOffset - layoutInfo.viewportStartOffset).coerceAtLeast(0)
+        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { it.index == targetIndex }
+        val itemHeight = visibleItem?.size ?: (viewportHeight / 3)
+        val dockAllowance = if (viewportHeight > 320) 110 else 0
+        val centerOffset = -(((viewportHeight - dockAllowance - itemHeight) / 2).coerceAtLeast(20))
+        listState.animateScrollToItem(index = targetIndex, scrollOffset = centerOffset)
+    }
 
     Box(modifier = modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = 2.dp, bottom = 12.dp),
+            contentPadding = PaddingValues(
+                top = 2.dp,
+                bottom = if (showAudioDock) 98.dp else 12.dp,
+            ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "dua_controls_${step.id}") {
@@ -322,6 +384,147 @@ fun DuaStudyView(
                 }
             }
         }
+
+        // 3b. Compact Offline Dua Audio Deck (zero internet needed)
+        if (tracks.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(palette.surfaceRecessed.copy(alpha = 0.65f))
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .background(palette.onSurface)
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.togglePlayAll()
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        contentDescription = if (isBn) "সব দোয়া শুনুন" else "Listen to duas",
+                        tint = palette.surface,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(1.dp),
+                ) {
+                    Text(
+                        text = if (isBn) "দোয়া অডিও তিলাওয়াত" else "Offline Dua Audio",
+                        color = palette.onSurface,
+                        fontSize = theme.sp(13.5f),
+                        fontWeight = FontWeight.Bold,
+                    )
+                    val activeTrack = tracks.firstOrNull { it.id == audioState.activeTrackId }
+                    val statusLine = when {
+                        audioState.isPlaying && activeTrack != null -> {
+                            if (isBn) "${activeTrack.labelBn} চলছে" else "Playing: ${activeTrack.labelEn}"
+                        }
+                        activeTrack != null -> {
+                            if (isBn) "বিরতি · ${activeTrack.labelBn}" else "Paused · ${activeTrack.labelEn}"
+                        }
+                        else -> if (isBn) "অফলাইনে প্রস্তুত · যেকোনো সময় শুনুন" else "Ready offline anytime"
+                    }
+                    Text(
+                        text = statusLine,
+                        color = if (audioState.isPlaying) palette.brandPine else palette.mutedText,
+                        fontSize = theme.sp(12f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
+                        .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.toggleSpeed()
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = if (audioState.speed < 0.95f) {
+                            if (isBn) "০.৭৫×" else "0.75x"
+                        } else {
+                            if (isBn) "১×" else "1x"
+                        },
+                        color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                        fontSize = theme.sp(12f),
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                palette.badgeSage
+                            } else {
+                                palette.surfaceCard
+                            },
+                        )
+                        .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.cycleRepeatMode()
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                    ) {
+                        Icon(
+                            imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
+                                Icons.Rounded.RepeatOne
+                            } else {
+                                Icons.Rounded.Repeat
+                            },
+                            contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
+                            tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                palette.onBadgeSage
+                            } else {
+                                palette.secondaryText
+                            },
+                            modifier = Modifier.size(15.dp),
+                        )
+                        val repText = when (audioState.repeatMode) {
+                            AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                            AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                            AudioRepeatMode.LOOP_AYAH -> "∞"
+                        }
+                        Text(
+                            text = repText,
+                            color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                palette.onBadgeSage
+                            } else {
+                                palette.onSurface
+                            },
+                            fontSize = theme.sp(12f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+            }
+        }
             }
         }
 
@@ -378,14 +581,25 @@ fun DuaStudyView(
             val reps = repeatCounts[dua.id] ?: 0
             val hideArabic = mode == SurahStudyMode.MEMORIZE && !isRevealed
             val hideMeaning = mode == SurahStudyMode.MEANING && !isRevealed
+            val isThisActive = audioState.activeTrackId == dua.id
+            val isThisPlaying = isThisActive && audioState.isPlaying
+            val duaTrack = dua.audioAsset?.takeIf { it.isNotBlank() }?.let { asset ->
+                AssetAudioTrack(dua.id, asset, dua.labelBn, dua.labelEn)
+            }
+            val rowBg by animateColorAsState(
+                targetValue = if (isThisActive) palette.surfaceRecessed.copy(alpha = 0.72f) else Color.Transparent,
+                label = "duaActiveBg",
+            )
 
             Column(modifier = Modifier.fillMaxWidth()) {
-                if (idx > 0) {
+                if (idx > 0 && !isThisActive) {
                     HorizontalDivider(thickness = 1.dp, color = palette.hairline)
                 }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(rowBg)
                         .then(
                             if (mode != SurahStudyMode.READ) {
                                 Modifier.tactileClickable(pressedScale = 0.99f) {
@@ -396,7 +610,10 @@ fun DuaStudyView(
                                 Modifier
                             },
                         )
-                        .padding(horizontal = 2.dp, vertical = 14.dp),
+                        .padding(
+                            horizontal = if (isThisActive) 12.dp else 2.dp,
+                            vertical = 14.dp,
+                        ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     // Card Header Row
@@ -422,6 +639,31 @@ fun DuaStudyView(
                                     fontSize = theme.sp(12.5f),
                                     fontWeight = FontWeight.Bold,
                                 )
+                            }
+
+                            if (duaTrack != null) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isThisPlaying) palette.brandPine else palette.surfaceRecessed)
+                                        .border(
+                                            BorderStroke(1.dp, if (isThisPlaying) palette.brandPine else palette.hairline),
+                                            CircleShape,
+                                        )
+                                        .clickable(role = Role.Button) {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            audioController.toggleTrack(duaTrack)
+                                        },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = if (isThisPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                        contentDescription = if (isBn) "${dua.labelBn} শুনুন" else "Play ${dua.labelEn}",
+                                        tint = if (isThisPlaying) palette.onBrandPine else palette.onSurface,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
                             }
 
                             val repHint = if (isBn) dua.repeatHintBn else dua.repeatHintEn
@@ -672,6 +914,148 @@ fun DuaStudyView(
                 footerContent()
             }
         }
+        }
+
+        // Sticky Bottom-Revealing Audio Dock for Dua Library
+        AnimatedVisibility(
+            visible = showAudioDock,
+            enter = slideInVertically(tween(220)) { it } + fadeIn(tween(180)),
+            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(140)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 8.dp),
+        ) {
+            val activeTrack = tracks.firstOrNull { it.id == audioState.activeTrackId }
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = if (theme.isDark) Color(0xFF1A221D) else palette.surfaceCard,
+                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.28f)),
+                shadowElevation = 0.dp,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(CircleShape)
+                            .background(palette.brandPine)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.togglePlayAll()
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            contentDescription = if (isBn) "চালান বা বিরতি দিন" else "Play or pause",
+                            tint = palette.onBrandPine,
+                            modifier = Modifier.size(21.dp),
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(1.dp),
+                    ) {
+                        Text(
+                            text = if (activeTrack != null) {
+                                if (isBn) activeTrack.labelBn else activeTrack.labelEn
+                            } else {
+                                if (isBn) step.headingBn else step.headingEn
+                            },
+                            color = palette.onSurface,
+                            fontSize = theme.sp(13f),
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        val stateTxt = when {
+                            !audioState.errorBn.isNullOrBlank() && isBn -> audioState.errorBn
+                            !audioState.errorEn.isNullOrBlank() && !isBn -> audioState.errorEn
+                            audioState.isPlaying -> if (isBn) "অফলাইন অডিও চলছে" else "Playing offline audio"
+                            else -> if (isBn) "বিরতি" else "Paused"
+                        }
+                        Text(
+                            text = stateTxt,
+                            color = if (!audioState.errorBn.isNullOrBlank()) palette.destructiveInk else palette.brandPine,
+                            fontSize = theme.sp(11.5f),
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.toggleSpeed()
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (audioState.speed < 0.95f) {
+                                if (isBn) "০.৭৫×" else "0.75x"
+                            } else {
+                                if (isBn) "১×" else "1x"
+                            },
+                            color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                            fontSize = theme.sp(11.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.badgeSage else palette.surfaceRecessed)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.cycleRepeatMode()
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        val repText = when (audioState.repeatMode) {
+                            AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                            AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                            AudioRepeatMode.LOOP_AYAH -> "∞"
+                        }
+                        Text(
+                            text = repText,
+                            color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
+                            fontSize = theme.sp(11.5f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+
+                    IconButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.stop()
+                        },
+                        modifier = Modifier.size(32.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = if (isBn) "অডিও বন্ধ করুন" else "Stop audio",
+                            tint = palette.mutedText,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }

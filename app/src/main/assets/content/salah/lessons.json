@@ -111,7 +111,7 @@
           "id": "1.2",
           "title_bn": "ওযুর পূর্ণ নিয়ম",
           "title_en": "Wudu Step-by-Step",
-          "duration_min": 4,
+          "duration_min": 6,
           "steps": [
             {
               "id": "1.2-s1",
@@ -120,6 +120,7 @@
               "rule_badge_bn": "ফরজ · বাধ্যতামূলক",
               "rule_badge_en": "Fard · Obligatory",
               "rule_badge_tone": "fard",
+              "illustration_asset": "wudu_hero_clay",
               "body_bn": "সূরা আল-মায়েদার ৬ নম্বর আয়াত অনুযায়ী ওযুতে ৪টি কাজ ফরজ। এই ৪টির যেকোনো একটি বাদ পড়লে বা চুল পরিমাণ জায়গা শুকনো থাকলে ওযু শুদ্ধ হবে না।",
               "body_en": "Derived directly from Surah Al-Ma'idah (5:6), four acts are strictly obligatory (fard) in Hanafi fiqh. If any one of these is missed or even a tiny spot remains dry, Wudu is invalid.",
               "key_points_bn": [
@@ -134,96 +135,215 @@
                 "3. Wipe (masah) at least one-fourth of the head with wet hands.",
                 "4. Wash both feet up to and including the ankles once."
               ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "wudu_hero_clay"
+              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             },
             {
               "id": "1.2-s2",
-              "heading_bn": "শুরু: নিয়ত, বিসমিল্লাহ, হাত, কুলি ও নাকে পানি",
-              "heading_en": "Start: Intention, Bismillah, Hands, Mouth & Nose",
-              "rule_badge_bn": "সুন্নত",
-              "rule_badge_en": "Sunnah",
+              "heading_bn": "১. নিয়ত ও 'বিসমিল্লাহ' বলে শুরু",
+              "heading_en": "1. Intention & Saying Bismillah",
+              "rule_badge_bn": "সুন্নত · শুরু",
+              "rule_badge_en": "Sunnah · Beginning",
               "rule_badge_tone": "sunnah",
-              "body_bn": "পবিত্রতা অর্জনের নিয়ত করে 'বিসমিল্লাহ' বলে ওযু শুরু করুন (ওযুর শুরু ও শেষের পূর্ণ আরবি দোয়া শিখুন → দোয়া লাইব্রেরির ৩.৬ পাঠে রয়েছে)। প্রথমে কবজি পর্যন্ত হাত, তারপর কুলি ও নাকে পানি দিন।",
-              "body_en": "Begin Wudu with the intention of purification and saying Bismillah (the complete Arabic Wudu duas are in Lesson 3.6). Wash the hands to the wrists, then rinse the mouth and nose.",
+              "illustration_asset": "lesson_1_1_niyyah",
+              "body_bn": "মনে মনে পবিত্রতা অর্জনের নিয়ত করে মুখে 'বিসমিল্লাহ' বলে ওযু শুরু করুন।",
+              "body_en": "Make the sincere intention in your heart for purification and begin Wudu by saying Bismillah.",
+              "inline_phrases": [
+                {
+                  "id": "wudu-bismillah",
+                  "label_bn": "ওযুর শুরুর দোয়া",
+                  "label_en": "Before Starting Wudu",
+                  "arabic": "بِسْمِ اللَّهِ",
+                  "arabic_indopak": "بِسْمِ اللّٰهِ",
+                  "transliteration_bn": "বিস্‌মিল্লা-হ্",
+                  "transliteration_en": "Bismillah",
+                  "bn": "আল্লাহ্‌র নামে (শুরু করছি)।",
+                  "en": "In the name of Allah.",
+                  "audio_asset": "dua-wudu-before",
+                  "reference_bn": "আবু দাউদ: ১০১ · ইবনে মাজাহ: ৩৯৯",
+                  "reference_en": "Abu Dawud 101 · Ibn Majah 399"
+                }
+              ],
               "key_points_bn": [
-                "উভয় হাত কবজি পর্যন্ত তিনবার ভালো করে ধুয়ে নিন এবং আঙুলের ফাঁক খেলাল করুন।",
-                "ডান হাতে পানি নিয়ে তিনবার ভালোভাবে কুলি করুন (রোজা না থাকলে গড়গড়া করা সুন্নত)।",
-                "ডান হাতে নাকে তিনবার পানি দিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে নাক পরিষ্কার করুন।"
+                "নিয়ত অন্তরের সংকল্প—মুখে উচ্চারণ করা জরুরি নয়।",
+                "বিসমিল্লাহ পড়ে ডান দিক থেকে প্রতিটি অঙ্গ ধোয়া শুরু করা সুন্নত।"
               ],
               "key_points_en": [
-                "Wash both hands up to the wrists 3 times, rubbing between the fingers.",
-                "Rinse the mouth thoroughly 3 times (gargle gently if not fasting).",
-                "Sniff water gently into the nostrils 3 times with the right hand and clear with the left."
+                "Intention is a resolve of the heart; no spoken formula is required.",
+                "Beginning from the right side on each limb is a Sunnah."
               ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_2_mouth_nose"
+              "source_edition": "Hisnul Muslim Ch. 8 (Abu Dawud 101) · Nur al-Idah"
             },
             {
               "id": "1.2-s3",
-              "heading_bn": "মুখমণ্ডল ও কনুইসহ দুই হাত ধোয়া",
-              "heading_en": "Washing the Face & Both Arms to Elbows",
-              "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
-              "rule_badge_en": "Fard (1x) · Sunnah (3x)",
-              "rule_badge_tone": "fard",
-              "body_bn": "এবার মুখমণ্ডল ও কনুইসহ উভয় হাত ভালোভাবে ধুয়ে নিন। একবার ধোয়া ফরজ এবং তিনবার ধোয়া সুন্নত। আংটি বা ঘড়ি আঁটসাঁট হলে নাড়িয়ে নিচে পানি পৌঁছানো নিশ্চিত করুন।",
-              "body_en": "Wash the entire face and then both arms up to and including the elbows. Washing once fulfills the Fard; washing three times fulfills the Sunnah. Move tight rings or watches so water reaches underneath.",
+              "heading_bn": "২. দুই হাত কবজি পর্যন্ত ধোয়া",
+              "heading_en": "2. Wash Both Hands to the Wrists",
+              "rule_badge_bn": "সুন্নত · ৩ বার",
+              "rule_badge_en": "Sunnah · 3 times",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "lesson_1_2_wash_limbs",
+              "body_bn": "প্রথমে ডান হাত, তারপর বাম হাতসহ উভয় হাত কবজি পর্যন্ত তিনবার ভালোভাবে ধুয়ে নিন। আঙুলের ফাঁক খেলাল করে পরিষ্কার করুন যাতে পানির পাত্রে হাত পরিষ্কার অবস্থায় যায়।",
+              "body_en": "Wash both hands thoroughly up to the wrists three times, starting with the right and rubbing between every finger so no dry spot remains.",
               "key_points_bn": [
-                "সম্পূর্ণ মুখমণ্ডল তিনবার ধোন; ঘন দাড়ি থাকলে ভেজা আঙুল দিয়ে নিচ থেকে খেলাল করুন।",
-                "প্রথমে ডান হাত, তারপর বাম হাত কনুইসহ তিনবার ধোন।",
-                "আঙুলের ফাঁকগুলো ভালোভাবে খেলাল করে নিন এবং পানির অপচয় এড়িয়ে চলুন।"
+                "দুই হাতের আঙুল পরস্পরের মধ্যে প্রবেশ করিয়ে (খেলাল করে) ধুয়ে নিন।",
+                "হাতে আংটি বা ঘড়ি থাকলে নেড়েচেড়ে নিচে পানি পৌঁছে দিন।"
               ],
               "key_points_en": [
-                "Wash the entire face 3 times; pass wet fingers through a thick beard (takhleel).",
-                "Wash the right arm, then the left arm, up to and including the elbows 3 times.",
-                "Interlace fingers to ensure water reaches between them while conserving water."
+                "Interlace the fingers to clean thoroughly between them.",
+                "Shift rings or watches gently so water reaches underneath."
               ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_2_wash_limbs"
+              "source_edition": "Sahih al-Bukhari 159 · Nur al-Idah"
             },
             {
               "id": "1.2-s4",
-              "heading_bn": "মাথা ও কান মাসেহ করা",
-              "heading_en": "Wiping the Head & Ears (Masah)",
-              "rule_badge_bn": "ফরজ (১/৪) · সুন্নত (সম্পূর্ণ মাথা)",
-              "rule_badge_en": "Fard (1/4) · Sunnah (Full Head)",
+              "heading_bn": "৩. কুলি করা — মাদমাদাহ (৩ বার)",
+              "heading_en": "3. Rinse the Mouth (3 times)",
+              "rule_badge_bn": "সুন্নত · ৩ বার",
+              "rule_badge_en": "Sunnah · 3 times",
               "rule_badge_tone": "sunnah",
-              "body_bn": "নতুন পানিতে হাত ভিজিয়ে একবার সম্পূর্ণ মাথা মাসেহ করুন (কমপক্ষে এক-চতুর্থাংশ মাসেহ করা ফরজ, আর সম্পূর্ণ মাথা মাসেহ করা সুন্নত)। একই ভেজা হাতে দুই কানও মাসেহ করুন।",
-              "body_en": "Wet your hands and wipe over your entire head once (at least one-fourth is Fard; wiping the full head is Sunnah). Use the remaining wetness to wipe both ears inside and out.",
+              "illustration_asset": "lesson_1_2_mouth_nose",
+              "body_bn": "ডান হাতে পরিষ্কার পানি নিয়ে মুখের ভেতরে তিনবার ভালোভাবে ঘুরিয়ে কুলি করুন এবং ফেলে দিন।",
+              "body_en": "Take fresh water in your right palm, swirl it thoroughly around the mouth three times, and spit it out.",
               "key_points_bn": [
-                "দুই হাতের ভেজা তালু কপালের দিক থেকে পেছনে ঘাড়ের শুরু পর্যন্ত এবং পুনরায় সামনে ফিরিয়ে আনুন।",
-                "তর্জনী আঙুল দিয়ে কানের ভেতরের ভাঁজ এবং বৃদ্ধাঙ্গুলি দিয়ে কানের পেছন ভাগ মুছে নিন।",
-                "মাসেহ একবারই করতে হয়—বারবার পানি নেওয়ার প্রয়োজন নেই।"
+                "রোজা না থাকলে গড়গড়া করা (গলার গোড়া পর্যন্ত পানি পৌঁছানো) সুন্নত।",
+                "রোজা অবস্থায় গড়গড়া করবেন না, যেন পানি ভেতরে চলে না যায়।"
               ],
               "key_points_en": [
-                "Draw wet palms from the front hairline to the back of the head and smoothly back forward.",
-                "Wipe inside the folds of the ears with index fingers and behind the ears with thumbs.",
-                "Wiping the head and ears is performed once only."
+                "Gargle thoroughly if you are not fasting.",
+                "When fasting, rinse gently without deep gargling so water is not swallowed."
               ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_2_masah"
+              "source_edition": "Abu Dawud 142 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             },
             {
               "id": "1.2-s5",
-              "heading_bn": "টাখনুসহ পা ধোয়া ও ধারাবাহিকতা",
-              "heading_en": "Washing Feet to Ankles & Continuity",
+              "heading_bn": "৪. নাকে পানি দেওয়া — ইসতিনশাক (৩ বার)",
+              "heading_en": "4. Rinse the Nose (3 times)",
+              "rule_badge_bn": "সুন্নত · ৩ বার",
+              "rule_badge_en": "Sunnah · 3 times",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "lesson_1_2_mouth_nose",
+              "body_bn": "ডান হাতের তালুতে পানি নিয়ে নাকে হালকা করে তিনবার টেনে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে নাকের ভেতরটা পরিষ্কার করে ঝেড়ে ফেলুন।",
+              "body_en": "Sniff water gently into the nostrils three times with your right hand, then clean and blow it out using your left little finger.",
+              "key_points_bn": [
+                "নাকে পানি দেওয়ার জন্য ডান হাত এবং নাক পরিষ্কারের জন্য বাম হাত ব্যবহার করুন।",
+                "রোজা অবস্থায় খুব জোরে ভেতরে পানি টানবেন না।"
+              ],
+              "key_points_en": [
+                "Use your right hand to bring water up and your left hand to clear it.",
+                "Avoid inhaling deeply while fasting."
+              ],
+              "source_edition": "Abu Dawud 140 · Nur al-Idah"
+            },
+            {
+              "id": "1.2-s6",
+              "heading_bn": "৫. সম্পূর্ণ মুখমণ্ডল ধোয়া (ফরজ)",
+              "heading_en": "5. Wash the Entire Face (Fard)",
               "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
               "rule_badge_en": "Fard (1x) · Sunnah (3x)",
               "rule_badge_tone": "fard",
-              "body_bn": "শেষে প্রথমে ডান পা এবং তারপর বাম পা টাখনুসহ (উভয় পাশের উঁচু হাড়সহ) তিনবার ধুয়ে নিন। একটি অঙ্গ শুকানোর আগেই পরের অঙ্গ ধোয়া (ধারাবাহিকতা) সুন্নত।",
-              "body_en": "Finish by washing the right foot and then the left foot up to and including the ankles 3 times. Maintain continuity (wila') so each limb is washed before the previous one dries.",
+              "illustration_asset": "lesson_1_2_wash_limbs",
+              "body_bn": "কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অন্য কানের লতি পর্যন্ত পুরো মুখমণ্ডল ৩ বার ধুয়ে নিন।",
+              "body_en": "Wash the full face three times vertically from the hairline down past the chin, and horizontally from earlobe to earlobe.",
               "key_points_bn": [
-                "পায়ের গোড়ালি ও তলায় যেন শুকনো জায়গা না থাকে সেদিকে বিশেষ খেয়াল রাখুন।",
-                "বাম হাতের কনিষ্ঠা আঙুল দিয়ে পায়ের আঙুলের ফাঁকগুলো খেলাল করুন।",
-                "ওযু শেষে কালেমা শাহাদাত ও ওযুর পরের দোয়া পড়ুন (দোয়া লাইব্রেরির ৩.৬ পাঠে রয়েছে)।"
+                "দুই চোখের কোণা, ভ্রু ও ঠোঁটের সংযোগস্থল যেন শুকনো না থাকে।",
+                "ঘন দাড়ি হলে ভেজা আঙুল দিয়ে দাড়ির ভেতরে খেলাল করা সুন্নত।"
               ],
               "key_points_en": [
-                "Pay close attention to the heels and soles so no dry spots remain.",
-                "Interlace between the toes using the little finger of the left hand.",
-                "Conclude with the Shahadah and post-Wudu supplication (available in Lesson 3.6)."
+                "Ensure inner eye corners, eyebrows, and lips are thoroughly wetted.",
+                "If you have a thick beard, run wet fingers through it gently."
               ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "learn_1_2_wudu_steps"
+              "source_edition": "Quran 5:6 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.2-s7",
+              "heading_bn": "৬. কনুইসহ দুই হাত ধোয়া (ফরজ)",
+              "heading_en": "6. Wash Both Arms Including Elbows (Fard)",
+              "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
+              "rule_badge_en": "Fard (1x) · Sunnah (3x)",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "lesson_1_2_wash_limbs",
+              "body_bn": "প্রথমে ডান হাত আঙুলের ডগা থেকে কনুইসহ (কনুইয়ের সামান্য ওপর পর্যন্ত) তিনবার ধুয়ে নিন, তারপর একইভাবে বাম হাত ধুয়ে নিন।",
+              "body_en": "Wash the right arm from the fingertips up to and slightly past the elbow three times, then repeat on the left arm.",
+              "key_points_bn": [
+                "কনুই অবশ্যই ধোয়ার ভেতরে থাকতে হবে—সামান্য শুকনো থাকলে ওযু হবে না।",
+                "জামার হাতা আগে থেকেই কনুইয়ের ওপরে গুটিয়ে নিন।"
+              ],
+              "key_points_en": [
+                "The elbow joint itself is obligatory to wash completely.",
+                "Roll sleeves well above the elbows beforehand."
+              ],
+              "source_edition": "Quran 5:6 · Nur al-Idah"
+            },
+            {
+              "id": "1.2-s8",
+              "heading_bn": "৭. মাথা ও কান মাসেহ করা",
+              "heading_en": "7. Wipe (Masah) the Head & Ears",
+              "rule_badge_bn": "ফরজ (মাথা) · সুন্নত (কান)",
+              "rule_badge_en": "Fard (Head) · Sunnah (Ears)",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "lesson_1_2_masah",
+              "body_bn": "ভেজা হাত দিয়ে একবার মাথার সামনে থেকে পেছনে ও পেছন থেকে সামনে এনে পূর্ণ মাথা মাসেহ করুন, এরপর একই ভেজা হাতে দুই কান ও ঘাড় মাসেহ করুন।",
+              "body_en": "With wet hands, wipe the head once from front to back and back to front, then wipe inside and behind both ears.",
+              "key_points_bn": [
+                "সুন্নত: পূর্ণ মাথা একবার মাসেহ করা। ফরজ: কমপক্ষে মাথার এক-চতুর্থাংশ মাসেহ করা।",
+                "শাহাদাত আঙুল দিয়ে কানের ভেতরের ভাঁজ ও বৃদ্ধাঙ্গুল দিয়ে কানের পেছনের অংশ মুছুন।"
+              ],
+              "key_points_en": [
+                "Fard minimum: one-quarter of the head; Sunnah: wiping the full head once.",
+                "Use index fingers inside the ears and thumbs behind them."
+              ],
+              "ikhtilaf_bn": "হানাফি ফিকহে অন্তত মাথার এক-চতুর্থাংশ মাসেহ করা ফরজ এবং পূর্ণ মাথা মাসেহ করা সুন্নত; মালেকি ও হাম্বলি মাজহাবে পূর্ণ মাথা মাসেহ করা ফরজ এবং শাফেয়ী মাজহাবে সামান্য অংশ মাসেহ করলেই ফরজ আদায় হয়।",
+              "ikhtilaf_en": "Hanafi fiqh requires at least one-quarter of the head for validity (and full head as Sunnah). Maliki and Hanbali schools require the full head, while Shafi'i requires wiping any portion.",
+              "source_edition": "Quran 5:6 · Sahih al-Bukhari 185 · Nur al-Idah"
+            },
+            {
+              "id": "1.2-s9",
+              "heading_bn": "৮. টাখনুসহ পা ধোয়া ও ওযু শেষের পূর্ণ দোয়া",
+              "heading_en": "8. Wash Feet to Ankles & Closing Wudu Duas",
+              "rule_badge_bn": "ফরজ ও সুন্নত দোয়া",
+              "rule_badge_en": "Fard & Closing Sunnah",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "learn_1_2_wudu_steps",
+              "body_bn": "প্রথমে ডান পা এবং তারপর বাম পা গোড়ালি ও টাখনুসহ (গোড়ালির ওপরের উঁচু হাড় পর্যন্ত) ৩ বার ধুয়ে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে পায়ের আঙুলের ফাঁক খেলাল করুন। ওযু শেষে নিচের পূর্ণ দোয়াটি পড়ুন:",
+              "body_en": "Wash your right foot then left foot three times up to and including the ankle bones, cleaning between the toes with the left pinky. Upon finishing Wudu cleanly, recite the closing Sunnah duas inline below:",
+              "inline_phrases": [
+                {
+                  "id": "wudu-after-1",
+                  "label_bn": "ওযু শেষের শাহাদাত (১ম অংশ)",
+                  "label_en": "Closing Shahadah (Part 1)",
+                  "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+                  "arabic_indopak": "اَشْهَدُ اَنْ لَّا اِلٰهَ اِلَّا اللّٰهُ وَحْدَهٗ لَا شَرِيْكَ لَهٗ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আশ্‌হাদু আল্লা-ইলাহা ইল্লাল্লাহু ওয়াহ্‌দাহু লা- শারীকা লাহূ ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহূ ওয়া রাসূলুহূ",
+                  "transliteration_en": "Ashhadu alla ilaha illallahu wahdahu la sharika lahu, wa ashhadu anna Muhammadan 'abduhu wa rasuluh",
+                  "bn": "আমি সাক্ষ্য দিচ্ছি যে, একমাত্র আল্লাহ ছাড়া কোনো সত্য মাবুদ নেই, তাঁর কোনো শরীক নেই। আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মাদ সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম তাঁর বান্দা ও রাসূল।",
+                  "en": "I bear witness that none has the right to be worshipped except Allah alone without partner, and I bear witness that Muhammad is His servant and Messenger.",
+                  "audio_asset": "dua-wudu-after",
+                  "reference_bn": "সহীহ মুসলিম: ২৩৪ (জান্নাতের ৮টি দরজা খুলে যাওয়ার সুসংবাদ)",
+                  "reference_en": "Sahih Muslim 234"
+                },
+                {
+                  "id": "wudu-after-2",
+                  "label_bn": "ওযু শেষের দোয়া (২য় অংশ)",
+                  "label_en": "Closing Wudu Supplication (Part 2)",
+                  "arabic": "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+                  "arabic_indopak": "اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ",
+                  "transliteration_bn": "আল্লা-হুম্মাজ্‘আলনী মিনাত-তাউওয়া-বীনা ওয়াজ্‘আলনী মিনাল মুতাত্বাহহিরীন",
+                  "transliteration_en": "Allahummaj'alni minat-tawwabina waj'alni minal-mutatahhirin",
+                  "bn": "হে আল্লাহ! আমাকে অধিক তওবাকারীদের অন্তর্ভুক্ত করুন এবং আমাকে পবিত্রতা অর্জনকারীদের অন্তর্ভুক্ত করুন।",
+                  "en": "O Allah, make me of those who return to You often in repentance and make me of those who remain clean and pure.",
+                  "audio_asset": "dua-wudu-after-2",
+                  "reference_bn": "জামে আত-তিরমিযী: ৫৫ (সহীহ)",
+                  "reference_en": "Jami' at-Tirmidhi 55 (Sahih)"
+                }
+              ],
+              "key_points_bn": [
+                "কোনো অঙ্গ একবারও ধুতে বাদ পড়লে আবার প্রথম থেকে ওযু নয়—ওযু শেষ করার আগেই বাদ পড়া অংশ ধুয়ে নিলে ওযু হয়ে যাবে।",
+                "গায়ের চামড়ায় পানি পৌঁছাতে বাধা দেয় এমন রঙ বা নেলপলিশ ওযুর আগেই তুলে ফেলতে হবে।"
+              ],
+              "key_points_en": [
+                "Remove waterproof nail polish or paint before Wudu so water touches the skin directly.",
+                "In Hanafi fiqh, sequence (tartib) and continuity are emphasized Sunnahs."
+              ],
+              "source_edition": "Sahih Muslim 234 · At-Tirmidhi 55 · Nur al-Idah"
             }
           ]
         },
@@ -1021,7 +1141,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 16",
                   "repeat_hint_bn": "১ বার",
-                  "repeat_hint_en": "1x"
+                  "repeat_hint_en": "1x",
+                  "audio_asset": "dua-thana"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1046,7 +1167,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 17",
                   "repeat_hint_bn": "৩ বার বা বিজোড়",
-                  "repeat_hint_en": "3x or odd"
+                  "repeat_hint_en": "3x or odd",
+                  "audio_asset": "dua-ruku"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1071,7 +1193,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 18",
                   "repeat_hint_bn": "১ বার",
-                  "repeat_hint_en": "1x"
+                  "repeat_hint_en": "1x",
+                  "audio_asset": "dua-qawmah-1"
                 },
                 {
                   "id": "dua-qawmah-2",
@@ -1086,7 +1209,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 18",
                   "repeat_hint_bn": "১ বার",
-                  "repeat_hint_en": "1x"
+                  "repeat_hint_en": "1x",
+                  "audio_asset": "dua-qawmah-2"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1111,7 +1235,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 19",
                   "repeat_hint_bn": "৩ বার বা বিজোড়",
-                  "repeat_hint_en": "3x or odd"
+                  "repeat_hint_en": "3x or odd",
+                  "audio_asset": "dua-sujud"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1136,7 +1261,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 20",
                   "repeat_hint_bn": "১–২ বার",
-                  "repeat_hint_en": "1–2x"
+                  "repeat_hint_en": "1–2x",
+                  "audio_asset": "dua-jalsah"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1934,7 +2060,8 @@
                   "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
                   "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.)(At-tahiyyat: all words which indicate the glorification of Allah. His eternal existence, His perfection and His sovereignty.",
                   "reference_bn": "হিসনুল মুসলিম",
-                  "reference_en": "Hisnul Muslim Ch. 22"
+                  "reference_en": "Hisnul Muslim Ch. 22",
+                  "audio_asset": "dua-tashahhud"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)",
@@ -1959,7 +2086,8 @@
                   "bn": "হে আল্লাহ! আপনি (আপনার নিকটস্থ উচ্চসভায়) মুহাম্মাদকে সম্মানের সাথে স্মরণ করুন এবং তাঁর পরিবার-পরিজনকে, যেমন আপনি সম্মানের সাথে স্মরণ করেছেন ইবরাহীমকে ও তাঁর পরিবার-পরিজনদেরকে। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত। হে আল্লাহ! আপনি মুহাম্মাদ ও তাঁর পরিবার পরিজনের উপর বরকত নাযিল করুন যেমন আপনি বরকত নাযিল করেছিলেন ইবরাহীম ও তাঁর পরিবার-পরিজনের উপর। নিশ্চয় আপনি অত্যন্ত প্রশংসিত ও মহামহিমান্বিত",
                   "en": "O Allah, send prayers upon Muhammad and the followers of Muhammad, just as You sent prayers upon Ibraheem and upon the followers of Ibraheem. Verily, You are full of praise and majesty. O Allah, send blessings upon Mohammad and upon the family of Muhammad, just as You sent blessings upon Ibraheem and upon the family of Ibraheem. Verily, You are full of praise and majesty.)(send prayers: praise and exalt him in the highest and superior of gatherings: that of the closest angels to Allah)((al) has been translated in it’s broadest sense: some scholars are of the view that the meaning here is more specific and that it means: his followers from among his family.",
                   "reference_bn": "হিসনুল মুসলিম",
-                  "reference_en": "Hisnul Muslim Ch. 23"
+                  "reference_en": "Hisnul Muslim Ch. 23",
+                  "audio_asset": "dua-durood"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -1982,7 +2110,8 @@
                   "bn": "হে আল্লাহ! আমি আমার নিজের উপর অনেক যুলুম করেছি। আর আপনি ছাড়া গুনাহসমূহ কেউই ক্ষমা করতে পারে না। অতএব আমাকে আপনার পক্ষ থেকে বিশেষ ক্ষমা দ্বারা মাফ করে দিন, আর আমার প্রতি দয়া করুন; আপনিই তো ক্ষমাকারী, পরম দয়ালু",
                   "en": "O Allah, I have indeed oppressed my soul excessively and none can forgive sin except You, so forgive me a forgiveness from Yourself and have mercy upon me. Surely, You are The Most-Forgiving, The Most-Merciful.)(From Yourself: i.e. from Your innermost grace without deserving it and a forgiveness which is befitting to your tremendous generosity.",
                   "reference_bn": "হিসনুল মুসলিম",
-                  "reference_en": "Hisnul Muslim Ch. 24"
+                  "reference_en": "Hisnul Muslim Ch. 24",
+                  "audio_asset": "dua-masurah"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2005,7 +2134,8 @@
                   "bn": "হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাচ্ছি কবরের আযাব থেকে, জাহান্নামের আযাব থেকে, জীবন-মৃত্যুর ফিতনা থেকে এবং মাসীহ দাজ্জালের ফিতনার অনিষ্টতা থেকে",
                   "en": "O Allah, I take refuge in You from the punishment of the grave, from the torment of the Fire, from the trials and tribulations of life and death and from the evil affliction of Al-Maseeh Ad-Dajjal.)(Al-Maseeh Ad-Dajjal: among the great signs of the last hour and the greatest trials to befall mankind, which every Prophet has warned about. Most of mankind will follow him. He will appear from Asbahan, Iran at the time when the Muslims will conquer Constantinople. He will be given special powers and will make the truth seem false and vice versa. He will claim to be righteous and then he will claim prophethood and finally, divinity. From his features is that he will be blind in his right eye which is a definite proof that contradicts his claim to be Allah as it is a sign of imperfection. The word Kafir will be written between his eyes which every believer, literate or illiterate will recognise.",
                   "reference_bn": "হিসনুল মুসলিম",
-                  "reference_en": "Hisnul Muslim Ch. 24"
+                  "reference_en": "Hisnul Muslim Ch. 24",
+                  "audio_asset": "dua-refuge-4"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2059,7 +2189,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 25",
                   "repeat_hint_bn": "৩ বার",
-                  "repeat_hint_en": "3x"
+                  "repeat_hint_en": "3x",
+                  "audio_asset": "dua-post-istighfar"
                 },
                 {
                   "id": "dua-post-salam",
@@ -2074,7 +2205,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 25",
                   "repeat_hint_bn": "১ বার",
-                  "repeat_hint_en": "1x"
+                  "repeat_hint_en": "1x",
+                  "audio_asset": "dua-post-salam"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2099,7 +2231,8 @@
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 25",
                   "repeat_hint_bn": "৩৩ বার করে",
-                  "repeat_hint_en": "33x each"
+                  "repeat_hint_en": "33x each",
+                  "audio_asset": "dua-tasbih-33"
                 },
                 {
                   "id": "dua-tasbih-100",
@@ -2114,7 +2247,8 @@
                   "reference_bn": "যে ব্যক্তি প্রতি নামাযের পরে এটা বলবে, তার পাপরাশি ক্ষমা করে দেওয়া হয়, যদিও তা সমুদ্রের ফেনারাশির মত হয়।",
                   "reference_en": "Hisnul Muslim Ch. 25",
                   "repeat_hint_bn": "১ বার",
-                  "repeat_hint_en": "1x"
+                  "repeat_hint_en": "1x",
+                  "audio_asset": "dua-tasbih-100"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2145,7 +2279,8 @@
                   "bn": "আল্লাহ্‌র নামে",
                   "en": "In the name of Allah.",
                   "reference_bn": "ওযুর পূর্বে “বিসমিল্লা-হ” অথবা “বিসমিল্লা-হির রাহমা-নির রাহীম” বলা সুন্নাত। একটি হাদীসে বর্ণিত হয়েছে: “ওযূর শুরুতে যে আল্লাহর নাম যিকর করল না তার ওযূ হবে না।” [১]",
-                  "reference_en": "Hisnul Muslim Ch. 8"
+                  "reference_en": "Hisnul Muslim Ch. 8",
+                  "audio_asset": "dua-wudu-before"
                 },
                 {
                   "id": "dua-wudu-after",
@@ -2158,7 +2293,22 @@
                   "bn": "আমি সাক্ষ্য দিচ্ছি যে, একমাত্র আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই, তাঁর কোনো শরীক নেই। আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মাদ তাঁর বান্দা ও রাসূল",
                   "en": "I bear witness that none has the right to be worshipped except Allah, alone without partner, and I bear witness that Muhammad is His slave and Messenger.",
                   "reference_bn": "উমার (রা) বলেন, রাসূলুল্লাহ (স) বলেছেন, “যদি কেউ সুন্দরভাবে এবং পরিপূর্ণভাবে ওযূ করে এরপর উক্ত যিকর পাঠ করে তাহলে জান্নাতের আটটি দরজাই তাঁর জন্য খুলে দেওয়া হবে, সে যে দরজা দিয়ে ইচ্ছা করবে জান্নাতে প্রবেশ করতে পারবে।”",
-                  "reference_en": "Hisnul Muslim Ch. 9"
+                  "reference_en": "Hisnul Muslim Ch. 9",
+                  "audio_asset": "dua-wudu-after"
+                },
+                {
+                  "id": "dua-wudu-after-2",
+                  "label_bn": "ওযু শেষের পরবর্তী অংশ",
+                  "label_en": "Upon completing Wudu (#2)",
+                  "arabic": "اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+                  "arabic_indopak": "اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ",
+                  "transliteration_bn": "আল্লা-হুম্মাজ্‘আলনী মিনাত-তাউওয়া-বীনা ওয়াজ্‘আলনী মিনাল মুতাত্বাহহিরীন",
+                  "transliteration_en": "Allahummaj'alni minat-tawwabina waj'alni minal-mutatahhirin",
+                  "bn": "হে আল্লাহ! আমাকে অধিক তওবাকারীদের অন্তর্ভুক্ত করুন এবং আমাকে পবিত্রতা অর্জনকারীদের অন্তর্ভুক্ত করুন।",
+                  "en": "O Allah, make me of those who return to You often in repentance and make me of those who remain clean and pure.",
+                  "audio_asset": "dua-wudu-after-2",
+                  "reference_bn": "জামে আত-তিরমিযী: ৫৫ (সহীহ)",
+                  "reference_en": "Jami' at-Tirmidhi 55 (Sahih)"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2181,7 +2331,8 @@
                   "bn": "হে আল্লাহ! এই পরিপূর্ণ আহ্বান এবং প্রতিষ্ঠিত সালাতের রব্ব! মুহাম্মাদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) কে ওসীলা তথা জান্নাতের একটি স্তর এবং ফযীলত তথা সকল সৃষ্টির উপর অতিরিক্ত মর্যাদা দান করুন। আর তাঁকে মাকামে মাহমূদে (প্রশংসিত স্থানে) পৌঁছে দিন, যার প্রতিশ্রুতি আপনি তাঁকে দিয়েছেন। (নিশ্চয় আপনি প্রতিশ্রুতি ভঙ্গ করেন না।) [৩]",
                   "en": "‘O Allah, Owner of this perfect call and Owner of this prayer to be performed, bestow upon Muhammad al-waseelah and al-fadeelah and send him upon a praised platform which You have promised him. Verily, You never fail in Your promise.’al-waseelah: A station in paradise.al-fadeelah: A rank above the rest of creation.praised platform: One in which all of creation will praise him on, in order to bring about the account quickly and be relieved from the lengthy standing or the role of intercession.",
                   "reference_bn": "আব্দুল্লাহ ইবনু আমর (রা) বলেন, রাসূলুল্লাহ স বলেছেন: “যখন তোমরা মুয়াযযিনকে আযান দিতে শুনবে, তখন সে যেরূপ বলে তদ্রƒপ বলবে। এরপর আমার উপর সালাত পাঠ করবে ; কারণ যে ব্যক্তি আমার উপর একবার সালাত পাঠ করবে, আল্লাহ তাঁকে দশবা...",
-                  "reference_en": "Hisnul Muslim Ch. 15"
+                  "reference_en": "Hisnul Muslim Ch. 15",
+                  "audio_asset": "dua-after-adhan"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2204,7 +2355,8 @@
                   "bn": "আমি মহান আল্লাহ্‌র কাছে তাঁর সম্মানিত চেহারা ও প্রাচীন ক্ষমতার ওসীলায় বিতাড়িত শয়তান থেকে আশ্রয় প্রার্থনা করছি। [২] আল্লাহ্‌র নামে (প্রবেশ করছি) [৩] সালাত ও সালাম আল্লাহ্‌র রাসূলের উপর। [৪] হে আল্লাহ! আপনি আমার জন্য আপনার রহমতের দরজাসমূহ খুলে দিন। [৫]",
                   "en": "I take refuge with Allah, The Supreme and with His Noble Face, and His eternal authority from the accursed devil. In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, open the gates of Your mercy for me.",
                   "reference_bn": "আব্দুল্লাহ ইবনু আমর (রা) বলেন, রাসূলুল্লাহ (স) মসজিদে প্রবেশের সময় এ কথা বলতেন এবং তিনি বলেছেন, “যদি কেউ তা বলে তবে শয়তান বলে, সারাদিনের জন্য এ ব্যক্তি আমার খপ্পর থেকে রক্ষা পেল।” হাদীসটি সহীহ।",
-                  "reference_en": "Hisnul Muslim Ch. 13"
+                  "reference_en": "Hisnul Muslim Ch. 13",
+                  "audio_asset": "dua-mosque-enter"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
@@ -2227,10 +2379,51 @@
                   "bn": "আল্লাহ্‌র নামে (বের হচ্ছি)। আল্লাহ্‌র রাসুলের উপর শান্তি বর্ষিত হোক। হে আল্লাহ! আপনি আমার গুনাসমূহ মাফ করে দিন এবং আমার জন্য আপনার দয়ার দরজাগুলো খুলে দিন। হে আল্লাহ, আমাকে বিতাড়িত শয়তান থেকে হেফাযত করুন [২]",
                   "en": "In the name of Allah, and prayers and peace be upon the Messenger of Allah. O Allah, I ask You from Your favour. O Allah, guard me from the accursed devil.",
                   "reference_bn": "হিসনুল মুসলিম",
-                  "reference_en": "Hisnul Muslim Ch. 14"
+                  "reference_en": "Hisnul Muslim Ch. 14",
+                  "audio_asset": "dua-mosque-leave"
                 }
               ],
               "source_edition": "Hisnul Muslim (ThelightHub/dua-api + wafaaelmaandy/Hisn-Muslim-Json)"
+            },
+            {
+              "id": "3.6-s5",
+              "heading_bn": "বিতর নামাজের দোয়া-এ-কুনূত",
+              "heading_en": "Dua-e-Qunoot (Witr Salah)",
+              "body_bn": "বিতর নামাজের শেষ (৩য়) রাকাতে কিরাত শেষ করে রুকুতে যাওয়ার আগে তাকবীর বলে কান পর্যন্ত হাত তুলে নামাজের নিয়মে হাত বেঁধে এই দোয়া পড়া ওয়াজিব (হানাফি ফিকহ)।",
+              "body_en": "In Hanafi fiqh, raising the hands with Takbir before bowing in the 3rd rak'ah of Witr Salah and reciting Dua-e-Qunoot is Wajib.",
+              "duas": [
+                {
+                  "id": "dua-qunoot",
+                  "label_bn": "দোয়া-এ-কুনূত (হানাফি ও প্রসিদ্ধ)",
+                  "label_en": "Dua-e-Qunoot (Hanafi Standard)",
+                  "arabic": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ، وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ، وَنُثْنِي عَلَيْكَ الْخَيْرَ، وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللَّهُمَّ إِيَّاكَ نَعْبُدُ، وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، نَرْجُو رَحْمَتَكَ، وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ الْجِدَّ بِالْكُفَّارِ مُلْحِقٌ",
+                  "arabic_indopak": "اَللّٰهُمَّ اِنَّا نَسْتَعِيْنُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِيْ عَلَيْكَ الْخَيْرَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَّفْجُرُكَ اَللّٰهُمَّ اِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّيْ وَنَسْجُدُ وَاِلَيْكَ نَسْعٰى وَنَحْفِدُ وَنَرْجُوْ رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ اِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+                  "transliteration_bn": "আল্লা-হুম্মা ইন্না নাসতা‘ঈনুকা ওয়া নাসতাগফিরুকা, ওয়া নু’মিনু বিকা ওয়া নাতাওয়াক্কালু ‘আলাইকা, ওয়া নুছনী ‘আলাইকাল খাইর, ওয়া লা নাকফুরুকা, ওয়া নাখলা‘উ ওয়া নাতরুকু মাইঁ ইয়াফজুরুকা। আল্লা-হুম্মা ইয়্যাকা না‘বুদু, ওয়া লাকা নুছাল্লী ওয়া নাসজুদু, ওয়া ইলাইকা নাস‘আ ওয়া নাহফিদু, ওয়া নারজূ রাহমাতাকা ওয়া নাখশা ‘আযা-বাকা, ইন্না ‘আযা-বাকা বিল কুফফা-রি মুলহিক্ক।",
+                  "transliteration_en": "Allahumma inna nasta'inuka wa nastaghfiruka, wa nu'minu bika wa natawakkalu 'alayka, wa nuthni 'alaykal-khayr, wa la nakfuruka, wa nakhla'u wa natruku may-yafjuruk. Allahumma iyyaka na'budu, wa laka nusalli wa nasjudu, wa ilayka nas'a wa nahfidu, wa narju rahmataka wa nakhsha 'adhabaka, inna 'adhabaka bil-kuffari mulhiq.",
+                  "bn": "হে আল্লাহ! আমরা আপনারই নিকট সাহায্য চাই, আপনারই নিকট ক্ষমা চাই, আপনার প্রতি ঈমান রাখি, আপনার ওপর ভরসা করি এবং সকল মঙ্গল আপনার দিকেই ন্যস্ত করি। আমরা আপনার অকৃতজ্ঞ হই না এবং যারা আপনার অবাধ্য হয় তাদেরকে বর্জন ও পরিত্যাগ করি। হে আল্লাহ! আমরা কেবল আপনারই ইবাদত করি, আপনারই জন্য নামাজ পড়ি ও সিজদা করি এবং আপনার সন্তুষ্টির দিকেই ছুটে যাই। আমরা আপনার রহমতের আশা করি এবং আপনার শাস্তিকে ভয় করি; নিশ্চয়ই আপনার শাস্তি কাফিরদের উপরই আরোপিত হবে।",
+                  "en": "O Allah, we seek Your help and ask Your forgiveness; we believe in You, rely upon You, and praise You with all good. We are not ungrateful to You, and we renounce and forsake whoever disobeys You. O Allah, You alone we worship, to You we pray and prostrate, and toward You we hasten and strive. We hope for Your mercy and fear Your punishment; verily Your serious punishment overtakes the disbelievers.",
+                  "audio_asset": "dua-qunoot",
+                  "reference_bn": "মুসান্নাফে ইবনে আবি শাইবা ও আল-বায়হাকী (আস-সুনানুল কুবরা ২/২১১, সহীহ সনদে সাহাবাদের আমল)",
+                  "reference_en": "Musannaf Ibn Abi Shaybah & al-Bayhaqi (al-Sunan al-Kubra 2/211, Sahih Athar)"
+                },
+                {
+                  "id": "dua-qunoot-nabawi",
+                  "label_bn": "নববী কুনূত (হিসনুল মুসলিম / হাসান রা.)",
+                  "label_en": "Prophetic Qunoot (Abu Dawud 1425)",
+                  "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+                  "arabic_indopak": "اَللّٰهُمَّ اهْدِنِيْ فِيْمَنْ هَدَيْتَ وَعَافِنِيْ فِيْمَنْ عَافَيْتَ وَتَوَلَّنِيْ فِيْمَنْ تَوَلَّيْتَ وَبَارِكْ لِيْ فِيْمَا اَعْطَيْتَ وَقِنِيْ شَرَّ مَا قَضَيْتَ فَاِنَّكَ تَقْضِيْ وَلَا يُقْضٰى عَلَيْكَ اِنَّهُ لَا يَذِلُّ مَنْ وَّالَيْتَ وَلَا يَعِزُّ مَنْ عَادَيْتَ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+                  "transliteration_bn": "আল্লা-হুম্মাহ্‌দিনী ফীমান হাদাইত, ওয়া ‘আ-ফিনী ফীমান ‘আ-ফাইত, ওয়া তাওয়াল্লানী ফীমান তাওয়াল্লাইত, ওয়া বা-রিক লী ফীমা আ‘ত্বাইত, ওয়া ক্বিনী শাররা মা ক্বায্বাইত। ফাইন্নাকা তাক্বয্বী ওয়া লা ইউক্বয্বা ‘আলাইক, ইন্নাহু লা ইয়াযিল্লু মাও ওয়ালাইত, ওয়া লা ইয়া‘ইজ্জু মান ‘আ-দাইত, তাবা-রাকতা রাব্বানা ওয়া তা‘আ-লাইত।",
+                  "transliteration_en": "Allahummahdini fiman hadayt, wa 'afini fiman 'afayt, wa tawallani fiman tawallayt, wa barik li fima a'tayt, wa qini sharra ma qadayt, fa'innaka taqdi wa la yuqda 'alayk, innahu la yadhillu man walayt, wa la ya'izzu man 'adayt, tabarakta rabbana wa ta'alayt.",
+                  "bn": "হে আল্লাহ! আপনি যাদেরকে হিদায়াত দান করেছেন তাদের সাথে আমাকেও হিদায়াত দিন; যাদেরকে আপনি নিরাপদ রেখেছেন তাদের সাথে আমাকেও নিরাপদ রাখুন; যাদের অভিভাবকত্ব গ্রহণ করেছেন তাদের সাথে আমারও দায়িত্ব নিন; আমাকে যা দিয়েছেন তাতে বরকত দিন এবং আপনার ফয়সালাকৃত অকল্যাণ থেকে আমাকে রক্ষা করুন। কেননা আপনিই ফয়সালা করেন, আপনার ওপর কারো ফয়সালা চলে না। আপনি যাঁর বন্ধু হন তিনি কখনো লাঞ্ছিত হন না এবং আপনি যার শত্রু হন সে কখনো সম্মানিত হয় না। হে আমাদের রব, আপনি অত্যন্ত বরকতময় ও সুমহান।",
+                  "en": "O Allah, guide me among those You have guided, grant me well-being among those You have pardoned, take charge of my affairs among those You have taken care of, bless me in what You have given, and protect me from the evil of what You have decreed. Surely You decree and none can decree over You. None whom You befriend is ever humiliated, and none whom You oppose is ever honored. Blessed and Exalted are You, our Lord.",
+                  "audio_asset": "dua-qunoot-nabawi",
+                  "reference_bn": "সুনানে আবু দাউদ: ১৪২৫ · তিরমিযী: ৪৬৪ · হিসনুল মুসলিম (সহীহ)",
+                  "reference_en": "Sunan Abi Dawud 1425 · At-Tirmidhi 464 · Hisnul Muslim (Sahih)"
+                }
+              ],
+              "ikhtilaf_bn": "বিতরের কুনূতে হানাফি মাজহাবে রুকুতে যাওয়ার আগে হাত বেঁধে ‘আল্লাহুম্মা ইন্না নাসতা‘ঈনুকা...’ পড়া প্রসিদ্ধ ও আমলকৃত। শাফেয়ী ও অন্যান্য কিছু ফিকহে রুকু থেকে ওঠার পর ‘আল্লাহুম্মাহ্‌দিনী ফীমান হাদাইত...’ পড়া হয়ে থাকে—উভয় দোয়াই প্রমাণিত এবং কেউ নফল/বিতরে একত্রেও পড়তে পারেন।",
+              "ikhtilaf_en": "In Hanafi fiqh, Dua Qunoot ('Allahumma inna nasta'inuka...') is recited before bowing in the 3rd rak'ah of Witr; Shafi'i and Hanbali schools commonly recite the prophetic narration ('Allahummahdini fiman hadayt...') after rising from ruku'. Both are established in authentic traditions.",
+              "source_edition": "Musannaf Ibn Abi Shaybah · Al-Bayhaqi (2/211) · Hisnul Muslim Ch. 32"
             }
           ]
         }

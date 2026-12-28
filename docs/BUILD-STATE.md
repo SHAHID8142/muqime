@@ -5,8 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** Goal 2 Chunk 1 Complete — **Surah Sticky Audio Dock & Smooth Auto-Scroll** (Next: Chunk 2 — Dua Audio + Dua-e-Qunoot + Granular Inline Wudu)
-- **Last Verified Checkpoint:** `sads-checkpoint-chunk1-surah-dock-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Al-Fatihah playback & auto-scroll verified)
+- **Current Phase:** Goal 2 Chunk 2 Complete — **Universal Offline Dua Audio, Dua-e-Qunoot & Inline Granular Wudu** (Next: Chunk 3 — Phase 1 Fard Salah Overhaul: 2/3/4 Rak'ah Single-Flow + Masbuq Congregation Rules)
+- **Last Verified Checkpoint:** `sads-checkpoint-chunk2-dua-wudu-audio-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Wudu `1.2` inline audio & Dua `3.6-s5` Qunoot playback QA verified)
 - **Latest Audit Release:** `v0.11.0-audit` (`versionCode = 11`, GitHub Releases)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 

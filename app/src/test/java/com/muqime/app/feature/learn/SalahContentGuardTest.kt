@@ -26,6 +26,12 @@ class SalahContentGuardTest {
             File("src/main/res/drawable-nodpi"),
             File("app/src/main/res/drawable-nodpi"),
         ).first { it.exists() }
+        val duaAudioDir = listOf(
+            File("src/main/assets/audio/duas"),
+            File("app/src/main/assets/audio/duas"),
+        ).first { it.exists() }
+        val totalAudioBytes = duaAudioDir.listFiles()?.sumOf { it.length() } ?: 0L
+        assertTrue("Offline Dua audio bundle must stay under 8 MB", totalAudioBytes in 1L..8_388_608L)
 
         curriculum.units.forEach { unit ->
             assertTrue("Unit ${unit.number} must have at least 5 quiz questions", unit.quiz.size >= 5)
@@ -79,7 +85,23 @@ class SalahContentGuardTest {
                         )
                         assertTrue("Dua ${d.id} must have Bangla pronunciation", d.transliterationBn.isNotBlank())
                         assertTrue("Dua ${d.id} must have Bangla & English meaning", d.bn.isNotBlank() && d.en.isNotBlank())
+                        val duaAudioKey = d.audioAsset
+                        assertTrue("Dua ${d.id} must have audio_asset", !duaAudioKey.isNullOrBlank())
+                        assertTrue(
+                            "Dua ${d.id} audio file $duaAudioKey.m4a missing in assets/audio/duas/",
+                            File(duaAudioDir, "$duaAudioKey.m4a").exists(),
+                        )
                     }
+                }
+                step.inlinePhrases.forEach { p ->
+                    assertTrue("Inline phrase ${p.id} must have Arabic & Indo-Pak Arabic", p.arabic.isNotBlank() && p.arabicIndopak.isNotBlank())
+                    assertTrue("Inline phrase ${p.id} must have Bangla & English meaning", p.bn.isNotBlank() && p.en.isNotBlank())
+                    val pAudioKey = p.audioAsset
+                    assertTrue("Inline phrase ${p.id} must have audio_asset", !pAudioKey.isNullOrBlank())
+                    assertTrue(
+                        "Inline phrase ${p.id} audio file $pAudioKey.m4a missing",
+                        File(duaAudioDir, "$pAudioKey.m4a").exists(),
+                    )
                 }
             }
         }
@@ -144,6 +166,24 @@ class SalahContentGuardTest {
                     if (ch != ' ') {
                         assertTrue(
                             "Missing glyph U+${ch.code.toString(16)} in amiri_quran.ttf (dua ${dua.id})",
+                            ch.code in uthmaniCmap,
+                        )
+                    }
+                }
+            }
+            step.inlinePhrases.forEach { phrase ->
+                phrase.arabicIndopak.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in indopak_quran.otf (phrase ${phrase.id})",
+                            ch.code in indoPakCmap,
+                        )
+                    }
+                }
+                phrase.arabic.forEach { ch ->
+                    if (ch != ' ') {
+                        assertTrue(
+                            "Missing glyph U+${ch.code.toString(16)} in amiri_quran.ttf (phrase ${phrase.id})",
                             ch.code in uthmaniCmap,
                         )
                     }

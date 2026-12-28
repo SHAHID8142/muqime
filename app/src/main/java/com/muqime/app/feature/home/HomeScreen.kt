@@ -483,7 +483,7 @@ fun HomeScreen(
                     SeamlessQuickRow(
                         iconRes = R.drawable.learn_3_5_post_salah_clay,
                         title = if (isBn) "জরুরি দোয়া ও তাসবিহ" else "Essential Duas & Adhkar",
-                        subtitle = if (isBn) "নামাজ, ওযু, আযান ও মসজিদের ১৯টি দোয়া" else "19 authentic Salah, Wudu & Mosque duas",
+                        subtitle = if (isBn) "নামাজ, ওযু, দোয়া-এ-কুনূত ও মসজিদের ২২টি দোয়া" else "22 Salah, Wudu, Qunoot & Mosque duas with audio",
                         onClick = {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onOpenDuaLibrary()
