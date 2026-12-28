@@ -82,7 +82,7 @@ Curriculum architecture scales sequentially across prayer categories; **only one
 | :--- | :--- | :--- |
 | **Phase 1 (Built)** | Complete Granular Wudu (inline opening/closing duas + audio), Complete 2/3/4-Rak'ah Fard Single-Flow Guides (start-to-finish recitations, inline audio, and *Masbuq* congregation/latecomer rules), Dua-e-Qunoot & Dua Audio | Built & verified in Chunk 1–3 (`scholar_verified: false` pending Alim review) |
 | **Phase 2 (Active Built)** | Sunnah Prayers (2 & 4 Rak'ah *Mu'akkadah* & *Ghayr Mu'akkadah*, daily 12 Mu'akkadah, missed Fajr/Zuhr Sunnah rulings & inline audio) | Built in Chunk 4 (`scholar_verified: false` pending Alim review) |
-| **Phase 3 (Next)** | Witr (3 Rak'ah with Dua-e-Qunoot), Nafl (*Salatul Shukr*, *Tahiyyatul Wudu*, *Tahajjud*), and Essential Prayers including *Janazah* & *Eid* | Planned next after Phase 2 |
+| **Phase 3 (Built)** | Witr (3 Rak'ah with Dua-e-Qunoot), Nafl (*Tahajjud*, *Ishraq/Duha*, *Tahiyyatul Wudu/Masjid*, *Salatul Shukr/Tawbah* & *Istikhara*), Eid (6 extra Takbirs), and *Janazah* (4-Takbir Prayer + Adult & Child Duas) | Built in Chunk 5 (`scholar_verified: false` pending Alim review) |
 | **Still Permanently Excluded** | User Accounts, Cloud Sync, Leaderboards, AI Fatwa / Islamic Q&A Chatbot | Permanently out of scope |
 
 ---

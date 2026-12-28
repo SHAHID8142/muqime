@@ -5,9 +5,9 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** Goal 2 Chunk 4 Complete — **Phase 2 Sunnah Prayers (Daily 12 Mu'akkadah, 2 & 4 Rak'ah Mu'akkadah & Ghayr Mu'akkadah + Quiz)** (Next: Chunk 5 — Phase 3 Witr with Dua-e-Qunoot, Nafl & Janazah)
-- **Last Verified Checkpoint:** `sads-checkpoint-chunk4-sunnah-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Unit 4 Sunnah QA verified)
-- **Latest Audit Release:** `v0.11.0-audit` (`versionCode = 11`, GitHub Releases)
+- **Current Phase:** Goal 2 Complete (Chunks 1–5) — **Phase 1–3 Full Offline Salah Curriculum (`Wudu`, `Fard + Masbuq`, `Sunnah`, `Witr + Qunoot`, `Nafl + Istikhara`, `Eid & Janazah`, `Surah & Dua Audio`)**
+- **Last Verified Checkpoint:** `sads-checkpoint-chunk5-witr-nafl-janazah-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + `Lint total=31, errors=0` + live `emulator-5554` QA across Units 1–5 verified)
+- **Latest Audit Release:** `v0.12.0-audit` (`versionCode = 12`, GitHub Releases — `SHAHID8142/muqime`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---

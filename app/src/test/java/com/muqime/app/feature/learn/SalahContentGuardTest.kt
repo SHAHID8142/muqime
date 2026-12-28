@@ -20,7 +20,7 @@ class SalahContentGuardTest {
         val curriculum = SalahContentRepository.parse(file.readText())
         assertEquals("draft_curated", curriculum.contentStatus)
         assertFalse("Must remain false until human scholar signs off", curriculum.scholarVerified)
-        assertEquals(4, curriculum.units.size)
+        assertEquals(5, curriculum.units.size)
 
         val drawableDir = listOf(
             File("src/main/res/drawable-nodpi"),
@@ -44,7 +44,7 @@ class SalahContentGuardTest {
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
-        assertEquals(18, allLessons.size)
+        assertEquals(22, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
@@ -106,7 +106,7 @@ class SalahContentGuardTest {
             }
         }
         val lessonsById = curriculum.units.flatMap { it.lessons }.associateBy { it.id }
-        listOf("2.2", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4").forEach { pid ->
+        listOf("2.2", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3", "5.4").forEach { pid ->
             val pLesson = lessonsById[pid]!!
             if (pid in setOf("2.2", "2.3", "2.4")) {
                 assertTrue(

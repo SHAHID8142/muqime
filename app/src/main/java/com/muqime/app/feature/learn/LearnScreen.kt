@@ -414,18 +414,18 @@ fun LearnHubScreen(
                         }
 
                         LearnCategory.SALAH -> {
-                            val prayerUnits = data.units.filter { it.number == 2 || it.number == 4 }
+                            val prayerUnits = data.units.filter { it.number in setOf(2, 4, 5) }
                             if (prayerUnits.isNotEmpty()) {
                                 val prayerLessons = prayerUnits.flatMap { it.lessons }
                                 item(key = "salah_banner") {
                                     Column {
                                         CategoryFocusBanner(
                                             iconRes = R.drawable.fard_salah_unit_clay,
-                                            title = if (isBn) "ফরজ ও সুন্নত নামাজের নিয়ম" else "Fard & Sunnah Salah Guides",
+                                            title = if (isBn) "নামাজের সম্পূর্ণ নিয়ম (ফরজ–জানাজা)" else "Complete Salah Guides (Fard to Janazah)",
                                             subtitle = if (isBn) {
-                                                "২/৩/৪ রাকআত ফরজ, জামাতে মাসবুক, ১২ রাকআত সুন্নতে মুআক্কাদাহ ও গাইরে মুআক্কাদাহ"
+                                                "২/৩/৪ রাকআত ফরজ ও মাসবুক, ১২ রাকআত সুন্নত, বিতর ও কুনূত, নফল, ঈদ ও জানাজা"
                                             } else {
-                                                "2/3/4 rak'ah Fard + Masbuq rules, and 2/4 rak'ah Sunnah Mu'akkadah & Ghayr Mu'akkadah"
+                                                "Fard + Masbuq, 2/4-rak'ah Sunnah, 3-rak'ah Witr, Nafl, Eid & 4-Takbir Janazah"
                                             },
                                             done = prayerLessons.count { it.id in completedIds },
                                             total = prayerLessons.size,
@@ -2626,6 +2626,7 @@ private fun unitIconRes(unitNumber: Int): Int = when (unitNumber) {
     2 -> R.drawable.fard_salah_unit_clay
     3 -> R.drawable.surah_library_mushaf_clay
     4 -> R.drawable.sunrise_clay
+    5 -> R.drawable.isha_night_clay
     else -> R.drawable.wudu_hero_clay
 }
 
@@ -2649,6 +2650,10 @@ private fun lessonIconRes(lessonId: String): Int = when (lessonId) {
     "4.2" -> R.drawable.learn_2_2_fajr_2rakah
     "4.3" -> R.drawable.learn_2_4_four_rakah
     "4.4" -> R.drawable.lesson_2_5_scale_sahw
+    "5.1" -> R.drawable.isha_night_clay
+    "5.2" -> R.drawable.home_sanctuary_lantern_clay
+    "5.3" -> R.drawable.calendar_hijri_clay
+    "5.4" -> R.drawable.learn_3_5_post_salah_clay
     else -> R.drawable.wudu_hero_clay
 }
 
@@ -2678,6 +2683,9 @@ private fun stepIllustrationOrNull(assetName: String): Int? = when (assetName) {
     "learn_2_1_postures" -> R.drawable.learn_2_1_postures
     "learn_2_4_four_rakah" -> R.drawable.learn_2_4_four_rakah
     "sunrise_clay" -> R.drawable.sunrise_clay
+    "isha_night_clay" -> R.drawable.isha_night_clay
+    "home_sanctuary_lantern_clay" -> R.drawable.home_sanctuary_lantern_clay
+    "calendar_hijri_clay" -> R.drawable.calendar_hijri_clay
     "learn_2_5_mistakes" -> R.drawable.learn_2_5_mistakes
     "lesson_2_5_scale_sahw" -> R.drawable.lesson_2_5_scale_sahw
     "learn_3_5_post_salah_clay" -> R.drawable.learn_3_5_post_salah_clay
