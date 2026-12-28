@@ -6,7 +6,7 @@
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** Goal 2 In Progress — **Salah Lessons & Surah Hifz UX (`feature/learn/`)**
-- **Latest Audit Release:** `v0.7.0-audit` (`versionCode = 7`, GitHub Releases)
+- **Latest Audit Release:** `v0.8.0-audit` (`versionCode = 8`, GitHub Releases)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
