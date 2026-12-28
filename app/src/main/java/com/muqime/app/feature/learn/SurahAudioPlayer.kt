@@ -246,6 +246,8 @@ class SurahAudioController(
             isLoading = false,
             isFullSurahMode = false,
             currentRepeatIteration = 1,
+            errorBn = null,
+            errorEn = null,
         )
     }
 

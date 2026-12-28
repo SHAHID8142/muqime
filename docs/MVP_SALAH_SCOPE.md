@@ -74,18 +74,16 @@ Salah practice in Bangladesh involves well-known, mainstream scholarly differenc
 
 ---
 
-## 4. Explicit Out-of-Scope (Feature Freeze for v1.0)
+## 4. Phased Curriculum Roadmap (Owner Spec Pivot — 2026-12-28)
 
-The following features are **strictly excluded** from v1.0 to protect code quality, offline reliability, and release velocity:
+Curriculum architecture scales sequentially across prayer categories; **only one category/phase is built and verified at a time**:
 
-| Deferred Feature | Target Phase | Reason for Deferral |
+| Phase | Target Scope | Rules & Status |
 | :--- | :--- | :--- |
-| Witr, Sunnah prayers, Tahajjud, Janazah, Eid, Istikhara, Qasr, Sajdah Sahw | **v1.1** | Avoids curriculum bloat before the core 5-Fard engine and scholar-review pipeline are proven. |
-| Full Ghusl & Tayammum interactive modules | **v1.1** | Referenced briefly in Unit 1 prerequisites; full courses follow in v1.1. |
-| Prayer Times, Adhan Alarms & Qibla Compass | **v1.2+** | Introduces GPS permissions, compass hardware calibration bugs, and aggressive Android OEM background-alarm killing. |
-| Full Quran Reader, Hifz (FSRS), Hadith Library, Daily Duas | **v2.0+** | Separate domain modules built sequentially after v1.x stabilizes. |
-| User Accounts, Cloud Sync, Social Feeds, Leaderboards | **Never / Optional JSON backup in v1.1+** | Violates local-first, zero-backend, distraction-free principles. |
-| AI Fatwa / Islamic Q&A Chatbot | **Permanently Banned** | Unacceptable religious hallucination risk. |
+| **Phase 1 (Active First)** | Complete Granular Wudu (inline opening/closing duas + audio), Complete 2/3/4-Rak'ah Fard Single-Flow Guides (start-to-finish recitations, inline audio, and *Masbuq* congregation/latecomer rules), Dua-e-Qunoot & Dua Audio | Active build track (`scholar_verified: false` until Alim review) |
+| **Phase 2 (Next)** | Sunnah Prayers (2 & 4 Rak'ah *Mu'akkadah* & *Ghayr Mu'akkadah*) | Planned; executes strictly after Phase 1 passes verification |
+| **Phase 3 (Gradual Rollout)** | Witr (3 Rak'ah with Dua-e-Qunoot), Nafl (*Salatul Shukr*, *Tahiyyatul Wudu*, *Tahajjud*), and Essential Prayers including *Janazah* & *Eid* | Planned; executes sequentially after Phase 2 |
+| **Still Permanently Excluded** | User Accounts, Cloud Sync, Leaderboards, AI Fatwa / Islamic Q&A Chatbot | Permanently out of scope |
 
 ---
 

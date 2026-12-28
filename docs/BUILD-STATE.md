@@ -5,8 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** Pivot Review — **MUQIME Product, UX & UI Improvement Specification** (Seamless System + Bespoke Home Instruments verified at `v0.11.0-audit`)
-- **Last Verified Checkpoint:** `sads-checkpoint-seamless-ui-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Light/Dark visual QA passed)
+- **Current Phase:** Goal 2 Chunk 1 Complete — **Surah Sticky Audio Dock & Smooth Auto-Scroll** (Next: Chunk 2 — Dua Audio + Dua-e-Qunoot + Granular Inline Wudu)
+- **Last Verified Checkpoint:** `sads-checkpoint-chunk1-surah-dock-20261228` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` Al-Fatihah playback & auto-scroll verified)
 - **Latest Audit Release:** `v0.11.0-audit` (`versionCode = 11`, GitHub Releases)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 

@@ -13,12 +13,17 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -69,11 +74,13 @@ fun DuaStudyView(
     onTogglePronunciation: () -> Unit,
     memorizedKeys: Set<String>,
     onToggleMemorized: (String) -> Unit,
+    footerContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val listState = rememberLazyListState()
 
     val indoPakFont = remember { FontFamily(Font(R.font.indopak_quran)) }
     val uthmaniFont = remember { FontFamily(Font(R.font.amiri_quran)) }
@@ -87,10 +94,18 @@ fun DuaStudyView(
     val totalDuas = step.duas.size
     val memorizedInStep = step.duas.count { "${step.id}:${it.id}" in memorizedKeys }
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(top = 2.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "dua_controls_${step.id}") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
         // 1. Heading + Memorized Count + Live Arabic Size Stepper
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -307,8 +322,11 @@ fun DuaStudyView(
                 }
             }
         }
+            }
+        }
 
         if (mode != SurahStudyMode.READ) {
+            item(key = "dua_recall_${step.id}") {
             val allRevealed = step.duas.all { revealedMap[it.id] == true }
             Row(
                 modifier = Modifier
@@ -349,10 +367,11 @@ fun DuaStudyView(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
+            }
         }
 
         // 4. Seamless Open-Canvas Dua Entries (zero stacked boxed cards)
-        step.duas.forEachIndexed { idx, dua ->
+        itemsIndexed(step.duas, key = { _, dua -> "dua_${step.id}_${dua.id}" }) { idx, dua ->
             val memKey = "${step.id}:${dua.id}"
             val isMemorized = memKey in memorizedKeys
             val isRevealed = revealedMap[dua.id] == true
@@ -631,6 +650,7 @@ fun DuaStudyView(
         // Clean Source Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
+            item(key = "dua_source_${step.id}") {
             Text(
                 text = if (isBn) {
                     "সূত্র: হিসনুল মুসলিম (সহীহ বুখারী ও মুসলিম)"
@@ -644,6 +664,14 @@ fun DuaStudyView(
                     .fillMaxWidth()
                     .padding(top = 2.dp),
             )
+            }
+        }
+
+        if (footerContent != null) {
+            item(key = "dua_footer_${step.id}") {
+                footerContent()
+            }
+        }
         }
     }
 }

@@ -1248,60 +1248,9 @@ fun LearnLessonPlayerScreen(
             modifier = Modifier.weight(1f),
         ) { pageIdx ->
             val step = steps.getOrNull(pageIdx) ?: return@HorizontalPager
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                if (step.ayahs.isNotEmpty()) {
-                    SurahStudyView(
-                        step = step,
-                        isBn = isBn,
-                        isActivePage = pagerState.currentPage == pageIdx,
-                        scriptStyle = scriptStyle,
-                        onChangeScript = { style ->
-                            scriptStyle = progressStore.setQuranScriptStyle(style)
-                        },
-                        showPronunciation = showPronunciation,
-                        onTogglePronunciation = {
-                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
-                        },
-                        memorizedKeys = memorizedAyahs,
-                        onToggleMemorized = { key ->
-                            memorizedAyahs = progressStore.toggleAyahMemorized(key)
-                            onProgressChanged()
-                        },
-                    )
-                } else if (step.duas.isNotEmpty()) {
-                    DuaStudyView(
-                        step = step,
-                        isBn = isBn,
-                        scriptStyle = scriptStyle,
-                        onChangeScript = { style ->
-                            scriptStyle = progressStore.setQuranScriptStyle(style)
-                        },
-                        showPronunciation = showPronunciation,
-                        onTogglePronunciation = {
-                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
-                        },
-                        memorizedKeys = memorizedAyahs,
-                        onToggleMemorized = { key ->
-                            memorizedAyahs = progressStore.toggleAyahMemorized(key)
-                            onProgressChanged()
-                        },
-                    )
-                } else {
-                    GuidedStepCard(
-                        lessonId = lesson.id,
-                        step = step,
-                        isBn = isBn,
-                        scriptStyle = scriptStyle,
-                    )
-                }
-
-                val ikhtilafText = if (isBn) step.ikhtilafBn else step.ikhtilafEn
-                if (!ikhtilafText.isNullOrBlank()) {
+            val ikhtilafText = if (isBn) step.ikhtilafBn else step.ikhtilafEn
+            val ikhtilafBlock: (@Composable () -> Unit)? = if (!ikhtilafText.isNullOrBlank()) {
+                {
                     Surface(
                         onClick = { showIkhtilaf = !showIkhtilaf },
                         modifier = Modifier.fillMaxWidth(),
@@ -1346,6 +1295,70 @@ fun LearnLessonPlayerScreen(
                                 )
                             }
                         }
+                    }
+                }
+            } else {
+                null
+            }
+
+            when {
+                step.ayahs.isNotEmpty() -> {
+                    SurahStudyView(
+                        step = step,
+                        isBn = isBn,
+                        isActivePage = pagerState.currentPage == pageIdx,
+                        scriptStyle = scriptStyle,
+                        onChangeScript = { style ->
+                            scriptStyle = progressStore.setQuranScriptStyle(style)
+                        },
+                        showPronunciation = showPronunciation,
+                        onTogglePronunciation = {
+                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
+                        },
+                        memorizedKeys = memorizedAyahs,
+                        onToggleMemorized = { key ->
+                            memorizedAyahs = progressStore.toggleAyahMemorized(key)
+                            onProgressChanged()
+                        },
+                        footerContent = ikhtilafBlock,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                step.duas.isNotEmpty() -> {
+                    DuaStudyView(
+                        step = step,
+                        isBn = isBn,
+                        scriptStyle = scriptStyle,
+                        onChangeScript = { style ->
+                            scriptStyle = progressStore.setQuranScriptStyle(style)
+                        },
+                        showPronunciation = showPronunciation,
+                        onTogglePronunciation = {
+                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
+                        },
+                        memorizedKeys = memorizedAyahs,
+                        onToggleMemorized = { key ->
+                            memorizedAyahs = progressStore.toggleAyahMemorized(key)
+                            onProgressChanged()
+                        },
+                        footerContent = ikhtilafBlock,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+                else -> {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        GuidedStepCard(
+                            lessonId = lesson.id,
+                            step = step,
+                            isBn = isBn,
+                            scriptStyle = scriptStyle,
+                        )
+                        ikhtilafBlock?.invoke()
                     }
                 }
             }

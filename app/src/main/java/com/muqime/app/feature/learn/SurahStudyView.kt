@@ -1,10 +1,13 @@
 package com.muqime.app.feature.learn
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -13,17 +16,23 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.Pause
@@ -35,8 +44,10 @@ import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -88,6 +99,7 @@ fun SurahStudyView(
     onTogglePronunciation: () -> Unit,
     memorizedKeys: Set<String>,
     onToggleMemorized: (String) -> Unit,
+    footerContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -95,6 +107,7 @@ fun SurahStudyView(
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
 
     val indoPakFont = remember { FontFamily(Font(R.font.indopak_quran)) }
     val uthmaniFont = remember { FontFamily(Font(R.font.amiri_quran)) }
@@ -120,11 +133,54 @@ fun SurahStudyView(
     val memorizedInStep = step.ayahs.count { "${step.id}:${it.number}" in memorizedKeys }
     val allOfflineCached = step.ayahs.isNotEmpty() &&
         step.ayahs.all { it.globalNumber in audioState.cachedGlobalNumbers }
+    val bismillahText = if (scriptStyle == QuranScriptStyle.INDOPAK) {
+        step.bismillahIndopak ?: step.bismillahArabic
+    } else {
+        step.bismillahArabic
+    }
+    val showAudioDock = audioState.activeAyahNumber != null ||
+        audioState.isPlaying ||
+        audioState.isLoading ||
+        audioState.downloadingProgress != null ||
+        !audioState.errorBn.isNullOrBlank() ||
+        !audioState.errorEn.isNullOrBlank()
 
-    Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+    // Smoothly auto-scroll active Ayah into comfortable center view whenever playback advances
+    LaunchedEffect(audioState.activeAyahNumber, audioState.isPlaying, mode, bismillahText) {
+        val activeNum = audioState.activeAyahNumber ?: return@LaunchedEffect
+        if (!audioState.isPlaying && !audioState.isLoading) return@LaunchedEffect
+        val ayahIdx = step.ayahs.indexOfFirst { it.number == activeNum }
+        if (ayahIdx < 0) return@LaunchedEffect
+
+        val prefixCount = 1 +
+            (if (mode != SurahStudyMode.READ) 1 else 0) +
+            (if (!bismillahText.isNullOrBlank()) 1 else 0)
+        val targetIndex = prefixCount + ayahIdx
+
+        val layoutInfo = listState.layoutInfo
+        val viewportHeight = (layoutInfo.viewportEndOffset - layoutInfo.viewportStartOffset).coerceAtLeast(0)
+        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { it.index == targetIndex }
+        val itemHeight = visibleItem?.size ?: (viewportHeight / 3)
+        val dockAllowance = if (viewportHeight > 320) 110 else 0
+        val centerOffset = -(((viewportHeight - dockAllowance - itemHeight) / 2).coerceAtLeast(20))
+        listState.animateScrollToItem(index = targetIndex, scrollOffset = centerOffset)
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                top = 2.dp,
+                bottom = if (showAudioDock) 98.dp else 12.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(key = "surah_controls_${step.id}") {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
         // 1. Surah Title + Memorized Counter + Arabic Size Controls
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -615,9 +671,12 @@ fun SurahStudyView(
                 )
             }
         }
+            }
+        }
 
         // Active-Recall Hint + Hide/Reveal All Bar (in Memorize & Meaning modes)
         if (mode != SurahStudyMode.READ) {
+            item(key = "surah_recall_${step.id}") {
             val allRevealed = step.ayahs.all { revealedMap[it.number] == true }
             Row(
                 modifier = Modifier
@@ -658,15 +717,12 @@ fun SurahStudyView(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
+            }
         }
 
         // Centered Mushaf Bismillah Header (for Surahs 108, 112, 113, 114)
-        val bismillahText = if (scriptStyle == QuranScriptStyle.INDOPAK) {
-            step.bismillahIndopak ?: step.bismillahArabic
-        } else {
-            step.bismillahArabic
-        }
         if (!bismillahText.isNullOrBlank()) {
+            item(key = "surah_bismillah_${step.id}") {
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                 Text(
                     text = bismillahText,
@@ -683,10 +739,11 @@ fun SurahStudyView(
                         .padding(vertical = 4.dp),
                 )
             }
+            }
         }
 
         // Seamless Mushaf Ayah Sections directly on canvas (borderless illumination ONLY when playing!)
-        step.ayahs.forEachIndexed { idx, ayah ->
+        itemsIndexed(step.ayahs, key = { _, ayah -> "surah_ayah_${step.id}_${ayah.number}" }) { idx, ayah ->
             val memKey = "${step.id}:${ayah.number}"
             val isMemorized = memKey in memorizedKeys
             val isRevealed = revealedMap[ayah.number] == true
@@ -1013,6 +1070,7 @@ fun SurahStudyView(
         // Clean Source & Audio Attribution Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
+            item(key = "surah_source_${step.id}") {
             Text(
                 text = if (isBn) {
                     "সূত্র: পবিত্র কুরআন (ডিজিটাল খাত্ত ও তানযিল) · ক্বারী আল-হুসারী"
@@ -1026,6 +1084,187 @@ fun SurahStudyView(
                     .fillMaxWidth()
                     .padding(top = 2.dp),
             )
+            }
+        }
+
+        if (footerContent != null) {
+            item(key = "surah_footer_${step.id}") {
+                footerContent()
+            }
+        }
+        }
+
+        // Sticky Bottom-Revealing Audio Player Dock (keeps active Ayah + controls continuously visible!)
+        AnimatedVisibility(
+            visible = showAudioDock,
+            enter = slideInVertically(tween(220)) { it } + fadeIn(tween(180)),
+            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(140)),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 8.dp),
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = if (theme.isDark) Color(0xFF1A221D) else palette.surfaceCard,
+                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.28f)),
+                shadowElevation = 0.dp,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(palette.brandPine)
+                                .clickable(role = Role.Button) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    audioController.toggleFullSurah()
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (audioState.isLoading) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = palette.onBrandPine,
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                    contentDescription = if (isBn) "চালান বা বিরতি দিন" else "Play or pause",
+                                    tint = palette.onBrandPine,
+                                    modifier = Modifier.size(21.dp),
+                                )
+                            }
+                        }
+
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(1.dp),
+                        ) {
+                            Text(
+                                text = (if (isBn) step.headingBn else step.headingEn).substringBefore(" ("),
+                                color = palette.onSurface,
+                                fontSize = theme.sp(13f),
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            val activeLabel = when {
+                                audioState.downloadingProgress != null -> {
+                                    val (d, t) = audioState.downloadingProgress
+                                    if (isBn) "সেভ হচ্ছে (${toBnDigitsSurah(d)}/${toBnDigitsSurah(t)})" else "Saving ($d/$t)"
+                                }
+                                audioState.activeAyahNumber != null -> {
+                                    val n = audioState.activeAyahNumber
+                                    if (audioState.isPlaying) {
+                                        if (isBn) "আয়াত ${toBnDigitsSurah(n)}/${toBnDigitsSurah(totalAyahs)} চলছে" else "Playing Ayah $n/$totalAyahs"
+                                    } else if (audioState.isLoading) {
+                                        if (isBn) "আয়াত ${toBnDigitsSurah(n)} লোড হচ্ছে..." else "Loading Ayah $n..."
+                                    } else {
+                                        if (isBn) "বিরতি · আয়াত ${toBnDigitsSurah(n)}" else "Paused · Ayah $n"
+                                    }
+                                }
+                                else -> if (isBn) "অডিও প্রস্তুত" else "Audio ready"
+                            }
+                            Text(
+                                text = activeLabel,
+                                color = palette.brandPine,
+                                fontSize = theme.sp(11.5f),
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+
+                        // Speed Chip (0.75x / 1x)
+                        Box(
+                            modifier = Modifier
+                                .height(32.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
+                                .clickable(role = Role.Button) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    audioController.toggleSpeed()
+                                }
+                                .padding(horizontal = 8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = if (audioState.speed < 0.95f) {
+                                    if (isBn) "০.৭৫×" else "0.75x"
+                                } else {
+                                    if (isBn) "১×" else "1x"
+                                },
+                                color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                fontSize = theme.sp(11.5f),
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+
+                        // Repeat Chip (1x / 3x / ∞)
+                        Box(
+                            modifier = Modifier
+                                .height(32.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.badgeSage else palette.surfaceRecessed)
+                                .clickable(role = Role.Button) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    audioController.cycleRepeatMode()
+                                }
+                                .padding(horizontal = 8.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            val repText = when (audioState.repeatMode) {
+                                AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                                AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                                AudioRepeatMode.LOOP_AYAH -> "∞"
+                            }
+                            Text(
+                                text = repText,
+                                color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
+                                fontSize = theme.sp(11.5f),
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.stop()
+                            },
+                            modifier = Modifier.size(32.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = if (isBn) "অডিও বন্ধ করুন" else "Stop audio",
+                                tint = palette.mutedText,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    }
+
+                    val dockErr = if (isBn) audioState.errorBn else audioState.errorEn
+                    if (!dockErr.isNullOrBlank()) {
+                        Text(
+                            text = dockErr,
+                            color = palette.destructiveInk,
+                            fontSize = theme.sp(11.5f),
+                            lineHeight = theme.sp(16.5f),
+                        )
+                    }
+                }
+            }
         }
     }
 }
