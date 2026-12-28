@@ -5,6 +5,7 @@ before release. Nothing unlogged ships.
 
 | File | Type | Source | Licence | Verified by | Date |
 |---|---|---|---|---|---|
+| `brand/source/muqime-logo-original.svg`, `brand/source/muqime-notification-original.svg`, `brand/svg/*`, Android launcher/notification/splash vectors | Original Brand Logo & Calligraphy (`مقيم` & `م`) | Founder-authored Adobe Illustrator SVG masters | Project-owned (MUQIME GPL-3.0 repo; brand trademark reserved by founder) | Founder & Agent | 2026-12-28 |
 | `app/src/main/res/font/indopak_quran.otf` | Font (DigitalKhatt IndoPak — Bangladesh/Hafezi Mushaf default) | `DigitalKhatt/indopakfont` release `pre-universal-2026-11-28` (`DigitalKhattIndoPak.otf`) | SIL OFL 1.1 | Agent (verified OTF + OFL.txt) | 2026-12-27 |
 | `app/src/main/res/font/amiri_quran.ttf` | Font (Amiri Quran Regular — Uthmani/Madani Mushaf option) | Google Fonts / The Amiri Project (`ofl/amiriquran/AmiriQuran-Regular.ttf`) | SIL OFL 1.1 | Agent (verified TTF + OFL) | 2026-12-27 |
 | `app/src/main/assets/content/salah/lessons.json` (Surah Indo-Pak + Uthmani + Duas draft) | Text Data (11 Surahs + Ayatul Kursi + 19 Salah/Wudu/Adhan/Mosque Duas — `scholar_verified: false`) | DigitalKhatt (`digitalkhatt-js` Indo-Pak corpus), `api.alquran.cloud` (`quran-uthmani, bn.bengali, en.sahih, en.transliteration`), Hisnul Muslim (`ThelightHub/dua-api`, `Hisn-Muslim-Json`) | Open-access Quranic/Hadith reference data (pending human scholar sign-off before Play Store release) | Agent (cmap & schema verified) | 2026-12-27 |

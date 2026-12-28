@@ -150,7 +150,8 @@ object PersistentPrayerNotification {
         }
 
         return NotificationCompat.Builder(context, MuqimeApp.CHANNEL_ONGOING_PRAYER)
-            .setSmallIcon(R.drawable.ic_notif_mosque)
+            .setSmallIcon(R.drawable.ic_notif_muqime)
+            .setColor(0xFF123524.toInt())
             .setSubText(payload.cityName)
             .setShowWhen(false)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
