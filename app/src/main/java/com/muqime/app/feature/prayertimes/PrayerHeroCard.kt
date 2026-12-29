@@ -39,6 +39,7 @@ import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import java.time.Instant
 import java.time.ZoneId
 
@@ -104,6 +105,7 @@ fun PrayerHeroCard(
     val theme = LocalMuqimeTheme.current
     val strings = LocalMuqimeStrings.current
     val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val zoneId = ZoneId.systemDefault()
 
     val mood = luminousMoodFor(snapshot.currentKey)
@@ -115,10 +117,7 @@ fun PrayerHeroCard(
 
     val animatedProgress = animateFloatAsState(
         targetValue = snapshot.progress.coerceIn(0.03f, 1f),
-        animationSpec = tween(
-            durationMillis = 280,
-            easing = MuqimeMotion.EmphasizedDecelerate,
-        ),
+        animationSpec = MuqimeMotion.decelTween(280, motionEnabled),
         label = "hero_progress",
     )
 
@@ -194,7 +193,7 @@ fun PrayerHeroCard(
                 // 1. Quiet single micro-header
                 Text(
                     text = "${strings.nowPrefix} $currentTitle · ${strings.endsPrefix} $currentEndStr",
-                    style = banglaStyle(
+                    style = banglaTabularStyle(
                         TextStyle(
                             color = Color.White.copy(alpha = 0.64f),
                             fontSize = theme.sp(14f),
@@ -232,7 +231,7 @@ fun PrayerHeroCard(
                         )
                         Text(
                             text = nextTimeStr,
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = mood.accentText,
                                     fontSize = theme.sp(25f),
@@ -244,7 +243,7 @@ fun PrayerHeroCard(
                     }
                     Text(
                         text = countdownStr,
-                        style = banglaStyle(
+                        style = banglaTabularStyle(
                             TextStyle(
                                 color = Color.White.copy(alpha = 0.82f),
                                 fontSize = theme.sp(15f),
@@ -286,7 +285,7 @@ fun PrayerHeroCard(
                     if (actionLabel != null) {
                         Text(
                             text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}  ·  ${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = Color.White.copy(alpha = 0.78f),
                                     fontSize = theme.sp(14f),
@@ -319,7 +318,7 @@ fun PrayerHeroCard(
                     } else {
                         Text(
                             text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}",
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = Color.White.copy(alpha = 0.78f),
                                     fontSize = theme.sp(14f),
@@ -329,7 +328,7 @@ fun PrayerHeroCard(
                         )
                         Text(
                             text = "${strings.dhuhrLabel} ${formatLocalizedClockOnly(schedule.dhuhr, strings.lang, zoneId)}",
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = Color.White.copy(alpha = 0.78f),
                                     fontSize = theme.sp(14f),
@@ -339,7 +338,7 @@ fun PrayerHeroCard(
                         )
                         Text(
                             text = "${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = Color.White.copy(alpha = 0.78f),
                                     fontSize = theme.sp(14f),

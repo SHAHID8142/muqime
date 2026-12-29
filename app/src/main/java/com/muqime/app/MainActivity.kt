@@ -210,6 +210,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
     var showHomeCityPicker by remember { mutableStateOf(false) }
 
     val homeListState = remember { LazyListState() }
+    val prayerListState = remember { LazyListState() }
     val moreListState = remember { LazyListState() }
 
     // Hoisted Learn category & per-category LazyListStates so scroll & tab survive Back navigation and tab switches!
@@ -246,7 +247,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
             // Android Material 3 standard tab reselection: reset Learn filter to All Courses & scroll to top
             when (tab) {
                 MuqimeTab.HOME -> scope.launch { homeListState.animateScrollToItem(0) }
-                MuqimeTab.PRAYER -> Unit
+                MuqimeTab.PRAYER -> scope.launch { prayerListState.animateScrollToItem(0) }
                 MuqimeTab.LEARN -> {
                     if (learnCategory != LearnCategory.ALL) {
                         learnCategory = LearnCategory.ALL
@@ -446,7 +447,11 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                 .fillMaxSize()
                                 .background(MaterialTheme.colorScheme.background),
                         ) {
-                            PrayerTimesScreen(uiState = uiState, store = store)
+                            PrayerTimesScreen(
+                                uiState = uiState,
+                                store = store,
+                                listState = prayerListState,
+                            )
                         }
                     }
 

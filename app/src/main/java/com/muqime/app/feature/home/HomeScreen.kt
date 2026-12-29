@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,8 +33,8 @@ import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -61,6 +62,7 @@ import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -154,10 +156,10 @@ fun HomeScreen(
         state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            horizontal = MuqimeSpacing.base,
+            horizontal = MuqimeSpacing.lg,
             vertical = MuqimeSpacing.base,
         ),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // 1. Calm Sanctuary Editorial Header (Seamless on background, zero enclosing box)
         item(key = "home_header") {
@@ -193,69 +195,60 @@ fun HomeScreen(
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Surface(
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onPickCity()
-                        },
-                        shape = RoundedCornerShape(MuqimeRadius.pill),
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
+                    Row(
+                        modifier = Modifier
+                            .heightIn(min = 44.dp)
+                            .clip(RoundedCornerShape(MuqimeRadius.pill))
+                            .background(palette.surfaceRecessed)
+                            .clickable {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onPickCity()
+                            }
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.LocationOn,
-                                contentDescription = null,
-                                tint = palette.brandPine,
-                                modifier = Modifier.size(15.dp),
-                            )
-                            Spacer(Modifier.width(3.dp))
-                            Text(
-                                text = state.cityDisplay,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.onSurface,
-                                        fontSize = theme.sp(14f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    ),
+                        Icon(
+                            imageVector = Icons.Rounded.LocationOn,
+                            contentDescription = null,
+                            tint = palette.brandPine,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = state.cityDisplay,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.SemiBold,
                                 ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Icon(
-                                imageVector = Icons.Rounded.KeyboardArrowDown,
-                                contentDescription = if (isBn) "জেলা বদলান" else "Change district",
-                                tint = palette.mutedText,
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Icon(
+                            imageVector = Icons.Rounded.KeyboardArrowDown,
+                            contentDescription = if (isBn) "জেলা বদলান" else "Change district",
+                            tint = palette.mutedText,
+                            modifier = Modifier.size(17.dp),
+                        )
                     }
 
-                    Surface(
+                    IconButton(
                         onClick = {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onOpenSettings()
                         },
-                        shape = CircleShape,
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
-                        modifier = Modifier.size(38.dp),
+                        modifier = Modifier.size(48.dp),
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Icon(
-                                imageVector = Icons.Rounded.Settings,
-                                contentDescription = strings.tabSettings,
-                                tint = palette.onSurface,
-                                modifier = Modifier.size(19.dp),
-                            )
-                        }
+                        Icon(
+                            imageVector = Icons.Rounded.Settings,
+                            contentDescription = strings.tabSettings,
+                            tint = palette.onSurface,
+                            modifier = Modifier.size(22.dp),
+                        )
                     }
                 }
             }
@@ -356,7 +349,7 @@ fun HomeScreen(
                             } else {
                                 "${state.completedLessons}/${state.totalLessons} done"
                             },
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(
                                     color = palette.brandPine,
                                     fontSize = theme.sp(14f),
@@ -674,7 +667,7 @@ private fun QiblaOpenInstrument(
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     text = "$degLabel°",
-                    style = banglaStyle(
+                    style = banglaTabularStyle(
                         TextStyle(
                             color = palette.onSurface,
                             fontSize = theme.sp(24f),
@@ -766,7 +759,7 @@ private fun TriDateOpenInstrument(
         ) {
             Text(
                 text = hijriDay,
-                style = banglaStyle(
+                style = banglaTabularStyle(
                     TextStyle(
                         color = palette.brandPine,
                         fontSize = theme.sp(38f),

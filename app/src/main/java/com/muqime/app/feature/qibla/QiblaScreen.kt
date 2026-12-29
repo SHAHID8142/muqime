@@ -77,7 +77,9 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.model.CityPreset
 import kotlin.math.PI
 import kotlin.math.abs
@@ -163,12 +165,14 @@ fun QiblaScreen(
         wasAligned = isAligned
     }
 
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val qiblaAccent by animateColorAsState(
         targetValue = if (isAligned) {
             if (isDark) palette.primary else Color(0xFF157A42)
         } else {
             if (isDark) Color(0xFFD4AF5A) else Color(0xFF164A32)
         },
+        animationSpec = MuqimeMotion.colorTween(200, motionEnabled),
         label = "qiblaAccent",
     )
 
@@ -238,16 +242,24 @@ fun QiblaScreen(
             ) {
                 Text(
                     text = "${QiblaCalculator.toLocalizedInteger(displayHeadingDeg, strings.lang)}°",
-                    color = if (isAligned) qiblaAccent else palette.onSurface,
-                    fontSize = theme.sp(38f),
-                    fontWeight = FontWeight.Bold,
-                    lineHeight = theme.sp(42f),
+                    style = banglaTabularStyle(
+                        TextStyle(
+                            color = if (isAligned) qiblaAccent else palette.onSurface,
+                            fontSize = theme.sp(38f),
+                            fontWeight = FontWeight.Bold,
+                            lineHeight = theme.sp(42f),
+                        ),
+                    ),
                 )
                 Text(
                     text = headingCardinal,
-                    color = if (isAligned) qiblaAccent else palette.secondaryText,
-                    fontSize = theme.sp(20f),
-                    fontWeight = FontWeight.SemiBold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = if (isAligned) qiblaAccent else palette.secondaryText,
+                            fontSize = theme.sp(20f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
                     modifier = Modifier.padding(bottom = 5.dp),
                 )
             }
@@ -390,7 +402,7 @@ fun QiblaScreen(
             )
         }
 
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -421,7 +433,7 @@ private fun CompassSpecRow(
         )
         Text(
             text = value,
-            style = banglaStyle(
+            style = banglaTabularStyle(
                 TextStyle(
                     color = valueColor,
                     fontSize = theme.sp(if (compact) 14f else 14.5f),

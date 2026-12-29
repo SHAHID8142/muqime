@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,7 +46,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.CheckCircleOutline
 import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -112,6 +115,7 @@ import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.designsystem.tactileClickable
 import kotlinx.coroutines.launch
 
@@ -197,12 +201,15 @@ fun LearnHubScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = if (onBack != null) 6.dp else 16.dp),
+                    .padding(horizontal = if (onBack != null) 8.dp else 20.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 if (onBack != null) {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.size(48.dp),
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = if (isBn) "ফিরে যান" else "Back",
@@ -215,7 +222,7 @@ fun LearnHubScreen(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.onSurface,
-                            fontSize = theme.sp(21.5f),
+                            fontSize = theme.sp(22f),
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
@@ -223,29 +230,30 @@ fun LearnHubScreen(
             }
 
             if (onBack == null) {
-                FlowRow(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    verticalArrangement = Arrangement.spacedBy(7.dp),
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    LearnCategory.entries.forEach { cat ->
+                    items(
+                        items = LearnCategory.entries,
+                        key = { it.name },
+                        contentType = { "learn_cat_chip" },
+                    ) { cat ->
                         val selected = cat == selectedCategory
-                        Surface(
-                            onClick = {
-                                if (!selected) {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelectCategory(cat)
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 44.dp)
+                                .clip(RoundedCornerShape(MuqimeRadius.pill))
+                                .background(if (selected) palette.brandPine else palette.surfaceRecessed)
+                                .clickable(role = Role.Tab) {
+                                    if (!selected) {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onSelectCategory(cat)
+                                    }
                                 }
-                            },
-                            shape = RoundedCornerShape(MuqimeRadius.pill),
-                            color = if (selected) palette.brandPine else palette.surfaceCard,
-                            border = BorderStroke(
-                                1.dp,
-                                if (selected) palette.brandPine else palette.hairline,
-                            ),
-                            shadowElevation = 0.dp,
+                                .padding(horizontal = 16.dp, vertical = 10.dp),
+                            contentAlignment = Alignment.Center,
                         ) {
                             Text(
                                 text = if (isBn) cat.labelBn else cat.labelEn,
@@ -256,7 +264,6 @@ fun LearnHubScreen(
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                     ),
                                 ),
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
                             )
                         }
                     }
@@ -531,9 +538,13 @@ fun LearnHubScreen(
                                             } else {
                                                 Text(
                                                     text = if (isBn) toBnDigits(entry.badgeNum) else entry.badgeNum,
-                                                    color = palette.brandPine,
-                                                    fontSize = theme.sp(13.5f),
-                                                    fontWeight = FontWeight.Bold,
+                                                    style = banglaTabularStyle(
+                                                        TextStyle(
+                                                            color = palette.brandPine,
+                                                            fontSize = theme.sp(14f),
+                                                            fontWeight = FontWeight.Bold,
+                                                        ),
+                                                    ),
                                                 )
                                             }
                                         }
@@ -563,10 +574,10 @@ fun LearnHubScreen(
                                             }
                                             Text(
                                                 text = meta,
-                                                style = banglaStyle(
+                                                style = banglaTabularStyle(
                                                     TextStyle(
                                                         color = palette.mutedText,
-                                                        fontSize = theme.sp(12.5f),
+                                                        fontSize = theme.sp(14f),
                                                     ),
                                                 ),
                                                 maxLines = 1,
@@ -726,9 +737,13 @@ private fun LearnHeroProgressCard(
             ) {
                 Text(
                     text = if (isBn) "হানাফি (ডিফল্ট)" else "Hanafi (Default)",
-                    color = palette.onBadgeSage,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onBadgeSage,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                 )
             }
             Text(
@@ -737,9 +752,13 @@ private fun LearnHeroProgressCard(
                 } else {
                     "$doneCount of $totalLessons done"
                 },
-                color = palette.brandPine,
-                fontSize = theme.sp(13.5f),
-                fontWeight = FontWeight.Bold,
+                style = banglaTabularStyle(
+                    TextStyle(
+                        color = palette.brandPine,
+                        fontSize = theme.sp(14f),
+                        fontWeight = FontWeight.Bold,
+                    ),
+                ),
             )
         }
         LinearProgressIndicator(
@@ -1120,6 +1139,7 @@ fun LearnLessonPlayerScreen(
     val strings = LocalMuqimeStrings.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val scope = rememberCoroutineScope()
     val isBn = strings.lang == AppLanguage.BN
 
@@ -1272,23 +1292,25 @@ fun LearnLessonPlayerScreen(
                     val shortLabel = rawLabel.substringBefore(" (").removePrefix("সূরা ").removePrefix("Surah ")
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(10.dp))
+                            .heightIn(min = 42.dp)
+                            .clip(RoundedCornerShape(12.dp))
                             .background(if (selected) palette.brandPine else palette.surfaceRecessed)
-                            .border(
-                                BorderStroke(1.dp, if (selected) palette.brandPine else palette.hairline),
-                                RoundedCornerShape(10.dp),
-                            )
-                            .clickable {
+                            .clickable(role = Role.Tab) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 scope.launch { pagerState.animateScrollToPage(idx) }
                             }
-                            .padding(horizontal = 11.dp, vertical = 6.dp),
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             text = shortLabel,
-                            color = if (selected) palette.onBrandPine else palette.secondaryText,
-                            fontSize = theme.sp(12f),
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (selected) palette.onBrandPine else palette.secondaryText,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                            ),
                         )
                     }
                 }
@@ -1338,11 +1360,11 @@ fun LearnLessonPlayerScreen(
                         AnimatedVisibility(
                             visible = showIkhtilaf,
                             enter = expandVertically(
-                                animationSpec = tween(220, easing = MuqimeMotion.EmphasizedDecelerate),
-                            ) + fadeIn(tween(180)),
+                                animationSpec = MuqimeMotion.decelTween(220, motionEnabled),
+                            ) + fadeIn(MuqimeMotion.decelTween(180, motionEnabled)),
                             exit = shrinkVertically(
-                                animationSpec = tween(180, easing = MuqimeMotion.EmphasizedAccelerate),
-                            ) + fadeOut(tween(140)),
+                                animationSpec = MuqimeMotion.accelTween(180, motionEnabled),
+                            ) + fadeOut(MuqimeMotion.accelTween(140, motionEnabled)),
                         ) {
                             Row(
                                 modifier = Modifier
@@ -1463,13 +1485,15 @@ fun LearnLessonPlayerScreen(
                         }
                     },
                     enabled = pagerState.currentPage > 0,
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(MuqimeRadius.pill),
                     border = BorderStroke(1.dp, palette.hairline),
                 ) {
                     Text(
                         text = if (isBn) "আগের ধাপ" else "Previous",
-                        fontSize = theme.sp(14.5f),
+                        style = banglaStyle(TextStyle(fontSize = theme.sp(14.5f), fontWeight = FontWeight.SemiBold)),
                     )
                 }
             }
@@ -1486,12 +1510,21 @@ fun LearnLessonPlayerScreen(
                         showCompletedBanner = true
                     }
                 },
-                modifier = Modifier.weight(1.4f),
-                shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.onSurface,
-                    contentColor = palette.surface,
-                ),
+                modifier = Modifier
+                    .weight(1.4f)
+                    .heightIn(min = 48.dp),
+                shape = RoundedCornerShape(MuqimeRadius.pill),
+                colors = if (isLastStep) {
+                    ButtonDefaults.buttonColors(
+                        containerColor = palette.primary,
+                        contentColor = palette.onPrimary,
+                    )
+                } else {
+                    ButtonDefaults.buttonColors(
+                        containerColor = palette.brandPine,
+                        contentColor = palette.onBrandPine,
+                    )
+                },
             ) {
                 Text(
                     text = when {
@@ -1500,8 +1533,7 @@ fun LearnLessonPlayerScreen(
                         isBn -> "পাঠ সম্পন্ন করুন"
                         else -> "Complete Lesson"
                     },
-                    fontSize = theme.sp(14.5f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
                 )
             }
         }
@@ -2462,6 +2494,7 @@ fun LearnQuizScreen(
                 ),
             )
             val opts = if (isBn) q.optionsBn else q.optionsEn
+            val quizMotionEnabled = MuqimeMotion.rememberEnabled()
             opts.forEachIndexed { idx, optText ->
                 val isPicked = selectedOption == idx
                 val isCorrect = idx == q.correctIndex
@@ -2472,17 +2505,20 @@ fun LearnQuizScreen(
                     isCorrect -> palette.navIndicator.copy(alpha = 0.6f)
                     else -> palette.surfaceRecessed.copy(alpha = 0.45f)
                 }
-                Box(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 56.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(bg)
-                        .clickable(enabled = selectedOption == null) {
+                        .clickable(enabled = selectedOption == null, role = Role.RadioButton) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             selectedOption = idx
                             if (idx == q.correctIndex) correctCount++
                         }
                         .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Text(
                         text = optText,
@@ -2491,25 +2527,47 @@ fun LearnQuizScreen(
                                 color = palette.onSurface,
                                 fontSize = theme.sp(15f),
                                 fontWeight = if (isPicked) FontWeight.Bold else FontWeight.Medium,
+                                lineHeight = theme.sp(23f),
                             ),
                         ),
+                        modifier = Modifier.weight(1f),
                     )
+                    if (selectedOption != null && (isCorrect || isPicked)) {
+                        Icon(
+                            imageVector = if (isCorrect) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
+                            contentDescription = if (isCorrect) {
+                                if (isBn) "সঠিক উত্তর" else "Correct answer"
+                            } else {
+                                if (isBn) "ভুল উত্তর" else "Incorrect answer"
+                            },
+                            tint = if (isCorrect) palette.brandPine else palette.destructiveInk,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
                 }
             }
 
-            if (selectedOption != null) {
-                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
-                Text(
-                    text = if (isBn) q.explanationBn else q.explanationEn,
-                    style = banglaStyle(
-                        TextStyle(
-                            color = palette.secondaryText,
-                            fontSize = theme.sp(14f),
-                            lineHeight = theme.sp(22f),
+            AnimatedVisibility(
+                visible = selectedOption != null,
+                enter = expandVertically(MuqimeMotion.decelTween(200, quizMotionEnabled)) +
+                    fadeIn(MuqimeMotion.decelTween(180, quizMotionEnabled)),
+                exit = shrinkVertically(MuqimeMotion.accelTween(160, quizMotionEnabled)) +
+                    fadeOut(MuqimeMotion.accelTween(120, quizMotionEnabled)),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                    Text(
+                        text = if (isBn) q.explanationBn else q.explanationEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(14.5f),
+                                lineHeight = theme.sp(23f),
+                            ),
                         ),
-                    ),
-                    modifier = Modifier.padding(vertical = 4.dp),
-                )
+                        modifier = Modifier.padding(vertical = 4.dp),
+                    )
+                }
             }
         }
 
@@ -2527,12 +2585,21 @@ fun LearnQuizScreen(
                 }
             },
             enabled = selectedOption != null,
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = palette.onSurface,
-                contentColor = palette.surface,
-            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 50.dp),
+            shape = RoundedCornerShape(MuqimeRadius.pill),
+            colors = if (isLast) {
+                ButtonDefaults.buttonColors(
+                    containerColor = palette.primary,
+                    contentColor = palette.onPrimary,
+                )
+            } else {
+                ButtonDefaults.buttonColors(
+                    containerColor = palette.brandPine,
+                    contentColor = palette.onBrandPine,
+                )
+            },
         ) {
             Text(
                 text = when {
@@ -2541,8 +2608,7 @@ fun LearnQuizScreen(
                     isBn -> "কুইজ সম্পন্ন করুন"
                     else -> "Finish Quiz"
                 },
-                fontSize = theme.sp(15f),
-                fontWeight = FontWeight.Bold,
+                style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
             )
         }
     }
@@ -2601,17 +2667,18 @@ private fun LessonCompletionView(
             Spacer(Modifier.height(4.dp))
             Button(
                 onClick = onDone,
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 50.dp),
+                shape = RoundedCornerShape(MuqimeRadius.pill),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = palette.brandPine,
-                    contentColor = palette.onBrandPine,
+                    containerColor = palette.primary,
+                    contentColor = palette.onPrimary,
                 ),
             ) {
                 Text(
                     text = if (isBn) "শেখার তালিকায় ফিরুন" else "Back to Learn",
-                    fontSize = theme.sp(15f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
                 )
             }
         }

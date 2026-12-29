@@ -14,6 +14,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -73,7 +77,9 @@ import com.muqime.app.core.calendar.TriCalendar
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.designsystem.tactileClickable
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -223,8 +229,8 @@ fun CalendarScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         // Header + Today jump pill
         Row(
@@ -234,10 +240,15 @@ fun CalendarScreen(
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 if (onBack != null) {
-                    IconButton(onClick = onBack) {
+                    IconButton(
+                        onClick = onBack,
+                        modifier = Modifier
+                            .offset(x = (-12).dp)
+                            .size(48.dp),
+                    ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = if (strings.lang == AppLanguage.BN) "ফিরে যান" else "Back",
@@ -247,22 +258,29 @@ fun CalendarScreen(
                 }
                 Text(
                     text = strings.calendarTitle,
-                    color = palette.onSurface,
-                    fontSize = theme.sp(22f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(22f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
+                    modifier = if (onBack != null) Modifier.offset(x = (-8).dp) else Modifier,
                 )
             }
             if (!isCurrentMonth || selectedDate != today) {
-                Surface(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        selectedDate = today
-                        syncMonthToDate(today, activeSystem)
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                    color = palette.surfaceCard,
-                    border = BorderStroke(1.dp, palette.hairline),
-                    shadowElevation = 0.dp,
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 44.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(palette.surfaceRecessed)
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            selectedDate = today
+                            syncMonthToDate(today, activeSystem)
+                        }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = strings.calendarTodayBtn,
@@ -273,7 +291,6 @@ fun CalendarScreen(
                                 fontWeight = FontWeight.SemiBold,
                             ),
                         ),
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
                 }
             }
@@ -325,18 +342,25 @@ fun CalendarScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(palette.surfaceRecessed)
                             .clickable(role = Role.Button) { shiftMonth(-1) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ChevronLeft,
-                            contentDescription = strings.calPrevMonthDesc,
-                            tint = palette.onSurface,
-                            modifier = Modifier.size(20.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(palette.surfaceRecessed),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ChevronLeft,
+                                contentDescription = strings.calPrevMonthDesc,
+                                tint = palette.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
 
                     Column(
@@ -402,18 +426,25 @@ fun CalendarScreen(
 
                     Box(
                         modifier = Modifier
-                            .size(36.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
-                            .background(palette.surfaceRecessed)
                             .clickable(role = Role.Button) { shiftMonth(1) },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ChevronRight,
-                            contentDescription = strings.calNextMonthDesc,
-                            tint = palette.onSurface,
-                            modifier = Modifier.size(20.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(palette.surfaceRecessed),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ChevronRight,
+                                contentDescription = strings.calNextMonthDesc,
+                                tint = palette.onSurface,
+                                modifier = Modifier.size(20.dp),
+                            )
+                        }
                     }
                 }
 
@@ -683,14 +714,17 @@ fun CalendarScreen(
                         ) {
                             Text(
                                 text = if (strings.lang == AppLanguage.BN) "ফজর" else "Fajr",
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
+                                style = banglaStyle(TextStyle(color = palette.mutedText, fontSize = theme.sp(14f))),
                             )
                             Text(
                                 text = prayerPreview.fajr,
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.SemiBold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = palette.onSurface,
+                                        fontSize = theme.sp(15f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
                             )
                         }
                         Column(
@@ -700,14 +734,17 @@ fun CalendarScreen(
                         ) {
                             Text(
                                 text = strings.sunriseLabel,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
+                                style = banglaStyle(TextStyle(color = palette.mutedText, fontSize = theme.sp(14f))),
                             )
                             Text(
                                 text = prayerPreview.sunrise,
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.SemiBold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = palette.onSurface,
+                                        fontSize = theme.sp(15f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
                             )
                         }
                         Column(
@@ -717,14 +754,17 @@ fun CalendarScreen(
                         ) {
                             Text(
                                 text = strings.maghribLabel,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
+                                style = banglaStyle(TextStyle(color = palette.mutedText, fontSize = theme.sp(14f))),
                             )
                             Text(
                                 text = prayerPreview.maghrib,
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.SemiBold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = palette.onSurface,
+                                        fontSize = theme.sp(15f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
                             )
                         }
                     }
@@ -913,12 +953,14 @@ private fun TriDateDayCell(
         CalendarSystem.BANGLA -> Quad(tri.hijri.day, hijriColor, tri.gregorian.dayOfMonth, gregColor)
     }
 
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val bgColor by animateColorAsState(
         targetValue = when {
             isSelected -> palette.onSurface
             isToday -> palette.surfaceRecessed
             else -> Color.Transparent
         },
+        animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
         label = "triDayCellBg",
     )
 
@@ -945,7 +987,7 @@ private fun TriDateDayCell(
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .then(borderMod)
-            .tactileClickable(pressedScale = 0.92f, onClick = onClick)
+            .tactileClickable(pressedScale = 0.96f, onClick = onClick)
             .semantics { contentDescription = a11yLabel },
     ) {
         if (holiday != null) {
@@ -1134,12 +1176,14 @@ private fun CalendarJumpSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = palette.surfaceCard,
+        containerColor = palette.surface,
         contentColor = palette.onSurface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -1148,15 +1192,23 @@ private fun CalendarJumpSheet(
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = strings.calJumpTitle,
-                    color = palette.onSurface,
-                    fontSize = theme.sp(18f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(18f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                 )
                 if (previewText.isNotEmpty()) {
                     Text(
                         text = previewText,
-                        color = palette.mutedText,
-                        fontSize = theme.sp(12.5f),
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.mutedText,
+                                fontSize = theme.sp(14f),
+                            ),
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -1200,7 +1252,7 @@ private fun CalendarJumpSheet(
                             val isSel = yr == pickedYear
                             Box(
                                 modifier = Modifier
-                                    .height(38.dp)
+                                    .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(11.dp))
                                     .background(if (isSel) palette.onSurface else palette.surfaceRecessed)
                                     .clickable(role = Role.Button) {
@@ -1213,9 +1265,13 @@ private fun CalendarJumpSheet(
                             ) {
                                 Text(
                                     text = TriCalendar.toLocalizedDigits(yr, strings.lang),
-                                    color = if (isSel) palette.surface else palette.onSurface,
-                                    fontSize = theme.sp(14.5f),
-                                    fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                                    style = banglaTabularStyle(
+                                        TextStyle(
+                                            color = if (isSel) palette.surface else palette.onSurface,
+                                            fontSize = theme.sp(14.5f),
+                                            fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                                        ),
+                                    ),
                                 )
                             }
                         }
@@ -1224,7 +1280,7 @@ private fun CalendarJumpSheet(
 
                 Box(
                     modifier = Modifier
-                        .size(38.dp)
+                        .size(44.dp)
                         .clip(RoundedCornerShape(11.dp))
                         .background(if (editingYear) palette.onSurface else palette.surfaceRecessed)
                         .clickable(role = Role.Button) {
@@ -1242,9 +1298,9 @@ private fun CalendarJumpSheet(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Edit,
-                        contentDescription = null,
+                        contentDescription = if (strings.lang == AppLanguage.BN) "বছর লিখুন" else "Type year",
                         tint = if (editingYear) palette.surface else palette.onSurface,
-                        modifier = Modifier.size(18.dp),
+                        modifier = Modifier.size(19.dp),
                     )
                 }
             }
@@ -1261,7 +1317,7 @@ private fun CalendarJumpSheet(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(42.dp)
+                                    .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(
                                         if (isSelected) palette.onSurface else palette.surfaceRecessed,
@@ -1274,9 +1330,13 @@ private fun CalendarJumpSheet(
                             ) {
                                 Text(
                                     text = TriCalendar.monthName(activeSystem, month, strings.lang),
-                                    color = if (isSelected) palette.surface else palette.onSurface,
-                                    fontSize = theme.sp(13.5f),
-                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = if (isSelected) palette.surface else palette.onSurface,
+                                            fontSize = theme.sp(14f),
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                        ),
+                                    ),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.padding(horizontal = 6.dp),
@@ -1297,7 +1357,7 @@ private fun CalendarJumpSheet(
                     val isSel = day == clampedDay
                     Box(
                         modifier = Modifier
-                            .size(width = 42.dp, height = 38.dp)
+                            .size(width = 44.dp, height = 44.dp)
                             .clip(RoundedCornerShape(11.dp))
                             .background(if (isSel) palette.onSurface else palette.surfaceRecessed)
                             .clickable(role = Role.Button) {
@@ -1308,45 +1368,61 @@ private fun CalendarJumpSheet(
                     ) {
                         Text(
                             text = TriCalendar.toLocalizedDigits(day, strings.lang),
-                            color = if (isSel) palette.surface else palette.onSurface,
-                            fontSize = theme.sp(14f),
-                            fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (isSel) palette.surface else palette.onSurface,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                            ),
                         )
                     }
                 }
             }
 
-            // Actions: Today + Go
+            // Actions: Today + Go (48dp touch height, Lime primary CTA)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 OutlinedButton(
                     onClick = onJumpToday,
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(999.dp),
                     border = BorderStroke(1.dp, palette.hairline),
                 ) {
                     Text(
                         text = strings.calendarTodayBtn,
-                        color = palette.onSurface,
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.SemiBold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14.5f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
                     )
                 }
                 Button(
                     onClick = { onApply(pickedYear, pickedMonth, clampedDay) },
-                    modifier = Modifier.weight(1.5f),
-                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier
+                        .weight(1.5f)
+                        .heightIn(min = 48.dp),
+                    shape = RoundedCornerShape(999.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.onSurface,
-                        contentColor = palette.surface,
+                        containerColor = palette.primary,
+                        contentColor = palette.onPrimary,
                     ),
                 ) {
                     Text(
                         text = strings.calJumpGoBtn,
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                fontSize = theme.sp(15f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             }

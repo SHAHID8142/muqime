@@ -59,6 +59,10 @@ fun banglaStyle(base: TextStyle): TextStyle = base.copy(
     platformStyle = BanglaPlatformStyle,
 )
 
+fun banglaTabularStyle(base: TextStyle): TextStyle = banglaStyle(base).copy(
+    fontFeatureSettings = "tnum",
+)
+
 object MuqimeSpacing {
     val xs = 4.dp
     val sm = 8.dp

@@ -1,6 +1,5 @@
 package com.muqime.app.feature.prayertimes
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,13 +9,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,34 +30,37 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
-import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 
-private val ITEM_HEIGHT = 42.dp
+private val ITEM_HEIGHT = 44.dp
 private val WHEEL_HEIGHT = ITEM_HEIGHT * 3
 private const val LOOP_COUNT = 12_000
 
 /**
- * Circular, smooth-scaling Compose VerticalPager Time Wheel (Hour : Minute) + aligned AM/PM toggle.
- * Uses rememberUpdatedState so Hour, Minute, and AM/PM never overwrite each other with stale state.
+ * Seamless open-canvas Compose VerticalPager Time Wheel (Hour : Minute) + aligned AM/PM toggle.
+ * Zero outer border box so it embeds cleanly inside sheets without nested card clutter.
  */
 @Composable
 fun WheelTimePicker(
     hour24: Int,
     minute: Int,
     onTimeChange: (nextHour24: Int, nextMinute: Int) -> Unit,
+    fadeEdgeColor: Color = LocalMuqimeTheme.current.palette.surface,
     modifier: Modifier = Modifier,
 ) {
     val theme = LocalMuqimeTheme.current
@@ -76,122 +78,115 @@ fun WheelTimePicker(
     val hourItems = remember { (1..12).toList() }
     val minuteItems = remember { (0..59).toList() }
 
-    Surface(
-        shape = RoundedCornerShape(MuqimeRadius.row),
-        color = palette.surfaceCard,
-        border = BorderStroke(1.dp, palette.hairline),
-        modifier = modifier.fillMaxWidth(),
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Row(
+        // Left/Center: Hour : Minute Wheel Stage with dedicated center selection band
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .weight(1f)
+                .height(WHEEL_HEIGHT),
+            contentAlignment = Alignment.Center,
         ) {
-            // Left/Center: Hour : Minute Wheel Stage with dedicated center selection band
             Box(
                 modifier = Modifier
-                    .weight(1f)
-                    .height(WHEEL_HEIGHT),
-                contentAlignment = Alignment.Center,
+                    .fillMaxWidth(0.88f)
+                    .height(ITEM_HEIGHT)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(palette.surfaceRecessed.copy(alpha = 0.78f)),
+            )
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth(0.88f)
-                        .height(ITEM_HEIGHT)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(palette.surfaceRecessed.copy(alpha = 0.72f)),
+                CircularWheelColumn(
+                    items = hourItems,
+                    selectedItem = hour12,
+                    formatItem = formatTwoDigits,
+                    onSelected = { newH12 ->
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        val nextH24 = to24Hour(newH12, isPm)
+                        if (nextH24 != hour24) onTimeChange(nextH24, minute)
+                    },
+                    modifier = Modifier.width(68.dp),
                 )
 
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center,
-                ) {
-                    CircularWheelColumn(
-                        items = hourItems,
-                        selectedItem = hour12,
-                        formatItem = formatTwoDigits,
-                        onSelected = { newH12 ->
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            val nextH24 = to24Hour(newH12, isPm)
-                            if (nextH24 != hour24) onTimeChange(nextH24, minute)
-                        },
-                        modifier = Modifier.width(68.dp),
-                    )
-
-                    Text(
-                        text = ":",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.onSurface,
-                                fontSize = theme.sp(22f),
-                                fontWeight = FontWeight.Bold,
-                            )
-                        ),
-                        modifier = Modifier.padding(horizontal = 4.dp),
-                    )
-
-                    CircularWheelColumn(
-                        items = minuteItems,
-                        selectedItem = minute,
-                        formatItem = formatTwoDigits,
-                        onSelected = { newMin ->
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            if (newMin != minute) onTimeChange(hour24, newMin)
-                        },
-                        modifier = Modifier.width(68.dp),
-                    )
-                }
-
-                // Soft top & bottom gradient fade masks
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .align(Alignment.TopCenter)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(palette.surfaceCard, palette.surfaceCard.copy(alpha = 0f))
-                            )
-                        ),
+                Text(
+                    text = ":",
+                    style = banglaTabularStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(22f),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    ),
+                    modifier = Modifier.padding(horizontal = 4.dp),
                 )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(24.dp)
-                        .align(Alignment.BottomCenter)
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(palette.surfaceCard.copy(alpha = 0f), palette.surfaceCard)
-                            )
-                        ),
+
+                CircularWheelColumn(
+                    items = minuteItems,
+                    selectedItem = minute,
+                    formatItem = formatTwoDigits,
+                    onSelected = { newMin ->
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (newMin != minute) onTimeChange(hour24, newMin)
+                    },
+                    modifier = Modifier.width(68.dp),
                 )
             }
 
-            // Right: Clean, separated AM / PM Toggle Stack
-            Column(
-                modifier = Modifier.padding(start = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                AmPmChip(
-                    label = "AM",
-                    selected = !isPm,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        if (isPm) onTimeChange(to24Hour(hour12, false), minute)
-                    },
-                )
-                AmPmChip(
-                    label = "PM",
-                    selected = isPm,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        if (!isPm) onTimeChange(to24Hour(hour12, true), minute)
-                    },
-                )
-            }
+            // Soft top & bottom gradient fade masks blending into host surface
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(26.dp)
+                    .align(Alignment.TopCenter)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(fadeEdgeColor, fadeEdgeColor.copy(alpha = 0f))
+                        )
+                    ),
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(26.dp)
+                    .align(Alignment.BottomCenter)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(fadeEdgeColor.copy(alpha = 0f), fadeEdgeColor)
+                        )
+                    ),
+            )
+        }
+
+        // Right: Clean, separated AM / PM Toggle Stack (48dp touch height)
+        Column(
+            modifier = Modifier.padding(start = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            AmPmChip(
+                label = "AM",
+                selected = !isPm,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    if (isPm) onTimeChange(to24Hour(hour12, false), minute)
+                },
+            )
+            AmPmChip(
+                label = "PM",
+                selected = isPm,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    if (!isPm) onTimeChange(to24Hour(hour12, true), minute)
+                },
+            )
         }
     }
 }
@@ -262,13 +257,13 @@ private fun CircularWheelColumn(
                     scaleY = scale
                     this.alpha = alpha
                 }
-                .clickable {
+                .clickable(role = Role.Button) {
                     scope.launch { pagerState.animateScrollToPage(page) }
                 },
         ) {
             Text(
                 text = formatItem(items[page % size]),
-                style = banglaStyle(
+                style = banglaTabularStyle(
                     TextStyle(
                         color = if (isCentered) palette.onSurface else palette.mutedText,
                         fontSize = theme.sp(22f),
@@ -292,10 +287,11 @@ private fun AmPmChip(
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
-            .width(56.dp)
-            .clip(RoundedCornerShape(11.dp))
+            .width(60.dp)
+            .heightIn(min = 44.dp)
+            .clip(RoundedCornerShape(12.dp))
             .background(if (selected) palette.brandPine else palette.surfaceRecessed)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.RadioButton, onClick = onClick)
             .padding(vertical = 8.dp),
     ) {
         Text(

@@ -5,9 +5,9 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** **Scholar-Ready Content, Preference & Seamless Polish Complete** (`Zero-Placeholder Content + Guard Tests` · `Ikhtilaf Preference Toggle` · `Seamless Calendar/Learn Polish & >=14sp Alignment` · `Complete 5-Unit Scholar Review Pack`)
-- **Last Verified Checkpoint:** `sads-checkpoint-scholar-pack-and-polish-20261229` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + `emulator-5554` Light/Dark QA verified)
-- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`, prior release before this polish commit)
+- **Current Phase:** **Deep UI/UX Audit, Native Android Polish & Motion Refinement Complete** (`Open-Canvas Prayer List & Edit Sheet` · `Borderless Reader Controls` · `48dp Touch Ergonomics` · `60x Tabular Numerals` · `Predictive Back & Reduced-Motion Consistency`)
+- **Last Verified Checkpoint:** `sads-checkpoint-ui-ux-polish-20261229` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + `emulator-5554` Light/Dark before/after visual verification)
+- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`, prior release before scholar-pack & UI/UX polish commits)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -75,7 +76,9 @@ import androidx.compose.ui.unit.sp
 import com.muqime.app.R
 import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.designsystem.tactileClickable
 
 @Composable
@@ -96,6 +99,7 @@ fun DuaStudyView(
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val listState = rememberLazyListState()
 
     val indoPakFont = remember { FontFamily(Font(R.font.indopak_quran)) }
@@ -205,14 +209,13 @@ fun DuaStudyView(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.surfaceRecessed)
-                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(12.dp))
                     .padding(3.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Box(
                     modifier = Modifier
-                        .size(width = 40.dp, height = 34.dp)
+                        .size(width = 44.dp, height = 40.dp)
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
@@ -236,7 +239,7 @@ fun DuaStudyView(
                 }
                 Box(
                     modifier = Modifier
-                        .size(width = 40.dp, height = 34.dp)
+                        .size(width = 44.dp, height = 40.dp)
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
@@ -261,7 +264,7 @@ fun DuaStudyView(
             }
         }
 
-        // 2. Script Switcher (Hafezi / Uthmani) + Pronunciation Toggle
+        // 2. Script Switcher (Hafezi / Uthmani) + Pronunciation Toggle (borderless tonal)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -271,7 +274,6 @@ fun DuaStudyView(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.surfaceRecessed)
-                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(12.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
@@ -281,35 +283,36 @@ fun DuaStudyView(
                 )
                 scriptOptions.forEach { (style, label) ->
                     val selected = style == scriptStyle
-                    val chipBg = if (selected) {
-                        if (theme.isDark) palette.onSurface.copy(alpha = 0.12f) else palette.surfaceCard
-                    } else {
-                        Color.Transparent
-                    }
+                    val chipBg by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (theme.isDark) palette.onSurface.copy(alpha = 0.14f) else palette.surfaceCard
+                        } else {
+                            Color.Transparent
+                        },
+                        animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
+                        label = "duaScriptBg_${style.name}",
+                    )
                     Box(
                         modifier = Modifier
-                            .height(32.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(9.dp))
                             .background(chipBg)
-                            .then(
-                                if (selected) {
-                                    Modifier.border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(9.dp))
-                                } else {
-                                    Modifier
-                                },
-                            )
                             .clickable(role = Role.RadioButton) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onChangeScript(style)
                             }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 13.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
                             text = label,
-                            color = if (selected) palette.onSurface else palette.mutedText,
-                            fontSize = theme.sp(12.5f),
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (selected) palette.onSurface else palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                            ),
                         )
                     }
                 }
@@ -317,21 +320,14 @@ fun DuaStudyView(
 
             Box(
                 modifier = Modifier
-                    .height(38.dp)
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (showPronunciation) palette.badgeSage else palette.surfaceRecessed)
-                    .border(
-                        BorderStroke(
-                            1.dp,
-                            if (showPronunciation) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
-                        ),
-                        RoundedCornerShape(12.dp),
-                    )
                     .clickable(role = Role.Switch) {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onTogglePronunciation()
                     }
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -340,20 +336,23 @@ fun DuaStudyView(
                     } else {
                         if (showPronunciation) "Phonetic: On" else "Phonetic: Off"
                     },
-                    color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.SemiBold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
                 )
             }
         }
 
-        // 3. 3-Mode Pill Switcher: Read / Memorize / Meaning
+        // 3. 3-Mode Borderless Tonal Switcher: Read / Memorize / Meaning
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
                 .background(palette.surfaceRecessed)
-                .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(14.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -364,24 +363,18 @@ fun DuaStudyView(
             )
             modeOptions.forEach { (m, label) ->
                 val selected = m == mode
-                val selectedSurface = if (theme.isDark) palette.onSurface.copy(alpha = 0.12f) else palette.surfaceCard
+                val selectedSurface = if (theme.isDark) palette.onSurface.copy(alpha = 0.14f) else palette.surfaceCard
                 val bg by animateColorAsState(
                     targetValue = if (selected) selectedSurface else Color.Transparent,
+                    animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
                     label = "duaModeBg",
                 )
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .height(38.dp)
+                        .heightIn(min = 42.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(bg)
-                        .then(
-                            if (selected) {
-                                Modifier.border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
-                            } else {
-                                Modifier
-                            },
-                        )
                         .clickable(role = Role.Tab) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             mode = m
@@ -390,15 +383,19 @@ fun DuaStudyView(
                 ) {
                     Text(
                         text = label,
-                        color = if (selected) palette.onSurface else palette.mutedText,
-                        fontSize = theme.sp(13.5f),
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (selected) palette.onSurface else palette.mutedText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            ),
+                        ),
                     )
                 }
             }
         }
 
-        // 3b. Compact Offline Dua Audio Deck (zero internet needed)
+        // 3b. Compact Offline Dua Audio Deck (zero internet needed, borderless controls)
         if (tracks.isNotEmpty()) {
             Row(
                 modifier = Modifier
@@ -407,13 +404,13 @@ fun DuaStudyView(
                     .background(palette.surfaceRecessed.copy(alpha = 0.65f))
                     .padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(46.dp)
                         .clip(CircleShape)
-                        .background(palette.onSurface)
+                        .background(palette.brandPine)
                         .clickable(role = Role.Button) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             audioController.togglePlayAll()
@@ -423,8 +420,8 @@ fun DuaStudyView(
                     Icon(
                         imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                         contentDescription = if (isBn) "সব দোয়া শুনুন" else "Listen to duas",
-                        tint = palette.surface,
-                        modifier = Modifier.size(22.dp),
+                        tint = palette.onBrandPine,
+                        modifier = Modifier.size(24.dp),
                     )
                 }
 
@@ -434,9 +431,13 @@ fun DuaStudyView(
                 ) {
                     Text(
                         text = if (isBn) "দোয়া অডিও তিলাওয়াত" else "Offline Dua Audio",
-                        color = palette.onSurface,
-                        fontSize = theme.sp(13.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                     val activeTrack = tracks.firstOrNull { it.id == audioState.activeTrackId }
                     val statusLine = when {
@@ -450,8 +451,12 @@ fun DuaStudyView(
                     }
                     Text(
                         text = statusLine,
-                        color = if (audioState.isPlaying) palette.brandPine else palette.mutedText,
-                        fontSize = theme.sp(12f),
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (audioState.isPlaying) palette.brandPine else palette.mutedText,
+                                fontSize = theme.sp(14f),
+                            ),
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -459,15 +464,14 @@ fun DuaStudyView(
 
                 Box(
                     modifier = Modifier
-                        .height(34.dp)
+                        .heightIn(min = 40.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
-                        .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
                         .clickable(role = Role.Button) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             audioController.toggleSpeed()
                         }
-                        .padding(horizontal = 8.dp),
+                        .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
@@ -476,15 +480,19 @@ fun DuaStudyView(
                         } else {
                             if (isBn) "১×" else "1x"
                         },
-                        color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                        fontSize = theme.sp(12f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaTabularStyle(
+                            TextStyle(
+                                color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
 
                 Box(
                     modifier = Modifier
-                        .height(34.dp)
+                        .heightIn(min = 40.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(
                             if (audioState.repeatMode != AudioRepeatMode.ONCE) {
@@ -493,12 +501,11 @@ fun DuaStudyView(
                                 palette.surfaceCard
                             },
                         )
-                        .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
                         .clickable(role = Role.Button) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             audioController.cycleRepeatMode()
                         }
-                        .padding(horizontal = 8.dp),
+                        .padding(horizontal = 9.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Row(
@@ -517,7 +524,7 @@ fun DuaStudyView(
                             } else {
                                 palette.secondaryText
                             },
-                            modifier = Modifier.size(15.dp),
+                            modifier = Modifier.size(16.dp),
                         )
                         val repText = when (audioState.repeatMode) {
                             AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
@@ -526,13 +533,17 @@ fun DuaStudyView(
                         }
                         Text(
                             text = repText,
-                            color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                palette.onBadgeSage
-                            } else {
-                                palette.onSurface
-                            },
-                            fontSize = theme.sp(12f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                        palette.onBadgeSage
+                                    } else {
+                                        palette.onSurface
+                                    },
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
                 }
@@ -648,34 +659,41 @@ fun DuaStudyView(
                             ) {
                                 Text(
                                     text = if (isBn) dua.labelBn else dua.labelEn,
-                                    color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
-                                    fontSize = theme.sp(12.5f),
-                                    fontWeight = FontWeight.Bold,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
+                                            fontSize = theme.sp(14f),
+                                            fontWeight = FontWeight.Bold,
+                                        ),
+                                    ),
                                 )
                             }
 
                             if (duaTrack != null) {
                                 Box(
                                     modifier = Modifier
-                                        .size(34.dp)
+                                        .size(44.dp)
                                         .clip(CircleShape)
-                                        .background(if (isThisPlaying) palette.brandPine else palette.surfaceRecessed)
-                                        .border(
-                                            BorderStroke(1.dp, if (isThisPlaying) palette.brandPine else palette.hairline),
-                                            CircleShape,
-                                        )
                                         .clickable(role = Role.Button) {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             audioController.toggleTrack(duaTrack)
                                         },
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(
-                                        imageVector = if (isThisPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                                        contentDescription = if (isBn) "${dua.labelBn} শুনুন" else "Play ${dua.labelEn}",
-                                        tint = if (isThisPlaying) palette.onBrandPine else palette.onSurface,
-                                        modifier = Modifier.size(18.dp),
-                                    )
+                                    Box(
+                                        modifier = Modifier
+                                            .size(36.dp)
+                                            .clip(CircleShape)
+                                            .background(if (isThisPlaying) palette.brandPine else palette.surfaceRecessed),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Icon(
+                                            imageVector = if (isThisPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                            contentDescription = if (isBn) "${dua.labelBn} শুনুন" else "Play ${dua.labelEn}",
+                                            tint = if (isThisPlaying) palette.onBrandPine else palette.onSurface,
+                                            modifier = Modifier.size(19.dp),
+                                        )
+                                    }
                                 }
                             }
 
@@ -685,13 +703,17 @@ fun DuaStudyView(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(palette.badgeWajib)
-                                        .padding(horizontal = 8.dp, vertical = 5.dp),
+                                        .padding(horizontal = 8.dp, vertical = 4.dp),
                                 ) {
                                     Text(
                                         text = repHint,
-                                        color = palette.onBadgeWajib,
-                                        fontSize = theme.sp(11.5f),
-                                        fontWeight = FontWeight.SemiBold,
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.onBadgeWajib,
+                                                fontSize = theme.sp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
                                     )
                                 }
                             }
@@ -699,20 +721,14 @@ fun DuaStudyView(
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             if (mode == SurahStudyMode.MEMORIZE) {
                                 Box(
                                     modifier = Modifier
+                                        .heightIn(min = 38.dp)
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(if (reps >= 3) palette.badgeSage else palette.surfaceRecessed)
-                                        .border(
-                                            BorderStroke(
-                                                1.dp,
-                                                if (reps >= 3) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
-                                            ),
-                                            RoundedCornerShape(10.dp),
-                                        )
                                         .clickable(role = Role.Button) {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             val next = if (reps >= 3) 0 else reps + 1
@@ -722,6 +738,7 @@ fun DuaStudyView(
                                             }
                                         }
                                         .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
                                         text = if (isBn) {
@@ -729,16 +746,20 @@ fun DuaStudyView(
                                         } else {
                                             "Repeat $reps/3"
                                         },
-                                        color = if (reps >= 3) palette.onBadgeSage else palette.onSurface,
-                                        fontSize = theme.sp(12f),
-                                        fontWeight = FontWeight.SemiBold,
+                                        style = banglaTabularStyle(
+                                            TextStyle(
+                                                color = if (reps >= 3) palette.onBadgeSage else palette.onSurface,
+                                                fontSize = theme.sp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
                                     )
                                 }
                             }
 
                             Box(
                                 modifier = Modifier
-                                    .size(40.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape)
                                     .clickable(role = Role.Checkbox) {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -748,13 +769,9 @@ fun DuaStudyView(
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(28.dp)
+                                        .size(30.dp)
                                         .clip(CircleShape)
-                                        .background(if (isMemorized) palette.brandPine else palette.surfaceRecessed)
-                                        .border(
-                                            BorderStroke(1.dp, if (isMemorized) palette.brandPine else palette.hairline),
-                                            CircleShape,
-                                        ),
+                                        .background(if (isMemorized) palette.brandPine else palette.surfaceRecessed),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
@@ -831,12 +848,13 @@ fun DuaStudyView(
                         if (pron.isNotBlank()) {
                             Text(
                                 text = if (isBn) "উচ্চারণ: $pron" else pron,
-                                color = palette.onSurface.copy(alpha = 0.85f),
-                                style = TextStyle(
-                                    fontSize = theme.sp(14f),
-                                    lineHeight = theme.sp(22f),
-                                    fontWeight = FontWeight.Medium,
-                                    platformStyle = BanglaPlatformStyle,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.secondaryText,
+                                        fontSize = theme.sp(14f),
+                                        lineHeight = theme.sp(22f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
                                 ),
                             )
                         }
@@ -845,7 +863,10 @@ fun DuaStudyView(
                     // Paired Bangla / English Meaning
                     AnimatedContent(
                         targetState = hideMeaning,
-                        transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
+                        transitionSpec = {
+                            fadeIn(MuqimeMotion.decelTween(180, motionEnabled)) togetherWith
+                                fadeOut(MuqimeMotion.accelTween(120, motionEnabled))
+                        },
                         label = "duaMeaningVeil",
                     ) { veiled ->
                         if (veiled) {
@@ -867,19 +888,24 @@ fun DuaStudyView(
                                 Spacer(Modifier.size(8.dp))
                                 Text(
                                     text = if (isBn) "বাংলা অর্থ দেখতে ট্যাপ করুন" else "Tap to reveal meaning",
-                                    color = palette.mutedText,
-                                    fontSize = theme.sp(13.5f),
-                                    fontWeight = FontWeight.Medium,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.mutedText,
+                                            fontSize = theme.sp(14f),
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                    ),
                                 )
                             }
                         } else {
                             Text(
                                 text = if (isBn) dua.bn else dua.en,
-                                color = palette.secondaryText,
-                                style = TextStyle(
-                                    fontSize = theme.sp(15f),
-                                    lineHeight = theme.sp(25f),
-                                    platformStyle = BanglaPlatformStyle,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.onSurface.copy(alpha = 0.92f),
+                                        fontSize = theme.sp(15.5f),
+                                        lineHeight = theme.sp(26f),
+                                    ),
                                 ),
                             )
                         }
@@ -890,11 +916,12 @@ fun DuaStudyView(
                     if (!ref.isNullOrBlank()) {
                         Text(
                             text = ref,
-                            color = palette.mutedText,
-                            style = TextStyle(
-                                fontSize = theme.sp(12f),
-                                lineHeight = theme.sp(18f),
-                                platformStyle = BanglaPlatformStyle,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(21f),
+                                ),
                             ),
                         )
                     }
@@ -912,9 +939,13 @@ fun DuaStudyView(
                 } else {
                     "Source: Hisnul Muslim (Sahih al-Bukhari & Muslim)"
                 },
-                color = palette.mutedText,
-                fontSize = theme.sp(11.5f),
-                textAlign = TextAlign.Center,
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.mutedText,
+                        fontSize = theme.sp(14f),
+                        textAlign = TextAlign.Center,
+                    ),
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 2.dp),
@@ -932,8 +963,10 @@ fun DuaStudyView(
         // Sticky Bottom-Revealing Audio Dock for Dua Library
         AnimatedVisibility(
             visible = showAudioDock,
-            enter = slideInVertically(tween(220)) { it } + fadeIn(tween(180)),
-            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(140)),
+            enter = slideInVertically(MuqimeMotion.decelTween(220, motionEnabled)) { it } +
+                fadeIn(MuqimeMotion.decelTween(180, motionEnabled)),
+            exit = slideOutVertically(MuqimeMotion.accelTween(180, motionEnabled)) { it } +
+                fadeOut(MuqimeMotion.accelTween(140, motionEnabled)),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 8.dp),
@@ -943,7 +976,7 @@ fun DuaStudyView(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = if (theme.isDark) Color(0xFF1A221D) else palette.surfaceCard,
-                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.28f)),
+                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.24f)),
                 shadowElevation = 0.dp,
             ) {
                 Row(
@@ -955,7 +988,7 @@ fun DuaStudyView(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(38.dp)
+                            .size(44.dp)
                             .clip(CircleShape)
                             .background(palette.brandPine)
                             .clickable(role = Role.Button) {
@@ -968,7 +1001,7 @@ fun DuaStudyView(
                             imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                             contentDescription = if (isBn) "চালান বা বিরতি দিন" else "Play or pause",
                             tint = palette.onBrandPine,
-                            modifier = Modifier.size(21.dp),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
 
@@ -982,9 +1015,13 @@ fun DuaStudyView(
                             } else {
                                 if (isBn) step.headingBn else step.headingEn
                             },
-                            color = palette.onSurface,
-                            fontSize = theme.sp(13f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(14.5f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -996,9 +1033,13 @@ fun DuaStudyView(
                         }
                         Text(
                             text = stateTxt,
-                            color = if (!audioState.errorBn.isNullOrBlank()) palette.destructiveInk else palette.brandPine,
-                            fontSize = theme.sp(11.5f),
-                            fontWeight = FontWeight.SemiBold,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (!audioState.errorBn.isNullOrBlank()) palette.destructiveInk else palette.brandPine,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -1006,14 +1047,14 @@ fun DuaStudyView(
 
                     Box(
                         modifier = Modifier
-                            .height(32.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
                             .clickable(role = Role.Button) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.toggleSpeed()
                             }
-                            .padding(horizontal = 8.dp),
+                            .padding(horizontal = 9.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -1022,22 +1063,26 @@ fun DuaStudyView(
                             } else {
                                 if (isBn) "১×" else "1x"
                             },
-                            color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                            fontSize = theme.sp(11.5f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
 
                     Box(
                         modifier = Modifier
-                            .height(32.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.badgeSage else palette.surfaceRecessed)
                             .clickable(role = Role.Button) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.cycleRepeatMode()
                             }
-                            .padding(horizontal = 8.dp),
+                            .padding(horizontal = 9.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         val repText = when (audioState.repeatMode) {
@@ -1047,9 +1092,13 @@ fun DuaStudyView(
                         }
                         Text(
                             text = repText,
-                            color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
-                            fontSize = theme.sp(11.5f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
 
@@ -1058,13 +1107,13 @@ fun DuaStudyView(
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             audioController.stop()
                         },
-                        modifier = Modifier.size(32.dp),
+                        modifier = Modifier.size(40.dp),
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
                             contentDescription = if (isBn) "অডিও বন্ধ করুন" else "Stop audio",
                             tint = palette.mutedText,
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.size(20.dp),
                         )
                     }
                 }

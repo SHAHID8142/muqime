@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -209,12 +211,14 @@ fun SettingsScreen(
         item(key = "settings_header", contentType = "settings_header") {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 if (onBack != null) {
                     IconButton(
                         onClick = onBack,
-                        modifier = Modifier.size(48.dp),
+                        modifier = Modifier
+                            .offset(x = (-12).dp)
+                            .size(48.dp),
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
@@ -232,6 +236,7 @@ fun SettingsScreen(
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
+                    modifier = if (onBack != null) Modifier.offset(x = (-8).dp) else Modifier,
                 )
             }
         }
@@ -1029,14 +1034,15 @@ private fun OptionPickerSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = palette.surfaceCard,
+        containerColor = palette.surface,
         contentColor = palette.onSurface,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .navigationBarsPadding()
                 .padding(horizontal = 20.dp)
-                .padding(bottom = 28.dp),
+                .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
@@ -1076,12 +1082,17 @@ private fun <T> CleanSegmentedPill(
     ) {
         options.forEach { (value, label) ->
             val isSelected = value == selected
+            val selectedThumb = if (theme.isDark) {
+                palette.onSurface.copy(alpha = 0.14f)
+            } else {
+                palette.surfaceCard
+            }
             val bg by animateColorAsState(
-                targetValue = if (isSelected) palette.primary else Color.Transparent,
-                animationSpec = tween(durationMillis = MuqimeMotion.duration(180, motionEnabled)),
+                targetValue = if (isSelected) selectedThumb else Color.Transparent,
+                animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
                 label = "pill_bg",
             )
-            val inkColor = if (isSelected) palette.onPrimary else palette.secondaryText
+            val inkColor = if (isSelected) palette.onSurface else palette.secondaryText
             Box(
                 modifier = Modifier
                     .weight(1f)

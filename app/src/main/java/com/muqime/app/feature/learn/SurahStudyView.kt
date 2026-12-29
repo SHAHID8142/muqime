@@ -92,6 +92,7 @@ import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.designsystem.tactileClickable
 
 enum class SurahStudyMode {
@@ -119,6 +120,7 @@ fun SurahStudyView(
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
@@ -230,19 +232,18 @@ fun SurahStudyView(
                 )
             }
 
-            // Live Mushaf Font Size Stepper (অ- / অ+)
+            // Live Mushaf Font Size Stepper (অ- / অ+, borderless tonal pill, >=42dp touch height)
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.surfaceRecessed)
-                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(12.dp))
                     .padding(3.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
                 Box(
                     modifier = Modifier
-                        .size(width = 40.dp, height = 34.dp)
+                        .size(width = 44.dp, height = 40.dp)
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
@@ -266,7 +267,7 @@ fun SurahStudyView(
                 }
                 Box(
                     modifier = Modifier
-                        .size(width = 40.dp, height = 34.dp)
+                        .size(width = 44.dp, height = 40.dp)
                         .clip(RoundedCornerShape(9.dp))
                         .background(palette.surfaceCard)
                         .clickable(role = Role.Button) {
@@ -303,7 +304,6 @@ fun SurahStudyView(
                 modifier = Modifier
                     .clip(RoundedCornerShape(12.dp))
                     .background(palette.surfaceRecessed)
-                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(12.dp))
                     .padding(3.dp),
                 horizontalArrangement = Arrangement.spacedBy(3.dp),
             ) {
@@ -313,28 +313,25 @@ fun SurahStudyView(
                 )
                 scriptOptions.forEach { (style, label) ->
                     val selected = style == scriptStyle
-                    val chipBg = if (selected) {
-                        if (theme.isDark) palette.onSurface.copy(alpha = 0.12f) else palette.surfaceCard
-                    } else {
-                        Color.Transparent
-                    }
+                    val chipBg by animateColorAsState(
+                        targetValue = if (selected) {
+                            if (theme.isDark) palette.onSurface.copy(alpha = 0.14f) else palette.surfaceCard
+                        } else {
+                            Color.Transparent
+                        },
+                        animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
+                        label = "scriptBg_${style.name}",
+                    )
                     Box(
                         modifier = Modifier
-                            .heightIn(min = 38.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(9.dp))
                             .background(chipBg)
-                            .then(
-                                if (selected) {
-                                    Modifier.border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(9.dp))
-                                } else {
-                                    Modifier
-                                },
-                            )
                             .clickable(role = Role.RadioButton) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onChangeScript(style)
                             }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 13.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -351,24 +348,17 @@ fun SurahStudyView(
                 }
             }
 
-            // Pronunciation Toggle Pill (48dp touch height)
+            // Pronunciation Toggle Pill (borderless tonal state)
             Box(
                 modifier = Modifier
                     .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (showPronunciation) palette.badgeSage else palette.surfaceRecessed)
-                    .border(
-                        BorderStroke(
-                            1.dp,
-                            if (showPronunciation) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
-                        ),
-                        RoundedCornerShape(12.dp),
-                    )
                     .clickable(role = Role.Switch) {
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onTogglePronunciation()
                     }
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .padding(horizontal = 14.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -388,13 +378,12 @@ fun SurahStudyView(
             }
         }
 
-        // 3. 3-Mode Pill Switcher: Read / Memorize / Meaning
+        // 3. 3-Mode Borderless Tonal Switcher: Read / Memorize / Meaning
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(14.dp))
                 .background(palette.surfaceRecessed)
-                .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(14.dp))
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
@@ -405,24 +394,18 @@ fun SurahStudyView(
             )
             modeOptions.forEach { (m, label) ->
                 val selected = m == mode
-                val selectedSurface = if (theme.isDark) palette.onSurface.copy(alpha = 0.12f) else palette.surfaceCard
+                val selectedSurface = if (theme.isDark) palette.onSurface.copy(alpha = 0.14f) else palette.surfaceCard
                 val bg by animateColorAsState(
                     targetValue = if (selected) selectedSurface else Color.Transparent,
+                    animationSpec = MuqimeMotion.colorTween(160, motionEnabled),
                     label = "surahModeBg",
                 )
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .height(38.dp)
+                        .heightIn(min = 42.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(bg)
-                        .then(
-                            if (selected) {
-                                Modifier.border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
-                            } else {
-                                Modifier
-                            },
-                        )
                         .clickable(role = Role.Tab) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             mode = m
@@ -431,15 +414,19 @@ fun SurahStudyView(
                 ) {
                     Text(
                         text = label,
-                        color = if (selected) palette.onSurface else palette.mutedText,
-                        fontSize = theme.sp(13.5f),
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (selected) palette.onSurface else palette.mutedText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            ),
+                        ),
                     )
                 }
             }
         }
 
-        // 4. Compact Surah Audio Player Bar directly on tonal wash (zero box card border)
+        // 4. Compact Surah Audio Player Bar directly on tonal wash (zero box card borders)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -455,14 +442,14 @@ fun SurahStudyView(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    // Play / Pause Full Surah Button
+                    // Play / Pause Full Surah Button (46dp)
                     Box(
                         modifier = Modifier
-                            .size(42.dp)
+                            .size(46.dp)
                             .clip(CircleShape)
-                            .background(palette.onSurface)
+                            .background(palette.brandPine)
                             .clickable(role = Role.Button) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.toggleFullSurah()
@@ -473,7 +460,7 @@ fun SurahStudyView(
                             CircularProgressIndicator(
                                 modifier = Modifier.size(20.dp),
                                 strokeWidth = 2.dp,
-                                color = palette.surface,
+                                color = palette.onBrandPine,
                             )
                         } else {
                             Icon(
@@ -483,7 +470,7 @@ fun SurahStudyView(
                                     Icons.Rounded.PlayArrow
                                 },
                                 contentDescription = if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Play full surah",
-                                tint = palette.surface,
+                                tint = palette.onBrandPine,
                                 modifier = Modifier.size(24.dp),
                             )
                         }
@@ -496,17 +483,21 @@ fun SurahStudyView(
                     ) {
                         Text(
                             text = if (isBn) "ক্বারী আল-হুসারী" else "Sheikh Al-Husary",
-                            color = palette.onSurface,
-                            fontSize = theme.sp(13.5f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(14.5f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                         val statusText = when {
                             audioState.downloadingProgress != null -> {
                                 val (done, total) = audioState.downloadingProgress
                                 if (isBn) {
-                                    "অফলাইনে সেভ হচ্ছে (${toBnDigitsSurah(done)}/${toBnDigitsSurah(total)})..."
+                                    "সেভ হচ্ছে (${toBnDigitsSurah(done)}/${toBnDigitsSurah(total)})..."
                                 } else {
-                                    "Saving offline ($done/$total)..."
+                                    "Saving ($done/$total)..."
                                 }
                             }
                             audioState.isPlaying && audioState.activeAyahNumber != null -> {
@@ -519,24 +510,28 @@ fun SurahStudyView(
                         }
                         Text(
                             text = statusText,
-                            color = if (allOfflineCached && !audioState.isPlaying) palette.brandPine else palette.mutedText,
-                            fontSize = theme.sp(12f),
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (allOfflineCached && !audioState.isPlaying) palette.brandPine else palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                ),
+                            ),
                             maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
 
-                    // Speed Control (1.0x / 0.75x)
+                    // Speed Control (1.0x / 0.75x, borderless tonal, 40dp height)
                     Box(
                         modifier = Modifier
-                            .height(34.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
-                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
                             .clickable(role = Role.Button) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.toggleSpeed()
                             }
-                            .padding(horizontal = 8.dp),
+                            .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         val speedLabel = if (audioState.speed < 0.95f) {
@@ -546,30 +541,33 @@ fun SurahStudyView(
                         }
                         Text(
                             text = speedLabel,
-                            color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                            fontSize = theme.sp(12f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
 
-                    // Repeat Control (1x -> 3x -> Loop)
+                    // Repeat Control (1x -> 3x -> Loop, borderless tonal, 40dp height)
                     Box(
                         modifier = Modifier
-                            .height(34.dp)
+                            .heightIn(min = 40.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(
                                 if (audioState.repeatMode != AudioRepeatMode.ONCE) {
                                     palette.badgeSage
                                 } else {
-                                    palette.surfaceRecessed
+                                    palette.surfaceCard
                                 },
                             )
-                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
                             .clickable(role = Role.Button) {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.cycleRepeatMode()
                             }
-                            .padding(horizontal = 8.dp),
+                            .padding(horizontal = 9.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Row(
@@ -588,7 +586,7 @@ fun SurahStudyView(
                                 } else {
                                     palette.secondaryText
                                 },
-                                modifier = Modifier.size(15.dp),
+                                modifier = Modifier.size(16.dp),
                             )
                             val repText = when (audioState.repeatMode) {
                                 AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
@@ -597,24 +595,27 @@ fun SurahStudyView(
                             }
                             Text(
                                 text = repText,
-                                color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                    palette.onBadgeSage
-                                } else {
-                                    palette.onSurface
-                                },
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.Bold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                            palette.onBadgeSage
+                                        } else {
+                                            palette.onSurface
+                                        },
+                                        fontSize = theme.sp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
                         }
                     }
 
-                    // 1-Tap Offline Save Surah Button
+                    // 1-Tap Offline Save Surah Button (40dp)
                     Box(
                         modifier = Modifier
-                            .size(34.dp)
+                            .size(40.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (allOfflineCached) palette.badgeSage else palette.surfaceRecessed)
-                            .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                            .background(if (allOfflineCached) palette.badgeSage else palette.surfaceCard)
                             .clickable(
                                 enabled = !allOfflineCached && audioState.downloadingProgress == null,
                                 role = Role.Button,
@@ -833,72 +834,70 @@ fun SurahStudyView(
                             ) {
                                 Text(
                                     text = if (isBn) "আয়াত ${toBnDigitsSurah(ayah.number)}" else "Ayah ${ayah.number}",
-                                    color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
-                                    fontSize = theme.sp(12.5f),
-                                    fontWeight = FontWeight.Bold,
+                                    style = banglaTabularStyle(
+                                        TextStyle(
+                                            color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
+                                            fontSize = theme.sp(14f),
+                                            fontWeight = FontWeight.Bold,
+                                        ),
+                                    ),
                                 )
                             }
 
-                            // Per-Ayah Audio Play / Pause Pill
+                            // Per-Ayah Audio Play / Pause (44dp comfortable touch area wrapping 36dp circle)
                             Box(
                                 modifier = Modifier
-                                    .size(34.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape)
-                                    .background(if (isThisAyahPlaying) palette.brandPine else palette.surfaceRecessed)
-                                    .border(
-                                        BorderStroke(
-                                            1.dp,
-                                            if (isThisAyahPlaying) palette.brandPine else palette.hairline,
-                                        ),
-                                        CircleShape,
-                                    )
                                     .clickable(role = Role.Button) {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         audioController.toggleAyah(ayah)
                                     },
                                 contentAlignment = Alignment.Center,
                             ) {
-                                if (isThisAyahLoading) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(16.dp),
-                                        strokeWidth = 2.dp,
-                                        color = palette.brandPine,
-                                    )
-                                } else {
-                                    Icon(
-                                        imageVector = if (isThisAyahPlaying) {
-                                            Icons.Rounded.Pause
-                                        } else {
-                                            Icons.Rounded.PlayArrow
-                                        },
-                                        contentDescription = if (isBn) {
-                                            "আয়াত ${toBnDigitsSurah(ayah.number)} শুনুন"
-                                        } else {
-                                            "Play ayah ${ayah.number}"
-                                        },
-                                        tint = if (isThisAyahPlaying) palette.onBrandPine else palette.onSurface,
-                                        modifier = Modifier.size(18.dp),
-                                    )
+                                Box(
+                                    modifier = Modifier
+                                        .size(36.dp)
+                                        .clip(CircleShape)
+                                        .background(if (isThisAyahPlaying) palette.brandPine else palette.surfaceRecessed),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (isThisAyahLoading) {
+                                        CircularProgressIndicator(
+                                            modifier = Modifier.size(16.dp),
+                                            strokeWidth = 2.dp,
+                                            color = palette.brandPine,
+                                        )
+                                    } else {
+                                        Icon(
+                                            imageVector = if (isThisAyahPlaying) {
+                                                Icons.Rounded.Pause
+                                            } else {
+                                                Icons.Rounded.PlayArrow
+                                            },
+                                            contentDescription = if (isBn) {
+                                                "আয়াত ${toBnDigitsSurah(ayah.number)} শুনুন"
+                                            } else {
+                                                "Play ayah ${ayah.number}"
+                                            },
+                                            tint = if (isThisAyahPlaying) palette.onBrandPine else palette.onSurface,
+                                            modifier = Modifier.size(19.dp),
+                                        )
+                                    }
                                 }
                             }
                         }
 
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             if (mode == SurahStudyMode.MEMORIZE) {
                                 Box(
                                     modifier = Modifier
+                                        .heightIn(min = 38.dp)
                                         .clip(RoundedCornerShape(10.dp))
                                         .background(if (reps >= 3) palette.badgeSage else palette.surfaceRecessed)
-                                        .border(
-                                            BorderStroke(
-                                                1.dp,
-                                                if (reps >= 3) palette.brandPine.copy(alpha = 0.35f) else palette.hairline,
-                                            ),
-                                            RoundedCornerShape(10.dp),
-                                        )
                                         .clickable(role = Role.Button) {
                                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                             val next = if (reps >= 3) 0 else reps + 1
@@ -908,6 +907,7 @@ fun SurahStudyView(
                                             }
                                         }
                                         .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
                                         text = if (isBn) {
@@ -915,17 +915,21 @@ fun SurahStudyView(
                                         } else {
                                             "Repeat $reps/3"
                                         },
-                                        color = if (reps >= 3) palette.onBadgeSage else palette.onSurface,
-                                        fontSize = theme.sp(12f),
-                                        fontWeight = FontWeight.SemiBold,
+                                        style = banglaTabularStyle(
+                                            TextStyle(
+                                                color = if (reps >= 3) palette.onBadgeSage else palette.onSurface,
+                                                fontSize = theme.sp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
                                     )
                                 }
                             }
 
-                            // 40dp comfortable touch target wrapping the crisp 28dp check circle
+                            // 44dp comfortable touch target wrapping the crisp 30dp check circle
                             Box(
                                 modifier = Modifier
-                                    .size(40.dp)
+                                    .size(44.dp)
                                     .clip(CircleShape)
                                     .clickable(role = Role.Checkbox) {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -935,13 +939,9 @@ fun SurahStudyView(
                             ) {
                                 Box(
                                     modifier = Modifier
-                                        .size(28.dp)
+                                        .size(30.dp)
                                         .clip(CircleShape)
-                                        .background(if (isMemorized) palette.brandPine else palette.surfaceRecessed)
-                                        .border(
-                                            BorderStroke(1.dp, if (isMemorized) palette.brandPine else palette.hairline),
-                                            CircleShape,
-                                        ),
+                                        .background(if (isMemorized) palette.brandPine else palette.surfaceRecessed),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
@@ -1117,9 +1117,13 @@ fun SurahStudyView(
                 } else {
                     "Source: Holy Quran (DigitalKhatt & Tanzil) · Sheikh Al-Husary"
                 },
-                color = palette.mutedText,
-                fontSize = theme.sp(11.5f),
-                textAlign = TextAlign.Center,
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.mutedText,
+                        fontSize = theme.sp(14f),
+                        textAlign = TextAlign.Center,
+                    ),
+                ),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 2.dp),
@@ -1137,8 +1141,10 @@ fun SurahStudyView(
         // Sticky Bottom-Revealing Audio Player Dock (keeps active Ayah + controls continuously visible!)
         AnimatedVisibility(
             visible = showAudioDock,
-            enter = slideInVertically(tween(220)) { it } + fadeIn(tween(180)),
-            exit = slideOutVertically(tween(180)) { it } + fadeOut(tween(140)),
+            enter = slideInVertically(MuqimeMotion.decelTween(220, motionEnabled)) { it } +
+                fadeIn(MuqimeMotion.decelTween(180, motionEnabled)),
+            exit = slideOutVertically(MuqimeMotion.accelTween(180, motionEnabled)) { it } +
+                fadeOut(MuqimeMotion.accelTween(140, motionEnabled)),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 8.dp),
@@ -1147,7 +1153,7 @@ fun SurahStudyView(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = if (theme.isDark) Color(0xFF1A221D) else palette.surfaceCard,
-                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.28f)),
+                border = BorderStroke(1.dp, palette.brandPine.copy(alpha = 0.24f)),
                 shadowElevation = 0.dp,
             ) {
                 Column(
@@ -1163,7 +1169,7 @@ fun SurahStudyView(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(38.dp)
+                                .size(44.dp)
                                 .clip(CircleShape)
                                 .background(palette.brandPine)
                                 .clickable(role = Role.Button) {
@@ -1183,7 +1189,7 @@ fun SurahStudyView(
                                     imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                                     contentDescription = if (isBn) "চালান বা বিরতি দিন" else "Play or pause",
                                     tint = palette.onBrandPine,
-                                    modifier = Modifier.size(21.dp),
+                                    modifier = Modifier.size(22.dp),
                                 )
                             }
                         }
@@ -1194,9 +1200,13 @@ fun SurahStudyView(
                         ) {
                             Text(
                                 text = (if (isBn) step.headingBn else step.headingEn).substringBefore(" ("),
-                                color = palette.onSurface,
-                                fontSize = theme.sp(13f),
-                                fontWeight = FontWeight.Bold,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.onSurface,
+                                        fontSize = theme.sp(14.5f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -1219,25 +1229,29 @@ fun SurahStudyView(
                             }
                             Text(
                                 text = activeLabel,
-                                color = palette.brandPine,
-                                fontSize = theme.sp(11.5f),
-                                fontWeight = FontWeight.SemiBold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = palette.brandPine,
+                                        fontSize = theme.sp(14f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
 
-                        // Speed Chip (0.75x / 1x)
+                        // Speed Chip (0.75x / 1x, 40dp height)
                         Box(
                             modifier = Modifier
-                                .height(32.dp)
+                                .heightIn(min = 40.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceRecessed)
                                 .clickable(role = Role.Button) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     audioController.toggleSpeed()
                                 }
-                                .padding(horizontal = 8.dp),
+                                .padding(horizontal = 9.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -1246,23 +1260,27 @@ fun SurahStudyView(
                                 } else {
                                     if (isBn) "১×" else "1x"
                                 },
-                                color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                                fontSize = theme.sp(11.5f),
-                                fontWeight = FontWeight.Bold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                        fontSize = theme.sp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
                         }
 
-                        // Repeat Chip (1x / 3x / ∞)
+                        // Repeat Chip (1x / 3x / ∞, 40dp height)
                         Box(
                             modifier = Modifier
-                                .height(32.dp)
+                                .heightIn(min = 40.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.badgeSage else palette.surfaceRecessed)
                                 .clickable(role = Role.Button) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     audioController.cycleRepeatMode()
                                 }
-                                .padding(horizontal = 8.dp),
+                                .padding(horizontal = 9.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             val repText = when (audioState.repeatMode) {
@@ -1272,9 +1290,13 @@ fun SurahStudyView(
                             }
                             Text(
                                 text = repText,
-                                color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
-                                fontSize = theme.sp(11.5f),
-                                fontWeight = FontWeight.Bold,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
+                                        fontSize = theme.sp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
                         }
 
@@ -1283,13 +1305,13 @@ fun SurahStudyView(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.stop()
                             },
-                            modifier = Modifier.size(32.dp),
+                            modifier = Modifier.size(40.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
                                 contentDescription = if (isBn) "অডিও বন্ধ করুন" else "Stop audio",
                                 tint = palette.mutedText,
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier.size(20.dp),
                             )
                         }
                     }
@@ -1319,6 +1341,7 @@ private fun OfflineAudioErrorNotice(
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
     Column(
         modifier = Modifier
             .fillMaxWidth()

@@ -34,6 +34,7 @@ import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.banglaTabularStyle
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
@@ -107,26 +108,27 @@ fun JummahCard(
                                 )
                             ),
                         )
-                        Surface(
-                            color = palette.primary,
-                            shape = RoundedCornerShape(MuqimeRadius.pill),
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(MuqimeRadius.pill))
+                                .background(Color.White.copy(alpha = if (isTodayJummah) 0.22f else 0.13f))
+                                .padding(horizontal = 10.dp, vertical = 2.dp),
                         ) {
                             Text(
                                 text = if (isTodayJummah) strings.todayJummah else strings.fridayLabel,
                                 style = banglaStyle(
                                     TextStyle(
-                                        color = palette.onPrimary,
+                                        color = Color.White,
                                         fontSize = theme.sp(14f),
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = FontWeight.SemiBold,
                                     )
                                 ),
-                                modifier = Modifier.padding(horizontal = 9.dp, vertical = 2.dp),
                             )
                         }
                     }
                     Text(
                         text = formattedTime,
-                        style = banglaStyle(
+                        style = banglaTabularStyle(
                             TextStyle(
                                 color = palette.primary,
                                 fontSize = theme.sp(20f),
@@ -137,7 +139,7 @@ fun JummahCard(
                     if (subParts.isNotEmpty()) {
                         Text(
                             text = subParts.joinToString(" · "),
-                            style = banglaStyle(
+                            style = banglaTabularStyle(
                                 TextStyle(color = Color(0xFFC5DDD0), fontSize = theme.sp(14f))
                             ),
                         )
