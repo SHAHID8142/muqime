@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** **Compact-Device (360dp / 1.25x) Layout Hardening & Learn Module UI/UX Redesign Complete (Chunks A & B)** (`ResponsiveLayout.kt` · `MuqimeActionButtonRow` · `theme.chromeSp()` · `Unboxed Transparent Learn Artwork` · `Editorial Unit/Lesson/Quiz Hierarchy` · `12-Rak'ah Blueprint & Posture Mapping Fixes`)
 - **Last Verified Checkpoint:** `sads-checkpoint-compact-layout-and-learn-ux-20261229` (`26/26` unit tests incl. `ResponsiveScaleTest` & `CompactLayoutGuardTest`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` Light & Dark `360dp / 1.25x` visual verification)
-- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`, prior release before scholar-pack, UI/UX polish, compact layout hardening & Learn redesign commits)
+- **Latest Audit Release:** `v0.14.0-audit` (`versionCode = 14`, GitHub Releases — `SHAHID8142/muqime`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
