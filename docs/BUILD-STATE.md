@@ -5,16 +5,20 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** **Deep UI/UX Audit, Native Android Polish & Motion Refinement Complete** (`Open-Canvas Prayer List & Edit Sheet` · `Borderless Reader Controls` · `48dp Touch Ergonomics` · `60x Tabular Numerals` · `Predictive Back & Reduced-Motion Consistency`)
-- **Last Verified Checkpoint:** `sads-checkpoint-ui-ux-polish-20261229` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + `emulator-5554` Light/Dark before/after visual verification)
-- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`, prior release before scholar-pack & UI/UX polish commits)
+- **Current Phase:** **Compact-Device (360dp / 1.25x) Layout Hardening & Learn Module UI/UX Redesign Complete (Chunks A & B)** (`ResponsiveLayout.kt` · `MuqimeActionButtonRow` · `theme.chromeSp()` · `Unboxed Transparent Learn Artwork` · `Editorial Unit/Lesson/Quiz Hierarchy` · `12-Rak'ah Blueprint & Posture Mapping Fixes`)
+- **Last Verified Checkpoint:** `sads-checkpoint-compact-layout-and-learn-ux-20261229` (`26/26` unit tests incl. `ResponsiveScaleTest` & `CompactLayoutGuardTest`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` Light & Dark `360dp / 1.25x` visual verification)
+- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`, prior release before scholar-pack, UI/UX polish, compact layout hardening & Learn redesign commits)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
 
-## Completed Milestones (Goal 1 + Qibla + Persistent Notifications + 4-Pillar Upgrade + Scholar-Ready Polish)
+## Completed Milestones (Goal 1 + Qibla + Persistent Notifications + 4-Pillar Upgrade + Compact Hardening & Learn Redesign)
 
-1. **Scholar-Ready Curriculum & UI Polish (`sads-checkpoint-scholar-pack-and-polish-20261229`):**
+1. **Compact-Device Layout Hardening & Learn UI/UX Redesign (`sads-checkpoint-compact-layout-hardening-20261229` → `sads-checkpoint-compact-layout-and-learn-ux-20261229`):**
+   - Added [ResponsiveLayout.kt](file:///Volumes/SSD/CODES/muqime/app/src/main/java/com/muqime/app/core/designsystem/ResponsiveLayout.kt) (`MuqimeActionButtonRow` auto-stacking `Layout` solver, `MuqimeButtonContentPadding`, `MuqimePillBadge`), `theme.chromeSp()` (`1.35x` ceiling on UI chrome while preserving uncapped accessibility scaling on reading/Quran/Tafsir text), and `localizeDigits()`.
+   - Fixed all 17 verified compact-device (`360dp + 1.25x`) layout failures including the friend-reported Settings `"ইনস্টল করুন"` vertical crush, `PrayerEditSheet` `"রিসেট"` crush & 2×2 Reminder pills, `JummahCard` `"জুমাবার"` badge, `MoreScreen` `"v0.13.0-dev"` badge & 2-line subtitles, `CalendarScreen` `TriDateDayCell` sub-date collisions (`২৯  ১৪`), `CalendarJumpSheet` month labels, `HomeScreen` / `PrayerHeroCard` anchors, 2-row Surah/Dua audio decks, `LearnLessonPlayer` footer, `QiblaScreen` spec rows, and `MainActivity` bottom nav labels. Added `ResponsiveScaleTest`, `CompactLayoutGuardTest`, and `AGENTS.md` Do-Not-Repeat #4.
+   - Redesigned the Learning Module UI/UX: removed all rounded grey container boxes behind transparent `.webp` illustrations (verified in Light `#FAF8F4` and Dark `#0C1410`), introduced distinct asymmetric editorial Unit Intro chapters with `60dp` unboxed art & progress rules, inset Lesson rows, soft sage Unit Mastery Quiz milestone strips, circular `ক/খ/গ/ঘ` Q&A option markers, unified `20dp` horizontal margins, eliminated all silently clamped `<14sp` calls, fixed 4 mismatched posture `illustration_asset` keys in `lessons.json` (`2.3-s4`, `2.4-s4`, `4.3-s4`, `5.3-s3`), replaced non-contextual `4.1-s1` sunrise icon with a structured 12-Rak'ah Sunnah Blueprint, and deduplicated repeated single-step Surah/Dua titles.
+2. **Scholar-Ready Curriculum & UI Polish (`sads-checkpoint-scholar-pack-and-polish-20261229`):**
    - Replaced remaining 4 `[PLACEHOLDER]` Ikhtilaf markers (`3.2-s1`, `3.4-s1`) and cleaned concatenated `)(` / `.’(` Hisnul Muslim footnote artifacts across `lessons.json`, enforced permanently in `SalahContentGuardTest.bundledLessonsJsonHasZeroPlaceholdersOrRawFootnoteArtifacts`.
    - Added `"অন্যান্য গ্রহণযোগ্য মত দেখান"` (`showComparativeIkhtilaf`) preference toggle in Settings (`PrayerTimesStore` + `SettingsScreen`), wired into `LearnLessonPlayerScreen` to default-expand comparative Fiqh notes when toggled on while keeping clean Hanafi-first view by default.
    - Fixed Tri-Date Calendar cell sub-date clipping (`TriDateDayCell` height & tabular numeric layout) and removed enclosing `SculptedCard` / boxed `Ikhtilaf` `Surface` wrappers in `CalendarScreen` & `LearnScreen`, aligning app typography cleanly (`>= 14sp` readable copy with `Noto Serif Bengali`).

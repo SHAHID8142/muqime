@@ -1710,7 +1710,7 @@
               "rule_badge_bn": "নীরব কিরাত",
               "rule_badge_en": "Silent Recitation",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "pose_ruku",
+              "illustration_asset": "pose_qiyam",
               "body_bn": "৩য় রাকাতে দাঁড়িয়ে হাত বেঁধে নীরবে (সিররি) শুধু 'বিসমিল্লাহ' ও 'সূরা ফাতিহা' পাঠ করুন—এর সাথে কোনো অতিরিক্ত সূরা মেলাবেন না!",
               "body_en": "Fold hands for the 3rd rak'ah and silently recite ONLY Bismillah and Surah Al-Fatihah—do not add another surah here!",
               "action_stages": [
@@ -2167,7 +2167,7 @@
               "rule_badge_bn": "৩য়–৪র্থ রাকাত · সিররি",
               "rule_badge_en": "Rak'ahs 3–4 · Silent",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "pose_qawmah",
+              "illustration_asset": "pose_qiyam",
               "body_bn": "৪ রাকাত ফরজের শেষ দুটি রাকাতে (যোহর, আসর ও এশা সবখানেই) নীরবে শুধু বিসমিল্লাহ ও সূরা ফাতিহা পড়তে হয়—কোনো অতিরিক্ত সূরা মেলানো হয় না।",
               "body_en": "In the 3rd and 4th rak'ahs of ALL 4-rak'ah Fard prayers (including Isha), recite ONLY silent Bismillah and Surah Al-Fatihah—no extra surah.",
               "action_stages": [
@@ -4942,7 +4942,7 @@
               "rule_badge_bn": "৩য় রাকআত",
               "rule_badge_en": "3rd Rak'ah",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "pose_qawmah",
+              "illustration_asset": "pose_qiyam",
               "body_bn": "৩য় রাকআতে দাঁড়িয়ে ছানা বা আউজুবিল্লাহ পড়বেন না—সরাসরি বিসমিল্লাহ পড়ে সূরা ফাতিহা এবং অবশ্যই আরেকটি সূরা পাঠ করুন! এরপর রুকু, কওমা ও ২ সিজদা করে দাঁড়ান।",
               "body_en": "In the 3rd rak'ah, go directly to silent Bismillah (no Thana/Ta'awwudh), recite Al-Fatihah, and add another surah! Perform Ruku, Qawmah, and two Sujuds.",
               "action_stages": [
@@ -6306,7 +6306,7 @@
               "rule_badge_bn": "২য় রাকআত · ৩ তাকবীর",
               "rule_badge_en": "2nd Rak'ah · 3 Takbirs",
               "rule_badge_tone": "wajib",
-              "illustration_asset": "pose_salam",
+              "illustration_asset": "pose_takbir",
               "body_bn": "২য় রাকআতে ইমাম আগে ফাতিহা ও সূরা পড়বেন—আপনি হাত বেঁধে শুনবেন। কিরাত শেষ হলে রুকুতে যাওয়ার ঠিক আগে আবার ৩টি অতিরিক্ত তাকবীর হবে:",
               "body_en": "In the 2nd rak'ah, the Imam recites Al-Fatihah + Surah FIRST while your hands are folded. Then come 3 extra Takbirs BEFORE Ruku:",
               "action_stages": [

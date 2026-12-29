@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -348,7 +349,7 @@ fun LearnHubScreen(
                 LazyColumn(
                     state = activeListState,
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     // Compact Hero Progress Card shown in ALL course view
@@ -390,7 +391,7 @@ fun LearnHubScreen(
                                 )
                                 if (uIdx < data.units.lastIndex) {
                                     item(key = "${unit.id}_gap") {
-                                        Spacer(Modifier.height(10.dp))
+                                        Spacer(Modifier.height(22.dp))
                                     }
                                 }
                             }
@@ -469,7 +470,7 @@ fun LearnHubScreen(
                                     )
                                     if (idx < prayerUnits.lastIndex) {
                                         item(key = "${pUnit.id}_salah_gap") {
-                                            Spacer(Modifier.height(10.dp))
+                                            Spacer(Modifier.height(22.dp))
                                         }
                                     }
                                 }
@@ -638,7 +639,7 @@ fun LearnHubScreen(
                                         style = banglaStyle(
                                             TextStyle(
                                                 color = palette.brandPine,
-                                                fontSize = theme.sp(13.5f),
+                                                fontSize = theme.sp(14f),
                                                 fontWeight = FontWeight.Bold,
                                             ),
                                         ),
@@ -652,6 +653,7 @@ fun LearnHubScreen(
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
+                                                .heightIn(min = 58.dp)
                                                 .clickable {
                                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                     onOpenLesson(group.lessonId, stepIdx)
@@ -662,14 +664,14 @@ fun LearnHubScreen(
                                         ) {
                                             Column(
                                                 modifier = Modifier.weight(1f),
-                                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                                                verticalArrangement = Arrangement.spacedBy(3.dp),
                                             ) {
                                                 Text(
                                                     text = if (isBn) st.headingBn else st.headingEn,
                                                     style = banglaStyle(
                                                         TextStyle(
                                                             color = palette.onSurface,
-                                                            fontSize = theme.sp(15.5f),
+                                                            fontSize = theme.sp(16f),
                                                             fontWeight = FontWeight.SemiBold,
                                                         ),
                                                     ),
@@ -683,7 +685,7 @@ fun LearnHubScreen(
                                                     style = banglaStyle(
                                                         TextStyle(
                                                             color = palette.mutedText,
-                                                            fontSize = theme.sp(12.5f),
+                                                            fontSize = theme.sp(14f),
                                                         ),
                                                     ),
                                                 )
@@ -834,7 +836,7 @@ private fun CategoryFocusBanner(
                 painter = painterResource(id = iconRes),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
-                modifier = Modifier.size(54.dp),
+                modifier = Modifier.size(56.dp),
             )
             Column(
                 modifier = Modifier.weight(1f),
@@ -845,7 +847,7 @@ private fun CategoryFocusBanner(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.onSurface,
-                            fontSize = theme.sp(17.5f),
+                            fontSize = theme.sp(18.5f),
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
@@ -855,8 +857,8 @@ private fun CategoryFocusBanner(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
-                            fontSize = theme.sp(13f),
-                            lineHeight = theme.sp(18.5f),
+                            fontSize = theme.sp(14f),
+                            lineHeight = theme.sp(21f),
                         ),
                     ),
                 )
@@ -866,9 +868,13 @@ private fun CategoryFocusBanner(
                     } else {
                         "$done / $total $unitWordEn"
                     },
-                    color = palette.brandPine,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaTabularStyle(
+                        TextStyle(
+                            color = palette.brandPine,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                 )
             }
         }
@@ -888,57 +894,88 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
     val hasQuiz = unit.quiz.isNotEmpty()
 
     if (showUnitHeader) {
-        item(key = "${unit.id}_header") {
+        item(key = "${unit.id}_header", contentType = "unit_chapter_header") {
             val theme = LocalMuqimeTheme.current
             val palette = theme.palette
             val unitDoneCount = unit.lessons.count { it.id in completedIds }
-            Column(modifier = Modifier.fillMaxWidth()) {
+            val unitProgress = if (unit.lessons.isEmpty()) 0f else unitDoneCount / unit.lessons.size.toFloat()
+
+            // Dedicated Editorial Chapter Intro — clearly separated from lesson rows below
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp, bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                // Eyebrow + Tabular Progress Pill
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 2.dp, vertical = 12.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Image(
-                        painter = painterResource(id = unitIconRes(unit.number)),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(44.dp),
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(3.5.dp)
+                                .height(16.dp)
+                                .clip(CircleShape)
+                                .background(palette.brandPine),
+                        )
+                        Text(
+                            text = if (isBn) "ইউনিট ${toBnDigits(unit.number)}" else "UNIT ${unit.number}",
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
+                    }
+                    MuqimePillBadge(
+                        text = if (isBn) {
+                            "${toBnDigits(unitDoneCount)}/${toBnDigits(unit.lessons.size)} সম্পন্ন"
+                        } else {
+                            "$unitDoneCount/${unit.lessons.size} done"
+                        },
+                        backgroundColor = if (unitDoneCount >= unit.lessons.size && unit.lessons.isNotEmpty()) {
+                            palette.badgeSage
+                        } else {
+                            palette.surfaceRecessed
+                        },
+                        contentColor = if (unitDoneCount >= unit.lessons.size && unit.lessons.isNotEmpty()) {
+                            palette.onBadgeSage
+                        } else {
+                            palette.secondaryText
+                        },
+                        cornerRadius = 10.dp,
+                        horizontalPadding = 10.dp,
+                        verticalPadding = 3.dp,
+                        tabular = true,
                     )
+                }
+
+                // Asymmetric Chapter Heading (Left) + Unboxed 60dp Transparent Artwork (Right)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
                     Column(
                         modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = if (isBn) "ইউনিট ${toBnDigits(unit.number)}" else "Unit ${unit.number}",
-                                color = palette.brandPine,
-                                fontSize = theme.sp(12.5f),
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = if (isBn) {
-                                    "${toBnDigits(unitDoneCount)}/${toBnDigits(unit.lessons.size)}"
-                                } else {
-                                    "$unitDoneCount/${unit.lessons.size}"
-                                },
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
                         Text(
                             text = if (isBn) unit.titleBn else unit.titleEn,
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.onSurface,
-                                    fontSize = theme.sp(17.5f),
+                                    fontSize = theme.sp(20f),
                                     fontWeight = FontWeight.Bold,
+                                    lineHeight = theme.sp(26f),
                                 ),
                             ),
                         )
@@ -946,44 +983,68 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                             text = if (isBn) unit.subtitleBn else unit.subtitleEn,
                             style = banglaStyle(
                                 TextStyle(
-                                    color = palette.mutedText,
-                                    fontSize = theme.sp(12.5f),
+                                    color = palette.secondaryText,
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(21f),
                                 ),
                             ),
                         )
                     }
+                    Image(
+                        painter = painterResource(id = unitIconRes(unit.number)),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(60.dp),
+                    )
                 }
-                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+
+                // Slim Chapter Progress Rule separating Unit Intro from its Lesson Rows
+                LinearProgressIndicator(
+                    progress = { unitProgress.coerceIn(0f, 1f) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(3.dp)
+                        .clip(CircleShape),
+                    color = palette.brandPine,
+                    trackColor = palette.hairline,
+                    drawStopIndicator = {},
+                )
             }
         }
     }
 
     unit.lessons.forEachIndexed { idx, item ->
-        item(key = "${unit.id}_lesson_${item.id}") {
+        item(key = "${unit.id}_lesson_${item.id}", contentType = "unit_lesson_row") {
             val theme = LocalMuqimeTheme.current
             val palette = theme.palette
             val isDone = item.id in completedIds
             Column(modifier = Modifier.fillMaxWidth()) {
                 if (idx > 0) {
-                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                    HorizontalDivider(
+                        thickness = 1.dp,
+                        color = palette.hairline,
+                        modifier = Modifier.padding(start = 52.dp),
+                    )
                 }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = 64.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .clickable { onOpenLesson(item.id) }
-                        .padding(horizontal = 2.dp, vertical = 13.dp),
+                        .padding(horizontal = 2.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     Box(
-                        modifier = Modifier.size(44.dp),
+                        modifier = Modifier.size(40.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Image(
                             painter = painterResource(id = lessonIconRes(item.id)),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(42.dp),
+                            modifier = Modifier.size(40.dp),
                         )
                         if (isDone) {
                             Box(
@@ -1012,8 +1073,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.onSurface,
-                                    fontSize = theme.sp(15.5f),
+                                    fontSize = theme.sp(16f),
                                     fontWeight = FontWeight.SemiBold,
+                                    lineHeight = theme.sp(22f),
                                 ),
                             ),
                         )
@@ -1025,12 +1087,16 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                                 imageVector = Icons.Rounded.Schedule,
                                 contentDescription = null,
                                 tint = palette.mutedText,
-                                modifier = Modifier.size(13.dp),
+                                modifier = Modifier.size(14.dp),
                             )
                             Text(
                                 text = formatLessonMeta(item, isBn),
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12.5f),
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(14f),
+                                    ),
+                                ),
                             )
                         }
                     }
@@ -1045,81 +1111,80 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
     }
 
     if (hasQuiz) {
-        item(key = "${unit.id}_quiz") {
+        item(key = "${unit.id}_quiz", contentType = "unit_quiz_milestone") {
             val theme = LocalMuqimeTheme.current
             val palette = theme.palette
-            Column(modifier = Modifier.fillMaxWidth()) {
-                if (unit.lessons.isNotEmpty()) {
-                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
-                }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable(onClick = onOpenQuiz)
-                        .padding(horizontal = 2.dp, vertical = 13.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+            // Distinct Milestone Quiz Strip (soft borderless sage wash, visually distinct from regular lessons)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, bottom = 4.dp)
+                    .heightIn(min = 66.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(
+                        if (theme.isDark) palette.surfaceRecessed else palette.badgeSage.copy(alpha = 0.50f),
+                    )
+                    .clickable(role = Role.Button, onClick = onOpenQuiz)
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(
+                    modifier = Modifier.size(44.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        modifier = Modifier.size(44.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Image(
-                            painter = painterResource(
-                                id = if (quizDone) R.drawable.lesson_complete_trophy_clay else R.drawable.quiz_mastery_clay,
-                            ),
-                            contentDescription = null,
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(42.dp),
-                        )
-                        if (quizDone) {
-                            Box(
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .size(16.dp)
-                                    .clip(CircleShape)
-                                    .background(palette.brandPine),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Check,
-                                    contentDescription = null,
-                                    tint = palette.onBrandPine,
-                                    modifier = Modifier.size(11.dp),
-                                )
-                            }
-                        }
-                    }
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(2.dp),
-                    ) {
-                        Text(
-                            text = if (isBn) {
-                                "ইউনিট ${toBnDigits(unit.number)} অনুশীলন কুইজ"
-                            } else {
-                                "Unit ${unit.number} Mastery Quiz"
-                            },
-                            color = palette.brandPine,
-                            fontSize = theme.sp(15f),
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            text = if (isBn) {
-                                "${toBnDigits(unit.quiz.size)}টি প্রশ্ন"
-                            } else {
-                                "${unit.quiz.size} questions"
-                            },
-                            color = palette.mutedText,
-                            fontSize = theme.sp(12.5f),
-                        )
-                    }
-                    Icon(
-                        imageVector = Icons.Rounded.ChevronRight,
+                    Image(
+                        painter = painterResource(
+                            id = if (quizDone) R.drawable.lesson_complete_trophy_clay else R.drawable.quiz_mastery_clay,
+                        ),
                         contentDescription = null,
-                        tint = palette.brandPine,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(44.dp),
                     )
                 }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = if (isBn) {
+                            "ইউনিট ${toBnDigits(unit.number)} অনুশীলন কুইজ"
+                        } else {
+                            "Unit ${unit.number} Mastery Quiz"
+                        },
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.brandPine,
+                                fontSize = theme.sp(15.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = if (isBn) {
+                            "${toBnDigits(unit.quiz.size)}টি প্রশ্ন · নিজের যাচাই করুন"
+                        } else {
+                            "${unit.quiz.size} questions · Check your understanding"
+                        },
+                        style = banglaTabularStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(14f),
+                            ),
+                        ),
+                    )
+                }
+                MuqimePillBadge(
+                    text = if (quizDone) {
+                        if (isBn) "সম্পন্ন" else "Done"
+                    } else {
+                        if (isBn) "শুরু" else "Start"
+                    },
+                    backgroundColor = if (quizDone) palette.brandPine else palette.surfaceCard,
+                    contentColor = if (quizDone) palette.onBrandPine else palette.brandPine,
+                    horizontalPadding = 10.dp,
+                    verticalPadding = 4.dp,
+                )
             }
         }
     }
@@ -1222,15 +1287,18 @@ fun LearnLessonPlayerScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.size(48.dp),
+            ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = if (isBn) "ফিরে যান" else "Back",
@@ -1243,7 +1311,7 @@ fun LearnLessonPlayerScreen(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.onSurface,
-                            fontSize = theme.sp(18f),
+                            fontSize = theme.sp(18.5f),
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
@@ -1256,8 +1324,12 @@ fun LearnLessonPlayerScreen(
                     } else {
                         "Step ${pagerState.currentPage + 1} of ${steps.size}"
                     },
-                    color = palette.mutedText,
-                    fontSize = theme.sp(13f),
+                    style = banglaTabularStyle(
+                        TextStyle(
+                            color = palette.mutedText,
+                            fontSize = theme.sp(14f),
+                        ),
+                    ),
                 )
             }
         }
@@ -1266,7 +1338,7 @@ fun LearnLessonPlayerScreen(
             progress = { progress },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(6.dp)
+                .height(4.dp)
                 .clip(CircleShape),
             color = palette.brandPine,
             trackColor = palette.surfaceRecessed,
@@ -1282,7 +1354,7 @@ fun LearnLessonPlayerScreen(
             LazyRow(
                 state = stripState,
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(vertical = 2.dp),
             ) {
                 itemsIndexed(
@@ -1292,7 +1364,14 @@ fun LearnLessonPlayerScreen(
                 ) { idx, st ->
                     val selected = idx == pagerState.currentPage
                     val rawLabel = if (isBn) st.headingBn else st.headingEn
-                    val shortLabel = rawLabel.substringBefore(" (").removePrefix("সূরা ").removePrefix("Surah ")
+                    val cleanedLabel = rawLabel.substringBefore(" (").removePrefix("সূরা ").removePrefix("Surah ").trim()
+                    val alreadyNumbered = cleanedLabel.firstOrNull()?.let { it in '0'..'9' || it in '০'..'৯' } == true
+                    val chipText = if (alreadyNumbered) {
+                        cleanedLabel
+                    } else {
+                        val numPrefix = if (isBn) "${toBnDigits(idx + 1)}." else "${idx + 1}."
+                        "$numPrefix $cleanedLabel"
+                    }
                     Box(
                         modifier = Modifier
                             .heightIn(min = 42.dp)
@@ -1306,11 +1385,13 @@ fun LearnLessonPlayerScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = shortLabel,
+                            text = chipText,
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaStyle(
                                 TextStyle(
                                     color = if (selected) palette.onBrandPine else palette.secondaryText,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                 ),
                             ),
@@ -1420,6 +1501,7 @@ fun LearnLessonPlayerScreen(
                             onProgressChanged()
                         },
                         onOpenOfflineAudioSettings = onOpenOfflineAudioSettings,
+                        showStepHeading = steps.size > 1,
                         footerContent = ikhtilafBlock,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -1440,6 +1522,7 @@ fun LearnLessonPlayerScreen(
                             memorizedAyahs = progressStore.toggleAyahMemorized(key)
                             onProgressChanged()
                         },
+                        showStepHeading = steps.size > 1,
                         footerContent = ikhtilafBlock,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -1629,35 +1712,53 @@ private fun GuidedStepCard(
     val audioState = phraseAudio.state
     var showInlineSurah by rememberSaveable(step.id) { mutableStateOf(false) }
 
-    // Seamless Sanctuary Editorial Reading Flow directly on open canvas (zero nested card boxes!)
+    // Seamless Sanctuary Editorial Reading Flow directly on open canvas (zero containers behind transparent art!)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 2.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(horizontal = 2.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        // 1. Generous Focal Visual Stage (unobstructed visual-first illustration!)
-        val stageBg = if (isPostureDiagram) {
-            if (theme.isDark) Color(0xFF1F2722) else Color(0xFFEEF2EC)
-        } else {
-            palette.surfaceRecessed.copy(alpha = 0.50f)
-        }
+        // 1. Contextual Focal Visual — Unboxed Transparent Artwork OR Purpose-Built Rak'ah Blueprint
+        val isSunnahBlueprintStep = step.id == "4.1-s1"
+        val isScenarioLedStep = step.masbuqScenarios.isNotEmpty()
+        val needsDarkSubtleHalo = theme.isDark && step.illustrationAsset in setOf("kaaba_qibla_clay", "isha_night_clay")
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(if (isPostureDiagram) 220.dp else 178.dp)
-                .clip(RoundedCornerShape(22.dp))
-                .background(stageBg)
-                .padding(if (isPostureDiagram) 14.dp else 18.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(id = visualRes),
-                contentDescription = if (isBn) step.headingBn else step.headingEn,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize(),
-            )
+        when {
+            isSunnahBlueprintStep -> {
+                SunnahTwelveRakahBlueprint(isBn = isBn)
+            }
+            !isScenarioLedStep -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(if (isPostureDiagram) 216.dp else 184.dp)
+                        .padding(vertical = 4.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (needsDarkSubtleHalo) {
+                        // Borderless ambient glow fading fully to transparent (zero box/border)
+                        Canvas(modifier = Modifier.fillMaxSize()) {
+                            drawCircle(
+                                brush = Brush.radialGradient(
+                                    colors = listOf(
+                                        Color(0x28A8EA3B),
+                                        Color.Transparent,
+                                    ),
+                                    center = Offset(size.width / 2f, size.height / 2f),
+                                    radius = size.minDimension * 0.56f,
+                                ),
+                            )
+                        }
+                    }
+                    Image(
+                        painter = painterResource(id = visualRes),
+                        contentDescription = if (isBn) step.headingBn else step.headingEn,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+            }
         }
 
         // 2. Eyebrow Classification Pill + Crisp Editorial Heading & Body Copy on Open Canvas
@@ -1670,19 +1771,14 @@ private fun GuidedStepCard(
                     "warning" -> palette.destructiveBg to palette.destructiveInk
                     else -> palette.badgeSage to palette.onBadgeSage
                 }
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(badgeBg)
-                        .padding(horizontal = 10.dp, vertical = 4.dp),
-                ) {
-                    Text(
-                        text = badgeText,
-                        color = badgeFg,
-                        fontSize = theme.sp(12f),
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
+                MuqimePillBadge(
+                    text = badgeText,
+                    backgroundColor = badgeBg,
+                    contentColor = badgeFg,
+                    cornerRadius = 10.dp,
+                    horizontalPadding = 10.dp,
+                    verticalPadding = 4.dp,
+                )
             }
             Text(
                 text = if (isBn) step.headingBn else step.headingEn,
@@ -1691,6 +1787,7 @@ private fun GuidedStepCard(
                         color = palette.onSurface,
                         fontSize = theme.sp(21f),
                         fontWeight = FontWeight.Bold,
+                        lineHeight = theme.sp(28f),
                     ),
                 ),
             )
@@ -1701,7 +1798,7 @@ private fun GuidedStepCard(
                     TextStyle(
                         color = palette.secondaryText,
                         fontSize = theme.sp(15.5f),
-                        lineHeight = theme.sp(25f),
+                        lineHeight = theme.sp(26f),
                     ),
                 ),
             )
@@ -1826,9 +1923,13 @@ private fun GuidedStepCard(
                         ) {
                             Text(
                                 text = if (isBn) phrase.labelBn else phrase.labelEn,
-                                color = palette.brandPine,
-                                fontSize = theme.sp(13f),
-                                fontWeight = FontWeight.Bold,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.brandPine,
+                                        fontSize = theme.sp(14.5f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                                 modifier = Modifier.weight(1f).padding(end = 8.dp),
                             )
 
@@ -1900,9 +2001,9 @@ private fun GuidedStepCard(
                                 color = palette.onSurface.copy(alpha = 0.86f),
                                 style = banglaStyle(
                                     TextStyle(
-                                        fontSize = theme.sp(13.5f),
+                                        fontSize = theme.sp(14f),
                                         fontWeight = FontWeight.Medium,
-                                        lineHeight = theme.sp(21f),
+                                        lineHeight = theme.sp(22f),
                                     ),
                                 ),
                             )
@@ -1913,8 +2014,8 @@ private fun GuidedStepCard(
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.secondaryText,
-                                    fontSize = theme.sp(14.5f),
-                                    lineHeight = theme.sp(22.5f),
+                                    fontSize = theme.sp(15f),
+                                    lineHeight = theme.sp(24f),
                                 ),
                             ),
                         )
@@ -1923,8 +2024,13 @@ private fun GuidedStepCard(
                         if (!pRef.isNullOrBlank()) {
                             Text(
                                 text = pRef,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(11.5f),
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(14f),
+                                        lineHeight = theme.sp(20f),
+                                    ),
+                                ),
                             )
                         }
                     }
@@ -1967,9 +2073,13 @@ private fun GuidedStepCard(
                             } else {
                                 if (isBn) "পূর্ণ আরবি, অর্থ ও তিলাওয়াত এখানেই খুলুন" else "Tap to expand full text & recitation inline"
                             },
-                            color = palette.brandPine,
-                            fontSize = theme.sp(12.5f),
-                            fontWeight = FontWeight.Medium,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            ),
                         )
                     }
 
@@ -2167,10 +2277,121 @@ private fun GuidedStepCard(
         if (!src.isNullOrBlank()) {
             Text(
                 text = if (isBn) "সূত্র: $src" else "Source: $src",
-                color = palette.mutedText,
-                fontSize = theme.sp(12f),
-                lineHeight = theme.sp(18f),
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.mutedText,
+                        fontSize = theme.sp(14f),
+                        lineHeight = theme.sp(21f),
+                    ),
+                ),
             )
+        }
+    }
+}
+
+/**
+ * Clean open-canvas visual blueprint for Lesson 4.1-s1 ("12 Daily Sunnah Mu'akkadah Rak'ahs"),
+ * replacing the non-contextual sunrise icon with an at-a-glance structured summary.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SunnahTwelveRakahBlueprint(isBn: Boolean) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val slots = listOf(
+        Triple(if (isBn) "ফজর" else "Fajr", if (isBn) "২" else "2", if (isBn) "আগে" else "Before"),
+        Triple(if (isBn) "যোহর" else "Dhuhr", if (isBn) "৪+২" else "4+2", if (isBn) "আগে ও পরে" else "Before & After"),
+        Triple(if (isBn) "মাগরিব" else "Maghrib", if (isBn) "২" else "2", if (isBn) "পরে" else "After"),
+        Triple(if (isBn) "এশা" else "Isha", if (isBn) "২" else "2", if (isBn) "পরে" else "After"),
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(palette.surfaceRecessed.copy(alpha = 0.60f))
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = if (isBn) "দৈনিক সুন্নতে মুআক্কাদাহ ছক" else "Daily Sunnah Mu'akkadah Map",
+                style = banglaStyle(
+                    TextStyle(
+                        color = palette.brandPine,
+                        fontSize = theme.chromeSp(14f),
+                        fontWeight = FontWeight.Bold,
+                    ),
+                ),
+            )
+            MuqimePillBadge(
+                text = if (isBn) "মোট ১২ রাকআত" else "Total 12 Rak'ahs",
+                backgroundColor = palette.badgeSage,
+                contentColor = palette.onBadgeSage,
+                tabular = true,
+            )
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            slots.forEach { (prayer, count, timing) ->
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(palette.surfaceCard)
+                        .padding(horizontal = 6.dp, vertical = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = prayer,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.chromeSp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = count,
+                        maxLines = 1,
+                        softWrap = false,
+                        style = banglaTabularStyle(
+                            TextStyle(
+                                color = palette.brandPine,
+                                fontSize = theme.chromeSp(18f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = timing,
+                        maxLines = 2,
+                        textAlign = TextAlign.Center,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.mutedText,
+                                fontSize = theme.chromeSp(13f, minFloorSp = 13f),
+                                lineHeight = theme.chromeSp(16f, minFloorSp = 16f),
+                            ),
+                        ),
+                    )
+                }
+            }
         }
     }
 }
@@ -2202,7 +2423,7 @@ private fun ActionStagesTimeline(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(28.dp)
+                            .size(30.dp)
                             .clip(CircleShape)
                             .background(palette.brandPine),
                         contentAlignment = Alignment.Center,
@@ -2210,9 +2431,15 @@ private fun ActionStagesTimeline(
                         val numLabel = if (isBn) toBnDigits(idx + 1) else "${idx + 1}"
                         Text(
                             text = numLabel,
-                            color = palette.onBrandPine,
-                            fontSize = theme.sp(12.5f),
-                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            softWrap = false,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = palette.onBrandPine,
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
                     if (idx < stages.lastIndex) {
@@ -2229,16 +2456,20 @@ private fun ActionStagesTimeline(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .padding(bottom = if (idx < stages.lastIndex) 10.dp else 2.dp),
+                        .padding(bottom = if (idx < stages.lastIndex) 12.dp else 2.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     val cue = if (isBn) stage.cueTagBn else stage.cueTagEn
                     if (!cue.isNullOrBlank()) {
                         Text(
                             text = cue,
-                            color = palette.brandPine,
-                            fontSize = theme.sp(11.5f),
-                            fontWeight = FontWeight.Bold,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
                         )
                     }
                     Text(
@@ -2407,9 +2638,9 @@ private fun MasbuqScenarioSection(
                             style = banglaStyle(
                                 TextStyle(
                                     color = if (rStep.mustSit) palette.onBadgePeach else palette.secondaryText,
-                                    fontSize = theme.sp(13f),
+                                    fontSize = theme.sp(14f),
                                     fontWeight = FontWeight.SemiBold,
-                                    lineHeight = theme.sp(19f),
+                                    lineHeight = theme.sp(21f),
                                 ),
                             ),
                         )
@@ -2473,18 +2704,23 @@ fun LearnQuizScreen(
 
     val q = questions[qIdx]
 
+    val optionLetters = if (isBn) listOf("ক", "খ", "গ", "ঘ", "ঙ") else listOf("A", "B", "C", "D", "E")
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            IconButton(onClick = onBack) {
+            IconButton(
+                onClick = onBack,
+                modifier = Modifier.size(48.dp),
+            ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                     contentDescription = if (isBn) "ফিরে যান" else "Back",
@@ -2494,9 +2730,13 @@ fun LearnQuizScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = if (isBn) "ইউনিট ${toBnDigits(unit.number)} কুইজ" else "Unit ${unit.number} Quiz",
-                    color = palette.onSurface,
-                    fontSize = theme.sp(18f),
-                    fontWeight = FontWeight.Bold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(18.5f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                 )
                 Text(
                     text = if (isBn) {
@@ -2504,8 +2744,12 @@ fun LearnQuizScreen(
                     } else {
                         "Question ${qIdx + 1} of ${questions.size}"
                     },
-                    color = palette.mutedText,
-                    fontSize = theme.sp(13f),
+                    style = banglaTabularStyle(
+                        TextStyle(
+                            color = palette.mutedText,
+                            fontSize = theme.sp(14f),
+                        ),
+                    ),
                 )
             }
         }
@@ -2514,7 +2758,7 @@ fun LearnQuizScreen(
             progress = { (qIdx + 1f) / questions.size.toFloat() },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(6.dp)
+                .height(4.dp)
                 .clip(CircleShape),
             color = palette.brandPine,
             trackColor = palette.surfaceRecessed,
@@ -2527,14 +2771,27 @@ fun LearnQuizScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            MuqimePillBadge(
+                text = if (isBn) {
+                    "প্রশ্ন ${toBnDigits(qIdx + 1)}"
+                } else {
+                    "Question ${qIdx + 1}"
+                },
+                backgroundColor = palette.badgeSage,
+                contentColor = palette.onBadgeSage,
+                cornerRadius = 10.dp,
+                horizontalPadding = 10.dp,
+                verticalPadding = 4.dp,
+                tabular = true,
+            )
             Text(
                 text = if (isBn) q.questionBn else q.questionEn,
                 style = banglaStyle(
                     TextStyle(
                         color = palette.onSurface,
-                        fontSize = theme.sp(18f),
+                        fontSize = theme.sp(19.5f),
                         fontWeight = FontWeight.Bold,
-                        lineHeight = theme.sp(26f),
+                        lineHeight = theme.sp(28f),
                     ),
                 ),
             )
@@ -2550,10 +2807,19 @@ fun LearnQuizScreen(
                     isCorrect -> palette.navIndicator.copy(alpha = 0.6f)
                     else -> palette.surfaceRecessed.copy(alpha = 0.45f)
                 }
+                val markerBg = when {
+                    selectedOption != null && isCorrect -> palette.brandPine
+                    selectedOption != null && isPicked && !isCorrect -> palette.destructiveInk
+                    else -> palette.surfaceCard
+                }
+                val markerFg = when {
+                    selectedOption != null && (isCorrect || isPicked) -> Color.White
+                    else -> palette.onSurface
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 56.dp)
+                        .heightIn(min = 58.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(bg)
                         .clickable(enabled = selectedOption == null, role = Role.RadioButton) {
@@ -2561,18 +2827,38 @@ fun LearnQuizScreen(
                             selectedOption = idx
                             if (idx == q.correctIndex) correctCount++
                         }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .background(markerBg),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = optionLetters.getOrElse(idx) { "${idx + 1}" },
+                            maxLines = 1,
+                            softWrap = false,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = markerFg,
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
+                    }
                     Text(
                         text = optText,
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.onSurface,
-                                fontSize = theme.sp(15f),
+                                fontSize = theme.sp(15.5f),
                                 fontWeight = if (isPicked) FontWeight.Bold else FontWeight.Medium,
-                                lineHeight = theme.sp(23f),
+                                lineHeight = theme.sp(23.5f),
                             ),
                         ),
                         modifier = Modifier.weight(1f),
@@ -2599,8 +2885,22 @@ fun LearnQuizScreen(
                 exit = shrinkVertically(MuqimeMotion.accelTween(160, quizMotionEnabled)) +
                     fadeOut(MuqimeMotion.accelTween(120, quizMotionEnabled)),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(palette.surfaceRecessed.copy(alpha = 0.55f))
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(3.dp)
+                            .fillMaxHeight()
+                            .clip(CircleShape)
+                            .background(palette.brandPine),
+                    )
                     Text(
                         text = if (isBn) q.explanationBn else q.explanationEn,
                         style = banglaStyle(
@@ -2610,7 +2910,6 @@ fun LearnQuizScreen(
                                 lineHeight = theme.sp(23f),
                             ),
                         ),
-                        modifier = Modifier.padding(vertical = 4.dp),
                     )
                 }
             }

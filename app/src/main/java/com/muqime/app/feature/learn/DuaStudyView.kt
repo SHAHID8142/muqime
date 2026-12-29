@@ -96,6 +96,7 @@ fun DuaStudyView(
     onTogglePronunciation: () -> Unit,
     memorizedKeys: Set<String>,
     onToggleMemorized: (String) -> Unit,
+    showStepHeading: Boolean = true,
     footerContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -187,22 +188,28 @@ fun DuaStudyView(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                Text(
-                    text = if (isBn) step.headingBn else step.headingEn,
-                    color = palette.onSurface,
-                    fontSize = theme.sp(18f),
-                    fontWeight = FontWeight.Bold,
-                )
+                if (showStepHeading) {
+                    Text(
+                        text = if (isBn) step.headingBn else step.headingEn,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(18f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                }
                 Text(
                     text = if (isBn) {
                         "মুখস্থ: ${toBnDigitsDua(memorizedInStep)} / ${toBnDigitsDua(totalDuas)} দোয়া"
                     } else {
                         "Memorized: $memorizedInStep / $totalDuas"
                     },
-                    style = banglaStyle(
+                    style = banglaTabularStyle(
                         TextStyle(
-                            color = if (memorizedInStep > 0) palette.brandPine else palette.mutedText,
-                            fontSize = theme.sp(14f),
+                            color = if (memorizedInStep > 0) palette.brandPine else palette.secondaryText,
+                            fontSize = theme.sp(14.5f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -606,8 +613,12 @@ fun DuaStudyView(
                     } else {
                         if (isBn) "আরবি পড়ে অর্থ মনে করুন, যাচাইয়ে ট্যাপ করুন" else "Read Arabic, recall meaning; tap to check"
                     },
-                    color = palette.mutedText,
-                    fontSize = theme.sp(12f),
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.mutedText,
+                            fontSize = theme.sp(14f),
+                        ),
+                    ),
                     modifier = Modifier.weight(1f),
                 )
                 Spacer(Modifier.size(8.dp))
@@ -617,9 +628,15 @@ fun DuaStudyView(
                     } else {
                         if (isBn) "সব দেখান" else "Show All"
                     },
-                    color = palette.brandPine,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.brandPine,
+                            fontSize = theme.chromeSp(14f),
+                            fontWeight = FontWeight.Bold,
+                        ),
+                    ),
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) {
@@ -627,7 +644,7 @@ fun DuaStudyView(
                             val target = !allRevealed
                             step.duas.forEach { revealedMap[it.id] = target }
                         }
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(horizontal = 8.dp, vertical = 8.dp),
                 )
             }
             }
