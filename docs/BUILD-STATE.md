@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** **4-Pillar Experience Upgrade Complete** (`Motion & Nav Overhaul` · `Surah Enrichment & Tafsir` · `WorkManager 1-Tap Offline Audio` · `Persistent Notification Control & Card-Free Settings`)
 - **Last Verified Checkpoint:** `sads-checkpoint-pillars-1-4-20261229` (`./gradlew testDebugUnitTest lintDebug assembleDebug assembleStaging` + live `emulator-5554` QA verified across all 4 pillars)
-- **Latest Audit Release:** `v0.12.0-audit` (`versionCode = 12`, GitHub Releases — `SHAHID8142/muqime`)
+- **Latest Audit Release:** `v0.13.0-audit` (`versionCode = 13`, GitHub Releases — `SHAHID8142/muqime`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
