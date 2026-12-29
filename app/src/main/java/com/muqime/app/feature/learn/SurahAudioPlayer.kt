@@ -8,6 +8,8 @@ import android.media.MediaPlayer
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.muqime.app.core.audio.OfflineAudioManager
+import com.muqime.app.core.audio.OfflineAudioStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -36,84 +38,32 @@ data class SurahAudioState(
     val downloadingProgress: Pair<Int, Int>? = null,
     val errorBn: String? = null,
     val errorEn: String? = null,
+    val isOfflineMissingError: Boolean = false,
 )
 
 object SurahAudioCache {
-    private const val ALLOWED_PREFIX = "https://cdn.islamic.network/quran/audio/"
-    private const val MIN_VALID_BYTES = 1024L
-
-    fun cacheDir(baseFilesDir: File): File = File(baseFilesDir, "quran_audio").apply {
-        if (!exists()) mkdirs()
-    }
+    fun cacheDir(baseFilesDir: File): File = OfflineAudioStorage.offlineSurahDir(baseFilesDir)
 
     fun fileFor(baseFilesDir: File, globalNumber: Int): File =
-        File(cacheDir(baseFilesDir), "husary_$globalNumber.mp3")
+        File(cacheDir(baseFilesDir), OfflineAudioStorage.surahFileName(globalNumber))
 
-    fun isCached(baseFilesDir: File, globalNumber: Int): Boolean {
-        if (globalNumber <= 0) return false
-        val f = fileFor(baseFilesDir, globalNumber)
-        return f.exists() && f.length() > MIN_VALID_BYTES
-    }
+    fun isCached(baseFilesDir: File, globalNumber: Int): Boolean =
+        OfflineAudioStorage.resolveLocalSurahFile(baseFilesDir, globalNumber) != null
 
     fun cachedGlobalsIn(baseFilesDir: File, ayahs: List<SurahAyah>): Set<Int> =
         ayahs.map { it.globalNumber }.filter { isCached(baseFilesDir, it) }.toSet()
 
     fun isAllowedUrl(url: String?): Boolean =
-        !url.isNullOrBlank() && url.startsWith(ALLOWED_PREFIX) && url.endsWith(".mp3")
+        OfflineAudioStorage.isAllowedRemoteUrl(url)
 
     @Throws(Exception::class)
     fun ensureCachedBlocking(baseFilesDir: File, globalNumber: Int, audioUrl: String): File {
         require(globalNumber in 1..6236) { "Invalid global ayah number: $globalNumber" }
-        require(isAllowedUrl(audioUrl)) { "Disallowed audio host: $audioUrl" }
-
-        val target = fileFor(baseFilesDir, globalNumber)
-        if (target.exists() && target.length() > MIN_VALID_BYTES) {
-            return target
-        }
-
-        val temp = File(target.parentFile, "${target.name}.tmp")
-        if (temp.exists()) temp.delete()
-
-        val conn = (URL(audioUrl).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 10_000
-            readTimeout = 15_000
-            requestMethod = "GET"
-            instanceFollowRedirects = true
-        }
-        try {
-            val code = conn.responseCode
-            if (code != HttpURLConnection.HTTP_OK) {
-                throw IllegalStateException("HTTP $code")
-            }
-            var total = 0L
-            conn.inputStream.use { input ->
-                FileOutputStream(temp).use { output ->
-                    val buf = ByteArray(8192)
-                    while (true) {
-                        val read = input.read(buf)
-                        if (read <= 0) break
-                        output.write(buf, 0, read)
-                        total += read
-                    }
-                    output.flush()
-                }
-            }
-            if (total <= MIN_VALID_BYTES) {
-                temp.delete()
-                throw IllegalStateException("Audio file too small ($total bytes)")
-            }
-            if (target.exists()) target.delete()
-            if (!temp.renameTo(target)) {
-                temp.copyTo(target, overwrite = true)
-                temp.delete()
-            }
-            return target
-        } catch (t: Throwable) {
-            if (temp.exists()) temp.delete()
-            throw t
-        } finally {
-            conn.disconnect()
-        }
+        return OfflineAudioStorage.downloadResumableBlocking(
+            baseFilesDir = baseFilesDir,
+            remoteUrl = audioUrl,
+            relativePath = OfflineAudioStorage.surahRelativePath(globalNumber),
+        )
     }
 }
 
@@ -122,8 +72,9 @@ class SurahAudioController(
     private val ayahs: List<SurahAyah>,
     private val scope: CoroutineScope,
 ) {
-    private val filesDir = context.applicationContext.filesDir
-    private val audioManager = context.applicationContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private val appContext = context.applicationContext
+    private val filesDir = appContext.filesDir
+    private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
     var state by mutableStateOf(
         SurahAudioState(
@@ -131,6 +82,12 @@ class SurahAudioController(
         ),
     )
         private set
+
+    fun refreshCachedState() {
+        state = state.copy(
+            cachedGlobalNumbers = SurahAudioCache.cachedGlobalsIn(filesDir, ayahs),
+        )
+    }
 
     private var player: MediaPlayer? = null
     private var playJob: Job? = null
@@ -226,11 +183,30 @@ class SurahAudioController(
                 }
                 state = state.copy(downloadingProgress = (idx + 1) to ayahs.size)
             }
+            OfflineAudioManager.notifyCacheUpdated(appContext)
+            val offlineNow = failed && !OfflineAudioManager.isNetworkAvailable(appContext)
             state = state.copy(
                 downloadingProgress = null,
                 cachedGlobalNumbers = SurahAudioCache.cachedGlobalsIn(filesDir, ayahs),
-                errorBn = if (failed) "অডিও সেভ করতে ইন্টারনেট সংযোগ প্রয়োজন।" else null,
-                errorEn = if (failed) "Internet is needed once to save audio offline." else null,
+                isOfflineMissingError = offlineNow,
+                errorBn = if (failed) {
+                    if (offlineNow) {
+                        "এই অডিওটি অফলাইনে নেই। ইন্টারনেট চালু করুন অথবা সেটিংস থেকে সব অডিও ডাউনলোড করুন।"
+                    } else {
+                        "অডিও সেভ করতে ইন্টারনেট সংযোগ প্রয়োজন।"
+                    }
+                } else {
+                    null
+                },
+                errorEn = if (failed) {
+                    if (offlineNow) {
+                        "Audio unavailable offline. Turn on internet or download all audio in Settings."
+                    } else {
+                        "Internet is needed once to save audio offline."
+                    }
+                } else {
+                    null
+                },
             )
         }
     }
@@ -248,6 +224,7 @@ class SurahAudioController(
             currentRepeatIteration = 1,
             errorBn = null,
             errorEn = null,
+            isOfflineMissingError = false,
         )
     }
 
@@ -263,6 +240,7 @@ class SurahAudioController(
             state = state.copy(
                 errorBn = "এই আয়াতের অডিও লিংক পাওয়া যায়নি।",
                 errorEn = "Audio link unavailable for this ayah.",
+                isOfflineMissingError = false,
             )
             return
         }
@@ -270,33 +248,59 @@ class SurahAudioController(
         playJob?.cancel()
         releaseMediaPlayerOnly()
 
+        val localCached = OfflineAudioStorage.resolveLocalSurahFile(filesDir, ayah.globalNumber)
+        if (localCached == null && !OfflineAudioManager.isNetworkAvailable(appContext)) {
+            state = state.copy(
+                activeAyahNumber = null,
+                isLoading = false,
+                isPlaying = false,
+                isFullSurahMode = false,
+                isOfflineMissingError = true,
+                errorBn = "এই অডিওটি অফলাইনে নেই। ইন্টারনেট চালু করুন অথবা সেটিংস থেকে সব অডিও ডাউনলোড করুন।",
+                errorEn = "This audio isn't saved offline yet. Connect to internet or download all audio in Settings.",
+            )
+            return
+        }
+
         state = state.copy(
             activeAyahNumber = ayah.number,
             isPlaying = false,
-            isLoading = true,
+            isLoading = localCached == null,
             isFullSurahMode = fullSurah,
             currentRepeatIteration = iteration,
             errorBn = null,
             errorEn = null,
+            isOfflineMissingError = false,
         )
 
         playJob = scope.launch {
-            val fileResult = withContext(Dispatchers.IO) {
+            val wasUncached = localCached == null
+            val audioFile = localCached ?: withContext(Dispatchers.IO) {
                 runCatching {
                     SurahAudioCache.ensureCachedBlocking(filesDir, ayah.globalNumber, url!!)
-                }
+                }.getOrNull()
             }
-            val audioFile = fileResult.getOrNull()
             if (audioFile == null) {
+                val offline = !OfflineAudioManager.isNetworkAvailable(appContext)
                 state = state.copy(
+                    activeAyahNumber = null,
                     isLoading = false,
                     isPlaying = false,
-                    errorBn = "প্রথমবার শুনতে ইন্টারনেট লাগবে; একবার সেভ করলে অফলাইনে চলবে।",
-                    errorEn = "Connect once to load audio; once saved it plays offline.",
+                    isFullSurahMode = false,
+                    isOfflineMissingError = true,
+                    errorBn = if (offline) {
+                        "এই অডিওটি অফলাইনে নেই। ইন্টারনেট চালু করুন অথবা সেটিংস থেকে সব অডিও ডাউনলোড করুন।"
+                    } else {
+                        "অডিও চালু করতে পারেনি। ইন্টারনেট সংযোগ পরীক্ষা করুন অথবা সেটিংস থেকে ডাউনলোড করুন।"
+                    },
+                    errorEn = "Audio unavailable offline. Connect to internet or download all audio in Settings.",
                 )
                 return@launch
             }
 
+            if (wasUncached) {
+                OfflineAudioManager.notifyCacheUpdated(appContext)
+            }
             state = state.copy(
                 cachedGlobalNumbers = state.cachedGlobalNumbers + ayah.globalNumber,
             )

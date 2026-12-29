@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -82,6 +84,7 @@ fun SettingsScreen(
     uiState: PrayerTimesUiState,
     store: PrayerTimesStore,
     modifier: Modifier = Modifier,
+    focusOfflineAudio: Boolean = false,
     onBack: (() -> Unit)? = null,
 ) {
     val theme = LocalMuqimeTheme.current
@@ -89,6 +92,13 @@ fun SettingsScreen(
     val palette = theme.palette
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(focusOfflineAudio) {
+        if (focusOfflineAudio) {
+            listState.animateScrollToItem(1)
+        }
+    }
 
     var showResetConfirm by remember { mutableStateOf(false) }
     var showMadhabSheet by remember { mutableStateOf(false) }
@@ -99,11 +109,12 @@ fun SettingsScreen(
     var availableUpdate by remember { mutableStateOf<UpdateCheckResult.Available?>(null) }
 
     LazyColumn(
+        state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(MuqimeSpacing.base),
         verticalArrangement = Arrangement.spacedBy(MuqimeSpacing.base),
     ) {
-        item {
+        item(key = "settings_header") {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -128,6 +139,16 @@ fun SettingsScreen(
                     ),
                 )
             }
+        }
+
+        item(key = "offline_audio_section") {
+            OfflineAudioSettingsSection(
+                wifiOnly = uiState.wifiOnlyAudioDownload,
+                onToggleWifiOnly = { store.setWifiOnlyAudioDownload(it) },
+                modifier = Modifier.padding(top = 4.dp),
+            )
+            Spacer(Modifier.height(8.dp))
+            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
         }
 
         // Unified Clean Preferences Card (Language · Appearance · Text Size)

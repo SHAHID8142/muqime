@@ -122,6 +122,7 @@ private object MuqimeChildRoutes {
     const val QIBLA = "qibla"
     const val CALENDAR = "calendar"
     const val SETTINGS = "settings"
+    const val SETTINGS_OFFLINE_AUDIO = "settings_offline_audio"
     const val LEARN_CATEGORY_PATTERN = "learn_category/{categoryName}"
     const val LEARN_LESSON_PATTERN = "learn_lesson/{lessonId}/{stepIndex}"
     const val LEARN_QUIZ_PATTERN = "learn_quiz/{unitId}"
@@ -557,6 +558,23 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                 SettingsScreen(
                     uiState = uiState,
                     store = store,
+                    focusOfflineAudio = false,
+                    onBack = { rootNavController.popBackStack() },
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
+                )
+            }
+        }
+
+        composable(MuqimeChildRoutes.SETTINGS_OFFLINE_AUDIO) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { childPadding ->
+                SettingsScreen(
+                    uiState = uiState,
+                    store = store,
+                    focusOfflineAudio = true,
                     onBack = { rootNavController.popBackStack() },
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
@@ -613,6 +631,11 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     initialStep = stepIndex,
                     onBack = { rootNavController.popBackStack() },
                     onProgressChanged = { learnProgressVersion++ },
+                    onOpenOfflineAudioSettings = {
+                        rootNavController.navigate(MuqimeChildRoutes.SETTINGS_OFFLINE_AUDIO)
+                    },
+                    showPronunciationOverride = uiState.showSurahTransliteration,
+                    onTogglePronunciationOverride = { store.setShowSurahTransliteration(it) },
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }

@@ -1108,6 +1108,9 @@ fun LearnLessonPlayerScreen(
     initialStep: Int,
     onBack: () -> Unit,
     onProgressChanged: () -> Unit,
+    onOpenOfflineAudioSettings: (() -> Unit)? = null,
+    showPronunciationOverride: Boolean? = null,
+    onTogglePronunciationOverride: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -1121,7 +1124,13 @@ fun LearnLessonPlayerScreen(
     val progressStore = remember(context) { LearnProgressStore(context) }
     var memorizedAyahs by remember { mutableStateOf(progressStore.memorizedAyahKeys()) }
     var scriptStyle by remember { mutableStateOf(progressStore.quranScriptStyle()) }
-    var showPronunciation by remember { mutableStateOf(progressStore.showPronunciation()) }
+    var localShowPronunciation by remember { mutableStateOf(progressStore.showPronunciation()) }
+    val showPronunciation = showPronunciationOverride ?: localShowPronunciation
+    val togglePronunciationAction: () -> Unit = {
+        val next = !showPronunciation
+        localShowPronunciation = progressStore.setShowPronunciation(next)
+        onTogglePronunciationOverride?.invoke(next)
+    }
 
     val curriculum = remember(context) {
         runCatching { SalahContentRepository.loadFromAssets(context) }.getOrNull()
@@ -1359,14 +1368,13 @@ fun LearnLessonPlayerScreen(
                             scriptStyle = progressStore.setQuranScriptStyle(style)
                         },
                         showPronunciation = showPronunciation,
-                        onTogglePronunciation = {
-                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
-                        },
+                        onTogglePronunciation = togglePronunciationAction,
                         memorizedKeys = memorizedAyahs,
                         onToggleMemorized = { key ->
                             memorizedAyahs = progressStore.toggleAyahMemorized(key)
                             onProgressChanged()
                         },
+                        onOpenOfflineAudioSettings = onOpenOfflineAudioSettings,
                         footerContent = ikhtilafBlock,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -1381,9 +1389,7 @@ fun LearnLessonPlayerScreen(
                             scriptStyle = progressStore.setQuranScriptStyle(style)
                         },
                         showPronunciation = showPronunciation,
-                        onTogglePronunciation = {
-                            showPronunciation = progressStore.setShowPronunciation(!showPronunciation)
-                        },
+                        onTogglePronunciation = togglePronunciationAction,
                         memorizedKeys = memorizedAyahs,
                         onToggleMemorized = { key ->
                             memorizedAyahs = progressStore.toggleAyahMemorized(key)
@@ -1416,6 +1422,7 @@ fun LearnLessonPlayerScreen(
                             isBn = isBn,
                             isActivePage = pagerState.currentPage == pageIdx,
                             scriptStyle = scriptStyle,
+                            onOpenOfflineAudioSettings = onOpenOfflineAudioSettings,
                         )
                         ikhtilafBlock?.invoke()
                     }
@@ -1489,6 +1496,7 @@ private fun GuidedStepCard(
     isBn: Boolean,
     isActivePage: Boolean,
     scriptStyle: QuranScriptStyle,
+    onOpenOfflineAudioSettings: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val theme = LocalMuqimeTheme.current
@@ -1937,11 +1945,33 @@ private fun GuidedStepCard(
                     ) {
                         val err = if (isBn) sState.errorBn else sState.errorEn
                         if (!err.isNullOrBlank()) {
-                            Text(
-                                text = err,
-                                color = palette.destructiveInk,
-                                fontSize = theme.sp(12.5f),
-                            )
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = err,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.destructiveInk,
+                                            fontSize = theme.sp(14f),
+                                            lineHeight = theme.sp(20f),
+                                        ),
+                                    ),
+                                )
+                                if (sState.isOfflineMissingError && onOpenOfflineAudioSettings != null) {
+                                    Text(
+                                        text = if (isBn) "সেটিংস → অফলাইন অডিও" else "Settings → Offline Audio",
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.brandPine,
+                                                fontSize = theme.sp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
+                                        modifier = Modifier
+                                            .clickable(role = Role.Button) { onOpenOfflineAudioSettings() }
+                                            .padding(vertical = 8.dp),
+                                    )
+                                }
+                            }
                         }
                         inlineSurahStep.ayahs.forEach { ayah ->
                             val isActiveAyah = sState.activeAyahNumber == ayah.number && sState.isPlaying

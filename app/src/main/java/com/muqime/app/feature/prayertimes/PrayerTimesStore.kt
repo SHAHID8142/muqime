@@ -36,6 +36,8 @@ private data class PersistedPrefs(
     val calcMethod: CalcMethodId = CalcMethodId.KARACHI,
     val asrMadhab: AsrMadhabId = AsrMadhabId.HANAFI,
     val persistentNotificationEnabled: Boolean = true,
+    val wifiOnlyAudioDownload: Boolean = true,
+    val showSurahTransliteration: Boolean = true,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 )
 
@@ -49,6 +51,8 @@ data class PrayerTimesUiState(
     val calcMethod: CalcMethodId = CalcMethodId.KARACHI,
     val asrMadhab: AsrMadhabId = AsrMadhabId.HANAFI,
     val persistentNotificationEnabled: Boolean = true,
+    val wifiOnlyAudioDownload: Boolean = true,
+    val showSurahTransliteration: Boolean = true,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 ) {
     val schedule: DailyPrayerSchedule
@@ -118,6 +122,14 @@ class PrayerTimesStore(private val appContext: Context) {
         it.copy(persistentNotificationEnabled = enabled)
     }
 
+    fun setWifiOnlyAudioDownload(wifiOnly: Boolean) = mutate {
+        it.copy(wifiOnlyAudioDownload = wifiOnly)
+    }
+
+    fun setShowSurahTransliteration(show: Boolean) = mutate {
+        it.copy(showSurahTransliteration = show)
+    }
+
     fun savePrayerConfig(key: PrayerKey, config: PrayerAlarmConfig) = mutate { current ->
         val nextMap = current.configs.toMutableMap().apply { put(key, config) }
         current.copy(configs = nextMap)
@@ -156,6 +168,8 @@ class PrayerTimesStore(private val appContext: Context) {
             calcMethod = p.calcMethod,
             asrMadhab = p.asrMadhab,
             persistentNotificationEnabled = p.persistentNotificationEnabled,
+            wifiOnlyAudioDownload = p.wifiOnlyAudioDownload,
+            showSurahTransliteration = p.showSurahTransliteration,
             configs = defaultPrayerConfigs() + p.configs,
         )
     }
@@ -168,6 +182,8 @@ class PrayerTimesStore(private val appContext: Context) {
         calcMethod = s.calcMethod,
         asrMadhab = s.asrMadhab,
         persistentNotificationEnabled = s.persistentNotificationEnabled,
+        wifiOnlyAudioDownload = s.wifiOnlyAudioDownload,
+        showSurahTransliteration = s.showSurahTransliteration,
         configs = s.configs,
     )
 

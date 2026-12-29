@@ -60,6 +60,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateMapOf
@@ -86,6 +87,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.muqime.app.R
+import com.muqime.app.core.audio.OfflineAudioManager
 import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeMotion
@@ -109,6 +111,7 @@ fun SurahStudyView(
     onTogglePronunciation: () -> Unit,
     memorizedKeys: Set<String>,
     onToggleMemorized: (String) -> Unit,
+    onOpenOfflineAudioSettings: (() -> Unit)? = null,
     footerContent: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
@@ -125,6 +128,10 @@ fun SurahStudyView(
 
     val audioController = remember(step.id) {
         SurahAudioController(context = context, ayahs = step.ayahs, scope = scope)
+    }
+    val cacheVersion by OfflineAudioManager.cacheVersion.collectAsState()
+    LaunchedEffect(cacheVersion, step.id) {
+        audioController.refreshCachedState()
     }
     DisposableEffect(step.id) {
         onDispose { audioController.release() }
@@ -635,17 +642,12 @@ fun SurahStudyView(
 
                 // Inline Offline/Playback Error Banner (graceful recovery)
                 val err = if (isBn) audioState.errorBn else audioState.errorEn
-                if (!err.isNullOrBlank()) {
-                    Text(
-                        text = err,
-                        color = palette.destructiveInk,
-                        fontSize = theme.sp(12f),
-                        lineHeight = theme.sp(18f),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(palette.destructiveBg)
-                            .padding(horizontal = 10.dp, vertical = 7.dp),
+                if (!err.isNullOrBlank() && !showAudioDock) {
+                    OfflineAudioErrorNotice(
+                        message = err,
+                        showSettingsJump = audioState.isOfflineMissingError && onOpenOfflineAudioSettings != null,
+                        isBn = isBn,
+                        onOpenSettings = { onOpenOfflineAudioSettings?.invoke() },
                     )
                 }
             }
@@ -1282,11 +1284,11 @@ fun SurahStudyView(
 
                     val dockErr = if (isBn) audioState.errorBn else audioState.errorEn
                     if (!dockErr.isNullOrBlank()) {
-                        Text(
-                            text = dockErr,
-                            color = palette.destructiveInk,
-                            fontSize = theme.sp(11.5f),
-                            lineHeight = theme.sp(16.5f),
+                        OfflineAudioErrorNotice(
+                            message = dockErr,
+                            showSettingsJump = audioState.isOfflineMissingError && onOpenOfflineAudioSettings != null,
+                            isBn = isBn,
+                            onOpenSettings = { onOpenOfflineAudioSettings?.invoke() },
                         )
                     }
                 }
@@ -1294,6 +1296,65 @@ fun SurahStudyView(
         }
     }
 }
+
+@Composable
+private fun OfflineAudioErrorNotice(
+    message: String,
+    showSettingsJump: Boolean,
+    isBn: Boolean,
+    onOpenSettings: () -> Unit,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val haptics = LocalHapticFeedback.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(palette.destructiveBg)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = message,
+            style = banglaStyle(
+                TextStyle(
+                    color = palette.destructiveInk,
+                    fontSize = theme.sp(14f),
+                    lineHeight = theme.sp(21f),
+                ),
+            ),
+        )
+        if (showSettingsJump) {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 44.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(palette.surfaceCard)
+                    .border(BorderStroke(1.dp, palette.hairline), RoundedCornerShape(10.dp))
+                    .clickable(role = Role.Button) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onOpenOfflineAudioSettingsJump(onOpenSettings)
+                    }
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = if (isBn) "সেটিংস → অফলাইন অডিও" else "Settings → Offline Audio",
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.onSurface,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
+                )
+            }
+        }
+    }
+}
+
+private fun onOpenOfflineAudioSettingsJump(action: () -> Unit) = action()
 
 @Composable
 private fun SurahTafsirCanvasSection(
