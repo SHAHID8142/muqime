@@ -124,6 +124,22 @@ data class MasbuqScenario(
 )
 
 @Serializable
+data class SurahTafsir(
+    @SerialName("classification_bn") val classificationBn: String,
+    @SerialName("classification_en") val classificationEn: String,
+    @SerialName("intro_bn") val introBn: String,
+    @SerialName("intro_en") val introEn: String,
+    @SerialName("shaan_e_nuzul_bn") val shaanENuzulBn: String,
+    @SerialName("shaan_e_nuzul_en") val shaanENuzulEn: String,
+    @SerialName("summary_bn") val summaryBn: String,
+    @SerialName("summary_en") val summaryEn: String,
+    @SerialName("virtues_bn") val virtuesBn: String,
+    @SerialName("virtues_en") val virtuesEn: String,
+    @SerialName("sources_bn") val sourcesBn: String,
+    @SerialName("sources_en") val sourcesEn: String,
+)
+
+@Serializable
 data class SalahStep(
     val id: String,
     @SerialName("heading_bn") val headingBn: String,
@@ -146,6 +162,7 @@ data class SalahStep(
     @SerialName("bismillah_arabic") val bismillahArabic: String? = null,
     @SerialName("bismillah_indopak") val bismillahIndopak: String? = null,
     val ayahs: List<SurahAyah> = emptyList(),
+    @SerialName("surah_tafsir") val surahTafsir: SurahTafsir? = null,
     val duas: List<DuaItem> = emptyList(),
     @SerialName("ikhtilaf_bn") val ikhtilafBn: String? = null,
     @SerialName("ikhtilaf_en") val ikhtilafEn: String? = null,

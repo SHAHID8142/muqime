@@ -2821,7 +2821,7 @@
                   "global_number": 1,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3",
                   "transliteration_en": "Bismillaahir Rahmaanir Raheem",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম"
                 },
                 {
                   "number": 2,
@@ -2832,7 +2832,7 @@
                   "global_number": 2,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/2.mp3",
                   "transliteration_en": "Alhamdu lillaahi Rabbil 'aalameen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "আলহামদু লিল্লা-হি রাব্বিল ‘আ-লামীন"
                 },
                 {
                   "number": 3,
@@ -2843,7 +2843,7 @@
                   "global_number": 3,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/3.mp3",
                   "transliteration_en": "Ar-Rahmaanir-Raheem",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "আর-রাহমা-নির রাহীম"
                 },
                 {
                   "number": 4,
@@ -2854,7 +2854,7 @@
                   "global_number": 4,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/4.mp3",
                   "transliteration_en": "Maaliki Yawmid-Deen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "মা-লিকি ইয়াওমিদ্দীন"
                 },
                 {
                   "number": 5,
@@ -2865,7 +2865,7 @@
                   "global_number": 5,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/5.mp3",
                   "transliteration_en": "Iyyaaka na'budu wa lyyaaka nasta'een",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ইয়্যা-কা না‘বুদু ওয়া ইয়্যা-কা নাসতা‘ঈন"
                 },
                 {
                   "number": 6,
@@ -2876,7 +2876,7 @@
                   "global_number": 6,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6.mp3",
                   "transliteration_en": "Ihdinas-Siraatal-Mustaqeem",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ইহদিনাস-সিরা-তাল মুসতাক্বীম"
                 },
                 {
                   "number": 7,
@@ -2887,12 +2887,26 @@
                   "global_number": 7,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/7.mp3",
                   "transliteration_en": "Siraatal-lazeena an'amta 'alaihim ghayril-maghdoobi 'alaihim wa lad-daaalleen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "সিরা-তাল্লাযীনা আন‘আমতা ‘আলাইহিম গাইরিল মাগদূবি ‘আলাইহিম ওয়ালাদ-দা-ল্লীন"
                 }
               ],
               "ikhtilaf_bn": "[PLACEHOLDER] আমীন নীরবে/জোরে বলা ও বিসমিল্লাহ সংক্রান্ত নির্ভরযোগ্য মতামত।",
               "ikhtilaf_en": "[PLACEHOLDER] Verified Ikhtilaf note on Ameen and Bismillah.",
-              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)"
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১ · ৭ আয়াত",
+                "classification_en": "Makki · Surah 1 · 7 Ayahs",
+                "intro_bn": "পবিত্র কুরআনের সর্বপ্রথম সূরা হলো সূরা আল-ফাতিহা, যার অর্থ ‘উদ্বোধনী’ বা ‘সূচনা’। এর ৭টি আয়াত রয়েছে এবং জমহুর মুফাসসিরগণের মতে এটি মক্কায় পূর্ণাঙ্গভাবে অবতীর্ণ প্রথম সূরা। একে ‘উম্মুল কুরআন’ (কুরআনের মূল সারাংশ), ‘সাব‘উল মাসানী’ (নামাজে বারবার পঠিত সাতটি আয়াত) এবং ‘আশ-শিফা’ও বলা হয়।",
+                "intro_en": "Surah Al-Fatihah ('The Opener') is the 1st chapter of the Qur'an, comprising 7 ayahs revealed completely in Makkah according to the majority of classical exegetes. It is also called Umm al-Qur'an (Essence of the Qur'an) and As-Sab' al-Mathani (the Seven Oft-Repeated Verses).",
+                "shaan_e_nuzul_bn": "এই সূরার জন্য নির্দিষ্ট কোনো একক ঘটনার সহীহ শানে নুযূল নেই; বরং নবুওয়াতের প্রারম্ভে মক্কায় নামাজ ফরজ হওয়ার প্রাথমিক পর্বে বান্দা কীভাবে আল্লাহর প্রশংসা, একত্ববাদের স্বীকৃতি এবং সিরাতুল মুস্তাকীমের দোয়া করবে—তা শেখানোর জন্যই সম্পূর্ণ সূরাটি একসঙ্গে অবতীর্ণ হয়।",
+                "shaan_e_nuzul_en": "There is no single isolated incident behind its revelation; rather, it was revealed in full during early Makkah when daily prayer was established to teach believers how to praise Allah, affirm Tawhid, and ask for straight guidance.",
+                "summary_bn": "প্রথম চার আয়াতে আল্লাহর করুণা, রুবূবিয়্যাত এবং বিচার দিবসের সার্বভৌমত্বের ঘোষণা দেওয়া হয়েছে। পঞ্চম আয়াতে ইবাদত ও সাহায্য প্রার্থনায় একমাত্র আল্লাহর প্রতি নিষ্ঠা (উলুহিয়্যাত) প্রতিষ্ঠিত হয়েছে। শেষ দুই আয়াতে নবী-রাসূল ও নেককারদের সরল পথ চাওয়া হয়েছে এবং সত্য জেনেও অহংকারকারী ও অজ্ঞতাবশত পথভ্রষ্টদের পথ থেকে আশ্রয় প্রার্থনা করা হয়েছে।",
+                "summary_en": "Verses 1–4 praise Allah's mercy, Lordship over all worlds, and sovereignty over the Day of Recompense. Verse 5 declares exclusive worship and reliance upon Him. Verses 6–7 form a direct supplication for steadfast guidance upon the path of those favored by Allah.",
+                "virtues_bn": "• কুরআনের সর্বশ্রেষ্ঠ সূরা: আবূ সাঈদ ইবনুল মু‘আল্লা (রা.) হতে বর্ণিত, নবী করীম ﷺ বলেছেন, কুরআনের সবচেয়ে মহান সূরা হলো ‘আলহামদু লিল্লা-হি রাব্বিল আলামীন’ (সহীহ বুখারী ৪৪৭৪)।\n• নামাজের অবিচ্ছেদ্য রুকন: ‘যে ব্যক্তি সূরা ফাতিহা পাঠ করেনি, তার নামাজ পূর্ণ হয়নি’ (সহীহ বুখারী ৭৫৬, সহীহ মুসলিম ৩৯৪)।\n• আল্লাহর সঙ্গে বান্দার কথোপকথন ও রুকইয়াহ: হাদিসে কুদসীতে আল্লাহ প্রতি আয়াতের জবাব দেন (সহীহ মুসলিম ৩৯৫), এবং এটি শরয়ী রুকইয়াহ বা আরোগ্যের মাধ্যম (সহীহ বুখারী ২২৭৬, সহীহ মুসলিম ২২০১)।",
+                "virtues_en": "• Greatest Surah: Narrated by Abu Sa'id al-Mu'alla (RA), the Prophet (ﷺ) called Al-Fatihah the greatest Surah in the Qur'an (Sahih al-Bukhari 4474).\n• Pillar of Prayer: 'There is no prayer for whoever does not recite Al-Fatihah' (Sahih al-Bukhari 756, Sahih Muslim 394).\n• Divine Dialogue & Ruqyah: Recorded in Sahih Muslim (395) as a direct dialogue between servant and Lord, and validated as Ruqyah (Sahih Muslim 2201).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · সহীহ বুখারী (৭৫৬, ২২৭৬, ৪৪৭৪) · সহীহ মুসলিম (৩৯৪, ৩৯৫, ২২০১)",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Sahih al-Bukhari (756, 2276, 4474) · Sahih Muslim (394, 395, 2201)"
+              }
             }
           ]
         },
@@ -2916,7 +2930,7 @@
                   "global_number": 6189,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6189.mp3",
                   "transliteration_en": "Alam tara kaifa fa'ala rabbuka bi ashaabil feel",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আলাম তারা কাইফা ফা‘আলা রাব্বুকা বিআসহা-বিল ফীল",
                   "bn": "আপনি কি দেখেননি আপনার পালনকর্তা হস্তীবাহিনীর সাথে কিরূপ ব্যবহার করেছেন?",
                   "en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?"
                 },
@@ -2927,7 +2941,7 @@
                   "global_number": 6190,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6190.mp3",
                   "transliteration_en": "Alam yaj'al kai dahum fee tad leel",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আলাম ইয়াজ‘আল কাইদাহুম ফী তাদলীল",
                   "bn": "তিনি কি তাদের চক্রান্ত নস্যাৎ করে দেননি?",
                   "en": "Did He not make their plan into misguidance?"
                 },
@@ -2938,7 +2952,7 @@
                   "global_number": 6191,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6191.mp3",
                   "transliteration_en": "Wa arsala 'alaihim tairan abaabeel",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়া আরসালা ‘আলাইহিম তাইরান আবা-বীল",
                   "bn": "তিনি তাদের উপর প্রেরণ করেছেন ঝাঁকে ঝাঁকে পাখী,",
                   "en": "And He sent against them birds in flocks,"
                 },
@@ -2949,7 +2963,7 @@
                   "global_number": 6192,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6192.mp3",
                   "transliteration_en": "Tar meehim bi hi jaaratim min sij jeel",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "তারমীহিম বিহিজা-রাতিম মিন সিজ্জীল",
                   "bn": "যারা তাদের উপর পাথরের কংকর নিক্ষেপ করছিল।",
                   "en": "Striking them with stones of hard clay,"
                 },
@@ -2960,14 +2974,28 @@
                   "global_number": 6193,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6193.mp3",
                   "transliteration_en": "Faja 'alahum ka'asfim m'akool",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফাজা‘আলাহুম কা‘আসফিম মা’কূল",
                   "bn": "অতঃপর তিনি তাদেরকে ভক্ষিত তৃণসদৃশ করে দেন।",
                   "en": "And He made them like eaten straw."
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১০৫ · ৫ আয়াত",
+                "classification_en": "Makki · Surah 105 · 5 Ayahs",
+                "intro_bn": "সূরা আল-ফীল (‘হস্তীবাহিনী’) পবিত্র কুরআনের ১০৫তম সূরা এবং এর আয়াত সংখ্যা ৫টি। নবী করীম ﷺ-এর জন্মের বছর সংঘটিত প্রসিদ্ধ ‘আমুল ফীল’ বা হস্তীবাহিনীর ধ্বংসের ঘটনার নামানুসারে এর নামকরণ করা হয়েছে।",
+                "intro_en": "Surah Al-Fil ('The Elephant') is the 105th Makki chapter with 5 ayahs, named after the famous Year of the Elephant event that occurred in the year Prophet Muhammad (ﷺ) was born.",
+                "shaan_e_nuzul_bn": "এই সূরার নির্দিষ্ট কোনো পৃথক শানে নুযূল বর্ণিত হয়নি; বরং মক্কায় অবতীর্ণ হওয়ার প্রেক্ষাপটে কুরাইশদের স্মরণ করিয়ে দেওয়া হয়েছে যে, ইয়েমেনের খ্রিস্টান শাসক আবরাহা কাবা ঘর ধ্বংস করতে বিরাট হস্তীবাহিনী নিয়ে এলে আল্লাহ কীভাবে তাদেরকে নিঃশেষ করে কাবা ও মক্কাকে রক্ষা করেছিলেন।",
+                "shaan_e_nuzul_en": "No single isolated occasion of revelation is narrated; rather, revealed in Makkah, it reminds the Quraysh of Allah's miraculous defense of the Kaaba when Abraha marched from Yemen with war elephants to demolish the Sacred House.",
+                "summary_bn": "সূরাটি কুরাইশদের প্রতি প্রশ্নবোধক স্মারক দিয়ে শুরু হয়—তোমরা কি দেখোনি তোমার রব হস্তীবাহিনীর সাথে কী আচরণ করেছিলেন? তিনি তাদের কূটকৌশল ব্যর্থ করে ঝাঁকে ঝাঁকে পাখি (আবাবীল) পাঠান, যারা পোড়া মাটির কঙ্কর নিক্ষেপ করে সেই অজেয় বাহিনীকে চর্বিত বা ভক্ষিত খড়কুটোর মতো ধ্বংস করে দেন। শিক্ষা হলো: জাগতিক পরাশক্তি যত বড়ই হোক, আল্লাহর হুকুম ও সত্য দ্বীনের বিরুদ্ধে টিকে থাকতে পারে না।",
+                "summary_en": "Allah reminds the Quraysh how He thwarted Abraha's scheme by sending flocks of birds pelting the army with baked clay stones, reducing them to devoured stubble—demonstrating that no worldly military power can withstand Allah's decree.",
+                "virtues_bn": "সহীহ হাদিসে এই সূরার জন্য আলাদা কোনো বিশেষ ফজিলত বা নির্দিষ্ট সংখ্যায় পাঠের বয়ান বর্ণিত হয়নি। তবে নামাজের কিরাতে সহজ ও অর্থবহ ছোট সূরা হিসেবে এটি পাঠ করা উত্তম এবং কুরআনের প্রতিটি হরফ পাঠে দশটি নেকীর সাধারণ ফজিলত (জামে তিরমিযী ২৯১০) এতে সমানভাবে প্রযোজ্য।",
+                "virtues_en": "No authentic (Sahih) Hadith specifies an exclusive standalone virtue for Surah Al-Fil; it shares in the general reward of ten good deeds per letter of the Qur'an recited (Jami` at-Tirmidhi 2910) and is well suited for daily Salah recitation.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · জামে তিরমিযী (২৯১০)",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Jami` at-Tirmidhi (2910)"
+              }
             },
             {
               "id": "3.3-s2",
@@ -2983,7 +3011,7 @@
                   "global_number": 6194,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6194.mp3",
                   "transliteration_en": "Li-ilaafi quraish",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "লিঈলা-ফি কুরাইশ",
                   "bn": "কোরাইশের আসক্তির কারণে,",
                   "en": "For the accustomed security of the Quraysh -"
                 },
@@ -2994,7 +3022,7 @@
                   "global_number": 6195,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6195.mp3",
                   "transliteration_en": "Elaafihim rihlatash shitaa-i wass saif",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ঈলা-ফিহিম রিহলাতাশ-শিতা-য়ি ওয়াস-সাইফ",
                   "bn": "আসক্তির কারণে তাদের শীত ও গ্রীষ্মকালীন সফরের।",
                   "en": "Their accustomed security [in] the caravan of winter and summer -"
                 },
@@ -3005,7 +3033,7 @@
                   "global_number": 6196,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6196.mp3",
                   "transliteration_en": "Fal y'abudu rabba haazal-bait",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফালইয়া‘বুদূ রাব্বা হা-যাল বাইত",
                   "bn": "অতএব তারা যেন এবাদত করে এই ঘরের পালনকর্তার",
                   "en": "Let them worship the Lord of this House,"
                 },
@@ -3016,14 +3044,28 @@
                   "global_number": 6197,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6197.mp3",
                   "transliteration_en": "Allazi at'amahum min ju'inw-wa-aamana hum min khawf",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আল্লাযী আত‘আমাহুম মিন জূ‘ইও ওয়া আ-মানাহুম মিন খাওফ",
                   "bn": "যিনি তাদেরকে ক্ষুধায় আহার দিয়েছেন এবং যুদ্ধভীতি থেকে তাদেরকে নিরাপদ করেছেন।",
                   "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear."
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১০৬ · ৪ আয়াত",
+                "classification_en": "Makki · Surah 106 · 4 Ayahs",
+                "intro_bn": "সূরা কুরাইশ কুরআনের ১০৬তম সূরা; এতে ৪টি আয়াত রয়েছে এবং এটি মক্কায় অবতীর্ণ। মক্কার প্রসিদ্ধ কুরাইশ গোত্রের নামেই এর নামকরণ। তাফসীর ইবনে কাসীর ও ইবনে জারীর তাবারীর মতে, বিষয়বস্তুর দিক থেকে এটি পূর্ববর্তী সূরা আল-ফীলের ধারাবাহিক পরিপূরক।",
+                "intro_en": "Surah Quraysh (Chapter 106, 4 ayahs) is a Makki revelation named after the tribe of Quraysh. Classical exegetes such as Ibn Kathir and Al-Tabari note its close thematic continuity with Surah Al-Fil.",
+                "shaan_e_nuzul_bn": "আলাদা কোনো একক ঘটনার সহীহ শানে নুযূল নেই। মাক্কী পরিবেশে কুরাইশদেরকে আল্লাহ তাআলার নিরাপত্তা ও জীবিকার নিয়ামতের কথা স্মরণ করিয়ে শিরক ছেড়ে একমাত্র কাবার রবের ইবাদতের আহ্বান জানাতে এটি অবতীর্ণ হয়।",
+                "shaan_e_nuzul_en": "Rather than an isolated personal incident, this Makki Surah was revealed to remind the Quraysh of their unmatched safety and trade privileges around the Sacred House so they would worship Allah alone.",
+                "summary_bn": "আবরাহার বাহিনী ধ্বংসের পর আরবজুড়ে কুরাইশদের মর্যাদা বহুগুণ বেড়ে যায়, ফলে তারা শীতকালে ইয়েমেন ও গ্রীষ্মকালে শাম (সিরিয়া) অভিমুখে নিরাপদে বাণিজ্য কাফেলা পরিচালনা করতে পারত। আল্লাহ নির্দেশ দেন—এই ঘরের (কাবা) রবেরই ইবাদত করো, যিনি তোমাদেরকে ক্ষুধায় আহার দিয়েছেন এবং ভয়ভীতি থেকে নিরাপদ রেখেছেন। বাস্তব শিক্ষা: নিরাপত্তা ও রিজিকের কৃতজ্ঞতা হলো শিরকমুক্ত ইবাদত।",
+                "summary_en": "Allah highlights the Quraysh's safe winter caravans to Yemen and summer caravans to Syria, commanding them to worship the Lord of the Kaaba alone—Who fed them against hunger and granted security from fear.",
+                "virtues_bn": "সহীহ হাদিসে সূরা কুরাইশের জন্য স্বতন্ত্র কোনো বিশেষ ফজিলত বা খাবারে ফুঁ দেওয়ার কোনো সহীহ বর্ণনা প্রমাণিত নয়। সাধারণ কুরআন তিলাওয়াতের সওয়াব (প্রতি হরফে দশ নেকী, জামে তিরমিযী ২৯১০) এবং নামাজে অর্থ বুঝে তিলাওয়াতের সওয়াবই এর প্রকৃত মর্যাদা।",
+                "virtues_en": "No authentic (Sahih) Hadith attributes an exclusive standalone virtue or ritual use to Surah Quraysh; reciting it carries the general reward of ten rewards per Arabic letter (Tirmidhi 2910) and deepens gratitude in prayer.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · মা‘আরেফুল কুরআন · তাফসীর আবু বকর যাকারিয়া · জামে তিরমিযী (২৯১০)",
+                "sources_en": "Tafsir Ibn Kathir · Ma'ariful Qur'an · Tafsir Abu Bakr Zakaria · Jami` at-Tirmidhi (2910)"
+              }
             },
             {
               "id": "3.3-s3",
@@ -3039,7 +3081,7 @@
                   "global_number": 6198,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6198.mp3",
                   "transliteration_en": "Ara-aital lazee yu kazzibu bid deen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আরাআইতাল্লাযী ইউকাযযিবু বিদ্দীন",
                   "bn": "আপনি কি দেখেছেন তাকে, যে বিচারদিবসকে মিথ্যা বলে?",
                   "en": "Have you seen the one who denies the Recompense?"
                 },
@@ -3050,7 +3092,7 @@
                   "global_number": 6199,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6199.mp3",
                   "transliteration_en": "Fa zaalikal lazi yadu'ul-yateem",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফাযা-লিকাল্লাযী ইয়াদু‘‘উল ইয়াতীম",
                   "bn": "সে সেই ব্যক্তি, যে এতীমকে গলা ধাক্কা দেয়",
                   "en": "For that is the one who drives away the orphan"
                 },
@@ -3061,7 +3103,7 @@
                   "global_number": 6200,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6200.mp3",
                   "transliteration_en": "Wa la ya huddu 'alaa ta'amil miskeen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়ালা- ইয়াহুদ্দু ‘আলা- তা‘আ-মিল মিসকীন",
                   "bn": "এবং মিসকীনকে অন্ন দিতে উৎসাহিত করে না।",
                   "en": "And does not encourage the feeding of the poor."
                 },
@@ -3072,7 +3114,7 @@
                   "global_number": 6201,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6201.mp3",
                   "transliteration_en": "Fa wai lul-lil mu salleen",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফাওয়াইলুল্লিল মুসাল্লীন",
                   "bn": "অতএব দুর্ভোগ সেসব নামাযীর,",
                   "en": "So woe to those who pray"
                 },
@@ -3083,7 +3125,7 @@
                   "global_number": 6202,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6202.mp3",
                   "transliteration_en": "Al lazeena hum 'an salaatihim sahoon",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আল্লাযীনা হুম ‘আন সালা-তিহিম সা-হূন",
                   "bn": "যারা তাদের নামায সম্বন্ধে বে-খবর;",
                   "en": "[But] who are heedless of their prayer -"
                 },
@@ -3094,7 +3136,7 @@
                   "global_number": 6203,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6203.mp3",
                   "transliteration_en": "Al lazeena hum yuraa-oon",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "আল্লাযীনা হুম ইউরা-ঊন",
                   "bn": "যারা তা লোক-দেখানোর জন্য করে",
                   "en": "Those who make show [of their deeds]"
                 },
@@ -3105,14 +3147,28 @@
                   "global_number": 6204,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6204.mp3",
                   "transliteration_en": "Wa yamna'oonal ma'oon",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়া ইয়ামনা‘ঊনাল মা-‘ঊন",
                   "bn": "এবং নিত্য ব্যবহার্য্য বস্তু অন্যকে দেয় না।",
                   "en": "And withhold [simple] assistance."
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১০৭ · ৭ আয়াত",
+                "classification_en": "Makki (majority view) · Surah 107 · 7 Ayahs",
+                "intro_bn": "সূরা আল-মাঊন কুরআনের ১০৭তম সূরা, এর আয়াত সংখ্যা ৭। জমহুর মুফাসসিরগণের মতে এটি মাক্কী সূরা (কেউ কেউ প্রথম ৩ আয়াত মাক্কী ও শেষ ৪ আয়াত মাদানী বলেছেন)। ‘মাঊন’ অর্থ নিত্যপ্রয়োজনীয় ছোটখাটো সাহায্য বা গৃহস্থালি উপকরণ।",
+                "intro_en": "Surah Al-Ma'un ('Small Kindnesses', Chapter 107, 7 ayahs) is a Makki Surah according to the majority of scholars (though some suggested verses 4–7 were revealed in Madinah). Al-Ma'un refers to everyday neighborly aid and basic shared items.",
+                "shaan_e_nuzul_bn": "এই সূরা নির্দিষ্ট কোনো একজন ব্যক্তির নামে সহীহ সনদে বর্ণিত না হলেও, মক্কার অহংকারী কুরাইশ নেতাদের আখিরাত অস্বীকার, এতিম নির্যাতন ও গরিবদের প্রতি উদাসীনতা এবং মুনাফিকদের লোক-দেখানো ইবাদতের চরিত্রকে সামনে রেখে সমাজ সংস্কারের সাধারণ প্রেক্ষাপটে এটি অবতীর্ণ হয়।",
+                "shaan_e_nuzul_en": "While narrations linking it to specific Makkans lack strong chains, exegetes agree it addresses the Makkan reality of arrogant leaders denying accountability, mistreating orphans, and hypocrites praying ostentatiously.",
+                "summary_bn": "আখিরাত অবিশ্বাসের বাস্তব লক্ষণ হলো এতিমকে গলা ধাক্কা দেওয়া এবং মিসকীনকে খাদ্য দানে উৎসাহিত না করা। পরের অংশে কঠিন সতর্কবাণী এসেছে সেইসব নামাজীর জন্য—যারা নামাজের সময় ও হক সম্পর্কে উদাসীন (তাখীর বা গাফিলতি করে), কেবল লোক-দেখানোর (রিয়া) জন্য আমল করে এবং প্রতিবেশীকে নিত্যপ্রয়োজনীয় সামান্য সাহায্য (মাঊন) দিতেও কুণ্ঠাবোধ করে।",
+                "summary_en": "Verses 1–3 connect denial of Judgment to repulsing orphans and neglecting the poor. Verses 4–7 warn worshippers who are heedless of their prayer's timing and sincerity, perform deeds to be seen (riya'), and withhold simple neighborly help.",
+                "virtues_bn": "সহীহ হাদিসে এই সূরার জন্য আলাদা কোনো নির্দিষ্ট ফজিলত বর্ণিত হয়নি। তবে এর শিক্ষা অত্যন্ত গুরুত্বপূর্ণ: ইবাদতের পাশাপাশি সামাজিক দায়িত্ববোধ, এতিম-দরিদ্রের প্রতি মমতা ও রিয়ামুক্ত খুলুসিয়াত বজায় রাখা।",
+                "virtues_en": "No separate exclusive fadhilat is narrated in Sahih Hadith, though its moral warning is vital: valid faith demands both sincere prayer without ostentation and active compassion toward orphans and neighbors.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · মা‘আরেফুল কুরআন",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Ma'ariful Qur'an"
+              }
             },
             {
               "id": "3.3-s4",
@@ -3132,7 +3188,7 @@
                   "global_number": 6205,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6205.mp3",
                   "transliteration_en": "Innaa a'taina kal kauthar",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ইন্না- আ‘তাইনা-কাল কাউসার"
                 },
                 {
                   "number": 2,
@@ -3143,7 +3199,7 @@
                   "global_number": 6206,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6206.mp3",
                   "transliteration_en": "Fa salli li rabbika wanhar",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ফাসাল্লি লিরাব্বিকা ওয়ানহার"
                 },
                 {
                   "number": 3,
@@ -3154,13 +3210,27 @@
                   "global_number": 6207,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6207.mp3",
                   "transliteration_en": "Inna shani-aka huwal abtar",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ইন্না শা-নিআকা হুওয়াল আবতার"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১০৮ · ৩ আয়াত",
+                "classification_en": "Makki (majority view) · Surah 108 · 3 Ayahs",
+                "intro_bn": "সূরা আল-কাউসার কুরআনের ১০৮তম এবং আয়তন ও আয়াত সংখ্যায় (৩ আয়াত) পবিত্র কুরআনের ক্ষুদ্রতম সূরা। ‘কাউসার’ অর্থ প্রভূত কল্যাণ এবং জান্নাতে রাসূলুল্লাহ ﷺ-কে প্রদত্ত বিশেষ নহর (ঝর্ণা বা হাউজ)।",
+                "intro_en": "Surah Al-Kawthar ('Abundance', Chapter 108, 3 ayahs) is the shortest chapter in the Qur'an. Al-Kawthar signifies abundant good in both worlds and the promised river and pond granted to the Prophet (ﷺ) in Paradise.",
+                "shaan_e_nuzul_bn": "তাফসীর ইবনে কাসীর ও সীরাতের বর্ণনা অনুযায়ী, নবী করীম ﷺ-এর শিশুপুত্র (কাসিম বা আব্দুল্লাহ) ইন্তেকাল করলে কুরাইশের ‘আস ইবন ওয়ায়েল সহ কাফিররা তাঁকে ‘আবতার’ (নির্বংশ, যার নাম-নিশানা মুছে যাবে) বলে কটূক্তি করে। এর জবাবে আল্লাহ তাআলা রাসূল ﷺ-কে সান্ত্বনা ও চিরস্থায়ী সম্মানের সুসংবাদ দিয়ে এই সূরা নাজিল করেন। সহীহ মুসলিমে (৪০০) আনাস (রা.) থেকেও বর্ণিত আছে, মসজিদে সামান্য তন্দ্রার পর নবীজী ﷺ মুচকি হেসে এই সূরাটি নাজিল হওয়ার কথা সাহাবীদের জানান।",
+                "shaan_e_nuzul_en": "Classical Tafsir reports that after the Prophet's (ﷺ) infant son passed away, polytheists such as Al-'As ibn Wa'il mocked him as 'abtar' (cut off without lineage). Allah revealed this Surah in consolation. In Sahih Muslim (400), Anas (RA) also relates the Prophet (ﷺ) smiling upon receiving this Surah.",
+                "summary_bn": "প্রথম আয়াতে আল্লাহ তাঁকে প্রভূত কল্যাণ ও জান্নাতের ‘কাউসার’ নহর দানের ঘোষণা দেন। দ্বিতীয় আয়াতে এই নিয়ামতের শুকরিয়া হিসেবে দুটি নির্দেশ দেওয়া হয়েছে—শুধু আল্লাহর জন্যই সালাত আদায় ও তাঁর নামেই কুরবানি করা। তৃতীয় আয়াতে ঘোষণা করা হয়েছে যে, রাসূল ﷺ-এর শত্রু ও বিদ্বেষীরাই প্রকৃতপক্ষে নির্বংশ ও সব কল্যাণ থেকে বিচ্ছিন্ন হবে।",
+                "summary_en": "Allah grants the Prophet (ﷺ) abundant good and Al-Kawthar, commands exclusive prayer and sacrifice unto His Lord alone as gratitude, and declares that those who harbor enmity toward the Prophet (ﷺ) are the ones truly cut off.",
+                "virtues_bn": "• জান্নাতের হাউজে কাউসারের বয়ান: মি‘রাজের রাতে নবী করীম ﷺ সেই নহর প্রত্যক্ষ করেছিলেন, যার উভয় তীর ফাঁপা মুক্তার তৈরি গম্বুজবিশিষ্ট ছিল (সহীহ বুখারী ৪৯৬৪, সহীহ মুসলিম ৪০০)। কিয়ামতের দিন তাঁর উম্মত এখান থেকে পান করবে। নির্দিষ্ট কোনো সংখ্যায় পাঠের আলাদা হাদিস নেই; তবে নামাজে নিয়মিত পঠিত প্রিয় ছোট সূরা।",
+                "virtues_en": "• Description of Al-Kawthar: During Al-Mi'raj the Prophet (ﷺ) saw the river with banks of hollowed pearls (Sahih al-Bukhari 4964; Sahih Muslim 400). No numeric ritual count is prescribed in Sahih Hadith, and it is a beloved concise Surah for Salah.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · সহীহ বুখারী (৪৯৬৪) · সহীহ মুসলিম (৪০০)",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Sahih al-Bukhari (4964) · Sahih Muslim (400)"
+              }
             },
             {
               "id": "3.3-s5",
@@ -3176,7 +3246,7 @@
                   "global_number": 6208,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6208.mp3",
                   "transliteration_en": "Qul yaa-ai yuhal kaafiroon",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "কুল ইয়া- আইয়্যুহাল কা-ফিরূন",
                   "bn": "বলুন, হে কাফেরকূল,",
                   "en": "Say, \"O disbelievers,"
                 },
@@ -3187,7 +3257,7 @@
                   "global_number": 6209,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6209.mp3",
                   "transliteration_en": "Laa a'budu ma t'abudoon",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "লা- আ‘বুদু মা- তা‘বুদূন",
                   "bn": "আমি এবাদত করিনা, তোমরা যার এবাদত কর।",
                   "en": "I do not worship what you worship."
                 },
@@ -3198,7 +3268,7 @@
                   "global_number": 6210,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6210.mp3",
                   "transliteration_en": "Wa laa antum 'aabidoona maa a'bud",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ",
                   "bn": "এবং তোমরাও এবাদতকারী নও, যার এবাদত আমি করি",
                   "en": "Nor are you worshippers of what I worship."
                 },
@@ -3209,7 +3279,7 @@
                   "global_number": 6211,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6211.mp3",
                   "transliteration_en": "Wa laa ana 'abidum maa 'abattum",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়ালা- আনা ‘আ-বিদুম মা- ‘আবাত্তুম",
                   "bn": "এবং আমি এবাদতকারী নই, যার এবাদত তোমরা কর।",
                   "en": "Nor will I be a worshipper of what you worship."
                 },
@@ -3220,7 +3290,7 @@
                   "global_number": 6212,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6212.mp3",
                   "transliteration_en": "Wa laa antum 'aabidoona ma a'bud",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ",
                   "bn": "তোমরা এবাদতকারী নও, যার এবাদত আমি করি।",
                   "en": "Nor will you be worshippers of what I worship."
                 },
@@ -3231,14 +3301,28 @@
                   "global_number": 6213,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6213.mp3",
                   "transliteration_en": "Lakum deenukum wa liya deen.",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "লাকুম দীনুকুম ওয়ালিয়া দীন",
                   "bn": "তোমাদের কর্ম ও কর্মফল তোমাদের জন্যে এবং আমার কর্ম ও কর্মফল আমার জন্যে।",
                   "en": "For you is your religion, and for me is my religion.\""
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১০৯ · ৬ আয়াত",
+                "classification_en": "Makki · Surah 109 · 6 Ayahs",
+                "intro_bn": "সূরা আল-কাফিরূন কুরআনের ১০৯তম সূরা, এর আয়াত সংখ্যা ৬। একে ‘সূরাতুল ইবাদাহ’ ও ‘শিরক থেকে সম্পর্কোচ্ছেদের সূরা’ বলা হয়। তাওহীদের সাথে শিরকের আপসহীন অবস্থানের স্পষ্ট ঘোষণা এতে রয়েছে।",
+                "intro_en": "Surah Al-Kafirun (Chapter 109, 6 ayahs) is a Makki declaration of absolute uncompromising Tawhid and total dissociation from all forms of shirk.",
+                "shaan_e_nuzul_bn": "তাফসীর ও সীরাতের গ্রন্থসমূহে এসেছে—কুরাইশ নেতারা (যেমন ওয়ালীদ ইবন মুগীরা ও উমাইয়্যা ইবন খালাফ) নবী করীম ﷺ-এর কাছে আপসের প্রস্তাব দেয় যে, এক বছর আপনি আমাদের উপাস্যদের পূজা করুন এবং পরের বছর আমরা আপনার রবের ইবাদত করব। এই কুফরি সমঝোতা প্রস্তাব চিরতরে প্রত্যাখ্যান করে আল্লাহ এ সূরা অবতীর্ণ করেন।",
+                "shaan_e_nuzul_en": "Tafsir works record that Quraysh leaders proposed a religious compromise—worshipping their idols for a year in exchange for them worshipping Allah for a year—upon which this Surah was revealed to reject any mixing of truth and falsehood.",
+                "summary_bn": "তাওহীদ ও শিরক কখনো একসাথে চলতে পারে না। বর্তমানে ও ভবিষ্যতে ইবাদতের ক্ষেত্রে পূর্ণ বিচ্ছেদ স্পষ্টভাবে ঘোষণা করে সূরার শেষে বলা হয়েছে—‘তোমাদের দ্বীন তোমাদের জন্য, আর আমার দ্বীন আমার জন্য’। অর্থাৎ বিশ্বাসে কোনো আপস নেই।",
+                "summary_en": "It affirms a total boundary between monotheism and polytheism across both present practice and future commitment, culminating in 'For you is your religion, and for me is my religion.'",
+                "virtues_bn": "• কুরআনের এক-চতুর্থাংশের মর্যাদা: জামে তিরমিযী (২৮৯৩/২৮৯৫) বর্ণনায় এটি কুরআনের এক-চতুর্থাংশের সমতুল্য হিসেবে উল্লেখিত হয়েছে।\n• ফজর ও মাগরিবের সুন্নতে তিলাওয়াত: নবী করীম ﷺ ফজরের দুই রাকাত সুন্নতে (সহীহ মুসলিম ৭২৬), মাগরিবের পরের দুই রাকাত সুন্নতে এবং তাওয়াফের দুই রাকাত নামাজে (সহীহ মুসলিম ১২১৮) সূরা ইখলাসের সঙ্গে এটি পাঠ করতেন।\n• ঘুমানোর পূর্বে পাঠ: ঘুমানোর আগে পাঠ করলে তা শিরক থেকে মুক্তির ঘোষণা হয় (সুনান আবূ দাউদ ৫০৫৫, হাসান)।",
+                "virtues_en": "• Sunnah in Prayer: The Prophet (ﷺ) regularly recited Al-Kafirun (with Al-Ikhlas) in the 2 Sunnah rak'ahs before Fajr (Sahih Muslim 726), after Maghrib, and after Tawaf (Sahih Muslim 1218).\n• Before Sleep: Abu Dawud (5055, Hasan) instructs reciting it before sleep as a declaration of freedom from shirk.\n• Weight: Mentioned in Jami` at-Tirmidhi (2893/2895) as equaling one-fourth of the Qur'an.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · সহীহ মুসলিম (৭২৬, ১২১৮) · সুনান আবূ দাউদ (৫০৫৫) · জামে তিরমিযী (২৮৯৩, ২৮৯৫)",
+                "sources_en": "Tafsir Ibn Kathir · Sahih Muslim (726, 1218) · Sunan Abu Dawud (5055) · Jami` at-Tirmidhi (2893, 2895)"
+              }
             },
             {
               "id": "3.3-s6",
@@ -3254,7 +3338,7 @@
                   "global_number": 6214,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6214.mp3",
                   "transliteration_en": "Iza jaa-a nas rullahi walfath",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ইযা- জা-আ নাসরুল্লাহি ওয়াল ফাতহ",
                   "bn": "যখন আসবে আল্লাহর সাহায্য ও বিজয়",
                   "en": "When the victory of Allah has come and the conquest,"
                 },
@@ -3265,7 +3349,7 @@
                   "global_number": 6215,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6215.mp3",
                   "transliteration_en": "Wa ra-aitan naasa yadkhuloona fee deenil laahi afwajah",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়া রাআইতান না-সা ইয়াদখুলূনা ফী দীনিল্লা-হি আফওয়া-জা-",
                   "bn": "এবং আপনি মানুষকে দলে দলে আল্লাহর দ্বীনে প্রবেশ করতে দেখবেন,",
                   "en": "And you see the people entering into the religion of Allah in multitudes,"
                 },
@@ -3276,14 +3360,28 @@
                   "global_number": 6216,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6216.mp3",
                   "transliteration_en": "Fa sab bih bihamdi rabbika was taghfir, innahu kaana tawwaaba",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহু ইন্নাহূ কা-না তাওওয়া-বা-",
                   "bn": "তখন আপনি আপনার পালনকর্তার পবিত্রতা বর্ণনা করুন এবং তাঁর কাছে ক্ষমা প্রার্থনা করুন। নিশ্চয় তিনি ক্ষমাকারী।",
                   "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাদানী · সূরা নং ১১০ · ৩ আয়াত",
+                "classification_en": "Madani · Surah 110 · 3 Ayahs",
+                "intro_bn": "সূরা আন-নাসর কুরআনের ১১০তম সূরা (৩ আয়াত)। এটি সর্বশেষ পূর্ণাঙ্গভাবে অবতীর্ণ মাদানী সূরা হিসেবে প্রসিদ্ধ (সহীহ মুসলিম ৩০২৪, ইবন আব্বাস রা. থেকে নাসাঈ)।",
+                "intro_en": "Surah An-Nasr ('The Divine Support', Chapter 110, 3 ayahs) is a Madani Surah widely recognized as the last complete Surah revealed in its entirety (Sahih Muslim 3024).",
+                "shaan_e_nuzul_bn": "সহীহ বুখারী (৪৯৭০)-তে ইবন আব্বাস (রা.) বর্ণনা করেন—উমর (রা.) বদরী সাহাবীদের সামনে সূরাটির ব্যাখ্যা জানতে চাইলে ইবন আব্বাস (রা.) বলেন, এটি ছিল রাসূলুল্লাহ ﷺ-এর ওফাত নিকটবর্তী হওয়ার ইঙ্গিত; মক্কা বিজয় ও দলে দলে মানুষের ইসলাম গ্রহণের মধ্য দিয়ে তাঁর রিসালাতের মিশন পূর্ণ হওয়ায় তাসবিহ ও ইস্তিগফারের নির্দেশ দেওয়া হয়েছে।",
+                "shaan_e_nuzul_en": "In Sahih al-Bukhari (4970), Ibn Abbas (RA) explained before Umar (RA) that this Surah signaled the completion of the Prophet's (ﷺ) earthly mission following the Conquest of Makkah and the approaching end of his life.",
+                "summary_bn": "আল্লাহর সাহায্য ও মক্কা বিজয়ের পর আরব গোত্রগুলো দলে দলে ইসলামে প্রবেশ করবে—সে সময় অহংকার নয়, বরং বিনয়, আল্লাহর প্রশংসাসহ পবিত্রতা ঘোষণা (সুবহানাল্লাহি ওয়া বিহামদিহি) এবং ক্ষমা প্রার্থনা (আস্তাগফিরুল্লাহ) বাড়িয়ে দেওয়ার শিক্ষা রয়েছে। আয়েশা (রা.) বলেন, এই সূরা নাজিলের পর নবী ﷺ রুকু-সিজদায় বেশি বেশি ‘সুবহানাকাল্লা-হুম্মা রাব্বানা ওয়া বিহামদিকা, আল্লাহুম্মাগফিরলী’ পড়তেন (সহীহ বুখারী ৭৯৪, ৪৯৬৭)।",
+                "summary_en": "When victory comes, the believer's response is humility, glorification with praise, and seeking forgiveness. Aisha (RA) reported that thereafter the Prophet (ﷺ) frequently recited 'Subhanaka Allahumma Rabbana wa bihamdika, Allahummaghfir li' in Ruku and Sujud (Bukhari 794).",
+                "virtues_bn": "• সুন্নতে তিলাওয়াত ও রুকু-সিজদার আমল: সহীহ বুখারী (৭৯৪, ৪৯৬৭, ৪৯৭০) অনুযায়ী সূরাটি বিজয়ের পর কৃতজ্ঞতা ও ইস্তিগফারের প্রামাণ্য শিক্ষা দেয়।\n• উল্লেখযোগ্য হাদিস: জামে তিরমিযী (২৮৯৩/২৮৯৫)-তে আনাস (রা.)-এর বর্ণনায় সূরাটিকে কুরআনের এক-চতুর্থাংশের সমতুল্য বলা হয়েছে (সনদের বিষয়ে মুহাদ্দিসগণের পর্যালোচনা রয়েছে)।",
+                "virtues_en": "• Practical Sunnah: Highlighted in Sahih al-Bukhari (794, 4967, 4970) for inspiring increased glorification and istighfar after success.\n• Merit Report: Recorded in Jami` at-Tirmidhi (2895) as equaling one-fourth of the Qur'an (scholars note discussion on its chain).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · সহীহ বুখারী (৭৯৪, ৪৯৬৭, ৪৯৭০) · সহীহ মুসলিম (৩০২৪) · জামে তিরমিযী (২৮৯৫)",
+                "sources_en": "Tafsir Ibn Kathir · Sahih al-Bukhari (794, 4967, 4970) · Sahih Muslim (3024) · Jami` at-Tirmidhi (2895)"
+              }
             },
             {
               "id": "3.3-s7",
@@ -3299,7 +3397,7 @@
                   "global_number": 6217,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6217.mp3",
                   "transliteration_en": "Tab bat yadaa abee Lahabinw-wa tabb",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "তাব্বাত ইয়াদা- আবী লাহাবিও ওয়া তাব্ব",
                   "bn": "আবু লাহাবের হস্তদ্বয় ধ্বংস হোক এবং ধ্বংস হোক সে নিজে,",
                   "en": "May the hands of Abu Lahab be ruined, and ruined is he."
                 },
@@ -3310,7 +3408,7 @@
                   "global_number": 6218,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6218.mp3",
                   "transliteration_en": "Maa aghna 'anhu maaluhu wa ma kasab",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "মা- আগনা- ‘আনহু মা-লুহূ ওয়ামা- কাসাব",
                   "bn": "কোন কাজে আসেনি তার ধন-সম্পদ ও যা সে উপার্জন করেছে।",
                   "en": "His wealth will not avail him or that which he gained."
                 },
@@ -3321,7 +3419,7 @@
                   "global_number": 6219,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6219.mp3",
                   "transliteration_en": "Sa yas laa naran zaata lahab",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "সাইয়াসলা- না-রান যা-তা লাহাব",
                   "bn": "সত্বরই সে প্রবেশ করবে লেলিহান অগ্নিতে",
                   "en": "He will [enter to] burn in a Fire of [blazing] flame"
                 },
@@ -3332,7 +3430,7 @@
                   "global_number": 6220,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6220.mp3",
                   "transliteration_en": "Wam ra-atuh hamma latal-hatab",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ওয়ামরাআতুহূ হাম্মা-লাতাল হাতাব",
                   "bn": "এবং তার স্ত্রীও-যে ইন্ধন বহন করে,",
                   "en": "And his wife [as well] - the carrier of firewood."
                 },
@@ -3343,14 +3441,28 @@
                   "global_number": 6221,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6221.mp3",
                   "transliteration_en": "Fee jeediha hab lum mim-masad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_bn": "ফী জীদিহা- হাবলুম মিম মাসাদ",
                   "bn": "তার গলদেশে খর্জুরের রশি নিয়ে।",
                   "en": "Around her neck is a rope of [twisted] fiber."
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
               "bismillah_arabic": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১১১ · ৫ আয়াত",
+                "classification_en": "Makki · Surah 111 · 5 Ayahs",
+                "intro_bn": "সূরা আল-মাসাদ (বা সূরা আল-লাহাব) কুরআনের ১১১তম মাক্কী সূরা; এর আয়াত সংখ্যা ৫। ‘মাসাদ’ অর্থ খেজুরের আঁশ দিয়ে পাকানো শক্ত রশি।",
+                "intro_en": "Surah Al-Masad ('The Palm Fiber', also called Al-Lahab, Chapter 111, 5 ayahs) is a Makki Surah addressing the fierce opposition of Abu Lahab and his wife.",
+                "shaan_e_nuzul_bn": "সহীহ বুখারী (৪৭৭০, ৪৯৭১) অনুযায়ী, যখন আয়াত নাজিল হলো—‘আপনার নিকটাত্মীয়দের সতর্ক করুন’, তখন নবী করীম ﷺ সাফা পাহাড়ে উঠে কুরাইশদের ডাক দেন। তখন তাঁর চাচা আবু লাহাব (আবদুল উয্যা) ঔদ্ধত্যের সাথে বলে ওঠে—‘সারা দিন তোমার ধ্বংস হোক! এজন্যই কি আমাদের ডেকেছ?’ এর জবাবে আল্লাহ সূরা আল-মাসাদ অবতীর্ণ করেন।",
+                "shaan_e_nuzul_en": "Recorded in Sahih al-Bukhari (4770, 4971): when the Prophet (ﷺ) gathered his clan at Mount Safa to warn them, his uncle Abu Lahab cursed, 'May you perish! Is this why you gathered us?' Allah then revealed this Surah.",
+                "summary_bn": "আবু লাহাবের অহংকার, বিপুল ধন-সম্পদ ও সন্তানসন্ততি তাকে আল্লাহর আযাব থেকে বাঁচাতে পারবে না; সে ও তার স্ত্রী উম্মু জামীল (যে নবীজীর পথে কাঁটা বিছাত ও গিবত-নিন্দা ছড়াত) কুফরের অবস্থায় মারা যাবে এবং পরকালে প্রজ্বলিত আগুনে প্রবেশ করবে। বাস্তব প্রমাণ: এই সূরা নাজিলের পর প্রায় এক দশক বেঁচে থাকলেও আবু লাহাব ঈমান আনেনি, যা কুরআনের অলৌকিক সত্যতার জ্বলন্ত প্রমাণ।",
+                "summary_en": "Neither Abu Lahab's wealth nor status could save him, and his hostile wife would meet the same fate. Remarkably, Abu Lahab lived roughly ten years after its revelation without ever believing—confirming the Qur'an's foreknowledge.",
+                "virtues_bn": "সহীহ হাদিসে সূরা আল-মাসাদের জন্য আলাদা কোনো বিশেষ আমল বা ফজিলত বর্ণিত হয়নি। এটি সত্য দ্বীনের বিরোধিতার পরিণাম, অহংকারের অসারতা ও পারিবারিক রক্তের চেয়ে ঈমানের শ্রেষ্ঠত্বের শিক্ষা দেয়; আর কুরআনের প্রতিটি হরফে দশ নেকীর সাধারণ সওয়াব (তিরমিযী ২৯১০) তো রয়েছেই।",
+                "virtues_en": "No separate exclusive fadhilat is narrated for Surah Al-Masad; its recitation shares the general Qur'anic reward (Tirmidhi 2910) while teaching that lineage and wealth avail nothing against arrogance toward truth.",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · সহীহ বুখারী (৪৭৭০, ৪৯৭১)",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Sahih al-Bukhari (4770, 4971)"
+              }
             },
             {
               "id": "3.3-s8",
@@ -3370,7 +3482,7 @@
                   "global_number": 6222,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6222.mp3",
                   "transliteration_en": "Qul huwal laahu ahad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ"
                 },
                 {
                   "number": 2,
@@ -3381,7 +3493,7 @@
                   "global_number": 6223,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6223.mp3",
                   "transliteration_en": "Allah hus-samad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "আল্লা-হুস সামাদ"
                 },
                 {
                   "number": 3,
@@ -3392,7 +3504,7 @@
                   "global_number": 6224,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6224.mp3",
                   "transliteration_en": "Lam yalid wa lam yoolad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "লাম ইয়ালিদ ওয়ালাম ইউলাদ"
                 },
                 {
                   "number": 4,
@@ -3403,13 +3515,27 @@
                   "global_number": 6225,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6225.mp3",
                   "transliteration_en": "Wa lam yakul-lahu kufuwan ahad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ওয়ালাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী · সূরা নং ১১২ · ৪ আয়াত",
+                "classification_en": "Makki (majority view) · Surah 112 · 4 Ayahs",
+                "intro_bn": "সূরা আল-ইখলাস কুরআনের ১১২তম সূরা, এর আয়াত সংখ্যা ৪। অধিকাংশ মুফাসসিরের মতে এটি মাক্কী। আল্লাহর একত্ববাদ ও পরিপূর্ণ গুণাবলির নির্ভেজাল ঘোষণার কারণে একে ‘সূরাতুত তাওহীদ’ ও ‘ইখলাস’ বলা হয়।",
+                "intro_en": "Surah Al-Ikhlas ('Sincerity of Faith', Chapter 112, 4 ayahs) is widely classified as Makki and serves as the purest concise statement of Islamic monotheism (Tawhid).",
+                "shaan_e_nuzul_bn": "তাফসীর ইবনে কাসীরে বর্ণিত উবাই ইবন কা‘ব (রা.) সূত্রে মুসনাদে আহমাদ ও তিরমিযীর বর্ণনায় পাওয়া যায়—মুশরিকরা নবী করীম ﷺ-কে প্রশ্ন করেছিল: ‘হে মুহাম্মাদ, আপনার রবের বংশপরিচয় আমাদের বলুন’। তখন তাঁর পরিচয় স্পষ্ট করে এই সূরা অবতীর্ণ হয় (মুহাদ্দিস ইমাম তিরমিযী এর মুরসাল সনদকে অধিকতর শুদ্ধ বলে উল্লেখ করেছেন)।",
+                "shaan_e_nuzul_en": "Tafsir Ibn Kathir cites reports (Musnad Ahmad, Jami` at-Tirmidhi via Ubayy ibn Ka'b) that polytheists challenged the Prophet (ﷺ), 'Tell us the lineage of your Lord,' prompting this revelation (At-Tirmidhi notes the mursal chain is the more sound transmission).",
+                "summary_bn": "চারটি সংক্ষিপ্ত আয়াতে শিরক, অংশীদারিত্ব ও সাদৃশ্যবাদ চিরতরে খণ্ডন করা হয়েছে: আল্লাহ এক ও অদ্বিতীয় (আহাদ), তিনি অমুখাপেক্ষী ও সবার আশ্রয়স্থল (সামাদ), তিনি কাউকে জন্ম দেননি ও কারো থেকে জন্ম নেননি, এবং তাঁর সমতুল্য কোনো কিছুই নেই।",
+                "summary_en": "In four concise verses it refutes all shirk and anthropomorphism: Allah is uniquely One (Ahad), Eternal & Self-Sufficient (As-Samad), neither begets nor is born, and nothing bears any likeness to Him.",
+                "virtues_bn": "• কুরআনের এক-তৃতীয়াংশের সমতুল্য: সহীহ বুখারী (৫০১৩, ৫০১৫) ও সহীহ মুসলিমে (৮১১) বর্ণিত, নবী করীম ﷺ বলেছেন, ‘কুল হুওয়াল্লা-হু আহাদ’ কুরআনের এক-তৃতীয়াংশের সমান।\n• আল্লাহর ভালোবাসা লাভ: এক সাহাবী প্রতিটি রাকাতে এটি পাঠ করায় নবী ﷺ জানান, এই সূরার প্রতি ভালোবাসা তাঁকে আল্লাহর ভালোবাসা ও জান্নাতের অধিকারী করেছে (সহীহ বুখারী ৭৩৭৫, সহীহ মুসলিম ৮১৩)।\n• ফজর-মাগরিবের সুন্নত, সকাল-সন্ধ্যা ও ঘুমের আগে: ফজর ও মাগরিবের সুন্নতে পড়া সুন্নত (সহীহ মুসলিম ৭২৬); রাতে ঘুমের আগে সূরা ফালাক-নাসের সাথে তিনবার পড়ে ফুঁ দিয়ে শরীর মাসেহ করা (সহীহ বুখারী ৫০১৭) এবং সকাল-সন্ধ্যায় তিনবার পড়া সব অনিষ্ট থেকে যথেষ্ট হয় (আবূ দাউদ ৫০৮২, তিরমিযী ৩৫৭৫ — হাসান)।",
+                "virtues_en": "• One-Third of the Qur'an: Confirmed in Sahih al-Bukhari (5013, 5015) and Sahih Muslim (811).\n• Allah's Love: Praised in Bukhari (7375) and Muslim (813) for the Companion who loved reciting it.\n• Daily Sunnah: Recited in Fajr/Maghrib Sunnah prayers (Muslim 726), 3x with Falaq/Nas before sleep (Bukhari 5017), and morning/evening (Abu Dawud 5082, Tirmidhi 3575, Hasan).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · সহীহ বুখারী (৫০১৩, ৫০১৫, ৫০১৭, ৭৩৭৫) · সহীহ মুসলিম (৭২৬, ৮১১, ৮১৩) · আবূ দাউদ (৫০৮২) · তিরমিযী (৩৫৭৫)",
+                "sources_en": "Tafsir Ibn Kathir · Sahih al-Bukhari (5013, 5015, 5017, 7375) · Sahih Muslim (726, 811, 813) · Abu Dawud (5082) · Tirmidhi (3575)"
+              }
             },
             {
               "id": "3.3-s9",
@@ -3429,7 +3555,7 @@
                   "global_number": 6226,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6226.mp3",
                   "transliteration_en": "Qul a'uzoo bi rabbil-falaq",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিল ফালাক"
                 },
                 {
                   "number": 2,
@@ -3440,7 +3566,7 @@
                   "global_number": 6227,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6227.mp3",
                   "transliteration_en": "Min sharri ma khalaq",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "মিন শাররি মা- খালাক"
                 },
                 {
                   "number": 3,
@@ -3451,7 +3577,7 @@
                   "global_number": 6228,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6228.mp3",
                   "transliteration_en": "Wa min sharri ghasiqin iza waqab",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ওয়ামিন শাররি গা-সিকিন ইযা- ওয়াকাব"
                 },
                 {
                   "number": 4,
@@ -3462,7 +3588,7 @@
                   "global_number": 6229,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6229.mp3",
                   "transliteration_en": "Wa min sharrin-naffaa-thaati fil 'uqad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ওয়ামিন শাররিন নাফফা-সা-তি ফিল ‘উকাদ"
                 },
                 {
                   "number": 5,
@@ -3473,13 +3599,27 @@
                   "global_number": 6230,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6230.mp3",
                   "transliteration_en": "Wa min shar ri haasidin iza hasad",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ওয়ামিন শাররি হা-সিদিন ইযা- হাসাদ"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী / মাদানী · সূরা নং ১১৩ · ৫ আয়াত",
+                "classification_en": "Makki / Madani · Surah 113 · 5 Ayahs",
+                "intro_bn": "সূরা আল-ফালাক (‘উষা বা প্রভাত’) কুরআনের ১১৩তম সূরা (৫ আয়াত)। এটি ও পরবর্তী সূরা আন-নাসকে একত্রে ‘আল-মু‘আউওয়াযাতাইন’ (আশ্রয় প্রার্থনার দুটি সূরা) বলা হয়।",
+                "intro_en": "Surah Al-Falaq ('The Daybreak', Chapter 113, 5 ayahs) forms half of Al-Mu'awwidhatayn (the two chapters of seeking refuge) alongside Surah An-Nas.",
+                "shaan_e_nuzul_bn": "তাফসীর ইবনে কাসীর অনুযায়ী মাক্কী ও মাদানী—উভয় মতই রয়েছে। তবে সহীহ বুখারী (৫৭৬৩, ৫৭৬৫) ও সহীহ মুসলিম (২১৮৯)-এ আয়েশা (রা.) থেকে বর্ণিত প্রসিদ্ধ ঘটনা অনুযায়ী, মদিনায় লাবীদ ইবনুল আ‘সাম রাসূলুল্লাহ ﷺ-এর ওপর জাদু করলে আল্লাহ জিব্রাঈল (আ.)-এর মাধ্যমে তা জানিয়ে দেন এবং সূরা আল-ফালাক ও আন-নাস-এর মাধ্যমে তিনি সম্পূর্ণ সুস্থ হন (কেউ বলেছেন মক্কায় প্রথম নাজিলের পর মদিনায় এ প্রেক্ষাপটে পুনঃনাজিল বা আমল হয়)।",
+                "shaan_e_nuzul_en": "Scholars note both Makki and Madani views. According to Sahih al-Bukhari (5763, 5765) and Sahih Muslim (2189), Labid ibn al-A'sam cast black magic upon the Prophet (ﷺ) in Madinah, and relief came through Jibril's guidance and Al-Mu'awwidhatayn.",
+                "summary_bn": "প্রভাতের রবের কাছে চার ধরনের বাহ্যিক ও গোপন অনিষ্ট থেকে আশ্রয় চাওয়া হয়েছে: (১) সমগ্র সৃষ্টির অনিষ্ট, (২) গভীর রাতের অন্ধকারের অনিষ্ট যখন তা ছড়িয়ে পড়ে, (৩) গিরায় ফুঁৎকার দিয়ে জাদুকারী ও জাদুকারিনীদের অনিষ্ট, এবং (৪) হিংসুকের অনিষ্ট যখন সে হিংসা করে।",
+                "summary_en": "It teaches seeking refuge solely in the Lord of Daybreak from four distinct harms: evil among created beings, encroaching darkness of night, practitioners of magic blowing on knots, and the envier when acting out of envy.",
+                "virtues_bn": "• তুলনাহীন আশ্রয় প্রার্থনা: উকবা ইবন ‘আমির (রা.) থেকে বর্ণিত, রাসূল ﷺ বলেছেন, ‘তোমরা কি দেখোনি আজ রাতে এমন কিছু আয়াত নাজিল হয়েছে যার মতো আগে দেখা যায়নি? তা হলো—কুল আ‘ঊযু বিরাব্বিল ফালাক ও কুল আ‘ঊযু বিরাব্বিন নাস’ (সহীহ মুসলিম ৮১৪)।\n• প্রত্যেক ফরজ নামাজের পর, সকাল-সন্ধ্যা ও ঘুমের আগে: প্রত্যেক ফরজ নামাজের পর এই দুই সূরা পড়ার নির্দেশ রয়েছে (আবূ দাউদ ১৫২৩, সহীহ); ঘুমানোর পূর্বে ইখলাস, ফালাক ও নাস পড়ে হাতে ফুঁ দিয়ে সারা দেহ মাসেহ করা সুন্নত (সহীহ বুখারী ৫০১৭) এবং সকাল-সন্ধ্যায় ৩ বার পড়া সর্বপ্রকার ক্ষতি থেকে যথেষ্ট (আবূ দাউদ ৫০৮২, তিরমিযী ৩৫৭৫ — হাসান)।",
+                "virtues_en": "• Unmatched Protection: Prophet (ﷺ) praised Al-Mu'awwidhatayn as unmatched verses of refuge (Sahih Muslim 814).\n• Daily Practices: Instructed after every obligatory prayer (Abu Dawud 1523, Sahih), 3x with blowing over the body before sleep (Bukhari 5017), and 3x morning and evening (Abu Dawud 5082, Tirmidhi 3575, Hasan).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · সহীহ বুখারী (৫০১৭, ৫৭৬৩) · সহীহ মুসলিম (৮১৪, ২১৮৯) · আবূ দাউদ (১৫২৩, ৫০৮২)",
+                "sources_en": "Tafsir Ibn Kathir · Sahih al-Bukhari (5017, 5763) · Sahih Muslim (814, 2189) · Abu Dawud (1523, 5082)"
+              }
             },
             {
               "id": "3.3-s10",
@@ -3499,7 +3639,7 @@
                   "global_number": 6231,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6231.mp3",
                   "transliteration_en": "Qul a'uzu birabbin naas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিন না-স"
                 },
                 {
                   "number": 2,
@@ -3510,7 +3650,7 @@
                   "global_number": 6232,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6232.mp3",
                   "transliteration_en": "Malikin naas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "মালিকিন না-স"
                 },
                 {
                   "number": 3,
@@ -3521,7 +3661,7 @@
                   "global_number": 6233,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6233.mp3",
                   "transliteration_en": "Ilaahin naas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "ইলা-হিন না-স"
                 },
                 {
                   "number": 4,
@@ -3532,7 +3672,7 @@
                   "global_number": 6234,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6234.mp3",
                   "transliteration_en": "Min sharril was waasil khannaas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "মিন শাররিল ওয়াসওয়া-সিল খান্না-স"
                 },
                 {
                   "number": 5,
@@ -3543,7 +3683,7 @@
                   "global_number": 6235,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6235.mp3",
                   "transliteration_en": "Al lazee yuwas wisu fee sudoorin naas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "আল্লাযী ইউওয়াসউইসু ফী সুদূরিন না-স"
                 },
                 {
                   "number": 6,
@@ -3554,13 +3694,27 @@
                   "global_number": 6236,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6236.mp3",
                   "transliteration_en": "Minal jinnati wan naas",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)"
+                  "transliteration_bn": "মিনাল জিন্নাতি ওয়ান-না-স"
                 }
               ],
               "ikhtilaf_bn": null,
               "ikhtilaf_en": null,
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
-              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ"
+              "bismillah_indopak": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
+              "surah_tafsir": {
+                "classification_bn": "মাক্কী / মাদানী · সূরা নং ১১৪ · ৬ আয়াত",
+                "classification_en": "Makki / Madani · Surah 114 · 6 Ayahs",
+                "intro_bn": "সূরা আন-নাস (‘মানবজাতি’) পবিত্র কুরআনের ১১৪তম এবং সর্বশেষ সূরা; এর আয়াত সংখ্যা ৬। ‘সূরা আল-ফালাক’-এর সাথে এটি অবিচ্ছেদ্যভাবে ‘আল-মু‘আউওয়াযাতাইন’ গঠিত করে।",
+                "intro_en": "Surah An-Nas ('Mankind') is the 114th and final chapter of the Holy Qur'an, comprising 6 ayahs and forming the second half of Al-Mu'awwidhatayn.",
+                "shaan_e_nuzul_bn": "সূরা আল-ফালাকের মতোই মাক্কী ও মাদানী—উভয় মতই প্রসিদ্ধ এবং সহীহ বুখারী (৫৭৬৩) ও সহীহ মুসলিম (২১৮৯)-এ বর্ণিত লাবীদ ইবনুল আ‘সামের জাদু প্রতিহত করার ঘটনার সাথে সূরা আন-নাসও সম্পৃক্ত।",
+                "shaan_e_nuzul_en": "Like Surah Al-Falaq, commentators note both Makki and Madani traditions, directly linked to protection and cure during the incident recorded in Sahih al-Bukhari (5763) and Sahih Muslim (2189).",
+                "summary_bn": "সূরা ফালাকে বাহ্যিক অনিষ্ট থেকে আশ্রয় চাওয়া হয়েছিল; আর সূরা আন-নাসে মানুষের রব, বাদশাহ ও উপাস্য (ইলাহ)—এই তিন মহান পরিচয়ে আল্লাহর কাছে আশ্রয় চাওয়া হয়েছে সবচেয়ে সূক্ষ্ম অভ্যন্তরীণ শত্রু থেকে: ‘খান্নাস’ তথা সেই শয়তান, যে অন্তরে কুচিন্তা ও কুমন্ত্রণা ঢালে এবং বান্দা আল্লাহর যিকির করলে পিছিয়ে লুকিয়ে পড়ে। এই প্ররোচনাকারী জিনদের মধ্য থেকেও হতে পারে, মানুষের মধ্য থেকেও হতে পারে।",
+                "summary_en": "Whereas Al-Falaq seeks refuge from external harms, An-Nas seeks refuge in the Lord, King, and God of mankind against the internal enemy: the retreating whisperer (al-waswas al-khannas)—who flees when Allah is remembered—whether from jinn or mankind.",
+                "virtues_bn": "• মু‘আউওয়াযাতাইনের শ্রেষ্ঠত্ব: সহীহ মুসলিমে (৮১৪) বর্ণিত হয়েছে যে, আশ্রয় প্রার্থনার জন্য এর চেয়ে উৎকৃষ্ট আর কোনো সূরা নেই।\n• সকাল-সন্ধ্যা, ঘুমের আগে ও ফরজ নামাজের পর: সহীহ বুখারী (৫০১৭) অনুযায়ী ঘুমের আগে সূরা ইখলাস ও ফালাকের সাথে ৩ বার পড়ে ফুঁ দিয়ে শরীর মাসেহ করা, প্রত্যেক ফরজ নামাজের পর পড়া (আবূ দাউদ ১৫২৩, সহীহ) এবং সকাল-সন্ধ্যায় ৩ বার পড়া (আবূ দাউদ ৫০৮২, তিরমিযী ৩৫৭৫ — হাসান) নিয়মিত সুন্নত আমল।",
+                "virtues_en": "• Supreme Shield: In Sahih Muslim (814), the Prophet (ﷺ) affirmed no better words exist for seeking refuge.\n• Sunnah Routine: Recite after each Fard prayer (Abu Dawud 1523, Sahih), 3x before sleep while wiping over the body (Bukhari 5017), and 3x morning/evening (Abu Dawud 5082, Tirmidhi 3575, Hasan).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · সহীহ বুখারী (৫০১৭, ৫৭৬৩) · সহীহ মুসলিম (৮১৪, ২১৮৯) · আবূ দাউদ (১৫২৩, ৫০৮২)",
+                "sources_en": "Tafsir Ibn Kathir · Sahih al-Bukhari (5017, 5763) · Sahih Muslim (814, 2189) · Abu Dawud (1523, 5082)"
+              }
             }
           ]
         },
@@ -3689,13 +3843,27 @@
                   "arabic_indopak": "اَللّٰهُ لَا͏ٓ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ࣢ۚ لَا تَاْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌؕ لَهٗ مَا فِي السَّمٰوٰتِ وَمَا فِي الْاَرْضِؕ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖؕ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَا࢜ءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـٔ͏ُوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ",
                   "global_number": 262,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/262.mp3",
-                  "transliteration_en": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
-                  "transliteration_bn": "[PLACEHOLDER] বাংলা উচ্চারণ (আলেম যাচাইয়ের অপেক্ষায়)",
+                  "transliteration_en": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa ma khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+                  "transliteration_bn": "আল্লা-হু লা- ইলা-হা ইল্লা- হুওয়াল হাইয়্যুল কাইয়্যূম; লা- তা’খুযুহূ সিনাতুও ওয়ালা- নাওম; লাহূ মা- ফিস সামা-ওয়া-তি ওয়ামা- ফিল আরদ; মান যাল্লাযী ইয়াশফা‘উ ‘ইনদাহূ ইল্লা- বিইযনিহ; ইয়া‘লামু মা- বাইনা আইদীহিম ওয়ামা- খালফাহুম; ওয়ালা- ইউহীতূনা বিশাইয়িম মিন ‘ইলমিহী ইল্লা- বিমা- শা-আ; ওয়াসি‘আ কুরসিয়্যুহুস সামা-ওয়া-তি ওয়াল আরদা ওয়ালা- ইয়াঊদুহূ হিফযুহুমা-; ওয়া হুওয়াল ‘আলিয়্যুল ‘আযীম",
                   "bn": "আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।",
                   "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great."
                 }
               ],
-              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)"
+              "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
+              "surah_tafsir": {
+                "classification_bn": "মাদানী · সূরা বাকারা ২:২৫৫ · ১ মহিমান্বিত আয়াত",
+                "classification_en": "Madani · Al-Baqarah 2:255 · 1 Monumental Ayah",
+                "intro_bn": "আয়াতুল কুরসি পবিত্র কুরআনের ২য় সূরা আল-বাকারার ২৫৫তম আয়াত, যা মদিনায় অবতীর্ণ হয়েছে। এটি সম্পূর্ণ কুরআনের সর্বশ্রেষ্ঠ ও মর্যাদাবান আয়াত হিসেবে সহীহ হাদিসে স্বীকৃত।",
+                "intro_en": "Ayatul Kursi (Al-Baqarah 2:255) is a Madani revelation recognized in Sahih Hadith as the single greatest verse in the entire Qur'an.",
+                "shaan_e_nuzul_bn": "এই নির্দিষ্ট আয়াতের জন্য আলাদা কোনো একক ঘটনার শানে নুযূল বর্ণিত হয়নি; বরং সূরা বাকারার তাওহীদ-সংক্রান্ত মদিনা পর্বের শিক্ষার অংশ হিসেবে আল্লাহর অসীম সত্তা, জীবন, ক্ষমতা ও জ্ঞানের পূর্ণাঙ্গ বিবরণ দিতে এটি অবতীর্ণ হয়েছে।",
+                "shaan_e_nuzul_en": "No separate isolated incident is narrated for its revelation; it was revealed within the Madinan teachings of Surah Al-Baqarah to anchor believers' hearts in Allah's absolute oneness, eternal vigilance, and sovereignty.",
+                "summary_bn": "তাফসীর ইবনে কাসীর মতে, এই এক আয়াতে ১০টি স্বতন্ত্র মহৎ বাক্য রয়েছে—যার শুরু ও শেষ তাওহীদে ভরপুর। আল্লাহ চিরঞ্জীব ও সব কিছুর ধারক (আল-হাইয়্যুল কাইয়্যূম); তন্দ্রা বা নিদ্রা তাঁকে স্পর্শ করে না। আসমান-জমিনের সব তাঁর মালিকানায়; তাঁর অনুমতি ছাড়া কারো সুপারিশ করার সাধ্য নেই। মানুষের অতীত-ভবিষ্যৎ সব তাঁর জ্ঞানে রয়েছে। তাঁর ‘কুরসি’ সমস্ত আসমান ও জমিনকে বেষ্টন করে আছে, এবং মহাবিশ্ব রক্ষণাবেক্ষণ তাঁর জন্য মোটেও ক্লান্তিকর নয়।",
+                "summary_en": "Ibn Kathir notes ten monumental clauses defining Allah's perfection: He is Al-Hayy Al-Qayyum untouched by slumber or sleep; absolute owner of the heavens and earth; none intercedes save by His leave; His Kursi encompasses the heavens and earth, and preserving them never tires Him.",
+                "virtues_bn": "• কুরআনের শ্রেষ্ঠ আয়াত: রাসূলুল্লাহ ﷺ উবাই ইবন কা‘ব (রা.)-কে জিজ্ঞেস করে নিশ্চিত করেন যে কুরআনের সর্বশ্রেষ্ঠ আয়াত হলো আয়াতুল কুরসি (সহীহ মুসলিম ৮১০)।\n• ফরজ নামাজের পর: ‘যে ব্যক্তি প্রত্যেক ফরজ নামাজের পর আয়াতুল কুরসি পাঠ করে, মৃত্যু ছাড়া তার ও জান্নাতের মাঝে আর কোনো বাধা থাকে না’ (সুনান নাসাঈ আল-কুবরা ৯৮৪৮, তাবারানী — সহীহ)।\n• রাতে ঘুমানোর পূর্বে হেফাজত: ঘুমানোর আগে আয়াতুল কুরসি পাঠ করলে সারা রাত আল্লাহর পক্ষ থেকে একজন পাহারাদার ফেরেশতা থাকেন এবং কোনো শয়তান তার নিকটবর্তী হতে পারে না (সহীহ বুখারী ২৩১১, ৫০১০)।",
+                "virtues_en": "• Greatest Ayah: Confirmed to Ubayy ibn Ka'b (RA) in Sahih Muslim (810).\n• After Every Fard Prayer: 'Whoever recites Ayatul Kursi after every prescribed prayer, nothing prevents him from entering Paradise except death' (Nasa'i Al-Kubra 9848, graded Sahih).\n• Nightly Guardian: Reciting it at bedtime assigns a guardian angel from Allah until morning so no devil approaches (Sahih al-Bukhari 2311, 5010).",
+                "sources_bn": "তাফসীর ইবনে কাসীর · তাফসীর আবু বকর যাকারিয়া · সহীহ মুসলিম (৮১০) · সহীহ বুখারী (২৩১১, ৫০১০) · সুনান নাসাঈ আল-কুবরা (৯৮৪৮)",
+                "sources_en": "Tafsir Ibn Kathir · Tafsir Abu Bakr Zakaria · Sahih Muslim (810) · Sahih al-Bukhari (2311, 5010) · An-Nasa'i Al-Kubra (9848)"
+              }
             },
             {
               "id": "3.5-s2",

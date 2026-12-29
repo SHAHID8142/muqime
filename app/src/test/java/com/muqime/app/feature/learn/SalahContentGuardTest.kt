@@ -72,10 +72,24 @@ class SalahContentGuardTest {
                         assertTrue("Ayah ${a.number} must have allowlisted HTTPS audioUrl", SurahAudioCache.isAllowedUrl(a.audioUrl))
                         assertTrue("Ayah ${a.number} must have verified English transliteration", !a.transliterationEn.isNullOrBlank())
                         assertTrue(
-                            "Unverified Bangla pronunciation must keep [PLACEHOLDER] until scholar signs off",
-                            a.transliterationBn.orEmpty().startsWith("[PLACEHOLDER]"),
+                            "Ayah ${step.id}:${a.number} must have Bangla pronunciation without [PLACEHOLDER]",
+                            !a.transliterationBn.isNullOrBlank() && !a.transliterationBn.contains("[PLACEHOLDER]"),
                         )
                         assertTrue("Ayah ${a.number} must have Bangla & English meaning", a.bn.isNotBlank() && a.en.isNotBlank())
+                    }
+                    if (step.ayahs.isNotEmpty()) {
+                        val t = step.surahTafsir
+                        requireNotNull(t) { "Surah step ${step.id} must include surah_tafsir" }
+                        val fields = listOf(
+                            t.classificationBn, t.classificationEn,
+                            t.introBn, t.introEn,
+                            t.shaanENuzulBn, t.shaanENuzulEn,
+                            t.summaryBn, t.summaryEn,
+                            t.virtuesBn, t.virtuesEn,
+                            t.sourcesBn, t.sourcesEn,
+                        )
+                        assertTrue("Surah ${step.id} tafsir fields must all be non-blank", fields.all { it.isNotBlank() })
+                        assertFalse("Surah ${step.id} tafsir must not contain [PLACEHOLDER]", fields.any { it.contains("[PLACEHOLDER]") })
                     }
                     step.duas.forEach { d ->
                         assertTrue("Dua ${d.id} must have Arabic & Indo-Pak Arabic", d.arabic.isNotBlank() && d.arabicIndopak.isNotBlank())

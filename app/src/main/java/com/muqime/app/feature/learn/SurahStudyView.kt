@@ -3,9 +3,12 @@ package com.muqime.app.feature.learn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
@@ -16,25 +19,30 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Repeat
@@ -80,6 +88,8 @@ import androidx.compose.ui.unit.sp
 import com.muqime.app.R
 import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
+import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.tactileClickable
 
 enum class SurahStudyMode {
@@ -176,7 +186,7 @@ fun SurahStudyView(
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "surah_controls_${step.id}") {
+            item(key = "surah_controls_${step.id}", contentType = "surah_controls") {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -263,10 +273,12 @@ fun SurahStudyView(
         }
 
         // 2. Reading Script Switcher (Indo-Pak Hafezi default <-> Uthmani) + Pronunciation Toggle
-        Row(
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
                 modifier = Modifier
@@ -289,7 +301,7 @@ fun SurahStudyView(
                     }
                     Box(
                         modifier = Modifier
-                            .height(32.dp)
+                            .heightIn(min = 38.dp)
                             .clip(RoundedCornerShape(9.dp))
                             .background(chipBg)
                             .then(
@@ -308,18 +320,22 @@ fun SurahStudyView(
                     ) {
                         Text(
                             text = label,
-                            color = if (selected) palette.onSurface else palette.mutedText,
-                            fontSize = theme.sp(12.5f),
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (selected) palette.onSurface else palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                            ),
                         )
                     }
                 }
             }
 
-            // Pronunciation Toggle Pill
+            // Pronunciation Toggle Pill (48dp touch height)
             Box(
                 modifier = Modifier
-                    .height(38.dp)
+                    .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (showPronunciation) palette.badgeSage else palette.surfaceRecessed)
                     .border(
@@ -333,18 +349,22 @@ fun SurahStudyView(
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onTogglePronunciation()
                     }
-                    .padding(horizontal = 12.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = if (isBn) {
-                        if (showPronunciation) "উচ্চারণ: চালু" else "উচ্চারণ: বন্ধ"
+                        if (showPronunciation) "বাংলা উচ্চারণ: চালু" else "বাংলা উচ্চারণ: বন্ধ"
                     } else {
                         if (showPronunciation) "Phonetic: On" else "Phonetic: Off"
                     },
-                    color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.SemiBold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
                 )
             }
         }
@@ -631,42 +651,35 @@ fun SurahStudyView(
             }
         }
 
-        // Mandatory Audio-Preferred Notice when Pronunciation is enabled (CONTENT_SCHEMA.md §2.2)
-        val hasAnyVerifiedBnPron = step.ayahs.any { a ->
-            val p = a.transliterationBn
-            !p.isNullOrBlank() && !p.trimStart().startsWith("[PLACEHOLDER")
-        }
+        // Respectful Makhraj Educational Notice when Bangla Pronunciation is shown (open-canvas style)
         if (showPronunciation) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(palette.surfaceRecessed.copy(alpha = 0.65f))
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    .padding(top = 2.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
-                    contentDescription = null,
-                    tint = palette.secondaryText,
-                    modifier = Modifier.size(16.dp),
+                Box(
+                    modifier = Modifier
+                        .padding(top = 3.dp)
+                        .width(3.dp)
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(palette.brandPine.copy(alpha = 0.55f)),
                 )
                 Text(
                     text = if (isBn) {
-                        if (hasAnyVerifiedBnPron) {
-                            "সঠিক মাখরাজের জন্য উচ্চারণ লেখার চেয়ে উপরের অডিও শুনে শেখাই উত্তম।"
-                        } else {
-                            "সঠিক মাখরাজ ও উচ্চারণ শিখতে প্রতিটি আয়াতের ▶ বাটনে ট্যাপ করে তিলাওয়াত শুনুন।"
-                        }
+                        "বাংলা উচ্চারণে আরবির নিখুঁত মাখরাজ প্রকাশ পায় না; শুদ্ধ তেলাওয়াতের জন্য অনুগ্রহ করে বিল্ট-ইন অডিও অনুসরণ করুন।"
                     } else {
-                        "Listening to the audio above is best for accurate Arabic pronunciation."
+                        "Bangla transliteration cannot capture exact Arabic makhraj; please follow the built-in audio for accurate recitation."
                     },
-                    color = palette.mutedText,
-                    style = TextStyle(
-                        fontSize = theme.sp(12f),
-                        lineHeight = theme.sp(18f),
-                        platformStyle = BanglaPlatformStyle,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = palette.secondaryText,
+                            fontSize = theme.sp(14f),
+                            lineHeight = theme.sp(21f),
+                        ),
                     ),
                 )
             }
@@ -1002,26 +1015,27 @@ fun SurahStudyView(
                         if (isBn && hasVerifiedBnPron) {
                             Text(
                                 text = "উচ্চারণ: $bnPron",
-                                color = palette.onSurface.copy(alpha = 0.85f),
-                                style = TextStyle(
-                                    fontSize = theme.sp(14f),
-                                    lineHeight = theme.sp(22f),
-                                    fontWeight = FontWeight.Medium,
-                                    platformStyle = BanglaPlatformStyle,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.secondaryText,
+                                        fontSize = theme.sp(14f),
+                                        lineHeight = theme.sp(22f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
                                 ),
                             )
                         } else if (!isBn && !enPron.isNullOrBlank()) {
                             Text(
                                 text = enPron,
-                                color = palette.onSurface.copy(alpha = 0.84f),
-                                fontSize = theme.sp(13.5f),
-                                lineHeight = theme.sp(21f),
-                                fontWeight = FontWeight.Medium,
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(14f),
+                                lineHeight = theme.sp(22f),
+                                fontWeight = FontWeight.Normal,
                             )
                         }
                     }
 
-                    // Paired Bangla / English Meaning directly below its exact Ayah
+                    // Paired Bangla / English Meaning directly below its exact Ayah (crisp primary readable copy)
                     AnimatedContent(
                         targetState = hideMeaning,
                         transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) },
@@ -1047,18 +1061,20 @@ fun SurahStudyView(
                                 Text(
                                     text = if (isBn) "বাংলা অর্থ দেখতে ট্যাপ করুন" else "Tap to reveal meaning",
                                     color = palette.mutedText,
-                                    fontSize = theme.sp(13.5f),
+                                    fontSize = theme.sp(14f),
                                     fontWeight = FontWeight.Medium,
                                 )
                             }
                         } else {
                             Text(
                                 text = if (isBn) ayah.bn else ayah.en,
-                                color = palette.secondaryText,
-                                style = TextStyle(
-                                    fontSize = theme.sp(15f),
-                                    lineHeight = theme.sp(25f),
-                                    platformStyle = BanglaPlatformStyle,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.onSurface.copy(alpha = 0.92f),
+                                        fontSize = theme.sp(15.5f),
+                                        lineHeight = theme.sp(26f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
                                 ),
                             )
                         }
@@ -1067,10 +1083,20 @@ fun SurahStudyView(
             }
         }
 
+        // Seamless Open-Canvas Tafsir, Shaan-e-Nuzul & Virtues Section at bottom of every Surah
+        step.surahTafsir?.let { tafsir ->
+            item(key = "surah_tafsir_${step.id}", contentType = "surah_tafsir") {
+                SurahTafsirCanvasSection(
+                    tafsir = tafsir,
+                    isBn = isBn,
+                )
+            }
+        }
+
         // Clean Source & Audio Attribution Footer
         val src = step.sourceEdition
         if (!src.isNullOrBlank()) {
-            item(key = "surah_source_${step.id}") {
+            item(key = "surah_source_${step.id}", contentType = "surah_source") {
             Text(
                 text = if (isBn) {
                     "সূত্র: পবিত্র কুরআন (ডিজিটাল খাত্ত ও তানযিল) · ক্বারী আল-হুসারী"
@@ -1266,6 +1292,170 @@ fun SurahStudyView(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SurahTafsirCanvasSection(
+    tafsir: SurahTafsir,
+    isBn: Boolean,
+) {
+    val theme = LocalMuqimeTheme.current
+    val palette = theme.palette
+    val haptics = LocalHapticFeedback.current
+    val motionEnabled = MuqimeMotion.rememberEnabled()
+
+    var expandedSections by remember {
+        mutableStateOf(setOf("intro", "shaan", "summary", "virtues"))
+    }
+
+    val blocks = listOf(
+        Triple(
+            "intro",
+            if (isBn) "সূরার পরিচিতি ও অবতীর্ণের সময়" else "Overview & Period of Revelation",
+            if (isBn) tafsir.introBn else tafsir.introEn,
+        ),
+        Triple(
+            "shaan",
+            if (isBn) "শানে নুযূল ও প্রেক্ষাপট" else "Shaan-e-Nuzul & Historical Context",
+            if (isBn) tafsir.shaanENuzulBn else tafsir.shaanENuzulEn,
+        ),
+        Triple(
+            "summary",
+            if (isBn) "মূল বিষয়বস্তু ও সহজ তাফসীর" else "Core Message & Tafsir Summary",
+            if (isBn) tafsir.summaryBn else tafsir.summaryEn,
+        ),
+        Triple(
+            "virtues",
+            if (isBn) "ফজিলত ও কখন পড়া উত্তম" else "Authentic Virtues & Recommended Times",
+            if (isBn) tafsir.virtuesBn else tafsir.virtuesEn,
+        ),
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+        Spacer(Modifier.height(6.dp))
+
+        Text(
+            text = if (isBn) "তাফসীর, প্রেক্ষাপট ও ফজিলত" else "Tafsir, Context & Virtues",
+            style = banglaStyle(
+                TextStyle(
+                    color = palette.onSurface,
+                    fontSize = theme.sp(18f),
+                    fontWeight = FontWeight.Bold,
+                ),
+            ),
+        )
+        Text(
+            text = if (isBn) tafsir.classificationBn else tafsir.classificationEn,
+            style = banglaStyle(
+                TextStyle(
+                    color = palette.brandPine,
+                    fontSize = theme.sp(14f),
+                    fontWeight = FontWeight.SemiBold,
+                ),
+            ),
+        )
+
+        Spacer(Modifier.height(4.dp))
+
+        blocks.forEachIndexed { idx, (key, title, body) ->
+            val isOpen = key in expandedSections
+            if (idx > 0) {
+                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(
+                        animationSpec = tween(
+                            durationMillis = MuqimeMotion.duration(220, motionEnabled),
+                            easing = MuqimeMotion.EmphasizedDecelerate,
+                        ),
+                    ),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            expandedSections = if (isOpen) expandedSections - key else expandedSections + key
+                        }
+                        .padding(vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = title,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(15.5f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                        modifier = Modifier.weight(1f),
+                    )
+                    Spacer(Modifier.size(8.dp))
+                    Icon(
+                        imageVector = if (isOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        contentDescription = null,
+                        tint = palette.mutedText,
+                    )
+                }
+
+                AnimatedVisibility(
+                    visible = isOpen,
+                    enter = expandVertically(
+                        animationSpec = tween(
+                            durationMillis = MuqimeMotion.duration(220, motionEnabled),
+                            easing = MuqimeMotion.EmphasizedDecelerate,
+                        ),
+                    ) + fadeIn(tween(MuqimeMotion.duration(180, motionEnabled))),
+                    exit = shrinkVertically(
+                        animationSpec = tween(
+                            durationMillis = MuqimeMotion.duration(180, motionEnabled),
+                            easing = MuqimeMotion.EmphasizedAccelerate,
+                        ),
+                    ) + fadeOut(tween(MuqimeMotion.duration(140, motionEnabled))),
+                ) {
+                    Text(
+                        text = body,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface.copy(alpha = 0.88f),
+                                fontSize = theme.sp(15f),
+                                lineHeight = theme.sp(25f),
+                            ),
+                        ),
+                        modifier = Modifier.padding(bottom = 14.dp),
+                    )
+                }
+            }
+        }
+
+        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+        Text(
+            text = if (isBn) {
+                "প্রামাণ্য সূত্র: ${tafsir.sourcesBn}"
+            } else {
+                "Sources: ${tafsir.sourcesEn}"
+            },
+            style = banglaStyle(
+                TextStyle(
+                    color = palette.secondaryText,
+                    fontSize = theme.sp(14f),
+                    lineHeight = theme.sp(21f),
+                ),
+            ),
+            modifier = Modifier.padding(top = 6.dp, bottom = 4.dp),
+        )
     }
 }
 
