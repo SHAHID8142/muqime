@@ -3,9 +3,14 @@ package com.muqime.app.core.designsystem
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.muqime.app.R
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -23,9 +28,36 @@ fun scaledSp(baseSp: Float, size: TextSizeMode): TextUnit {
     return max(MIN_FONT_SP, (baseSp * size.scale).roundToInt().toFloat()).sp
 }
 
+val MuqimeSerifBengaliFont: FontFamily = FontFamily(
+    Font(
+        resId = R.font.noto_serif_bengali,
+        weight = FontWeight.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(400)),
+    ),
+    Font(
+        resId = R.font.noto_serif_bengali,
+        weight = FontWeight.Medium,
+        variationSettings = FontVariation.Settings(FontVariation.weight(500)),
+    ),
+    Font(
+        resId = R.font.noto_serif_bengali,
+        weight = FontWeight.SemiBold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(600)),
+    ),
+    Font(
+        resId = R.font.noto_serif_bengali,
+        weight = FontWeight.Bold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(700)),
+    ),
+)
+
 val BanglaPlatformStyle = PlatformTextStyle(includeFontPadding = true)
 
-fun banglaStyle(base: TextStyle): TextStyle = base.copy(platformStyle = BanglaPlatformStyle)
+fun banglaStyle(base: TextStyle): TextStyle = base.copy(
+    fontFamily = base.fontFamily ?: MuqimeSerifBengaliFont,
+    letterSpacing = 0.sp,
+    platformStyle = BanglaPlatformStyle,
+)
 
 object MuqimeSpacing {
     val xs = 4.dp
@@ -78,10 +110,10 @@ data class MuqimePalette(
 )
 
 val LightMuqimePalette = MuqimePalette(
-    surface = Color(0xFFF5F7F5),
+    surface = Color(0xFFFAF8F4),
     surfaceCard = Color(0xFFFFFFFF),
-    surfaceRecessed = Color(0xFFEAEFE9),
-    navSurface = Color(0xFFEDF2EE),
+    surfaceRecessed = Color(0xFFEFECE4),
+    navSurface = Color(0xFFF3F0E9),
     navIndicator = Color(0xFFD9F4B4),
     onSurface = Color(0xFF12291E),
     secondaryText = Color(0xFF43574C),
@@ -91,7 +123,7 @@ val LightMuqimePalette = MuqimePalette(
     onPrimary = Color(0xFF0E291B),
     brandPine = Color(0xFF123524),
     onBrandPine = Color(0xFFFFFFFF),
-    track = Color(0xFFDCE5DE),
+    track = Color(0xFFE0DDD4),
     hairline = Color(0x1712291E),
     topHighlight = Color(0x00FFFFFF),
     rowPress = Color(0x1F12291E),
@@ -108,10 +140,10 @@ val LightMuqimePalette = MuqimePalette(
 )
 
 val DarkMuqimePalette = MuqimePalette(
-    surface = Color(0xFF0E1010),
-    surfaceCard = Color(0xFF171A19),
-    surfaceRecessed = Color(0xFF212624),
-    navSurface = Color(0xFF131615),
+    surface = Color(0xFF0C1410),
+    surfaceCard = Color(0xFF131D18),
+    surfaceRecessed = Color(0xFF192620),
+    navSurface = Color(0xFF0F1914),
     navIndicator = Color(0xFF223328),
     onSurface = Color(0xFFF3F5F4),
     secondaryText = Color(0xFFAAB4AF),
@@ -121,7 +153,7 @@ val DarkMuqimePalette = MuqimePalette(
     onPrimary = Color(0xFF0E291B),
     brandPine = Color(0xFFA8EA3B),
     onBrandPine = Color(0xFF0E291B),
-    track = Color(0xFF262C29),
+    track = Color(0xFF223029),
     hairline = Color(0x14FFFFFF),
     topHighlight = Color(0x12FFFFFF),
     rowPress = Color(0x1FA8EA3B),

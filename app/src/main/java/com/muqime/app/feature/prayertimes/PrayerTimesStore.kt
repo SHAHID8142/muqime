@@ -145,6 +145,21 @@ class PrayerTimesStore(private val appContext: Context) {
 
     fun resetAll() = mutate { PersistedPrefs() }
 
+    fun refreshOngoingNotificationNow() {
+        val current = _state.value
+        if (!current.loaded) return
+        PersistentPrayerNotification.updateOrCancel(
+            context = appContext,
+            enabled = current.persistentNotificationEnabled,
+            city = current.city,
+            method = current.calcMethod,
+            madhab = current.asrMadhab,
+            configs = current.configs,
+            lang = current.language,
+            now = Instant.now(),
+        )
+    }
+
     private fun mutate(transform: (PersistedPrefs) -> PersistedPrefs) {
         val current = toPersisted(_state.value)
         val updated = transform(current)

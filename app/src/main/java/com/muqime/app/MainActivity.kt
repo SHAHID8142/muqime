@@ -135,7 +135,11 @@ private object MuqimeChildRoutes {
 class MainActivity : ComponentActivity() {
     private val requestNotifications = registerForActivityResult(
         ActivityResultContracts.RequestPermission(),
-    ) { /* User decision respected silently */ }
+    ) { granted ->
+        if (granted) {
+            (application as? MuqimeApp)?.prayerTimesStore?.refreshOngoingNotificationNow()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()

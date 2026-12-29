@@ -3,6 +3,7 @@ package com.muqime.app.core.designsystem
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -11,7 +12,9 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
 data class MuqimeThemeState(
@@ -121,6 +124,29 @@ fun MuqimeTheme(
     )
 
     val strings = if (language == AppLanguage.EN) EnStrings else BnStrings
+    val baseTypo = Typography()
+    fun TextStyle.withMuqimeBangla(): TextStyle = copy(
+        fontFamily = MuqimeSerifBengaliFont,
+        letterSpacing = 0.sp,
+        platformStyle = BanglaPlatformStyle,
+    )
+    val muqimeTypography = Typography(
+        displayLarge = baseTypo.displayLarge.withMuqimeBangla(),
+        displayMedium = baseTypo.displayMedium.withMuqimeBangla(),
+        displaySmall = baseTypo.displaySmall.withMuqimeBangla(),
+        headlineLarge = baseTypo.headlineLarge.withMuqimeBangla(),
+        headlineMedium = baseTypo.headlineMedium.withMuqimeBangla(),
+        headlineSmall = baseTypo.headlineSmall.withMuqimeBangla(),
+        titleLarge = baseTypo.titleLarge.withMuqimeBangla(),
+        titleMedium = baseTypo.titleMedium.withMuqimeBangla(),
+        titleSmall = baseTypo.titleSmall.withMuqimeBangla(),
+        bodyLarge = baseTypo.bodyLarge.withMuqimeBangla(),
+        bodyMedium = baseTypo.bodyMedium.withMuqimeBangla(),
+        bodySmall = baseTypo.bodySmall.withMuqimeBangla(),
+        labelLarge = baseTypo.labelLarge.withMuqimeBangla(),
+        labelMedium = baseTypo.labelMedium.withMuqimeBangla(),
+        labelSmall = baseTypo.labelSmall.withMuqimeBangla(),
+    )
 
     CompositionLocalProvider(
         LocalMuqimeTheme provides themeState,
@@ -128,6 +154,7 @@ fun MuqimeTheme(
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
+            typography = muqimeTypography,
             content = content,
         )
     }

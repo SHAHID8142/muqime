@@ -393,7 +393,15 @@ class OngoingPrayerService : Service() {
                 PrayerTimesStore.rescheduleFromDisk(applicationContext)
             }
         }
-        return START_STICKY
+        return START_NOT_STICKY
+    }
+
+    override fun onDestroy() {
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        getSystemService(NotificationManager::class.java)?.cancel(
+            PersistentPrayerNotification.ONGOING_NOTIFICATION_ID,
+        )
+        super.onDestroy()
     }
 
     private fun startPinned(payload: OngoingNotifPayload) {
