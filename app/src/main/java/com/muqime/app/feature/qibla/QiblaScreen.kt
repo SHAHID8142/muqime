@@ -67,6 +67,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -76,6 +77,7 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.model.CityPreset
 import kotlin.math.PI
 import kotlin.math.abs
@@ -288,9 +290,13 @@ fun QiblaScreen(
                     )
                     Text(
                         text = guidanceText,
-                        color = if (isAligned) qiblaAccent else palette.onSurface,
-                        fontSize = theme.sp(13.5f),
-                        fontWeight = FontWeight.SemiBold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (isAligned) qiblaAccent else palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
                     )
                 }
             }
@@ -374,9 +380,13 @@ fun QiblaScreen(
                         "Keep phone flat (align the center crosshair) and away from magnets."
                     }
                 },
-                color = if (needsCalibration) palette.destructiveInk else palette.mutedText,
-                fontSize = theme.sp(12f),
-                lineHeight = theme.sp(17f),
+                style = banglaStyle(
+                    TextStyle(
+                        color = if (needsCalibration) palette.destructiveInk else palette.mutedText,
+                        fontSize = theme.sp(14f),
+                        lineHeight = theme.sp(21f),
+                    ),
+                ),
             )
         }
 
@@ -401,16 +411,24 @@ private fun CompassSpecRow(
     ) {
         Text(
             text = label,
-            color = theme.palette.mutedText,
-            fontSize = theme.sp(13.5f),
-            fontWeight = FontWeight.Medium,
+            style = banglaStyle(
+                TextStyle(
+                    color = theme.palette.mutedText,
+                    fontSize = theme.sp(14f),
+                    fontWeight = FontWeight.Medium,
+                ),
+            ),
         )
         Text(
             text = value,
-            color = valueColor,
-            fontSize = theme.sp(if (compact) 13f else 14.5f),
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.End,
+            style = banglaStyle(
+                TextStyle(
+                    color = valueColor,
+                    fontSize = theme.sp(if (compact) 14f else 14.5f),
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.End,
+                ),
+            ),
         )
     }
 }

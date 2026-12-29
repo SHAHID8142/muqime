@@ -289,7 +289,7 @@ fun PrayerHeroCard(
                             style = banglaStyle(
                                 TextStyle(
                                     color = Color.White.copy(alpha = 0.78f),
-                                    fontSize = theme.sp(13.5f),
+                                    fontSize = theme.sp(14f),
                                     fontWeight = FontWeight.Medium,
                                 ),
                             ),
@@ -304,7 +304,7 @@ fun PrayerHeroCard(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = mood.accentText,
-                                        fontSize = theme.sp(13.5f),
+                                        fontSize = theme.sp(14f),
                                         fontWeight = FontWeight.Bold,
                                     ),
                                 ),

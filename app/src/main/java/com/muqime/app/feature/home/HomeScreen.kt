@@ -182,7 +182,7 @@ fun HomeScreen(
                     Text(
                         text = state.secondaryDates,
                         style = banglaStyle(
-                            TextStyle(color = palette.mutedText, fontSize = theme.sp(13.5f)),
+                            TextStyle(color = palette.mutedText, fontSize = theme.sp(14f)),
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -221,7 +221,7 @@ fun HomeScreen(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = palette.onSurface,
-                                        fontSize = theme.sp(13.5f),
+                                        fontSize = theme.sp(14f),
                                         fontWeight = FontWeight.SemiBold,
                                     ),
                                 ),
@@ -359,7 +359,7 @@ fun HomeScreen(
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.brandPine,
-                                    fontSize = theme.sp(13f),
+                                    fontSize = theme.sp(14f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),
@@ -417,7 +417,7 @@ fun HomeScreen(
                                         style = banglaStyle(
                                             TextStyle(
                                                 color = palette.brandPine,
-                                                fontSize = theme.sp(12f),
+                                                fontSize = theme.sp(14f),
                                                 fontWeight = FontWeight.Bold,
                                             ),
                                         ),
@@ -440,7 +440,7 @@ fun HomeScreen(
                                             style = banglaStyle(
                                                 TextStyle(
                                                     color = palette.mutedText,
-                                                    fontSize = theme.sp(12.5f),
+                                                    fontSize = theme.sp(14f),
                                                 ),
                                             ),
                                             maxLines = 1,
@@ -520,7 +520,7 @@ fun HomeScreen(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
-                            fontSize = theme.sp(12.5f),
+                            fontSize = theme.sp(14f),
                         ),
                     ),
                 )
@@ -577,7 +577,7 @@ private fun QiblaOpenInstrument(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
-                            fontSize = theme.sp(12.5f),
+                            fontSize = theme.sp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -687,7 +687,7 @@ private fun QiblaOpenInstrument(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.brandPine,
-                            fontSize = theme.sp(13.5f),
+                            fontSize = theme.sp(14f),
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
@@ -741,7 +741,7 @@ private fun TriDateOpenInstrument(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
-                            fontSize = theme.sp(12.5f),
+                            fontSize = theme.sp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -796,7 +796,7 @@ private fun TriDateOpenInstrument(
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.mutedText,
-                                fontSize = theme.sp(11.5f),
+                                fontSize = theme.sp(14f),
                             ),
                         ),
                         maxLines = 1,
@@ -823,7 +823,7 @@ private fun TriDateOpenInstrument(
                     style = banglaStyle(
                         TextStyle(
                             color = banglaTint,
-                            fontSize = theme.sp(12.5f),
+                            fontSize = theme.sp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -846,7 +846,7 @@ private fun TriDateOpenInstrument(
                     style = banglaStyle(
                         TextStyle(
                             color = gregTint,
-                            fontSize = theme.sp(12.5f),
+                            fontSize = theme.sp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -903,7 +903,7 @@ private fun SeamlessQuickRow(
                 style = banglaStyle(
                     TextStyle(
                         color = palette.mutedText,
-                        fontSize = theme.sp(12.5f),
+                        fontSize = theme.sp(14f),
                     ),
                 ),
                 maxLines = 1,

@@ -220,9 +220,13 @@ fun SurahStudyView(
                     } else {
                         "Memorized: $memorizedInStep / $totalAyahs ayahs"
                     },
-                    color = if (memorizedInStep > 0) palette.brandPine else palette.mutedText,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.SemiBold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = if (memorizedInStep > 0) palette.brandPine else palette.mutedText,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
                 )
             }
 
@@ -251,9 +255,13 @@ fun SurahStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ−" else "A−",
-                        color = if (arabicSizeSp > 24f) palette.onSurface else palette.disabledText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (arabicSizeSp > 24f) palette.onSurface else palette.disabledText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
                 Box(
@@ -271,9 +279,13 @@ fun SurahStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ+" else "A+",
-                        color = if (arabicSizeSp < 42f) palette.onSurface else palette.disabledText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (arabicSizeSp < 42f) palette.onSurface else palette.disabledText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             }

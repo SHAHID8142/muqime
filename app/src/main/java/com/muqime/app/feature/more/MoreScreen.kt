@@ -124,7 +124,7 @@ fun MoreScreen(
                             Text(
                                 text = state.versionLabel,
                                 color = palette.mutedText,
-                                fontSize = theme.sp(12f),
+                                fontSize = theme.sp(14f),
                                 fontWeight = FontWeight.SemiBold,
                             )
                         }
@@ -134,7 +134,7 @@ fun MoreScreen(
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.mutedText,
-                                fontSize = theme.sp(13.5f),
+                                fontSize = theme.sp(14f),
                             ),
                         ),
                         maxLines = 1,
@@ -273,7 +273,7 @@ fun MoreScreen(
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.mutedText,
-                                fontSize = theme.sp(12.5f),
+                                fontSize = theme.sp(14f),
                             ),
                         ),
                         maxLines = 1,
@@ -311,8 +311,8 @@ fun MoreScreen(
                     style = banglaStyle(
                         TextStyle(
                             color = palette.mutedText,
-                            fontSize = theme.sp(12.5f),
-                            lineHeight = theme.sp(19f),
+                            fontSize = theme.sp(14f),
+                            lineHeight = theme.sp(21f),
                         ),
                     ),
                 )
@@ -331,7 +331,7 @@ private fun SeamlessSectionHeader(title: String) {
         style = banglaStyle(
             TextStyle(
                 color = palette.brandPine,
-                fontSize = theme.sp(13f),
+                fontSize = theme.sp(14f),
                 fontWeight = FontWeight.Bold,
             ),
         ),
@@ -384,7 +384,7 @@ private fun SeamlessImageRow(
                 style = banglaStyle(
                     TextStyle(
                         color = palette.mutedText,
-                        fontSize = theme.sp(12.5f),
+                        fontSize = theme.sp(14f),
                     ),
                 ),
                 maxLines = 1,

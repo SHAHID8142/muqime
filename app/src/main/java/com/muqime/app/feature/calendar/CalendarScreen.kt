@@ -60,21 +60,25 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.muqime.app.core.calendar.CalendarSystem
 import com.muqime.app.core.calendar.TriCalendar
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
-import com.muqime.app.core.designsystem.SculptedCard
+import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.tactileClickable
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlin.math.min
 
 data class DayPrayerPreview(
     val fajr: String,
@@ -262,9 +266,13 @@ fun CalendarScreen(
                 ) {
                     Text(
                         text = strings.calendarTodayBtn,
-                        color = palette.onSurface,
-                        fontSize = theme.sp(13.5f),
-                        fontWeight = FontWeight.SemiBold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                     )
                 }
@@ -288,10 +296,11 @@ fun CalendarScreen(
             },
         )
 
-        // Month Grid Card (sculpted ceramic surface + horizontal swipe left/right)
+        // Seamless Open-Canvas Month Grid (supports horizontal swipe left/right)
         var dragAccum by remember { mutableFloatStateOf(0f) }
-        SculptedCard(
+        Column(
             modifier = Modifier
+                .fillMaxWidth()
                 .pointerInput(activeSystem, hijriYear, hijriMonth, gregYearMonth, banglaYear, banglaMonth) {
                     detectHorizontalDragGestures(
                         onDragStart = { dragAccum = 0f },
@@ -306,13 +315,8 @@ fun CalendarScreen(
                         },
                     )
                 },
-            cornerRadius = 24.dp,
-            contentPadding = 16.dp,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
                 // Month navigation bar
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -369,9 +373,13 @@ fun CalendarScreen(
                         if (secondaryLines.first.isNotEmpty()) {
                             Text(
                                 text = secondaryLines.first,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
-                                textAlign = TextAlign.Center,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(14f),
+                                        textAlign = TextAlign.Center,
+                                    ),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -379,9 +387,13 @@ fun CalendarScreen(
                         if (secondaryLines.second.isNotEmpty()) {
                             Text(
                                 text = secondaryLines.second,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
-                                textAlign = TextAlign.Center,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(14f),
+                                        textAlign = TextAlign.Center,
+                                    ),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -418,10 +430,14 @@ fun CalendarScreen(
                         Text(
                             text = label,
                             modifier = Modifier.weight(1f),
-                            textAlign = TextAlign.Center,
-                            color = if (isWeekendCol) holidayColor else palette.mutedText,
-                            fontSize = theme.sp(12f),
-                            fontWeight = if (isWeekendCol) FontWeight.SemiBold else FontWeight.Medium,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (isWeekendCol) holidayColor else palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = if (isWeekendCol) FontWeight.SemiBold else FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                ),
+                            ),
                             maxLines = 1,
                         )
                     }
@@ -449,7 +465,7 @@ fun CalendarScreen(
                         ) {
                             week.forEach { date ->
                                 if (date == null) {
-                                    Spacer(modifier = Modifier.weight(1f).height(52.dp))
+                                    Spacer(modifier = Modifier.weight(1f).height(62.dp))
                                 } else {
                                     TriDateDayCell(
                                         date = date,
@@ -473,10 +489,13 @@ fun CalendarScreen(
                     }
                 }
 
-                // Quiet footer legend inside card
-                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                // Quiet footer legend inside open tonal strip
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(palette.surfaceRecessed.copy(alpha = 0.5f))
+                        .padding(vertical = 8.dp, horizontal = 8.dp),
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -485,8 +504,9 @@ fun CalendarScreen(
                     LegendDot(color = banglaColor, label = strings.calSystemBangla)
                     LegendDot(color = holidayColor, label = strings.calHolidayLegend)
                 }
-            }
         }
+
+        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
         // Selected Day Tri-Calendar Breakdown directly on Open Canvas
         Column(
@@ -851,9 +871,13 @@ private fun LegendDot(color: Color, label: String) {
         )
         Text(
             text = label,
-            color = theme.palette.mutedText,
-            fontSize = theme.sp(12f),
-            fontWeight = FontWeight.Medium,
+            style = banglaStyle(
+                TextStyle(
+                    color = theme.palette.mutedText,
+                    fontSize = theme.sp(14f),
+                    fontWeight = FontWeight.Medium,
+                ),
+            ),
         )
     }
 }
@@ -917,7 +941,7 @@ private fun TriDateDayCell(
 
     Box(
         modifier = modifier
-            .height(52.dp)
+            .height(62.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .then(borderMod)
@@ -934,19 +958,26 @@ private fun TriDateDayCell(
                     .background(if (isSelected) palette.surface else holidayColor),
             )
         }
+        val compactSubScale = min(theme.textSize.scale, 1.15f)
+        val subDigitSize = (12.5f * compactSubScale).sp
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 2.dp, vertical = 4.dp),
+                .padding(horizontal = 2.dp, vertical = 5.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
                 text = TriCalendar.toLocalizedDigits(topNum, lang),
-                color = effectiveTopColor,
-                fontSize = theme.sp(15.5f),
-                fontWeight = FontWeight.Bold,
-                lineHeight = theme.sp(17f),
+                style = TextStyle(
+                    color = effectiveTopColor,
+                    fontSize = theme.sp(16f),
+                    fontWeight = FontWeight.Bold,
+                    lineHeight = theme.sp(18f),
+                    fontFeatureSettings = "tnum",
+                    platformStyle = PlatformTextStyle(includeFontPadding = false),
+                ),
+                maxLines = 1,
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -955,17 +986,29 @@ private fun TriDateDayCell(
             ) {
                 Text(
                     text = TriCalendar.toLocalizedDigits(subLeftNum, lang),
-                    color = if (isSelected) palette.surface.copy(alpha = 0.85f) else subLeftColor,
-                    fontSize = theme.sp(10.5f),
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = theme.sp(11.5f),
+                    style = TextStyle(
+                        color = if (isSelected) palette.surface.copy(alpha = 0.88f) else subLeftColor,
+                        fontSize = subDigitSize,
+                        fontWeight = FontWeight.Medium,
+                        lineHeight = (14f * compactSubScale).sp,
+                        fontFeatureSettings = "tnum",
+                        platformStyle = PlatformTextStyle(includeFontPadding = false),
+                    ),
+                    maxLines = 1,
+                    softWrap = false,
                 )
                 Text(
                     text = TriCalendar.toLocalizedDigits(subRightNum, lang),
-                    color = if (isSelected) palette.surface.copy(alpha = 0.72f) else subRightColor,
-                    fontSize = theme.sp(10.5f),
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = theme.sp(11.5f),
+                    style = TextStyle(
+                        color = if (isSelected) palette.surface.copy(alpha = 0.76f) else subRightColor,
+                        fontSize = subDigitSize,
+                        fontWeight = FontWeight.Medium,
+                        lineHeight = (14f * compactSubScale).sp,
+                        fontFeatureSettings = "tnum",
+                        platformStyle = PlatformTextStyle(includeFontPadding = false),
+                    ),
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }

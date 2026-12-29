@@ -468,6 +468,63 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
+                // Comparative Fiqh (Ikhtilaf) Notes Toggle
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 56.dp)
+                        .clickable(role = Role.Switch) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            store.setShowComparativeIkhtilaf(!uiState.showComparativeIkhtilaf)
+                        }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = if (isBn) "অন্যান্য গ্রহণযোগ্য মত দেখান" else "Show Authentic Scholarly Differences",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15.5f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
+                        Text(
+                            text = if (isBn) {
+                                "ইখতিলাফ নোট (অন্যান্য গ্রহণযোগ্য মত) পাঠে স্বয়ংক্রিয়ভাবে খুলে দেখাবে"
+                            } else {
+                                "Automatically expands authentic comparative fiqh notes inside lessons"
+                            },
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.secondaryText,
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(21f),
+                                ),
+                            ),
+                        )
+                    }
+                    Switch(
+                        checked = uiState.showComparativeIkhtilaf,
+                        onCheckedChange = { next ->
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            store.setShowComparativeIkhtilaf(next)
+                        },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = palette.onPrimary,
+                            checkedTrackColor = palette.primary,
+                        ),
+                    )
+                }
+
+                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = strings.languageTitle,

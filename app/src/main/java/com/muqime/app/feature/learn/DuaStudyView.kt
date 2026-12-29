@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.sp
 import com.muqime.app.R
 import com.muqime.app.core.designsystem.BanglaPlatformStyle
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.tactileClickable
 
 @Composable
@@ -190,9 +191,13 @@ fun DuaStudyView(
                     } else {
                         "Memorized: $memorizedInStep / $totalDuas"
                     },
-                    color = if (memorizedInStep > 0) palette.brandPine else palette.mutedText,
-                    fontSize = theme.sp(12.5f),
-                    fontWeight = FontWeight.SemiBold,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = if (memorizedInStep > 0) palette.brandPine else palette.mutedText,
+                            fontSize = theme.sp(14f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
                 )
             }
 
@@ -220,9 +225,13 @@ fun DuaStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ−" else "A−",
-                        color = if (arabicSizeSp > 22f) palette.onSurface else palette.disabledText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (arabicSizeSp > 22f) palette.onSurface else palette.disabledText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
                 Box(
@@ -240,9 +249,13 @@ fun DuaStudyView(
                 ) {
                     Text(
                         text = if (isBn) "অ+" else "A+",
-                        color = if (arabicSizeSp < 40f) palette.onSurface else palette.disabledText,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = if (arabicSizeSp < 40f) palette.onSurface else palette.disabledText,
+                                fontSize = theme.sp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             }

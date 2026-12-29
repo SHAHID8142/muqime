@@ -278,6 +278,23 @@ class SalahContentGuardTest {
     }
 
     @Test
+    fun bundledLessonsJsonHasZeroPlaceholdersOrRawFootnoteArtifacts() {
+        val raw = File("src/main/assets/content/salah/lessons.json").readText(Charsets.UTF_8)
+        assertFalse(
+            "lessons.json must contain zero [PLACEHOLDER] markers",
+            raw.contains("[PLACEHOLDER]", ignoreCase = true),
+        )
+        assertFalse(
+            "lessons.json must contain zero concatenated ')(' Hisnul Muslim footnote markers",
+            raw.contains(")("),
+        )
+        assertFalse(
+            "lessons.json must contain zero malformed stray '.’(' or '.(' footnote markers",
+            raw.contains(".’(") || raw.contains(".("),
+        )
+    }
+
+    @Test
     fun audioCacheEnforcesStrictHostAllowlistAndFileValidation() {
         assertTrue(SurahAudioCache.isAllowedUrl("https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))
         assertFalse(SurahAudioCache.isAllowedUrl("http://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))

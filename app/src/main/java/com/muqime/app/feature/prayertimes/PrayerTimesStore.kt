@@ -38,6 +38,7 @@ private data class PersistedPrefs(
     val persistentNotificationEnabled: Boolean = true,
     val wifiOnlyAudioDownload: Boolean = true,
     val showSurahTransliteration: Boolean = true,
+    val showComparativeIkhtilaf: Boolean = false,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 )
 
@@ -53,6 +54,7 @@ data class PrayerTimesUiState(
     val persistentNotificationEnabled: Boolean = true,
     val wifiOnlyAudioDownload: Boolean = true,
     val showSurahTransliteration: Boolean = true,
+    val showComparativeIkhtilaf: Boolean = false,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 ) {
     val schedule: DailyPrayerSchedule
@@ -130,6 +132,10 @@ class PrayerTimesStore(private val appContext: Context) {
         it.copy(showSurahTransliteration = show)
     }
 
+    fun setShowComparativeIkhtilaf(show: Boolean) = mutate {
+        it.copy(showComparativeIkhtilaf = show)
+    }
+
     fun savePrayerConfig(key: PrayerKey, config: PrayerAlarmConfig) = mutate { current ->
         val nextMap = current.configs.toMutableMap().apply { put(key, config) }
         current.copy(configs = nextMap)
@@ -185,6 +191,7 @@ class PrayerTimesStore(private val appContext: Context) {
             persistentNotificationEnabled = p.persistentNotificationEnabled,
             wifiOnlyAudioDownload = p.wifiOnlyAudioDownload,
             showSurahTransliteration = p.showSurahTransliteration,
+            showComparativeIkhtilaf = p.showComparativeIkhtilaf,
             configs = defaultPrayerConfigs() + p.configs,
         )
     }
@@ -199,6 +206,7 @@ class PrayerTimesStore(private val appContext: Context) {
         persistentNotificationEnabled = s.persistentNotificationEnabled,
         wifiOnlyAudioDownload = s.wifiOnlyAudioDownload,
         showSurahTransliteration = s.showSurahTransliteration,
+        showComparativeIkhtilaf = s.showComparativeIkhtilaf,
         configs = s.configs,
     )
 

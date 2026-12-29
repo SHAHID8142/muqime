@@ -640,6 +640,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     },
                     showPronunciationOverride = uiState.showSurahTransliteration,
                     onTogglePronunciationOverride = { store.setShowSurahTransliteration(it) },
+                    showIkhtilafDefault = uiState.showComparativeIkhtilaf,
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }

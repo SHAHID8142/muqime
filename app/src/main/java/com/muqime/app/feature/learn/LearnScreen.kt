@@ -111,7 +111,6 @@ import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
-import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.tactileClickable
 import kotlinx.coroutines.launch
@@ -253,7 +252,7 @@ fun LearnHubScreen(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = if (selected) palette.onBrandPine else palette.secondaryText,
-                                        fontSize = theme.sp(13f),
+                                        fontSize = theme.sp(14f),
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                     ),
                                 ),
@@ -272,29 +271,31 @@ fun LearnHubScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(16.dp),
-                    contentAlignment = Alignment.TopCenter,
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    SculptedCard(cornerRadius = 22.dp, contentPadding = 18.dp) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            Image(
-                                painter = painterResource(id = R.drawable.error_state_clay),
-                                contentDescription = null,
-                                modifier = Modifier.size(64.dp),
-                            )
-                            Text(
-                                text = if (isBn) "পাঠ লোড করা যায়নি।" else "Could not load curriculum.",
-                                color = palette.onSurface,
-                                fontSize = theme.sp(15f),
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Button(onClick = { reloadKey++ }) {
-                                Text(if (isBn) "আবার চেষ্টা করুন" else "Retry")
-                            }
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.error_state_clay),
+                            contentDescription = null,
+                            modifier = Modifier.size(64.dp),
+                        )
+                        Text(
+                            text = if (isBn) "পাঠ লোড করা যায়নি।" else "Could not load curriculum.",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15.5f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
+                        Button(onClick = { reloadKey++ }) {
+                            Text(if (isBn) "আবার চেষ্টা করুন" else "Retry")
                         }
                     }
                 }
@@ -1111,6 +1112,7 @@ fun LearnLessonPlayerScreen(
     onOpenOfflineAudioSettings: (() -> Unit)? = null,
     showPronunciationOverride: Boolean? = null,
     onTogglePronunciationOverride: ((Boolean) -> Unit)? = null,
+    showIkhtilafDefault: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -1173,7 +1175,9 @@ fun LearnLessonPlayerScreen(
     val steps = lesson.steps
     val safeStart = initialStep.coerceIn(0, (steps.size - 1).coerceAtLeast(0))
     val pagerState = rememberPagerState(initialPage = safeStart) { steps.size.coerceAtLeast(1) }
-    var showIkhtilaf by remember(pagerState.currentPage) { mutableStateOf(false) }
+    var showIkhtilaf by remember(pagerState.currentPage, showIkhtilafDefault) {
+        mutableStateOf(showIkhtilafDefault)
+    }
     var showCompletedBanner by rememberSaveable(lesson.id) { mutableStateOf(false) }
     val progress = if (steps.isEmpty()) 0f else (pagerState.currentPage + 1f) / steps.size.toFloat()
 
@@ -1299,46 +1303,62 @@ fun LearnLessonPlayerScreen(
             val ikhtilafText = if (isBn) step.ikhtilafBn else step.ikhtilafEn
             val ikhtilafBlock: (@Composable () -> Unit)? = if (!ikhtilafText.isNullOrBlank()) {
                 {
-                    Surface(
-                        onClick = { showIkhtilaf = !showIkhtilaf },
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(18.dp),
-                        color = palette.surfaceCard,
-                        border = BorderStroke(1.dp, palette.hairline),
-                        shadowElevation = 0.dp,
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Column(
+                        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                        Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                .clickable(role = Role.Button) { showIkhtilaf = !showIkhtilaf }
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = if (isBn) "ইখতিলাফ নোট (অন্যান্য গ্রহণযোগ্য মত)" else "Scholarly Note (Ikhtilaf)",
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.brandPine,
+                                        fontSize = theme.sp(14f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
+                                modifier = Modifier.weight(1f),
+                            )
+                            Icon(
+                                imageVector = if (showIkhtilaf) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                                contentDescription = null,
+                                tint = palette.mutedText,
+                            )
+                        }
+                        AnimatedVisibility(
+                            visible = showIkhtilaf,
+                            enter = expandVertically(
+                                animationSpec = tween(220, easing = MuqimeMotion.EmphasizedDecelerate),
+                            ) + fadeIn(tween(180)),
+                            exit = shrinkVertically(
+                                animationSpec = tween(180, easing = MuqimeMotion.EmphasizedAccelerate),
+                            ) + fadeOut(tween(140)),
                         ) {
                             Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(IntrinsicSize.Min)
+                                    .background(palette.surfaceRecessed.copy(alpha = 0.52f))
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
                             ) {
-                                Text(
-                                    text = if (isBn) "ইখতিলাফ নোট (অন্যান্য গ্রহণযোগ্য মত)" else "Scholarly Note (Ikhtilaf)",
-                                    color = palette.brandPine,
-                                    fontSize = theme.sp(14f),
-                                    fontWeight = FontWeight.SemiBold,
+                                Box(
+                                    modifier = Modifier
+                                        .width(3.dp)
+                                        .fillMaxHeight()
+                                        .clip(CircleShape)
+                                        .background(palette.brandPine),
                                 )
-                                Icon(
-                                    imageVector = if (showIkhtilaf) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                                    contentDescription = null,
-                                    tint = palette.mutedText,
-                                )
-                            }
-                            AnimatedVisibility(
-                                visible = showIkhtilaf,
-                                enter = expandVertically(
-                                    animationSpec = tween(220, easing = MuqimeMotion.EmphasizedDecelerate),
-                                ) + fadeIn(tween(180)),
-                                exit = shrinkVertically(
-                                    animationSpec = tween(180, easing = MuqimeMotion.EmphasizedAccelerate),
-                                ) + fadeOut(tween(140)),
-                            ) {
                                 Text(
                                     text = ikhtilafText,
                                     style = banglaStyle(
@@ -2013,8 +2033,8 @@ private fun GuidedStepCard(
                                     style = banglaStyle(
                                         TextStyle(
                                             color = palette.secondaryText,
-                                            fontSize = theme.sp(13.5f),
-                                            lineHeight = theme.sp(21f),
+                                            fontSize = theme.sp(14f),
+                                            lineHeight = theme.sp(22f),
                                         ),
                                     ),
                                 )
@@ -2210,7 +2230,7 @@ private fun MasbuqScenarioSection(
                         style = banglaStyle(
                             TextStyle(
                                 color = if (isSelected) palette.onBrandPine else palette.secondaryText,
-                                fontSize = theme.sp(12.5f),
+                                fontSize = theme.sp(14f),
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             ),
                         ),
