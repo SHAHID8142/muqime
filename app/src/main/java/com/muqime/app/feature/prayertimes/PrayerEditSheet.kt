@@ -20,8 +20,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -83,7 +85,10 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeActionButtonRow
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeMotion
+import com.muqime.app.core.designsystem.MuqimePillBadge
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
@@ -257,29 +262,20 @@ fun PrayerEditSheet(
                                 )
                             ),
                         )
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(MuqimeRadius.pill))
-                                .background(palette.badgeSage)
-                                .padding(horizontal = 12.dp, vertical = 4.dp),
-                        ) {
-                            Text(
-                                text = if (draft.timeMode == TimeMode.MANUAL) strings.manualBadge else strings.autoBadge,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = palette.onBadgeSage,
-                                        fontSize = theme.sp(14f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                ),
-                            )
-                        }
+                        MuqimePillBadge(
+                            text = if (draft.timeMode == TimeMode.MANUAL) strings.manualBadge else strings.autoBadge,
+                            backgroundColor = palette.badgeSage,
+                            contentColor = palette.onBadgeSage,
+                            horizontalPadding = 12.dp,
+                            verticalPadding = 4.dp,
+                        )
                     }
 
                     // Borderless Tonal Mode Switcher (matches Settings & Calendar pill language)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(IntrinsicSize.Min)
                             .clip(RoundedCornerShape(14.dp))
                             .background(palette.surfaceRecessed)
                             .padding(4.dp),
@@ -303,6 +299,7 @@ fun PrayerEditSheet(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
+                                    .fillMaxHeight()
                                     .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(pillBg)
@@ -318,15 +315,19 @@ fun PrayerEditSheet(
                                                 manualMinute = zdt.minute,
                                             )
                                         }
-                                    },
+                                    }
+                                    .padding(horizontal = 4.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     text = label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
                                     style = banglaStyle(
                                         TextStyle(
                                             color = if (isSelected) palette.onSurface else palette.secondaryText,
-                                            fontSize = theme.sp(14f),
+                                            fontSize = theme.chromeSp(14f),
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                         )
                                     ),
@@ -421,8 +422,8 @@ fun PrayerEditSheet(
 
                 HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
-                // 2. Minimal 4-Column Reminder Selector
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                // 2. Clean 2x2 Reminder Selector (zero ellipsis on compact 360dp / large fonts!)
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         text = strings.remindBeforeTitle,
                         style = banglaStyle(
@@ -433,25 +434,26 @@ fun PrayerEditSheet(
                             )
                         ),
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        listOf(
-                            0 to strings.atExactTime,
-                            5 to strings.minEarly5,
-                            10 to strings.minEarly10,
-                            15 to strings.minEarly15,
-                        ).forEach { (mins, label) ->
-                            TonalActionPill(
-                                label = label,
-                                selected = draft.reminderBeforeMinutes == mins,
-                                modifier = Modifier.weight(1f),
-                                onClick = {
-                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    draft = draft.copy(reminderBeforeMinutes = mins)
-                                },
-                            )
+                    val reminderRows = listOf(
+                        listOf(0 to strings.atExactTime, 5 to strings.minEarly5),
+                        listOf(10 to strings.minEarly10, 15 to strings.minEarly15),
+                    )
+                    reminderRows.forEach { rowItems ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            rowItems.forEach { (mins, label) ->
+                                TonalActionPill(
+                                    label = label,
+                                    selected = draft.reminderBeforeMinutes == mins,
+                                    modifier = Modifier.weight(1f),
+                                    onClick = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        draft = draft.copy(reminderBeforeMinutes = mins)
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -735,52 +737,69 @@ fun PrayerEditSheet(
                 Spacer(modifier = Modifier.height(6.dp))
             }
 
-            // Pinned Sticky Footer Actions (48dp touch height)
+            // Pinned Sticky Footer Actions (responsive auto-stacking, never crushes 'রিসেট')
             HorizontalDivider(thickness = 1.dp, color = palette.hairline)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = MuqimeSpacing.lg, vertical = MuqimeSpacing.md),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onReset()
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(MuqimeRadius.pill),
-                    border = BorderStroke(1.dp, palette.hairline),
-                ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(
-                        text = strings.resetBtn,
-                        style = banglaStyle(TextStyle(fontSize = theme.sp(14f), fontWeight = FontWeight.SemiBold)),
-                    )
-                }
-                Button(
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onSave(draft)
-                    },
-                    modifier = Modifier
-                        .weight(2f)
-                        .heightIn(min = 48.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primary,
-                        contentColor = palette.onPrimary,
-                    ),
-                    shape = RoundedCornerShape(MuqimeRadius.pill),
-                ) {
-                    Text(
-                        text = strings.saveBtn,
-                        style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
-                    )
-                }
-            }
+            MuqimeActionButtonRow(
+                modifier = Modifier.padding(horizontal = MuqimeSpacing.lg, vertical = MuqimeSpacing.md),
+                secondaryWeight = 1f,
+                primaryWeight = 1.6f,
+                primaryFirstWhenStacked = true,
+                secondary = {
+                    OutlinedButton(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onReset()
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        shape = RoundedCornerShape(MuqimeRadius.pill),
+                        border = BorderStroke(1.dp, palette.hairline),
+                    ) {
+                        Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = strings.resetBtn,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
+                                TextStyle(
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
+                    }
+                },
+                primary = {
+                    Button(
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onSave(draft)
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.primary,
+                            contentColor = palette.onPrimary,
+                        ),
+                        shape = RoundedCornerShape(MuqimeRadius.pill),
+                    ) {
+                        Text(
+                            text = strings.saveBtn,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
+                                TextStyle(
+                                    fontSize = theme.chromeSp(15f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
+                    }
+                },
+            )
         }
     }
 
@@ -847,11 +866,12 @@ private fun TonalActionPill(
             .clip(RoundedCornerShape(14.dp))
             .background(bg)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(horizontal = 6.dp, vertical = 8.dp),
     ) {
         Text(
             text = label,
             maxLines = 1,
+            softWrap = false,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
             style = banglaTabularStyle(
@@ -861,7 +881,7 @@ private fun TonalActionPill(
                     } else {
                         palette.onSurface
                     },
-                    fontSize = theme.sp(14f),
+                    fontSize = theme.chromeSp(14f),
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 )
             ),

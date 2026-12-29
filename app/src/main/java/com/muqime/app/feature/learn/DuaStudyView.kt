@@ -16,9 +16,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -264,11 +268,13 @@ fun DuaStudyView(
             }
         }
 
-        // 2. Script Switcher (Hafezi / Uthmani) + Pronunciation Toggle (borderless tonal)
-        Row(
+        // 2. Script Switcher (Hafezi / Uthmani) + Pronunciation Toggle (FlowRow prevents compact crush)
+        @OptIn(ExperimentalLayoutApi::class)
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
                 modifier = Modifier
@@ -306,10 +312,12 @@ fun DuaStudyView(
                     ) {
                         Text(
                             text = label,
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaStyle(
                                 TextStyle(
                                     color = if (selected) palette.onSurface else palette.mutedText,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                 ),
                             ),
@@ -327,7 +335,7 @@ fun DuaStudyView(
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onTogglePronunciation()
                     }
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -336,10 +344,13 @@ fun DuaStudyView(
                     } else {
                         if (showPronunciation) "Phonetic: On" else "Phonetic: Off"
                     },
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
                     style = banglaStyle(
                         TextStyle(
                             color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
-                            fontSize = theme.sp(14f),
+                            fontSize = theme.chromeSp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -351,6 +362,7 @@ fun DuaStudyView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(IntrinsicSize.Min)
                 .clip(RoundedCornerShape(14.dp))
                 .background(palette.surfaceRecessed)
                 .padding(4.dp),
@@ -372,21 +384,26 @@ fun DuaStudyView(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .fillMaxHeight()
                         .heightIn(min = 42.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(bg)
                         .clickable(role = Role.Tab) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             mode = m
-                        },
+                        }
+                        .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = label,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                         style = banglaStyle(
                             TextStyle(
                                 color = if (selected) palette.onSurface else palette.mutedText,
-                                fontSize = theme.sp(14f),
+                                fontSize = theme.chromeSp(14f),
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             ),
                         ),
@@ -395,156 +412,175 @@ fun DuaStudyView(
             }
         }
 
-        // 3b. Compact Offline Dua Audio Deck (zero internet needed, borderless controls)
+        // 3b. Clean 2-Row Offline Dua Audio Deck (zero internet needed, full title clarity)
         if (tracks.isNotEmpty()) {
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(18.dp))
                     .background(palette.surfaceRecessed.copy(alpha = 0.65f))
                     .padding(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(palette.brandPine)
-                        .clickable(role = Role.Button) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            audioController.togglePlayAll()
-                        },
-                    contentAlignment = Alignment.Center,
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Icon(
-                        imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = if (isBn) "সব দোয়া শুনুন" else "Listen to duas",
-                        tint = palette.onBrandPine,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
-
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(1.dp),
-                ) {
-                    Text(
-                        text = if (isBn) "দোয়া অডিও তিলাওয়াত" else "Offline Dua Audio",
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14.5f),
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        ),
-                    )
-                    val activeTrack = tracks.firstOrNull { it.id == audioState.activeTrackId }
-                    val statusLine = when {
-                        audioState.isPlaying && activeTrack != null -> {
-                            if (isBn) "${activeTrack.labelBn} চলছে" else "Playing: ${activeTrack.labelEn}"
-                        }
-                        activeTrack != null -> {
-                            if (isBn) "বিরতি · ${activeTrack.labelBn}" else "Paused · ${activeTrack.labelEn}"
-                        }
-                        else -> if (isBn) "অফলাইনে প্রস্তুত · যেকোনো সময় শুনুন" else "Ready offline anytime"
-                    }
-                    Text(
-                        text = statusLine,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = if (audioState.isPlaying) palette.brandPine else palette.mutedText,
-                                fontSize = theme.sp(14f),
-                            ),
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 40.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
-                        .clickable(role = Role.Button) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            audioController.toggleSpeed()
-                        }
-                        .padding(horizontal = 10.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = if (audioState.speed < 0.95f) {
-                            if (isBn) "০.৭৫×" else "0.75x"
-                        } else {
-                            if (isBn) "১×" else "1x"
-                        },
-                        style = banglaTabularStyle(
-                            TextStyle(
-                                color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.Bold,
-                            ),
-                        ),
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 40.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(
-                            if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                palette.badgeSage
-                            } else {
-                                palette.surfaceCard
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(CircleShape)
+                            .background(palette.brandPine)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.togglePlayAll()
                             },
-                        )
-                        .clickable(role = Role.Button) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            audioController.cycleRepeatMode()
-                        }
-                        .padding(horizontal = 9.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(3.dp),
+                        contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
-                                Icons.Rounded.RepeatOne
-                            } else {
-                                Icons.Rounded.Repeat
-                            },
-                            contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
-                            tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                palette.onBadgeSage
-                            } else {
-                                palette.secondaryText
-                            },
-                            modifier = Modifier.size(16.dp),
+                            imageVector = if (audioState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            contentDescription = if (isBn) "সব দোয়া শুনুন" else "Listen to duas",
+                            tint = palette.onBrandPine,
+                            modifier = Modifier.size(24.dp),
                         )
-                        val repText = when (audioState.repeatMode) {
-                            AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
-                            AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
-                            AudioRepeatMode.LOOP_AYAH -> "∞"
-                        }
+                    }
+
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
                         Text(
-                            text = repText,
-                            style = banglaTabularStyle(
+                            text = if (isBn) "দোয়া অডিও তিলাওয়াত" else "Offline Dua Audio",
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
                                 TextStyle(
-                                    color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                        palette.onBadgeSage
-                                    } else {
-                                        palette.onSurface
-                                    },
-                                    fontSize = theme.sp(14f),
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),
                         )
+                        val activeTrack = tracks.firstOrNull { it.id == audioState.activeTrackId }
+                        val statusLine = when {
+                            audioState.isPlaying && activeTrack != null -> {
+                                if (isBn) "${activeTrack.labelBn} চলছে" else "Playing: ${activeTrack.labelEn}"
+                            }
+                            activeTrack != null -> {
+                                if (isBn) "বিরতি · ${activeTrack.labelBn}" else "Paused · ${activeTrack.labelEn}"
+                            }
+                            else -> if (isBn) "অফলাইনে প্রস্তুত · যেকোনো সময় শুনুন" else "Ready offline anytime"
+                        }
+                        Text(
+                            text = statusLine,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (audioState.isPlaying) palette.brandPine else palette.mutedText,
+                                    fontSize = theme.sp(14f),
+                                ),
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.toggleSpeed()
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (audioState.speed < 0.95f) {
+                                if (isBn) "গতি ০.৭৫×" else "Speed 0.75x"
+                            } else {
+                                if (isBn) "গতি ১×" else "Speed 1x"
+                            },
+                            maxLines = 1,
+                            softWrap = false,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 40.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(
+                                if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                    palette.badgeSage
+                                } else {
+                                    palette.surfaceCard
+                                },
+                            )
+                            .clickable(role = Role.Button) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                audioController.cycleRepeatMode()
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
+                                    Icons.Rounded.RepeatOne
+                                } else {
+                                    Icons.Rounded.Repeat
+                                },
+                                contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
+                                tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                    palette.onBadgeSage
+                                } else {
+                                    palette.secondaryText
+                                },
+                                modifier = Modifier.size(16.dp),
+                            )
+                            val repText = when (audioState.repeatMode) {
+                                AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                                AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                                AudioRepeatMode.LOOP_AYAH -> "∞"
+                            }
+                            Text(
+                                text = repText,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                            palette.onBadgeSage
+                                        } else {
+                                            palette.onSurface
+                                        },
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -640,16 +676,18 @@ fun DuaStudyView(
                         ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    // Card Header Row
+                    // Entry Header Row (FlowRow prevents label/hint crushing on 360dp phones)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Row(
+                        @OptIn(ExperimentalLayoutApi::class)
+                        FlowRow(
                             modifier = Modifier.weight(1f),
-                            verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                            itemVerticalAlignment = Alignment.CenterVertically,
                         ) {
                             Box(
                                 modifier = Modifier
@@ -659,16 +697,46 @@ fun DuaStudyView(
                             ) {
                                 Text(
                                     text = if (isBn) dua.labelBn else dua.labelEn,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
                                     style = banglaStyle(
                                         TextStyle(
                                             color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
-                                            fontSize = theme.sp(14f),
+                                            fontSize = theme.chromeSp(14f),
                                             fontWeight = FontWeight.Bold,
                                         ),
                                     ),
                                 )
                             }
 
+                            val repHint = if (isBn) dua.repeatHintBn else dua.repeatHintEn
+                            if (!repHint.isNullOrBlank()) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(palette.badgeWajib)
+                                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                                ) {
+                                    Text(
+                                        text = repHint,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.onBadgeWajib,
+                                                fontSize = theme.chromeSp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
+                                    )
+                                }
+                            }
+                        }
+
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
                             if (duaTrack != null) {
                                 Box(
                                     modifier = Modifier
@@ -697,32 +765,6 @@ fun DuaStudyView(
                                 }
                             }
 
-                            val repHint = if (isBn) dua.repeatHintBn else dua.repeatHintEn
-                            if (!repHint.isNullOrBlank()) {
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(palette.badgeWajib)
-                                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                                ) {
-                                    Text(
-                                        text = repHint,
-                                        style = banglaStyle(
-                                            TextStyle(
-                                                color = palette.onBadgeWajib,
-                                                fontSize = theme.sp(14f),
-                                                fontWeight = FontWeight.SemiBold,
-                                            ),
-                                        ),
-                                    )
-                                }
-                            }
-                        }
-
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
                             if (mode == SurahStudyMode.MEMORIZE) {
                                 Box(
                                     modifier = Modifier
@@ -737,19 +779,21 @@ fun DuaStudyView(
                                                 onToggleMemorized(memKey)
                                             }
                                         }
-                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
                                         text = if (isBn) {
-                                            "পড়া ${toBnDigitsDua(reps)}/৩"
+                                            "${toBnDigitsDua(reps)}/৩"
                                         } else {
-                                            "Repeat $reps/3"
+                                            "$reps/3"
                                         },
+                                        maxLines = 1,
+                                        softWrap = false,
                                         style = banglaTabularStyle(
                                             TextStyle(
                                                 color = if (reps >= 3) palette.onBadgeSage else palette.onSurface,
-                                                fontSize = theme.sp(14f),
+                                                fontSize = theme.chromeSp(14f),
                                                 fontWeight = FontWeight.SemiBold,
                                             ),
                                         ),
@@ -1054,7 +1098,7 @@ fun DuaStudyView(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.toggleSpeed()
                             }
-                            .padding(horizontal = 9.dp),
+                            .padding(horizontal = 7.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -1063,10 +1107,12 @@ fun DuaStudyView(
                             } else {
                                 if (isBn) "১×" else "1x"
                             },
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaTabularStyle(
                                 TextStyle(
                                     color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),
@@ -1082,7 +1128,7 @@ fun DuaStudyView(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 audioController.cycleRepeatMode()
                             }
-                            .padding(horizontal = 9.dp),
+                            .padding(horizontal = 7.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         val repText = when (audioState.repeatMode) {
@@ -1092,10 +1138,12 @@ fun DuaStudyView(
                         }
                         Text(
                             text = repText,
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaTabularStyle(
                                 TextStyle(
                                     color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),

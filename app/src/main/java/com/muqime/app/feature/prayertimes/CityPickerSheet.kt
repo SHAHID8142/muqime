@@ -48,11 +48,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
@@ -167,6 +170,7 @@ fun CityPickerSheet(
                     }
                 },
                 shape = RoundedCornerShape(MuqimeRadius.row),
+                contentPadding = MuqimeButtonContentPadding,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp),
@@ -177,7 +181,18 @@ fun CityPickerSheet(
                     Icon(Icons.Rounded.MyLocation, contentDescription = null, modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(8.dp))
-                Text(strings.gpsDetectBtn, fontSize = theme.sp(14.5f), fontWeight = FontWeight.SemiBold)
+                Text(
+                    text = strings.gpsDetectBtn,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.Center,
+                    style = banglaStyle(
+                        TextStyle(
+                            fontSize = theme.chromeSp(14.5f),
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    ),
+                )
             }
 
             gpsError?.let { err ->

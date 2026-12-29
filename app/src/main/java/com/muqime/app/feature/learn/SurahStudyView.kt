@@ -21,9 +21,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -336,10 +338,12 @@ fun SurahStudyView(
                     ) {
                         Text(
                             text = label,
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaStyle(
                                 TextStyle(
                                     color = if (selected) palette.onSurface else palette.mutedText,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                 ),
                             ),
@@ -358,7 +362,7 @@ fun SurahStudyView(
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onTogglePronunciation()
                     }
-                    .padding(horizontal = 14.dp, vertical = 6.dp),
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -367,10 +371,13 @@ fun SurahStudyView(
                     } else {
                         if (showPronunciation) "Phonetic: On" else "Phonetic: Off"
                     },
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
                     style = banglaStyle(
                         TextStyle(
                             color = if (showPronunciation) palette.onBadgeSage else palette.mutedText,
-                            fontSize = theme.sp(14f),
+                            fontSize = theme.chromeSp(14f),
                             fontWeight = FontWeight.SemiBold,
                         ),
                     ),
@@ -382,6 +389,7 @@ fun SurahStudyView(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .height(IntrinsicSize.Min)
                 .clip(RoundedCornerShape(14.dp))
                 .background(palette.surfaceRecessed)
                 .padding(4.dp),
@@ -403,21 +411,26 @@ fun SurahStudyView(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .fillMaxHeight()
                         .heightIn(min = 42.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(bg)
                         .clickable(role = Role.Tab) {
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             mode = m
-                        },
+                        }
+                        .padding(horizontal = 4.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = label,
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                         style = banglaStyle(
                             TextStyle(
                                 color = if (selected) palette.onSurface else palette.mutedText,
-                                fontSize = theme.sp(14f),
+                                fontSize = theme.chromeSp(14f),
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                             ),
                         ),
@@ -426,209 +439,225 @@ fun SurahStudyView(
             }
         }
 
-        // 4. Compact Surah Audio Player Bar directly on tonal wash (zero box card borders)
+        // 4. Clean 2-Row Surah Audio Player Bar (gives reciter & status full width without crowding)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(18.dp))
                 .background(palette.surfaceRecessed.copy(alpha = 0.65f))
                 .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Column(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                // Play / Pause Full Surah Button (48dp)
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(palette.brandPine)
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.toggleFullSurah()
+                        },
+                    contentAlignment = Alignment.Center,
                 ) {
-                    // Play / Pause Full Surah Button (46dp)
-                    Box(
-                        modifier = Modifier
-                            .size(46.dp)
-                            .clip(CircleShape)
-                            .background(palette.brandPine)
-                            .clickable(role = Role.Button) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                audioController.toggleFullSurah()
-                            },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        if (audioState.isLoading) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                                color = palette.onBrandPine,
-                            )
-                        } else {
-                            Icon(
-                                imageVector = if (audioState.isPlaying) {
-                                    Icons.Rounded.Pause
-                                } else {
-                                    Icons.Rounded.PlayArrow
-                                },
-                                contentDescription = if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Play full surah",
-                                tint = palette.onBrandPine,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                    }
-
-                    // Reciter + Live Status
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(1.dp),
-                    ) {
-                        Text(
-                            text = if (isBn) "ক্বারী আল-হুসারী" else "Sheikh Al-Husary",
-                            style = banglaStyle(
-                                TextStyle(
-                                    color = palette.onSurface,
-                                    fontSize = theme.sp(14.5f),
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                            ),
+                    if (audioState.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            strokeWidth = 2.dp,
+                            color = palette.onBrandPine,
                         )
-                        val statusText = when {
-                            audioState.downloadingProgress != null -> {
-                                val (done, total) = audioState.downloadingProgress
-                                if (isBn) {
-                                    "সেভ হচ্ছে (${toBnDigitsSurah(done)}/${toBnDigitsSurah(total)})..."
-                                } else {
-                                    "Saving ($done/$total)..."
-                                }
+                    } else {
+                        Icon(
+                            imageVector = if (audioState.isPlaying) {
+                                Icons.Rounded.Pause
+                            } else {
+                                Icons.Rounded.PlayArrow
+                            },
+                            contentDescription = if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Play full surah",
+                            tint = palette.onBrandPine,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+                }
+
+                // Reciter + Live Status (full breathing room!)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = if (isBn) "ক্বারী আল-হুসারী" else "Sheikh Al-Husary",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(15f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                    val statusText = when {
+                        audioState.downloadingProgress != null -> {
+                            val (done, total) = audioState.downloadingProgress
+                            if (isBn) {
+                                "সেভ হচ্ছে (${toBnDigitsSurah(done)}/${toBnDigitsSurah(total)})..."
+                            } else {
+                                "Saving ($done/$total)..."
                             }
-                            audioState.isPlaying && audioState.activeAyahNumber != null -> {
-                                val n = audioState.activeAyahNumber
-                                if (isBn) "আয়াত ${toBnDigitsSurah(n)} চলছে" else "Playing Ayah $n"
-                            }
-                            audioState.isLoading -> if (isBn) "লোড হচ্ছে..." else "Loading..."
-                            allOfflineCached -> if (isBn) "অফলাইনে সংরক্ষিত" else "Saved offline"
-                            else -> if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Listen to full surah"
+                        }
+                        audioState.isPlaying && audioState.activeAyahNumber != null -> {
+                            val n = audioState.activeAyahNumber
+                            if (isBn) "আয়াত ${toBnDigitsSurah(n)} চলছে" else "Playing Ayah $n"
+                        }
+                        audioState.isLoading -> if (isBn) "লোড হচ্ছে..." else "Loading..."
+                        allOfflineCached -> if (isBn) "অফলাইনে সংরক্ষিত" else "Saved offline"
+                        else -> if (isBn) "সম্পূর্ণ সূরা শুনুন" else "Listen to full surah"
+                    }
+                    Text(
+                        text = statusText,
+                        style = banglaTabularStyle(
+                            TextStyle(
+                                color = if (allOfflineCached && !audioState.isPlaying) palette.brandPine else palette.mutedText,
+                                fontSize = theme.sp(14f),
+                            ),
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            // Row 2: Speed, Repeat & Offline Save Chips (FlowRow guarantees zero squeeze at any scale)
+            @OptIn(ExperimentalLayoutApi::class)
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Speed Control (1.0x / 0.75x)
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 40.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.toggleSpeed()
+                        }
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val speedLabel = if (audioState.speed < 0.95f) {
+                        if (isBn) "গতি ০.৭৫×" else "Speed 0.75x"
+                    } else {
+                        if (isBn) "গতি ১×" else "Speed 1x"
+                    }
+                    Text(
+                        text = speedLabel,
+                        maxLines = 1,
+                        softWrap = false,
+                        style = banglaTabularStyle(
+                            TextStyle(
+                                color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
+                                fontSize = theme.chromeSp(14f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                    )
+                }
+
+                // Repeat Control (1x -> 3x -> Loop)
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 40.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                palette.badgeSage
+                            } else {
+                                palette.surfaceCard
+                            },
+                        )
+                        .clickable(role = Role.Button) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.cycleRepeatMode()
+                        }
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Icon(
+                            imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
+                                Icons.Rounded.RepeatOne
+                            } else {
+                                Icons.Rounded.Repeat
+                            },
+                            contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
+                            tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                palette.onBadgeSage
+                            } else {
+                                palette.secondaryText
+                            },
+                            modifier = Modifier.size(16.dp),
+                        )
+                        val repText = when (audioState.repeatMode) {
+                            AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
+                            AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
+                            AudioRepeatMode.LOOP_AYAH -> "∞"
                         }
                         Text(
-                            text = statusText,
-                            style = banglaTabularStyle(
-                                TextStyle(
-                                    color = if (allOfflineCached && !audioState.isPlaying) palette.brandPine else palette.mutedText,
-                                    fontSize = theme.sp(14f),
-                                ),
-                            ),
+                            text = repText,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-
-                    // Speed Control (1.0x / 0.75x, borderless tonal, 40dp height)
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (audioState.speed < 0.95f) palette.badgeSage else palette.surfaceCard)
-                            .clickable(role = Role.Button) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                audioController.toggleSpeed()
-                            }
-                            .padding(horizontal = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        val speedLabel = if (audioState.speed < 0.95f) {
-                            if (isBn) "০.৭৫×" else "0.75x"
-                        } else {
-                            if (isBn) "১×" else "1x"
-                        }
-                        Text(
-                            text = speedLabel,
+                            softWrap = false,
                             style = banglaTabularStyle(
                                 TextStyle(
-                                    color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                                    fontSize = theme.sp(14f),
+                                    color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
+                                        palette.onBadgeSage
+                                    } else {
+                                        palette.onSurface
+                                    },
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),
                         )
                     }
+                }
 
-                    // Repeat Control (1x -> 3x -> Loop, borderless tonal, 40dp height)
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = 40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(
-                                if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                    palette.badgeSage
-                                } else {
-                                    palette.surfaceCard
-                                },
-                            )
-                            .clickable(role = Role.Button) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                audioController.cycleRepeatMode()
-                            }
-                            .padding(horizontal = 9.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(3.dp),
+                // 1-Tap Offline Save Surah Pill
+                Box(
+                    modifier = Modifier
+                        .heightIn(min = 40.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (allOfflineCached) palette.badgeSage else palette.surfaceCard)
+                        .clickable(
+                            enabled = !allOfflineCached && audioState.downloadingProgress == null,
+                            role = Role.Button,
                         ) {
-                            Icon(
-                                imageVector = if (audioState.repeatMode == AudioRepeatMode.LOOP_AYAH) {
-                                    Icons.Rounded.RepeatOne
-                                } else {
-                                    Icons.Rounded.Repeat
-                                },
-                                contentDescription = if (isBn) "পুনরাবৃত্তি মোড" else "Repeat mode",
-                                tint = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                    palette.onBadgeSage
-                                } else {
-                                    palette.secondaryText
-                                },
-                                modifier = Modifier.size(16.dp),
-                            )
-                            val repText = when (audioState.repeatMode) {
-                                AudioRepeatMode.ONCE -> if (isBn) "১×" else "1x"
-                                AudioRepeatMode.THREE_TIMES -> if (isBn) "৩×" else "3x"
-                                AudioRepeatMode.LOOP_AYAH -> "∞"
-                            }
-                            Text(
-                                text = repText,
-                                style = banglaTabularStyle(
-                                    TextStyle(
-                                        color = if (audioState.repeatMode != AudioRepeatMode.ONCE) {
-                                            palette.onBadgeSage
-                                        } else {
-                                            palette.onSurface
-                                        },
-                                        fontSize = theme.sp(14f),
-                                        fontWeight = FontWeight.Bold,
-                                    ),
-                                ),
-                            )
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            audioController.downloadAllOffline()
                         }
-                    }
-
-                    // 1-Tap Offline Save Surah Button (40dp)
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (allOfflineCached) palette.badgeSage else palette.surfaceCard)
-                            .clickable(
-                                enabled = !allOfflineCached && audioState.downloadingProgress == null,
-                                role = Role.Button,
-                            ) {
-                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                audioController.downloadAllOffline()
-                            },
-                        contentAlignment = Alignment.Center,
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                         when {
                             audioState.downloadingProgress != null -> {
                                 CircularProgressIndicator(
-                                    modifier = Modifier.size(16.dp),
+                                    modifier = Modifier.size(15.dp),
                                     strokeWidth = 2.dp,
                                     color = palette.brandPine,
                                 )
@@ -636,33 +665,49 @@ fun SurahStudyView(
                             allOfflineCached -> {
                                 Icon(
                                     imageVector = Icons.Rounded.DownloadDone,
-                                    contentDescription = if (isBn) "অফলাইনে সংরক্ষিত" else "Saved offline",
+                                    contentDescription = null,
                                     tint = palette.onBadgeSage,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(17.dp),
                                 )
                             }
                             else -> {
                                 Icon(
                                     imageVector = Icons.Rounded.Download,
-                                    contentDescription = if (isBn) "অফলাইনে সেভ করুন" else "Save surah offline",
+                                    contentDescription = null,
                                     tint = palette.onSurface,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(17.dp),
                                 )
                             }
                         }
+                        Text(
+                            text = when {
+                                audioState.downloadingProgress != null -> if (isBn) "সেভ হচ্ছে..." else "Saving..."
+                                allOfflineCached -> if (isBn) "অফলাইনে আছে" else "Offline"
+                                else -> if (isBn) "অফলাইনে সেভ" else "Save offline"
+                            },
+                            maxLines = 1,
+                            softWrap = false,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = if (allOfflineCached) palette.onBadgeSage else palette.onSurface,
+                                    fontSize = theme.chromeSp(14f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
                     }
                 }
+            }
 
-                // Inline Offline/Playback Error Banner (graceful recovery)
-                val err = if (isBn) audioState.errorBn else audioState.errorEn
-                if (!err.isNullOrBlank() && !showAudioDock) {
-                    OfflineAudioErrorNotice(
-                        message = err,
-                        showSettingsJump = audioState.isOfflineMissingError && onOpenOfflineAudioSettings != null,
-                        isBn = isBn,
-                        onOpenSettings = { onOpenOfflineAudioSettings?.invoke() },
-                    )
-                }
+            // Inline Offline/Playback Error Banner (graceful recovery)
+            val err = if (isBn) audioState.errorBn else audioState.errorEn
+            if (!err.isNullOrBlank() && !showAudioDock) {
+                OfflineAudioErrorNotice(
+                    message = err,
+                    showSettingsJump = audioState.isOfflineMissingError && onOpenOfflineAudioSettings != null,
+                    isBn = isBn,
+                    onOpenSettings = { onOpenOfflineAudioSettings?.invoke() },
+                )
             }
         }
 
@@ -1251,7 +1296,7 @@ fun SurahStudyView(
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     audioController.toggleSpeed()
                                 }
-                                .padding(horizontal = 9.dp),
+                                .padding(horizontal = 7.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -1260,10 +1305,12 @@ fun SurahStudyView(
                                 } else {
                                     if (isBn) "১×" else "1x"
                                 },
+                                maxLines = 1,
+                                softWrap = false,
                                 style = banglaTabularStyle(
                                     TextStyle(
                                         color = if (audioState.speed < 0.95f) palette.onBadgeSage else palette.onSurface,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
                                         fontWeight = FontWeight.Bold,
                                     ),
                                 ),
@@ -1280,7 +1327,7 @@ fun SurahStudyView(
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                     audioController.cycleRepeatMode()
                                 }
-                                .padding(horizontal = 9.dp),
+                                .padding(horizontal = 7.dp),
                             contentAlignment = Alignment.Center,
                         ) {
                             val repText = when (audioState.repeatMode) {
@@ -1290,10 +1337,12 @@ fun SurahStudyView(
                             }
                             Text(
                                 text = repText,
+                                maxLines = 1,
+                                softWrap = false,
                                 style = banglaTabularStyle(
                                     TextStyle(
                                         color = if (audioState.repeatMode != AudioRepeatMode.ONCE) palette.onBadgeSage else palette.onSurface,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
                                         fontWeight = FontWeight.Bold,
                                     ),
                                 ),

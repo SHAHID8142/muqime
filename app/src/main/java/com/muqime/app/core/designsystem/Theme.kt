@@ -11,6 +11,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
@@ -21,8 +22,12 @@ data class MuqimeThemeState(
     val palette: MuqimePalette,
     val isDark: Boolean,
     val textSize: TextSizeMode,
+    val osFontScale: Float = 1f,
 ) {
     fun sp(baseSp: Float): TextUnit = scaledSp(baseSp, textSize)
+
+    fun chromeSp(baseSp: Float, minFloorSp: Float = MIN_FONT_SP): TextUnit =
+        scaledChromeSp(baseSp, textSize, osFontScale, minFloorSp)
 }
 
 val LocalMuqimeTheme = staticCompositionLocalOf {
@@ -117,10 +122,12 @@ fun MuqimeTheme(
         )
     }
 
+    val osFontScale = LocalDensity.current.fontScale
     val themeState = MuqimeThemeState(
         palette = palette,
         isDark = isDark,
         textSize = textSize,
+        osFontScale = osFontScale,
     )
 
     val strings = if (language == AppLanguage.EN) EnStrings else BnStrings

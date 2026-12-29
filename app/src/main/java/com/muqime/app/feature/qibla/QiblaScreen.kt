@@ -419,7 +419,7 @@ private fun CompassSpecRow(
             .fillMaxWidth()
             .padding(vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(
             text = label,
@@ -430,6 +430,7 @@ private fun CompassSpecRow(
                     fontWeight = FontWeight.Medium,
                 ),
             ),
+            modifier = Modifier.weight(0.45f),
         )
         Text(
             text = value,
@@ -441,6 +442,7 @@ private fun CompassSpecRow(
                     textAlign = TextAlign.End,
                 ),
             ),
+            modifier = Modifier.weight(0.55f),
         )
     }
 }

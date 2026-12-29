@@ -6,6 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,6 +33,7 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimePillBadge
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
@@ -94,9 +97,11 @@ fun JummahCard(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = strings.jummahTitle,
@@ -108,23 +113,13 @@ fun JummahCard(
                                 )
                             ),
                         )
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(MuqimeRadius.pill))
-                                .background(Color.White.copy(alpha = if (isTodayJummah) 0.22f else 0.13f))
-                                .padding(horizontal = 10.dp, vertical = 2.dp),
-                        ) {
-                            Text(
-                                text = if (isTodayJummah) strings.todayJummah else strings.fridayLabel,
-                                style = banglaStyle(
-                                    TextStyle(
-                                        color = Color.White,
-                                        fontSize = theme.sp(14f),
-                                        fontWeight = FontWeight.SemiBold,
-                                    )
-                                ),
-                            )
-                        }
+                        MuqimePillBadge(
+                            text = if (isTodayJummah) strings.todayJummah else strings.fridayLabel,
+                            backgroundColor = Color.White.copy(alpha = if (isTodayJummah) 0.22f else 0.13f),
+                            contentColor = Color.White,
+                            horizontalPadding = 10.dp,
+                            verticalPadding = 3.dp,
+                        )
                     }
                     Text(
                         text = formattedTime,

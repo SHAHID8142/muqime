@@ -23,9 +23,43 @@ enum class TextSizeMode(val scale: Float, val labelBn: String) {
 }
 
 const val MIN_FONT_SP = 14f
+const val MAX_CHROME_EFFECTIVE_SCALE = 1.35f
 
 fun scaledSp(baseSp: Float, size: TextSizeMode): TextUnit {
     return max(MIN_FONT_SP, (baseSp * size.scale).roundToInt().toFloat()).sp
+}
+
+/**
+ * Scales compact UI chrome (bottom nav labels, segmented pills, compact badges, buttons)
+ * while capping the combined `OS fontScale × TextSizeMode.scale` at [MAX_CHROME_EFFECTIVE_SCALE]
+ * so double-scaling never crushes compact chrome on 360dp phones.
+ * Reading/body/Quran/Tafsir text continues to use uncapped [scaledSp].
+ */
+fun scaledChromeSp(
+    baseSp: Float,
+    size: TextSizeMode,
+    osFontScale: Float,
+    minFloorSp: Float = MIN_FONT_SP,
+): TextUnit {
+    val safeOs = osFontScale.coerceAtLeast(1f)
+    val clampedBase = max(minFloorSp, baseSp)
+    val desiredEffectiveScale = (size.scale * safeOs).coerceAtMost(MAX_CHROME_EFFECTIVE_SCALE)
+    val targetDp = clampedBase * desiredEffectiveScale
+    return (targetDp / safeOs).sp
+}
+
+/**
+ * Converts ASCII digits inside a version/status string (e.g. "0.12.0-audit") into Bengali digits
+ * when Bangla mode is active, preserving letters, dots, and hyphens.
+ */
+fun localizeDigits(raw: String, isBn: Boolean): String {
+    if (!isBn) return raw
+    val bnDigits = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')
+    return buildString(raw.length) {
+        for (ch in raw) {
+            if (ch in '0'..'9') append(bnDigits[ch - '0']) else append(ch)
+        }
+    }
 }
 
 val MuqimeSerifBengaliFont: FontFamily = FontFamily(

@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -142,9 +144,11 @@ fun PrayerRowList(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = row.nameBn,
@@ -159,10 +163,12 @@ fun PrayerRowList(
                         if (badgeTag != null) {
                             Text(
                                 text = "· $badgeTag",
+                                maxLines = 1,
+                                softWrap = false,
                                 style = banglaTabularStyle(
                                     TextStyle(
                                         color = palette.mutedText,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
                                     )
                                 ),
                             )
@@ -182,8 +188,12 @@ fun PrayerRowList(
                     }
                 }
 
+                Spacer(modifier = Modifier.width(8.dp))
+
                 Text(
                     text = row.formattedTime,
+                    maxLines = 1,
+                    softWrap = false,
                     style = banglaTabularStyle(
                         TextStyle(
                             color = if (row.isNext) {
@@ -191,7 +201,7 @@ fun PrayerRowList(
                             } else {
                                 palette.onSurface
                             },
-                            fontSize = theme.sp(15.5f),
+                            fontSize = theme.chromeSp(15.5f),
                             fontWeight = FontWeight.Bold,
                         )
                     ),

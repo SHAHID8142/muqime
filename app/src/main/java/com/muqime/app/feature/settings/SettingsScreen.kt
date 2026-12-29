@@ -21,9 +21,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -80,6 +82,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
@@ -89,12 +92,15 @@ import com.muqime.app.BuildConfig
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeActionButtonRow
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.TextSizeMode
 import com.muqime.app.core.designsystem.ThemeMode
 import com.muqime.app.core.designsystem.banglaStyle
+import com.muqime.app.core.designsystem.localizeDigits
 import com.muqime.app.core.updater.PlatformUpdateChecker
 import com.muqime.app.core.updater.UpdateCheckResult
 import com.muqime.app.feature.prayertimes.AsrMadhabId
@@ -614,14 +620,14 @@ fun SettingsScreen(
                 if (PlatformUpdateChecker.isSupported) {
                     HorizontalDivider(thickness = 1.dp, color = palette.hairline)
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val versionDisplay = if (isBn) {
-                            val bnMap = charArrayOf('০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯')
-                            "${BuildConfig.VERSION_NAME} (বিল্ড ${BuildConfig.VERSION_CODE})".map { ch ->
-                                if (ch in '0'..'9') bnMap[ch - '0'] else ch
-                            }.joinToString("")
-                        } else {
-                            "${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
-                        }
+                        val versionDisplay = localizeDigits(
+                            if (isBn) {
+                                "${BuildConfig.VERSION_NAME} (বিল্ড ${BuildConfig.VERSION_CODE})"
+                            } else {
+                                "${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
+                            },
+                            isBn = isBn,
+                        )
                         Text(
                             text = "${strings.updateCardTitle} · $versionDisplay",
                             style = banglaStyle(
@@ -644,7 +650,7 @@ fun SettingsScreen(
                                 ),
                             )
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        val checkUpdateButton: @Composable () -> Unit = {
                             OutlinedButton(
                                 enabled = !checkingUpdate && !downloadingUpdate,
                                 onClick = {
@@ -654,7 +660,8 @@ fun SettingsScreen(
                                         when (val res = PlatformUpdateChecker.checkForUpdate(context)) {
                                             is UpdateCheckResult.Available -> {
                                                 availableUpdate = res
-                                                updateStatusText = "${strings.updateAvailableFmt} ${res.versionName}"
+                                                val locVer = localizeDigits(res.versionName, isBn)
+                                                updateStatusText = "${strings.updateAvailableFmt} $locVer"
                                             }
                                             UpdateCheckResult.UpToDate -> {
                                                 availableUpdate = null
@@ -669,6 +676,7 @@ fun SettingsScreen(
                                     }
                                 },
                                 modifier = Modifier.heightIn(min = 48.dp),
+                                contentPadding = MuqimeButtonContentPadding,
                                 shape = RoundedCornerShape(MuqimeRadius.pill),
                                 border = BorderStroke(1.dp, palette.hairline),
                             ) {
@@ -679,58 +687,89 @@ fun SettingsScreen(
                                         modifier = Modifier.size(18.dp),
                                     )
                                 } else {
-                                    Icon(Icons.Rounded.SystemUpdate, contentDescription = null)
+                                    Icon(
+                                        Icons.Rounded.SystemUpdate,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
                                 }
                                 Spacer(Modifier.width(6.dp))
                                 Text(
                                     text = strings.checkUpdateBtn,
-                                    style = banglaStyle(TextStyle(fontSize = theme.sp(14f), fontWeight = FontWeight.Medium)),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            fontSize = theme.chromeSp(14f),
+                                            fontWeight = FontWeight.Medium,
+                                        ),
+                                    ),
                                 )
                             }
+                        }
 
-                            availableUpdate?.let { update ->
-                                Button(
-                                    enabled = !downloadingUpdate,
-                                    onClick = {
-                                        scope.launch {
-                                            downloadingUpdate = true
-                                            updateStatusText = strings.downloadingBtn
-                                            val result = PlatformUpdateChecker.downloadAndInstall(context, update.apkUrl)
-                                            if (result.isFailure) {
-                                                updateStatusText = result.exceptionOrNull()?.localizedMessage ?: "Update failed"
+                        val update = availableUpdate
+                        if (update != null) {
+                            MuqimeActionButtonRow(
+                                secondary = checkUpdateButton,
+                                primary = {
+                                    Button(
+                                        enabled = !downloadingUpdate,
+                                        onClick = {
+                                            scope.launch {
+                                                downloadingUpdate = true
+                                                updateStatusText = strings.downloadingBtn
+                                                val result = PlatformUpdateChecker.downloadAndInstall(context, update.apkUrl)
+                                                if (result.isFailure) {
+                                                    updateStatusText = result.exceptionOrNull()?.localizedMessage ?: "Update failed"
+                                                }
+                                                downloadingUpdate = false
                                             }
-                                            downloadingUpdate = false
-                                        }
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = palette.primary,
-                                        contentColor = palette.onPrimary,
-                                    ),
-                                    shape = RoundedCornerShape(MuqimeRadius.pill),
-                                ) {
-                                    if (downloadingUpdate) {
-                                        CircularProgressIndicator(
-                                            strokeWidth = 2.dp,
-                                            color = palette.onPrimary,
-                                            modifier = Modifier.size(18.dp),
-                                        )
-                                    } else {
-                                        Icon(Icons.Rounded.Download, contentDescription = null)
-                                    }
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = if (downloadingUpdate) strings.downloadingBtn else strings.installBtn,
-                                        style = banglaStyle(
-                                            TextStyle(
-                                                color = palette.onPrimary,
-                                                fontSize = theme.sp(14f),
-                                                fontWeight = FontWeight.Bold,
-                                            ),
+                                        },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                        contentPadding = MuqimeButtonContentPadding,
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = palette.primary,
+                                            contentColor = palette.onPrimary,
                                         ),
-                                    )
-                                }
-                            }
+                                        shape = RoundedCornerShape(MuqimeRadius.pill),
+                                    ) {
+                                        if (downloadingUpdate) {
+                                            CircularProgressIndicator(
+                                                strokeWidth = 2.dp,
+                                                color = palette.onPrimary,
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        } else {
+                                            Icon(
+                                                Icons.Rounded.Download,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(18.dp),
+                                            )
+                                        }
+                                        Spacer(Modifier.width(6.dp))
+                                        Text(
+                                            text = if (downloadingUpdate) strings.downloadingBtn else strings.installBtn,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis,
+                                            style = banglaStyle(
+                                                TextStyle(
+                                                    color = palette.onPrimary,
+                                                    fontSize = theme.chromeSp(14f),
+                                                    fontWeight = FontWeight.Bold,
+                                                ),
+                                            ),
+                                        )
+                                    }
+                                },
+                                primaryWeight = 1f,
+                                secondaryWeight = 1.2f,
+                                primaryFirstWhenStacked = true,
+                            )
+                        } else {
+                            checkUpdateButton()
                         }
                     }
                 }
@@ -776,23 +815,27 @@ fun SettingsScreen(
 
                 HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
-                // Reset All Button (48dp target, hairline outlined)
+                // Reset All Button (48dp target, hairline outlined, crisp 16dp shape)
                 OutlinedButton(
                     onClick = { showResetConfirm = true },
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(MuqimeRadius.pill),
+                    contentPadding = MuqimeButtonContentPadding,
+                    shape = RoundedCornerShape(16.dp),
                     border = BorderStroke(1.dp, palette.hairline),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.destructiveInk),
                 ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null)
+                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = strings.resetAllBtn,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
                         style = banglaStyle(
                             TextStyle(
-                                fontSize = theme.sp(14.5f),
+                                fontSize = theme.chromeSp(14.5f),
                                 fontWeight = FontWeight.SemiBold,
                             ),
                         ),
@@ -936,15 +979,22 @@ fun SettingsScreen(
                 ) {
                     Text(
                         text = strings.resetConfirmBtn,
-                        color = palette.destructiveInk,
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.destructiveInk,
+                                fontSize = theme.chromeSp(14.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showResetConfirm = false }) {
-                    Text(strings.cancelBtn, fontSize = theme.sp(14.5f))
+                    Text(
+                        text = strings.cancelBtn,
+                        style = banglaStyle(TextStyle(fontSize = theme.chromeSp(14.5f))),
+                    )
                 }
             },
         )
@@ -1075,6 +1125,7 @@ private fun <T> CleanSegmentedPill(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(IntrinsicSize.Min)
             .clip(RoundedCornerShape(14.dp))
             .background(palette.surfaceRecessed)
             .padding(4.dp),
@@ -1096,6 +1147,7 @@ private fun <T> CleanSegmentedPill(
             Box(
                 modifier = Modifier
                     .weight(1f)
+                    .fillMaxHeight()
                     .heightIn(min = 44.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(bg)
@@ -1103,15 +1155,18 @@ private fun <T> CleanSegmentedPill(
                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onSelect(value)
                     }
-                    .padding(vertical = 10.dp, horizontal = 8.dp),
+                    .padding(vertical = 10.dp, horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = label,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
                     style = banglaStyle(
                         TextStyle(
                             color = inkColor,
-                            fontSize = theme.sp(14f),
+                            fontSize = theme.chromeSp(14f),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             textAlign = TextAlign.Center,
                         ),

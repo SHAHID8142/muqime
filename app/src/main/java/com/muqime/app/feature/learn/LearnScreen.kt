@@ -112,7 +112,10 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeActionButtonRow
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeMotion
+import com.muqime.app.core.designsystem.MuqimePillBadge
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.banglaTabularStyle
@@ -1472,71 +1475,92 @@ fun LearnLessonPlayerScreen(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            if (steps.size > 1) {
-                OutlinedButton(
+        val isLastStep = pagerState.currentPage >= steps.lastIndex
+        MuqimeActionButtonRow(
+            secondaryWeight = 1f,
+            primaryWeight = 1.4f,
+            primaryFirstWhenStacked = true,
+            secondary = if (steps.size > 1) {
+                {
+                    OutlinedButton(
+                        onClick = {
+                            if (pagerState.currentPage > 0) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+                            }
+                        },
+                        enabled = pagerState.currentPage > 0,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        shape = RoundedCornerShape(MuqimeRadius.pill),
+                        border = BorderStroke(1.dp, palette.hairline),
+                    ) {
+                        Text(
+                            text = if (isBn) "আগের ধাপ" else "Previous",
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
+                                TextStyle(
+                                    fontSize = theme.chromeSp(14.5f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            ),
+                        )
+                    }
+                }
+            } else {
+                null
+            },
+            primary = {
+                Button(
                     onClick = {
-                        if (pagerState.currentPage > 0) {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) }
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        if (!isLastStep) {
+                            scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
+                        } else {
+                            progressStore.markCompleted(lesson.id)
+                            onProgressChanged()
+                            showCompletedBanner = true
                         }
                     },
-                    enabled = pagerState.currentPage > 0,
                     modifier = Modifier
-                        .weight(1f)
+                        .then(if (steps.size <= 1) Modifier.fillMaxWidth() else Modifier)
                         .heightIn(min = 48.dp),
+                    contentPadding = MuqimeButtonContentPadding,
                     shape = RoundedCornerShape(MuqimeRadius.pill),
-                    border = BorderStroke(1.dp, palette.hairline),
+                    colors = if (isLastStep) {
+                        ButtonDefaults.buttonColors(
+                            containerColor = palette.primary,
+                            contentColor = palette.onPrimary,
+                        )
+                    } else {
+                        ButtonDefaults.buttonColors(
+                            containerColor = palette.brandPine,
+                            contentColor = palette.onBrandPine,
+                        )
+                    },
                 ) {
                     Text(
-                        text = if (isBn) "আগের ধাপ" else "Previous",
-                        style = banglaStyle(TextStyle(fontSize = theme.sp(14.5f), fontWeight = FontWeight.SemiBold)),
+                        text = when {
+                            !isLastStep && isBn -> "পরবর্তী ধাপ"
+                            !isLastStep -> "Next Step"
+                            isBn -> "পাঠ সম্পন্ন করুন"
+                            else -> "Complete Lesson"
+                        },
+                        maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
+                        style = banglaStyle(
+                            TextStyle(
+                                fontSize = theme.chromeSp(15f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
-            }
-
-            val isLastStep = pagerState.currentPage >= steps.lastIndex
-            Button(
-                onClick = {
-                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    if (!isLastStep) {
-                        scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
-                    } else {
-                        progressStore.markCompleted(lesson.id)
-                        onProgressChanged()
-                        showCompletedBanner = true
-                    }
-                },
-                modifier = Modifier
-                    .weight(1.4f)
-                    .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(MuqimeRadius.pill),
-                colors = if (isLastStep) {
-                    ButtonDefaults.buttonColors(
-                        containerColor = palette.primary,
-                        contentColor = palette.onPrimary,
-                    )
-                } else {
-                    ButtonDefaults.buttonColors(
-                        containerColor = palette.brandPine,
-                        contentColor = palette.onBrandPine,
-                    )
-                },
-            ) {
-                Text(
-                    text = when {
-                        !isLastStep && isBn -> "পরবর্তী ধাপ"
-                        !isLastStep -> "Next Step"
-                        isBn -> "পাঠ সম্পন্ন করুন"
-                        else -> "Complete Lesson"
-                    },
-                    style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
-                )
-            }
-        }
+            },
+        )
     }
 }
 
@@ -1721,6 +1745,7 @@ private fun GuidedStepCard(
                     ) {
                         Row(
                             modifier = Modifier
+                                .heightIn(min = 40.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(if (isStepPlaying) palette.brandPine else palette.surfaceRecessed)
                                 .clickable(role = Role.Button) {
@@ -1744,9 +1769,15 @@ private fun GuidedStepCard(
                                 } else {
                                     if (isBn) "শুনুন" else "Listen"
                                 },
-                                color = if (isStepPlaying) palette.onBrandPine else palette.onSurface,
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = if (isStepPlaying) palette.onBrandPine else palette.onSurface,
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
                         }
                     }
@@ -1804,6 +1835,7 @@ private fun GuidedStepCard(
                             if (phraseTrack != null) {
                                 Row(
                                     modifier = Modifier
+                                        .heightIn(min = 40.dp)
                                         .clip(RoundedCornerShape(999.dp))
                                         .background(if (isPlayingPhrase) palette.brandPine else palette.surfaceRecessed)
                                         .clickable(role = Role.Button) {
@@ -1827,9 +1859,15 @@ private fun GuidedStepCard(
                                         } else {
                                             if (isBn) "শুনুন" else "Listen"
                                         },
-                                        color = if (isPlayingPhrase) palette.onBrandPine else palette.onSurface,
-                                        fontSize = theme.sp(12f),
-                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        softWrap = false,
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = if (isPlayingPhrase) palette.onBrandPine else palette.onSurface,
+                                                fontSize = theme.chromeSp(14f),
+                                                fontWeight = FontWeight.Bold,
+                                            ),
+                                        ),
                                     )
                                 }
                             }
@@ -1941,6 +1979,7 @@ private fun GuidedStepCard(
                     ) {
                         Row(
                             modifier = Modifier
+                                .heightIn(min = 40.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(if (isFatihahPlaying) palette.brandPine else palette.surfaceRecessed)
                                 .clickable(role = Role.Button) {
@@ -1969,9 +2008,15 @@ private fun GuidedStepCard(
                                 } else {
                                     if (isBn) "শুনুন" else "Play"
                                 },
-                                color = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
-                                fontSize = theme.sp(12f),
-                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
                             )
                         }
                         Icon(
@@ -2588,6 +2633,7 @@ fun LearnQuizScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = 50.dp),
+            contentPadding = MuqimeButtonContentPadding,
             shape = RoundedCornerShape(MuqimeRadius.pill),
             colors = if (isLast) {
                 ButtonDefaults.buttonColors(
@@ -2608,7 +2654,10 @@ fun LearnQuizScreen(
                     isBn -> "কুইজ সম্পন্ন করুন"
                     else -> "Finish Quiz"
                 },
-                style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                style = banglaStyle(TextStyle(fontSize = theme.chromeSp(15f), fontWeight = FontWeight.Bold)),
             )
         }
     }
@@ -2670,6 +2719,7 @@ private fun LessonCompletionView(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 50.dp),
+                contentPadding = MuqimeButtonContentPadding,
                 shape = RoundedCornerShape(MuqimeRadius.pill),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = palette.primary,
@@ -2678,7 +2728,10 @@ private fun LessonCompletionView(
             ) {
                 Text(
                     text = if (isBn) "শেখার তালিকায় ফিরুন" else "Back to Learn",
-                    style = banglaStyle(TextStyle(fontSize = theme.sp(15f), fontWeight = FontWeight.Bold)),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    style = banglaStyle(TextStyle(fontSize = theme.chromeSp(15f), fontWeight = FontWeight.Bold)),
                 )
             }
         }

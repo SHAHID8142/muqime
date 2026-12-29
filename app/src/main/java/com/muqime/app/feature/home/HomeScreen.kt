@@ -174,24 +174,29 @@ fun HomeScreen(
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.onSurface,
-                                fontSize = theme.sp(21f),
+                                fontSize = theme.sp(20f),
                                 fontWeight = FontWeight.Bold,
+                                lineHeight = theme.sp(26f),
                             ),
                         ),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = state.secondaryDates,
                         style = banglaStyle(
-                            TextStyle(color = palette.mutedText, fontSize = theme.sp(14f)),
+                            TextStyle(
+                                color = palette.mutedText,
+                                fontSize = theme.sp(14f),
+                                lineHeight = theme.sp(20f),
+                            ),
                         ),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
 
-                Spacer(Modifier.width(8.dp))
+                Spacer(Modifier.width(6.dp))
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -206,7 +211,7 @@ fun HomeScreen(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onPickCity()
                             }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
@@ -215,17 +220,18 @@ fun HomeScreen(
                             tint = palette.brandPine,
                             modifier = Modifier.size(16.dp),
                         )
-                        Spacer(Modifier.width(4.dp))
+                        Spacer(Modifier.width(3.dp))
                         Text(
                             text = state.cityDisplay,
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.onSurface,
-                                    fontSize = theme.sp(14f),
+                                    fontSize = theme.chromeSp(14f),
                                     fontWeight = FontWeight.SemiBold,
                                 ),
                             ),
                             maxLines = 1,
+                            softWrap = false,
                             overflow = TextOverflow.Ellipsis,
                         )
                         Icon(

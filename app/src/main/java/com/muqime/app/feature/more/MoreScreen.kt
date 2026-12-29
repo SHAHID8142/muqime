@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,6 +45,7 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimePillBadge
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
 
@@ -102,9 +105,11 @@ fun MoreScreen(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = if (isBn) "মুক্বীম (MUQIME)" else "MUQIME",
@@ -116,19 +121,16 @@ fun MoreScreen(
                                 ),
                             ),
                         )
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(palette.surfaceRecessed)
-                                .padding(horizontal = 8.dp, vertical = 2.dp),
-                        ) {
-                            Text(
-                                text = state.versionLabel,
-                                color = palette.mutedText,
-                                fontSize = theme.sp(14f),
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
+                        MuqimePillBadge(
+                            text = state.versionLabel,
+                            backgroundColor = palette.surfaceRecessed,
+                            contentColor = palette.mutedText,
+                            baseSp = 13.5f,
+                            cornerRadius = 8.dp,
+                            horizontalPadding = 8.dp,
+                            verticalPadding = 2.dp,
+                            tabular = true,
+                        )
                     }
                     Text(
                         text = "${state.cityDisplay} · ${state.hijriDate}",
@@ -388,9 +390,10 @@ private fun SeamlessImageRow(
                     TextStyle(
                         color = palette.mutedText,
                         fontSize = theme.sp(14f),
+                        lineHeight = theme.sp(20f),
                     ),
                 ),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

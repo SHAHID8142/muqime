@@ -60,6 +60,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -359,7 +360,9 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                         Text(
                                             text = tabLabel,
                                             maxLines = 1,
-                                            fontSize = theme.sp(14f),
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis,
+                                            fontSize = theme.chromeSp(14f),
                                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                         )
                                     },

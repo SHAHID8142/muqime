@@ -9,6 +9,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -214,27 +216,32 @@ fun PrayerHeroCard(
                             )
                         ),
                     )
-                    Row(
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.Bottom,
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                        itemVerticalAlignment = Alignment.Bottom,
                     ) {
                         Text(
                             text = nextTitle,
                             style = banglaStyle(
                                 TextStyle(
                                     color = Color.White,
-                                    fontSize = theme.sp(38f),
+                                    fontSize = theme.sp(36f),
                                     fontWeight = FontWeight.Bold,
                                 )
                             ),
+                            modifier = Modifier.padding(end = 10.dp),
                         )
                         Text(
                             text = nextTimeStr,
+                            maxLines = 1,
+                            softWrap = false,
                             style = banglaTabularStyle(
                                 TextStyle(
                                     color = mood.accentText,
-                                    fontSize = theme.sp(25f),
+                                    fontSize = theme.sp(24f),
                                     fontWeight = FontWeight.Bold,
                                 )
                             ),
@@ -277,33 +284,59 @@ fun PrayerHeroCard(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 // 4. Clean horizon anchors resting in the luminous glow
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (actionLabel != null) {
-                        Text(
-                            text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}  ·  ${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
-                            style = banglaTabularStyle(
-                                TextStyle(
-                                    color = Color.White.copy(alpha = 0.78f),
-                                    fontSize = theme.sp(14f),
-                                    fontWeight = FontWeight.Medium,
+                val sunriseShort = formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)
+                val dhuhrShort = formatLocalizedClockOnly(schedule.dhuhr, strings.lang, zoneId)
+                val maghribShort = formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)
+                if (actionLabel != null) {
+                    @OptIn(ExperimentalLayoutApi::class)
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                            modifier = Modifier.padding(end = 8.dp),
+                        ) {
+                            Text(
+                                text = "${strings.sunriseLabel}\u00A0$sunriseShort",
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.78f),
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Medium,
+                                    ),
                                 ),
-                            ),
-                            modifier = Modifier.weight(1f),
-                        )
+                            )
+                            Text(
+                                text = "${strings.maghribLabel}\u00A0$maghribShort",
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.78f),
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Medium,
+                                    ),
+                                ),
+                            )
+                        }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
                                 text = actionLabel,
+                                maxLines = 1,
+                                softWrap = false,
                                 style = banglaStyle(
                                     TextStyle(
                                         color = mood.accentText,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
                                         fontWeight = FontWeight.Bold,
                                     ),
                                 ),
@@ -315,37 +348,103 @@ fun PrayerHeroCard(
                                 modifier = Modifier.size(16.dp),
                             )
                         }
-                    } else {
-                        Text(
-                            text = "${strings.sunriseLabel} ${formatLocalizedClockOnly(schedule.sunrise, strings.lang, zoneId)}",
-                            style = banglaTabularStyle(
-                                TextStyle(
-                                    color = Color.White.copy(alpha = 0.78f),
-                                    fontSize = theme.sp(14f),
-                                    fontWeight = FontWeight.Medium,
-                                )
-                            ),
-                        )
-                        Text(
-                            text = "${strings.dhuhrLabel} ${formatLocalizedClockOnly(schedule.dhuhr, strings.lang, zoneId)}",
-                            style = banglaTabularStyle(
-                                TextStyle(
-                                    color = Color.White.copy(alpha = 0.78f),
-                                    fontSize = theme.sp(14f),
-                                    fontWeight = FontWeight.Medium,
-                                )
-                            ),
-                        )
-                        Text(
-                            text = "${strings.maghribLabel} ${formatLocalizedClockOnly(schedule.maghrib, strings.lang, zoneId)}",
-                            style = banglaTabularStyle(
-                                TextStyle(
-                                    color = Color.White.copy(alpha = 0.78f),
-                                    fontSize = theme.sp(14f),
-                                    fontWeight = FontWeight.Medium,
-                                )
-                            ),
-                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.Start,
+                            verticalArrangement = Arrangement.spacedBy(1.dp),
+                        ) {
+                            Text(
+                                text = strings.sunriseLabel,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.62f),
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
+                                ),
+                            )
+                            Text(
+                                text = sunriseShort,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.90f),
+                                        fontSize = theme.chromeSp(14.5f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(1.dp),
+                        ) {
+                            Text(
+                                text = strings.dhuhrLabel,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.62f),
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
+                                ),
+                            )
+                            Text(
+                                text = dhuhrShort,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.90f),
+                                        fontSize = theme.chromeSp(14.5f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
+                            )
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            horizontalAlignment = Alignment.End,
+                            verticalArrangement = Arrangement.spacedBy(1.dp),
+                        ) {
+                            Text(
+                                text = strings.maghribLabel,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.62f),
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Normal,
+                                    ),
+                                ),
+                            )
+                            Text(
+                                text = maghribShort,
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaTabularStyle(
+                                    TextStyle(
+                                        color = Color.White.copy(alpha = 0.90f),
+                                        fontSize = theme.chromeSp(14.5f),
+                                        fontWeight = FontWeight.SemiBold,
+                                    ),
+                                ),
+                            )
+                        }
                     }
                 }
             }

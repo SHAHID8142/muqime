@@ -8,9 +8,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -60,6 +65,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -77,7 +83,10 @@ import com.muqime.app.core.calendar.TriCalendar
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeActionButtonRow
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeMotion
+import com.muqime.app.core.designsystem.MuqimePillBadge
 import com.muqime.app.core.designsystem.banglaStyle
 import com.muqime.app.core.designsystem.banglaTabularStyle
 import com.muqime.app.core.designsystem.tactileClickable
@@ -400,11 +409,12 @@ fun CalendarScreen(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = palette.mutedText,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
+                                        lineHeight = theme.chromeSp(19f),
                                         textAlign = TextAlign.Center,
                                     ),
                                 ),
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -414,11 +424,12 @@ fun CalendarScreen(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = palette.mutedText,
-                                        fontSize = theme.sp(14f),
+                                        fontSize = theme.chromeSp(14f),
+                                        lineHeight = theme.chromeSp(19f),
                                         textAlign = TextAlign.Center,
                                     ),
                                 ),
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -496,7 +507,7 @@ fun CalendarScreen(
                         ) {
                             week.forEach { date ->
                                 if (date == null) {
-                                    Spacer(modifier = Modifier.weight(1f).height(62.dp))
+                                    Spacer(modifier = Modifier.weight(1f).height(64.dp))
                                 } else {
                                     TriDateDayCell(
                                         date = date,
@@ -520,15 +531,16 @@ fun CalendarScreen(
                     }
                 }
 
-                // Quiet footer legend inside open tonal strip
-                Row(
+                // Quiet footer legend inside open tonal strip (FlowRow prevents squeezing)
+                @OptIn(ExperimentalLayoutApi::class)
+                FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(14.dp))
                         .background(palette.surfaceRecessed.copy(alpha = 0.5f))
-                        .padding(vertical = 8.dp, horizontal = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(vertical = 8.dp, horizontal = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     LegendDot(color = hijriColor, label = strings.calSystemHijri)
                     LegendDot(color = gregColor, label = strings.calSystemGregorian)
@@ -801,38 +813,61 @@ fun CalendarScreen(
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 selectedDate = holidayDate
                             }
-                            .padding(horizontal = 6.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
+                            .padding(horizontal = 6.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.Top,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Box(
                             modifier = Modifier
+                                .padding(top = 7.dp)
                                 .size(7.dp)
                                 .clip(CircleShape)
                                 .background(holidayColor),
                         )
                         Column(
                             modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
-                            Text(
-                                text = holiday.title,
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14.5f),
-                                fontWeight = FontWeight.SemiBold,
-                            )
+                            @OptIn(ExperimentalLayoutApi::class)
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                itemVerticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = holiday.title,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.onSurface,
+                                            fontSize = theme.sp(15f),
+                                            fontWeight = FontWeight.SemiBold,
+                                        ),
+                                    ),
+                                    modifier = Modifier.padding(end = 8.dp),
+                                )
+                                MuqimePillBadge(
+                                    text = TriCalendar.formatHijriFull(tri.hijri, strings.lang),
+                                    backgroundColor = palette.badgeSage.copy(alpha = 0.7f),
+                                    contentColor = palette.onBadgeSage,
+                                    baseSp = 13.5f,
+                                    cornerRadius = 8.dp,
+                                    horizontalPadding = 8.dp,
+                                    verticalPadding = 2.dp,
+                                    tabular = true,
+                                )
+                            }
                             Text(
                                 text = "${TriCalendar.formatGregorianFull(tri.gregorian, strings.lang)}  ·  ${TriCalendar.formatBanglaFull(tri.bangla, strings.lang)}",
-                                color = palette.mutedText,
-                                fontSize = theme.sp(12f),
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = palette.mutedText,
+                                        fontSize = theme.sp(14f),
+                                        lineHeight = theme.sp(20f),
+                                    ),
+                                ),
                             )
                         }
-                        Text(
-                            text = TriCalendar.formatHijriFull(tri.hijri, strings.lang),
-                            color = palette.brandPine,
-                            fontSize = theme.sp(12.5f),
-                            fontWeight = FontWeight.SemiBold,
-                        )
                     }
                 }
             }
@@ -911,10 +946,12 @@ private fun LegendDot(color: Color, label: String) {
         )
         Text(
             text = label,
+            maxLines = 1,
+            softWrap = false,
             style = banglaStyle(
                 TextStyle(
                     color = theme.palette.mutedText,
-                    fontSize = theme.sp(14f),
+                    fontSize = theme.chromeSp(14f),
                     fontWeight = FontWeight.Medium,
                 ),
             ),
@@ -981,9 +1018,10 @@ private fun TriDateDayCell(
         if (holiday != null) "$base, ${holiday.title}" else base
     }
 
-    Box(
+    val density = LocalDensity.current
+    BoxWithConstraints(
         modifier = modifier
-            .height(62.dp)
+            .height(64.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(bgColor)
             .then(borderMod)
@@ -1000,12 +1038,16 @@ private fun TriDateDayCell(
                     .background(if (isSelected) palette.surface else holidayColor),
             )
         }
-        val compactSubScale = min(theme.textSize.scale, 1.15f)
-        val subDigitSize = (12.5f * compactSubScale).sp
+        // Derive physical cell-fitted sizes directly from actual cell width so two 2-digit
+        // Bangla dates (e.g. ২৯ and ১৪) ALWAYS keep a clean gap and never merge into ২৯১৪.
+        val cellW = maxWidth
+        val topDigitSp = with(density) { (cellW * 0.37f).coerceIn(14.dp, 17.5.dp).toSp() }
+        val subDigitSp = with(density) { (cellW * 0.24f).coerceIn(9.5.dp, 11.5.dp).toSp() }
+        val subLineSp = with(density) { (cellW * 0.28f).coerceIn(11.dp, 13.5.dp).toSp() }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 2.dp, vertical = 5.dp),
+                .padding(horizontal = 2.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -1013,26 +1055,27 @@ private fun TriDateDayCell(
                 text = TriCalendar.toLocalizedDigits(topNum, lang),
                 style = TextStyle(
                     color = effectiveTopColor,
-                    fontSize = theme.sp(16f),
+                    fontSize = topDigitSp,
                     fontWeight = FontWeight.Bold,
-                    lineHeight = theme.sp(18f),
+                    lineHeight = topDigitSp,
                     fontFeatureSettings = "tnum",
                     platformStyle = PlatformTextStyle(includeFontPadding = false),
                 ),
                 maxLines = 1,
+                softWrap = false,
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = TriCalendar.toLocalizedDigits(subLeftNum, lang),
                     style = TextStyle(
-                        color = if (isSelected) palette.surface.copy(alpha = 0.88f) else subLeftColor,
-                        fontSize = subDigitSize,
-                        fontWeight = FontWeight.Medium,
-                        lineHeight = (14f * compactSubScale).sp,
+                        color = if (isSelected) palette.surface.copy(alpha = 0.90f) else subLeftColor,
+                        fontSize = subDigitSp,
+                        fontWeight = FontWeight.SemiBold,
+                        lineHeight = subLineSp,
                         fontFeatureSettings = "tnum",
                         platformStyle = PlatformTextStyle(includeFontPadding = false),
                     ),
@@ -1042,10 +1085,10 @@ private fun TriDateDayCell(
                 Text(
                     text = TriCalendar.toLocalizedDigits(subRightNum, lang),
                     style = TextStyle(
-                        color = if (isSelected) palette.surface.copy(alpha = 0.76f) else subRightColor,
-                        fontSize = subDigitSize,
+                        color = if (isSelected) palette.surface.copy(alpha = 0.74f) else subRightColor,
+                        fontSize = subDigitSp,
                         fontWeight = FontWeight.Medium,
-                        lineHeight = (14f * compactSubScale).sp,
+                        lineHeight = subLineSp,
                         fontFeatureSettings = "tnum",
                         platformStyle = PlatformTextStyle(includeFontPadding = false),
                     ),
@@ -1070,6 +1113,7 @@ private fun <T> CalendarSystemPill(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .height(IntrinsicSize.Min)
             .clip(RoundedCornerShape(14.dp))
             .background(palette.surfaceRecessed)
             .padding(4.dp),
@@ -1088,18 +1132,26 @@ private fun <T> CalendarSystemPill(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(38.dp)
+                    .fillMaxHeight()
+                    .heightIn(min = 42.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(bg)
-                    .clickable(role = Role.Tab) { onSelect(value) },
+                    .clickable(role = Role.Tab) { onSelect(value) }
+                    .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = label,
-                    color = textColor,
-                    fontSize = theme.sp(14f),
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                    style = banglaStyle(
+                        TextStyle(
+                            color = textColor,
+                            fontSize = theme.chromeSp(14f),
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            textAlign = TextAlign.Center,
+                        ),
+                    ),
                     maxLines = 1,
+                    softWrap = false,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -1305,11 +1357,13 @@ private fun CalendarJumpSheet(
                 }
             }
 
-            // 3x4 12-Month Grid (1-tap any month)
+            // 3x4 12-Month Grid (1-tap any month, full label readability without ellipsis clipping)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 (1..12).chunked(3).forEach { rowMonths ->
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         rowMonths.forEach { month ->
@@ -1317,6 +1371,7 @@ private fun CalendarJumpSheet(
                             Box(
                                 modifier = Modifier
                                     .weight(1f)
+                                    .fillMaxHeight()
                                     .heightIn(min = 44.dp)
                                     .clip(RoundedCornerShape(12.dp))
                                     .background(
@@ -1325,7 +1380,8 @@ private fun CalendarJumpSheet(
                                     .clickable(role = Role.Button) {
                                         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                         pickedMonth = month
-                                    },
+                                    }
+                                    .padding(horizontal = 4.dp, vertical = 6.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
@@ -1333,13 +1389,14 @@ private fun CalendarJumpSheet(
                                     style = banglaStyle(
                                         TextStyle(
                                             color = if (isSelected) palette.surface else palette.onSurface,
-                                            fontSize = theme.sp(14f),
+                                            fontSize = theme.chromeSp(14f),
+                                            lineHeight = theme.chromeSp(18f),
                                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                            textAlign = TextAlign.Center,
                                         ),
                                     ),
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(horizontal = 6.dp),
                                 )
                             }
                         }
@@ -1380,52 +1437,60 @@ private fun CalendarJumpSheet(
                 }
             }
 
-            // Actions: Today + Go (48dp touch height, Lime primary CTA)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onJumpToday,
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(999.dp),
-                    border = BorderStroke(1.dp, palette.hairline),
-                ) {
-                    Text(
-                        text = strings.calendarTodayBtn,
-                        style = banglaStyle(
-                            TextStyle(
-                                color = palette.onSurface,
-                                fontSize = theme.sp(14.5f),
-                                fontWeight = FontWeight.SemiBold,
+            // Actions: Today + Go (responsive auto-stacking, 48dp touch height, Lime primary CTA)
+            MuqimeActionButtonRow(
+                secondaryWeight = 1f,
+                primaryWeight = 1.5f,
+                primaryFirstWhenStacked = true,
+                secondary = {
+                    OutlinedButton(
+                        onClick = onJumpToday,
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        shape = RoundedCornerShape(999.dp),
+                        border = BorderStroke(1.dp, palette.hairline),
+                    ) {
+                        Text(
+                            text = strings.calendarTodayBtn,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.chromeSp(14.5f),
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
                             ),
+                        )
+                    }
+                },
+                primary = {
+                    Button(
+                        onClick = { onApply(pickedYear, pickedMonth, clampedDay) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        shape = RoundedCornerShape(999.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = palette.primary,
+                            contentColor = palette.onPrimary,
                         ),
-                    )
-                }
-                Button(
-                    onClick = { onApply(pickedYear, pickedMonth, clampedDay) },
-                    modifier = Modifier
-                        .weight(1.5f)
-                        .heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(999.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.primary,
-                        contentColor = palette.onPrimary,
-                    ),
-                ) {
-                    Text(
-                        text = strings.calJumpGoBtn,
-                        style = banglaStyle(
-                            TextStyle(
-                                fontSize = theme.sp(15f),
-                                fontWeight = FontWeight.Bold,
+                    ) {
+                        Text(
+                            text = strings.calJumpGoBtn,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
+                            style = banglaStyle(
+                                TextStyle(
+                                    fontSize = theme.chromeSp(15f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
                             ),
-                        ),
-                    )
-                }
-            }
+                        )
+                    }
+                },
+            )
         }
     }
 }

@@ -55,11 +55,14 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.muqime.app.core.audio.OfflineAudioManager
 import com.muqime.app.core.audio.OfflineDownloadStatus
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeButtonContentPadding
 import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.banglaStyle
 
@@ -202,15 +205,19 @@ fun OfflineAudioSettingsSection(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 48.dp),
+                        contentPadding = MuqimeButtonContentPadding,
                         shape = RoundedCornerShape(14.dp),
                         border = BorderStroke(1.dp, palette.hairline),
                     ) {
                         Text(
                             text = if (isBn) "বিরতি / বাতিল" else "Pause / Cancel",
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Ellipsis,
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.onSurface,
-                                    fontSize = theme.sp(14.5f),
+                                    fontSize = theme.chromeSp(14.5f),
                                     fontWeight = FontWeight.SemiBold,
                                 ),
                             ),
@@ -366,7 +373,8 @@ fun OfflineAudioSettingsSection(
                         modifier = Modifier
                             .fillMaxWidth()
                             .heightIn(min = 50.dp),
-                        shape = RoundedCornerShape(999.dp),
+                        contentPadding = MuqimeButtonContentPadding,
+                        shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = palette.primary,
                             contentColor = palette.onPrimary,
@@ -379,16 +387,19 @@ fun OfflineAudioSettingsSection(
                         )
                         Spacer(Modifier.size(8.dp))
                         val btnText = if (snapshot.downloadableReadyCount > 0) {
-                            if (isBn) "সব অডিও ডাউনলোড করুন (বাকি সম্পূর্ণ করুন)" else "Resume Full Offline Download"
+                            if (isBn) "বাকি অডিও ডাউনলোড করুন" else "Resume Offline Download"
                         } else {
                             if (isBn) "সব অডিও ডাউনলোড করুন" else "Download All Audio"
                         }
                         Text(
                             text = btnText,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            textAlign = TextAlign.Center,
                             style = banglaStyle(
                                 TextStyle(
                                     color = palette.onPrimary,
-                                    fontSize = theme.sp(15f),
+                                    fontSize = theme.chromeSp(15f),
                                     fontWeight = FontWeight.Bold,
                                 ),
                             ),
@@ -590,9 +601,13 @@ fun OfflineAudioSettingsSection(
                 ) {
                     Text(
                         text = if (isBn) "মুছে ফেলুন" else "Delete",
-                        color = palette.destructiveInk,
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.destructiveInk,
+                                fontSize = theme.chromeSp(14.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             },
@@ -600,7 +615,7 @@ fun OfflineAudioSettingsSection(
                 TextButton(onClick = { showDeleteConfirm = false }) {
                     Text(
                         text = if (isBn) "বাতিল" else "Cancel",
-                        fontSize = theme.sp(14.5f),
+                        style = banglaStyle(TextStyle(fontSize = theme.chromeSp(14.5f))),
                     )
                 }
             },
@@ -635,14 +650,21 @@ fun OfflineAudioSettingsSection(
                 ) {
                     Text(
                         text = if (isBn) "ডাউনলোড করুন" else "Download",
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                fontSize = theme.chromeSp(14.5f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showMobileDataConfirm = false }) {
-                    Text(text = if (isBn) "না" else "Cancel", fontSize = theme.sp(14.5f))
+                    Text(
+                        text = if (isBn) "না" else "Cancel",
+                        style = banglaStyle(TextStyle(fontSize = theme.chromeSp(14.5f))),
+                    )
                 }
             },
         )
@@ -677,8 +699,12 @@ fun OfflineAudioSettingsSection(
                 ) {
                     Text(
                         text = if (isBn) "মোবাইল ডেটায় নামান" else "Use mobile data",
-                        fontSize = theme.sp(14.5f),
-                        fontWeight = FontWeight.Bold,
+                        style = banglaStyle(
+                            TextStyle(
+                                fontSize = theme.chromeSp(14f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
                     )
                 }
             },
@@ -690,8 +716,8 @@ fun OfflineAudioSettingsSection(
                     },
                 ) {
                     Text(
-                        text = if (isBn) "Wi-Fi এর অপেক্ষায় রাখুন" else "Wait for Wi-Fi",
-                        fontSize = theme.sp(14.5f),
+                        text = if (isBn) "Wi-Fi-এর অপেক্ষা" else "Wait for Wi-Fi",
+                        style = banglaStyle(TextStyle(fontSize = theme.chromeSp(14f))),
                     )
                 }
             },
