@@ -1153,7 +1153,7 @@ private fun CalendarJumpSheet(
                         modifier = Modifier.weight(1f),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        items(yearsList) { yr ->
+                        items(yearsList, key = { it }, contentType = { "year_pill" }) { yr ->
                             val isSel = yr == pickedYear
                             Box(
                                 modifier = Modifier
@@ -1250,7 +1250,7 @@ private fun CalendarJumpSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                items(daysList) { day ->
+                items(daysList, key = { it }, contentType = { "day_pill" }) { day ->
                     val isSel = day == clampedDay
                     Box(
                         modifier = Modifier

@@ -12,19 +12,21 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
@@ -72,6 +74,7 @@ import com.muqime.app.core.calendar.TriCalendar
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeTheme
 import com.muqime.app.core.designsystem.ThemeMode
 import com.muqime.app.feature.calendar.CalendarScreen
@@ -278,28 +281,50 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
     val hijriDate = formatLocalizedHijriDate(today, strings.lang)
     val secondaryDates = formatLocalizedSecondaryDates(uiState.now.atZone(zoneId), strings.lang)
 
-    // Opaque physical slide transitions (zero translucent fading overlap / screenshot vanishing effect)
+    val motionEnabled = MuqimeMotion.rememberEnabled()
+    fun motionMs(ms: Int) = MuqimeMotion.duration(ms, motionEnabled)
+
+    val rootPopEnter = {
+        slideInHorizontally(
+            animationSpec = tween(motionMs(250), easing = MuqimeMotion.EmphasizedDecelerate),
+        ) { -it / 5 } + fadeIn(tween(motionMs(240), easing = MuqimeMotion.EmphasizedDecelerate))
+    }
+    val rootPopExit = { swipeEdge: Int ->
+        slideOutHorizontally(
+            animationSpec = tween(motionMs(210), easing = MuqimeMotion.EmphasizedAccelerate),
+        ) { fullWidth ->
+            if (swipeEdge == 1) -fullWidth / 4 else fullWidth / 4
+        } + fadeOut(tween(motionMs(200), easing = MuqimeMotion.EmphasizedAccelerate))
+    }
+
+    // Material 3 Shared Axis X hierarchical & predictive-back transitions (ZERO scaleOut zoom-out)
     NavHost(
         navController = rootNavController,
         startDestination = MuqimeChildRoutes.TABS,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         enterTransition = {
-            slideInHorizontally(tween(260, easing = FastOutSlowInEasing)) { it }
+            slideInHorizontally(
+                animationSpec = tween(motionMs(280), easing = MuqimeMotion.EmphasizedDecelerate),
+            ) { it / 5 } + fadeIn(tween(motionMs(240), easing = MuqimeMotion.EmphasizedDecelerate))
         },
         exitTransition = {
-            slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 5 }
+            slideOutHorizontally(
+                animationSpec = tween(motionMs(190), easing = MuqimeMotion.EmphasizedAccelerate),
+            ) { -it / 10 } + fadeOut(tween(motionMs(180), easing = MuqimeMotion.EmphasizedAccelerate))
         },
-        popEnterTransition = {
-            slideInHorizontally(tween(240, easing = FastOutSlowInEasing)) { -it / 5 }
-        },
-        popExitTransition = {
-            slideOutHorizontally(tween(240, easing = FastOutSlowInEasing)) { it }
-        },
+        popEnterTransition = { rootPopEnter() },
+        popExitTransition = { rootPopExit(0) },
+        predictivePopEnterTransition = { rootPopEnter() },
+        predictivePopExitTransition = { swipeEdge -> rootPopExit(swipeEdge) },
     ) {
         composable(MuqimeChildRoutes.TABS) {
             Scaffold(
-                modifier = Modifier.fillMaxSize(),
-                containerColor = palette.surface,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 bottomBar = {
                     Column {
                         HorizontalDivider(thickness = 1.dp, color = palette.hairline)
@@ -348,9 +373,16 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                 NavHost(
                     navController = tabsNavController,
                     startDestination = MuqimeTab.HOME.route,
-                    modifier = Modifier.padding(innerPadding),
-                    enterTransition = { fadeIn(tween(150)) },
-                    exitTransition = { fadeOut(tween(110)) },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.background)
+                        .padding(innerPadding),
+                    enterTransition = { fadeIn(tween(motionMs(160), easing = MuqimeMotion.EmphasizedDecelerate)) },
+                    exitTransition = { fadeOut(tween(motionMs(120), easing = MuqimeMotion.EmphasizedAccelerate)) },
+                    popEnterTransition = { fadeIn(tween(motionMs(160), easing = MuqimeMotion.EmphasizedDecelerate)) },
+                    popExitTransition = { fadeOut(tween(motionMs(120), easing = MuqimeMotion.EmphasizedAccelerate)) },
+                    predictivePopEnterTransition = { fadeIn(tween(motionMs(160), easing = MuqimeMotion.EmphasizedDecelerate)) },
+                    predictivePopExitTransition = { _ -> fadeOut(tween(motionMs(120), easing = MuqimeMotion.EmphasizedAccelerate)) },
                 ) {
                     composable(MuqimeTab.HOME.route) {
                         val homeState = buildHomeDashboardState(
@@ -366,55 +398,73 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                             curriculum = curriculum,
                             completedIds = remember(learnProgressVersion) { progressStore.completedLessonIds() },
                         )
-                        HomeScreen(
-                            state = homeState,
-                            listState = homeListState,
-                            heroContent = {
-                                PrayerHeroCard(
-                                    snapshot = uiState.nextSnapshot,
-                                    schedule = uiState.schedule,
-                                    now = uiState.now,
-                                    actionLabel = if (isBn) "সব ওয়াক্ত" else "All times",
-                                    onPressNextPrayer = {
-                                        navigateToTab(MuqimeTab.PRAYER, recordHistory = true)
-                                    },
-                                )
-                            },
-                            onPickCity = { showHomeCityPicker = true },
-                            onOpenSettings = { rootNavController.navigate(MuqimeChildRoutes.SETTINGS) },
-                            onOpenQibla = { rootNavController.navigate(MuqimeChildRoutes.QIBLA) },
-                            onOpenCalendar = { rootNavController.navigate(MuqimeChildRoutes.CALENDAR) },
-                            onOpenLearn = { navigateToTab(MuqimeTab.LEARN, recordHistory = true) },
-                            onOpenSurahLibrary = {
-                                rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
-                            },
-                            onOpenDuaLibrary = {
-                                rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
-                            },
-                            onOpenNextLesson = { lessonId ->
-                                rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, 0))
-                            },
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background),
+                        ) {
+                            HomeScreen(
+                                state = homeState,
+                                listState = homeListState,
+                                heroContent = {
+                                    PrayerHeroCard(
+                                        snapshot = uiState.nextSnapshot,
+                                        schedule = uiState.schedule,
+                                        now = uiState.now,
+                                        actionLabel = if (isBn) "সব ওয়াক্ত" else "All times",
+                                        onPressNextPrayer = {
+                                            navigateToTab(MuqimeTab.PRAYER, recordHistory = true)
+                                        },
+                                    )
+                                },
+                                onPickCity = { showHomeCityPicker = true },
+                                onOpenSettings = { rootNavController.navigate(MuqimeChildRoutes.SETTINGS) },
+                                onOpenQibla = { rootNavController.navigate(MuqimeChildRoutes.QIBLA) },
+                                onOpenCalendar = { rootNavController.navigate(MuqimeChildRoutes.CALENDAR) },
+                                onOpenLearn = { navigateToTab(MuqimeTab.LEARN, recordHistory = true) },
+                                onOpenSurahLibrary = {
+                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
+                                },
+                                onOpenDuaLibrary = {
+                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
+                                },
+                                onOpenNextLesson = { lessonId ->
+                                    rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, 0))
+                                },
+                            )
+                        }
                     }
 
                     composable(MuqimeTab.PRAYER.route) {
-                        PrayerTimesScreen(uiState = uiState, store = store)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background),
+                        ) {
+                            PrayerTimesScreen(uiState = uiState, store = store)
+                        }
                     }
 
                     composable(MuqimeTab.LEARN.route) {
-                        LearnHubScreen(
-                            curriculum = curriculum,
-                            selectedCategory = learnCategory,
-                            onSelectCategory = { learnCategory = it },
-                            listStates = learnListStates,
-                            progressVersion = learnProgressVersion,
-                            onOpenLesson = { lessonId, stepIndex ->
-                                rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, stepIndex))
-                            },
-                            onOpenQuiz = { unitId ->
-                                rootNavController.navigate(MuqimeChildRoutes.learnQuiz(unitId))
-                            },
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background),
+                        ) {
+                            LearnHubScreen(
+                                curriculum = curriculum,
+                                selectedCategory = learnCategory,
+                                onSelectCategory = { learnCategory = it },
+                                listStates = learnListStates,
+                                progressVersion = learnProgressVersion,
+                                onOpenLesson = { lessonId, stepIndex ->
+                                    rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, stepIndex))
+                                },
+                                onOpenQuiz = { unitId ->
+                                    rootNavController.navigate(MuqimeChildRoutes.learnQuiz(unitId))
+                                },
+                            )
+                        }
                     }
 
                     composable(MuqimeTab.MORE.route) {
@@ -424,55 +474,63 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                             ThemeMode.DARK -> strings.themeDark
                         }
                         val settingsSummary = "${uiState.language.labelNative} · $themeLabel · ${strings.madhabTitle(uiState.asrMadhab)}"
-                        MoreScreen(
-                            state = MoreScreenState(
-                                cityDisplay = cityDisplay,
-                                hijriDate = hijriDate,
-                                qiblaSummary = "$qiblaSummary · $cityDisplay",
-                                settingsSummary = settingsSummary,
-                                versionLabel = "v${BuildConfig.VERSION_NAME}",
-                            ),
-                            listState = moreListState,
-                            onOpenQibla = { rootNavController.navigate(MuqimeChildRoutes.QIBLA) },
-                            onOpenCalendar = { rootNavController.navigate(MuqimeChildRoutes.CALENDAR) },
-                            onOpenSurahLibrary = {
-                                rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
-                            },
-                            onOpenDuaLibrary = {
-                                rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
-                            },
-                            onOpenWuduCourse = {
-                                rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.WUDU))
-                            },
-                            onOpenSettings = { rootNavController.navigate(MuqimeChildRoutes.SETTINGS) },
-                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(MaterialTheme.colorScheme.background),
+                        ) {
+                            MoreScreen(
+                                state = MoreScreenState(
+                                    cityDisplay = cityDisplay,
+                                    hijriDate = hijriDate,
+                                    qiblaSummary = "$qiblaSummary · $cityDisplay",
+                                    settingsSummary = settingsSummary,
+                                    versionLabel = "v${BuildConfig.VERSION_NAME}",
+                                ),
+                                listState = moreListState,
+                                onOpenQibla = { rootNavController.navigate(MuqimeChildRoutes.QIBLA) },
+                                onOpenCalendar = { rootNavController.navigate(MuqimeChildRoutes.CALENDAR) },
+                                onOpenSurahLibrary = {
+                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
+                                },
+                                onOpenDuaLibrary = {
+                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
+                                },
+                                onOpenWuduCourse = {
+                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.WUDU))
+                                },
+                                onOpenSettings = { rootNavController.navigate(MuqimeChildRoutes.SETTINGS) },
+                            )
+                        }
                     }
                 }
             }
         }
 
-        // Pushed Child Screens (Full-screen opaque SafeDrawing Scaffold + crisp horizontal slide)
+        // Pushed Child Screens (Full-screen opaque background + Shared Axis X horizontal glide)
         composable(MuqimeChildRoutes.QIBLA) {
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 QiblaScreen(
                     city = uiState.city,
                     onBack = { rootNavController.popBackStack() },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }
         }
 
         composable(MuqimeChildRoutes.CALENDAR) {
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 CalendarScreen(
                     onBack = { rootNavController.popBackStack() },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                     dayPrayerPreview = { date ->
                         val sched = PrayerCalculator.computeDay(
                             city = uiState.city,
@@ -492,14 +550,15 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
 
         composable(MuqimeChildRoutes.SETTINGS) {
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 SettingsScreen(
                     uiState = uiState,
                     store = store,
                     onBack = { rootNavController.popBackStack() },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }
         }
@@ -512,7 +571,8 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
             val cat = runCatching { LearnCategory.valueOf(catName) }.getOrDefault(LearnCategory.SURAH)
             val title = if (isBn) cat.labelBn else cat.labelEn
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 LearnHubScreen(
@@ -529,7 +589,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     onOpenQuiz = { unitId ->
                         rootNavController.navigate(MuqimeChildRoutes.learnQuiz(unitId))
                     },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }
         }
@@ -544,7 +604,8 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
             val lessonId = entry.arguments?.getString("lessonId").orEmpty()
             val stepIndex = entry.arguments?.getInt("stepIndex") ?: 0
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 LearnLessonPlayerScreen(
@@ -552,7 +613,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     initialStep = stepIndex,
                     onBack = { rootNavController.popBackStack() },
                     onProgressChanged = { learnProgressVersion++ },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }
         }
@@ -563,14 +624,15 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
         ) { entry ->
             val unitId = entry.arguments?.getString("unitId").orEmpty()
             Scaffold(
-                containerColor = palette.surface,
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
                 contentWindowInsets = WindowInsets.safeDrawing,
             ) { childPadding ->
                 LearnQuizScreen(
                     unitId = unitId,
                     onBack = { rootNavController.popBackStack() },
                     onProgressChanged = { learnProgressVersion++ },
-                    modifier = Modifier.padding(childPadding),
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }
         }
@@ -661,5 +723,13 @@ private fun homeLessonIconRes(lessonId: String): Int = when (lessonId) {
     "3.4" -> R.drawable.learn_3_4_closing
     "3.5" -> R.drawable.learn_3_5_post_salah_clay
     "3.6" -> R.drawable.learn_3_6_daily_duas_clay
+    "4.1" -> R.drawable.sunrise_clay
+    "4.2" -> R.drawable.learn_2_2_fajr_2rakah
+    "4.3" -> R.drawable.learn_2_4_four_rakah
+    "4.4" -> R.drawable.lesson_2_5_scale_sahw
+    "5.1" -> R.drawable.isha_night_clay
+    "5.2" -> R.drawable.home_sanctuary_lantern_clay
+    "5.3" -> R.drawable.calendar_hijri_clay
+    "5.4" -> R.drawable.learn_3_5_post_salah_clay
     else -> R.drawable.surah_library_mushaf_clay
 }

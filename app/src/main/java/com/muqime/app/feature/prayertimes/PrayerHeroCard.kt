@@ -1,8 +1,7 @@
 package com.muqime.app.feature.prayertimes
 
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -36,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
@@ -115,7 +115,10 @@ fun PrayerHeroCard(
 
     val animatedProgress = animateFloatAsState(
         targetValue = snapshot.progress.coerceIn(0.03f, 1f),
-        animationSpec = spring(stiffness = Spring.StiffnessLow),
+        animationSpec = tween(
+            durationMillis = 280,
+            easing = MuqimeMotion.EmphasizedDecelerate,
+        ),
         label = "hero_progress",
     )
 

@@ -1,8 +1,11 @@
 package com.muqime.app.core.designsystem
 
-import androidx.compose.animation.core.Spring
+import android.animation.ValueAnimator
+import android.content.Context
+import android.provider.Settings
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,33 +27,61 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Tactile spring press scale for Gen-Z smooth, responsive cards & rows.
+ * Calm, non-bouncy Material 3 motion specs honoring Android system animation scale.
+ */
+object MuqimeMotion {
+    val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1.0f)
+    val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)
+
+    fun areAnimationsEnabled(context: Context): Boolean {
+        val globalScale = runCatching {
+            Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.ANIMATOR_DURATION_SCALE,
+                1f,
+            )
+        }.getOrDefault(1f)
+        return globalScale > 0f && ValueAnimator.areAnimatorsEnabled()
+    }
+
+    @Composable
+    fun rememberEnabled(): Boolean {
+        val context = LocalContext.current
+        return remember(context) { areAnimationsEnabled(context) }
+    }
+
+    fun duration(ms: Int, enabled: Boolean): Int = if (enabled) ms else 0
+}
+
+/**
+ * Restrained tactile press feedback (subtle opacity dip, zero bouncy scaling).
  */
 fun Modifier.tactileClickable(
     enabled: Boolean = true,
     role: Role? = Role.Button,
-    pressedScale: Float = 0.975f,
+    pressedScale: Float = 0.985f,
     onClick: () -> Unit,
 ): Modifier = composed {
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (isPressed && enabled) pressedScale else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium,
+    val motionEnabled = MuqimeMotion.rememberEnabled()
+    val alpha by animateFloatAsState(
+        targetValue = if (isPressed && enabled) 0.78f else 1f,
+        animationSpec = tween(
+            durationMillis = MuqimeMotion.duration(140, motionEnabled),
+            easing = MuqimeMotion.EmphasizedDecelerate,
         ),
-        label = "tactileScale",
+        label = "tactileAlpha",
     )
     this
         .graphicsLayer {
-            scaleX = scale
-            scaleY = scale
+            this.alpha = alpha
         }
         .clickable(
             interactionSource = interactionSource,

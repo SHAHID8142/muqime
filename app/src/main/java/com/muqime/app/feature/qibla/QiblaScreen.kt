@@ -10,9 +10,8 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -443,11 +442,8 @@ private fun IslamicHardwareCompassDial(
 
     val kaabaBitmap = ImageBitmap.imageResource(id = R.drawable.kaaba_qibla_clay)
     val kaabaScale by animateFloatAsState(
-        targetValue = if (isAligned) 1.14f else 1.0f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMediumLow,
-        ),
+        targetValue = if (isAligned) 1.12f else 1.0f,
+        animationSpec = tween(durationMillis = 180),
         label = "kaabaScale",
     )
 

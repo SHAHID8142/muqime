@@ -42,6 +42,7 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.MuqimeSpacing
 import com.muqime.app.core.designsystem.banglaStyle
@@ -78,7 +79,12 @@ fun PrayerRowList(
         shadowElevation = 0.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .animateContentSize(),
+            .animateContentSize(
+                animationSpec = tween(
+                    durationMillis = 200,
+                    easing = MuqimeMotion.EmphasizedDecelerate,
+                ),
+            ),
     ) {
         Column {
             rows.forEachIndexed { idx, row ->

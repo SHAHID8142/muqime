@@ -9,6 +9,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -296,6 +300,7 @@ fun PrayerEditSheet(
 
                         AnimatedContent(
                             targetState = draft.timeMode,
+                            transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(140)) },
                             label = "time_mode_content",
                         ) { mode ->
                             if (mode == TimeMode.AUTO) {

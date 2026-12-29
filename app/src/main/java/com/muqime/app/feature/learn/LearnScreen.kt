@@ -2,6 +2,11 @@ package com.muqime.app.feature.learn
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -104,6 +109,7 @@ import com.muqime.app.R
 import com.muqime.app.core.designsystem.AppLanguage
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
+import com.muqime.app.core.designsystem.MuqimeMotion
 import com.muqime.app.core.designsystem.MuqimeRadius
 import com.muqime.app.core.designsystem.SculptedCard
 import com.muqime.app.core.designsystem.banglaStyle
@@ -482,7 +488,11 @@ fun LearnHubScreen(
                                 }
                             }
 
-                            itemsIndexed(surahEntries, key = { _, e -> "surah_${e.lessonId}_${e.stepIndex}" }) { idx, entry ->
+                            itemsIndexed(
+                                surahEntries,
+                                key = { _, e -> "surah_${e.lessonId}_${e.stepIndex}" },
+                                contentType = { _, _ -> "surah_index" },
+                            ) { idx, entry ->
                                 val ayahCount = entry.step.ayahs.size
                                 val memCount = entry.step.ayahs.count { "${entry.step.id}:${it.number}" in memorizedAyahs }
                                 val allMem = ayahCount > 0 && memCount == ayahCount
@@ -598,7 +608,11 @@ fun LearnHubScreen(
                                 }
                             }
 
-                            items(duaGroups, key = { "dua_grp_${it.lessonId}" }) { group ->
+                            items(
+                                duaGroups,
+                                key = { "dua_grp_${it.lessonId}" },
+                                contentType = { "dua_group" },
+                            ) { group ->
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -1235,7 +1249,11 @@ fun LearnLessonPlayerScreen(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 contentPadding = PaddingValues(vertical = 2.dp),
             ) {
-                itemsIndexed(steps) { idx, st ->
+                itemsIndexed(
+                    steps,
+                    key = { _, st -> "step_pill_${st.id}" },
+                    contentType = { _, _ -> "step_pill" },
+                ) { idx, st ->
                     val selected = idx == pagerState.currentPage
                     val rawLabel = if (isBn) st.headingBn else st.headingEn
                     val shortLabel = rawLabel.substringBefore(" (").removePrefix("সূরা ").removePrefix("Surah ")
@@ -1303,7 +1321,15 @@ fun LearnLessonPlayerScreen(
                                     tint = palette.mutedText,
                                 )
                             }
-                            AnimatedVisibility(visible = showIkhtilaf) {
+                            AnimatedVisibility(
+                                visible = showIkhtilaf,
+                                enter = expandVertically(
+                                    animationSpec = tween(220, easing = MuqimeMotion.EmphasizedDecelerate),
+                                ) + fadeIn(tween(180)),
+                                exit = shrinkVertically(
+                                    animationSpec = tween(180, easing = MuqimeMotion.EmphasizedAccelerate),
+                                ) + fadeOut(tween(140)),
+                            ) {
                                 Text(
                                     text = ikhtilafText,
                                     style = banglaStyle(
@@ -1896,7 +1922,15 @@ private fun GuidedStepCard(
                     }
                 }
 
-                AnimatedVisibility(visible = showInlineSurah) {
+                AnimatedVisibility(
+                    visible = showInlineSurah,
+                    enter = expandVertically(
+                        animationSpec = tween(240, easing = MuqimeMotion.EmphasizedDecelerate),
+                    ) + fadeIn(tween(200)),
+                    exit = shrinkVertically(
+                        animationSpec = tween(180, easing = MuqimeMotion.EmphasizedAccelerate),
+                    ) + fadeOut(tween(140)),
+                ) {
                     Column(
                         modifier = Modifier.fillMaxWidth(),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
