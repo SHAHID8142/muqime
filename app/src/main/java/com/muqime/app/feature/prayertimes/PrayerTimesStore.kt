@@ -219,6 +219,7 @@ class PrayerTimesStore(private val appContext: Context) {
             method = p.calcMethod,
             madhab = p.asrMadhab,
             configs = mergedConfigs,
+            lang = p.language,
         )
         PersistentPrayerNotification.updateOrCancel(
             context = appContext,
@@ -252,6 +253,7 @@ class PrayerTimesStore(private val appContext: Context) {
                 method = p.calcMethod,
                 madhab = p.asrMadhab,
                 configs = mergedConfigs,
+                lang = p.language,
             )
             PersistentPrayerNotification.updateOrCancel(
                 context = context,

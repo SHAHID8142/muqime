@@ -13,4 +13,10 @@
     <color name="notif_slot_active_time">#FFFFFF</color>
     <color name="notif_progress_track">#2012291E</color>
     <color name="notif_progress_fill">#184A32</color>
+    <color name="notif_alarm_stop_bg">#A8EA3B</color>
+    <color name="notif_alarm_stop_stroke">#260E291B</color>
+    <color name="notif_alarm_stop_fg">#0E291B</color>
+    <color name="notif_alarm_snooze_bg">#EBF2ED</color>
+    <color name="notif_alarm_snooze_stroke">#2612291E</color>
+    <color name="notif_alarm_snooze_fg">#123524</color>
 </resources>
