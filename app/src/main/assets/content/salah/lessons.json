@@ -576,10 +576,10 @@
       "lessons": [
         {
           "id": "2.0",
-          "title_bn": "নামাজের শর্তসমূহ (বাইরের ফরজ)",
+          "title_bn": "নামাজের শর্তসমূহ",
           "title_en": "Prerequisites of Salah",
           "duration_min": 3,
-          "layout_mode": "paged",
+          "layout_mode": "scroll",
           "steps": [
             {
               "id": "2.0-s1",
@@ -673,12 +673,16 @@
               "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
               "illustration_asset": "lesson_1_1_niyyah"
             }
-          ]
+          ],
+          "summary_title_bn": "এক নজরে নামাজের বাইরের শর্তসমূহ",
+          "summary_title_en": "Prerequisites of Salah at a Glance",
+          "summary_highlight_bn": "নামাজ শুরু করার আগেই ৬টি বিষয় নিশ্চিত করুন: শরীর পাক · পোশাক পাক · স্থান পাক · সতর ঢাকা · কিবলামুখী · সঠিক ওয়াক্ত ও নিয়ত।",
+          "summary_highlight_en": "Confirm before starting Salah: pure body, clothes & place · covered Awrah · facing Qibla · valid time & intention."
         },
         {
           "id": "2.1",
-          "title_bn": "নামাজের রুকন ও ভঙ্গিমা (পূর্ণ আরবি ও অডিওসহ)",
-          "title_en": "Core Postures & Pillars (with Inline Arabic & Audio)",
+          "title_bn": "নামাজের রুকন ও ভঙ্গিমা",
+          "title_en": "Core Postures & Pillars",
           "duration_min": 8,
           "steps": [
             {
@@ -1195,11 +1199,16 @@
               "woman_note_bn": "বাম নিতম্বের ওপর বসা (তাওয়াররুক) অবস্থা বজায় রেখেই প্রথমে ডান কাঁধের দিকে এবং পরে বাম কাঁধের দিকে মুখ ঘুরিয়ে 'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ' বলে নামাজ শেষ করবেন।",
               "woman_note_en": "Remaining seated in Tawarruk, turn your head calmly toward your right shoulder and then your left shoulder saying 'Assalamu 'alaykum wa rahmatullah'."
             }
-          ]
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে নামাজের ৭টি মূল ধাপ",
+          "summary_title_en": "The 7 Core Postures at a Glance",
+          "summary_highlight_bn": "ধারাবাহিক ক্রম: ১. তাকবীরে তাহরিমা → ২. কিয়াম ও কিরাত → ৩. রুকু → ৪. কওমা → ৫. দুই সিজদা → ৬. বৈঠক (তাশাহহুদ) → ৭. সালাম।",
+          "summary_highlight_en": "Sequence: 1. Takbir → 2. Qiyam & Qira'at → 3. Ruku → 4. Qawmah → 5. Two Sujuds → 6. Sitting (Tashahhud) → 7. Salam."
         },
         {
           "id": "2.2",
-          "title_bn": "২ রাকাত ফরজ (ফজর — পূর্ণ নিয়ম ও মাসবুক)",
+          "title_bn": "২ রাকাত ফরজ (ফজর)",
           "title_en": "2 Rak'ah Fard (Fajr — Full Step-by-Step & Masbuq)",
           "duration_min": 8,
           "steps": [
@@ -1706,7 +1715,7 @@
         },
         {
           "id": "2.3",
-          "title_bn": "৩ রাকাত ফরজ (মাগরিব — পূর্ণ নিয়ম ও মাসবুক)",
+          "title_bn": "৩ রাকাত ফরজ (মাগরিব)",
           "title_en": "3 Rak'ah Fard (Maghrib — Full Flow & Masbuq)",
           "duration_min": 8,
           "steps": [
@@ -2183,7 +2192,7 @@
         },
         {
           "id": "2.4",
-          "title_bn": "৪ রাকাত ফরজ (যোহর, আসর, এশা ও মাসবুক)",
+          "title_bn": "৪ রাকাত ফরজ (যোহর, আসর, এশা)",
           "title_en": "4 Rak'ah Fard (Dhuhr, Asr, Isha & Masbuq)",
           "duration_min": 9,
           "steps": [

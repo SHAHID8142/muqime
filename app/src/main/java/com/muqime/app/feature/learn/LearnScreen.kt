@@ -80,6 +80,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -740,91 +741,154 @@ private fun LearnHeroProgressCard(
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
+    val progress = if (totalLessons == 0) 0f else (doneCount / totalLessons.toFloat()).coerceIn(0f, 1f)
+    val heroTop = if (theme.isDark) Color(0xFF142D20) else Color(0xFF143C29)
+    val heroBottom = if (theme.isDark) Color(0xFF0D1D15) else Color(0xFF0B2418)
+    val borderStrokeColor = if (theme.isDark) Color(0x28A8EA3B) else Color(0x22FFFFFF)
 
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+            .clip(RoundedCornerShape(22.dp))
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(heroTop, heroBottom),
+                    start = Offset.Zero,
+                    end = Offset(900f, 450f),
+                ),
+            )
+            .border(1.dp, borderStrokeColor, RoundedCornerShape(22.dp))
+            .then(
+                if (nextLesson != null) {
+                    Modifier.clickable(role = Role.Button) { onContinue(nextLesson.id) }
+                } else {
+                    Modifier
+                },
+            ),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+        // Subtle ambient lime radial glow at top-right (drawRect so gradient fades smoothly with zero hard edge)
+        Canvas(modifier = Modifier.matchParentSize()) {
+            drawRect(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0x28A8EA3B),
+                        Color.Transparent,
+                    ),
+                    center = Offset(size.width * 0.88f, size.height * 0.20f),
+                    radius = size.width * 0.65f,
+                ),
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(palette.badgeSage)
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Color(0x22FFFFFF))
+                        .border(0.75.dp, Color(0x24FFFFFF), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        text = if (isBn) "হানাফি (ডিফল্ট)" else "Hanafi (Default)",
+                        style = banglaStyle(
+                            TextStyle(
+                                color = Color(0xFFD9F7B0),
+                                fontSize = theme.chromeSp(13.5f, minFloorSp = 13f),
+                                fontWeight = FontWeight.Bold,
+                            ),
+                        ),
+                    )
+                }
                 Text(
-                    text = if (isBn) "হানাফি (ডিফল্ট)" else "Hanafi (Default)",
-                    style = banglaStyle(
+                    text = if (isBn) {
+                        "${toBnDigits(doneCount)} / ${toBnDigits(totalLessons)} সম্পন্ন"
+                    } else {
+                        "$doneCount / $totalLessons done"
+                    },
+                    style = banglaTabularStyle(
                         TextStyle(
-                            color = palette.onBadgeSage,
-                            fontSize = theme.sp(14f),
+                            color = Color(0xFFA8EA3B),
+                            fontSize = theme.chromeSp(13.5f, minFloorSp = 13f),
                             fontWeight = FontWeight.Bold,
                         ),
                     ),
                 )
             }
-            Text(
-                text = if (isBn) {
-                    "${toBnDigits(doneCount)} / ${toBnDigits(totalLessons)} সম্পন্ন"
-                } else {
-                    "$doneCount of $totalLessons done"
-                },
-                style = banglaTabularStyle(
-                    TextStyle(
-                        color = palette.brandPine,
-                        fontSize = theme.sp(14f),
-                        fontWeight = FontWeight.Bold,
-                    ),
-                ),
-            )
-        }
-        LinearProgressIndicator(
-            progress = { if (totalLessons == 0) 0f else doneCount / totalLessons.toFloat() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .clip(CircleShape),
-            color = palette.brandPine,
-            trackColor = palette.surfaceRecessed,
-            drawStopIndicator = {},
-        )
-        if (nextLesson != null) {
-            Row(
+
+            if (nextLesson != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        Text(
+                            text = if (isBn) "চালিয়ে যান · পরবর্তী পাঠ" else "Continue · Next Lesson",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color(0xB8E6F2EB),
+                                    fontSize = theme.chromeSp(13f, minFloorSp = 13f),
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            ),
+                        )
+                        Text(
+                            text = if (isBn) nextLesson.titleBn else nextLesson.titleEn,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = Color.White,
+                                    fontSize = theme.sp(16.5f),
+                                    fontWeight = FontWeight.Bold,
+                                    lineHeight = theme.sp(22f),
+                                ),
+                            ),
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    // Tactile Vibrant Lime circular Play/Resume CTA
+                    Box(
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFA8EA3B)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.PlayArrow,
+                            contentDescription = if (isBn) "শুরু করুন" else "Continue",
+                            tint = Color(0xFF0E291B),
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+            }
+
+            // Sleek luminous lime progress track
+            LinearProgressIndicator(
+                progress = { progress },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { onContinue(nextLesson.id) }
-                    .padding(vertical = 6.dp, horizontal = 2.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = if (isBn) {
-                        "চালিয়ে যান: ${nextLesson.titleBn}"
-                    } else {
-                        "Continue: ${nextLesson.titleEn}"
-                    },
-                    color = palette.onSurface,
-                    fontSize = theme.sp(14.5f),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-                Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
-                    contentDescription = null,
-                    tint = palette.brandPine,
-                )
-            }
+                    .height(4.dp)
+                    .clip(CircleShape),
+                color = Color(0xFFA8EA3B),
+                trackColor = Color(0x26FFFFFF),
+                drawStopIndicator = {},
+            )
         }
-        HorizontalDivider(thickness = 1.dp, color = palette.hairline)
     }
 }
 
@@ -917,47 +981,61 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
             val palette = theme.palette
             val unitDoneCount = unit.lessons.count { it.id in completedIds }
             val unitProgress = if (unit.lessons.isEmpty()) 0f else unitDoneCount / unit.lessons.size.toFloat()
-            val (bannerBg, bannerAccent) = unitMineralBannerColors(unit.number, theme.isDark)
+            val style = unitMineralBannerStyle(unit.number, theme.isDark)
 
-            // Distinct Harmonized Mineral-Tinted Sanctuary Chapter Banner (Lesson rows stay card-free below)
-            Surface(
+            // Sculpted Mineral-Gradient Sanctuary Chapter Banner with ambient spotlight glow behind artwork
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp, bottom = 10.dp),
-                shape = RoundedCornerShape(20.dp),
-                color = bannerBg,
-                border = BorderStroke(1.dp, palette.hairline),
-                shadowElevation = 0.dp,
+                    .padding(top = 6.dp, bottom = 10.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(
+                        brush = Brush.linearGradient(
+                            colors = listOf(style.bgStart, style.bgEnd),
+                            start = Offset.Zero,
+                            end = Offset(900f, 520f),
+                        ),
+                    )
+                    .border(1.dp, style.border, RoundedCornerShape(22.dp)),
             ) {
+                // Soft borderless radial spotlight behind the clay illustration (drawRect = zero hard circle edge)
+                Canvas(modifier = Modifier.matchParentSize()) {
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                style.accent.copy(alpha = if (theme.isDark) 0.20f else 0.16f),
+                                Color.Transparent,
+                            ),
+                            center = Offset(size.width * 0.86f, size.height * 0.56f),
+                            radius = size.width * 0.55f,
+                        ),
+                    )
+                }
+
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                        .padding(horizontal = 16.dp, vertical = 15.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    // Eyebrow + Tabular Progress Pill
+                    // Tinted Unit Pill + High-Contrast Tabular Progress Badge
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(style.accent.copy(alpha = if (theme.isDark) 0.18f else 0.13f))
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .width(3.5.dp)
-                                    .height(16.dp)
-                                    .clip(CircleShape)
-                                    .background(bannerAccent),
-                            )
                             Text(
-                                text = if (isBn) "ইউনিট ${toBnDigits(unit.number)}" else "UNIT ${unit.number}",
+                                text = if (isBn) "ইউনিট ০${toBnDigits(unit.number)}" else "UNIT 0${unit.number}",
                                 style = banglaTabularStyle(
                                     TextStyle(
-                                        color = bannerAccent,
-                                        fontSize = theme.chromeSp(14f),
+                                        color = style.accent,
+                                        fontSize = theme.chromeSp(13.5f, minFloorSp = 13f),
                                         fontWeight = FontWeight.Bold,
                                     ),
                                 ),
@@ -965,32 +1043,32 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                         }
                         MuqimePillBadge(
                             text = if (isBn) {
-                                "${toBnDigits(unitDoneCount)}/${toBnDigits(unit.lessons.size)} সম্পন্ন"
+                                "${toBnDigits(unitDoneCount)} / ${toBnDigits(unit.lessons.size)} সম্পন্ন"
                             } else {
-                                "$unitDoneCount/${unit.lessons.size} done"
+                                "$unitDoneCount / ${unit.lessons.size} done"
                             },
                             backgroundColor = if (unitDoneCount >= unit.lessons.size && unit.lessons.isNotEmpty()) {
                                 palette.brandPine
                             } else {
-                                palette.surfaceCard.copy(alpha = if (theme.isDark) 0.55f else 0.85f)
+                                if (theme.isDark) Color(0x26FFFFFF) else Color(0xCCFFFFFF)
                             },
                             contentColor = if (unitDoneCount >= unit.lessons.size && unit.lessons.isNotEmpty()) {
                                 palette.onBrandPine
                             } else {
-                                palette.secondaryText
+                                palette.onSurface
                             },
-                            cornerRadius = 10.dp,
+                            cornerRadius = 999.dp,
                             horizontalPadding = 10.dp,
-                            verticalPadding = 3.dp,
+                            verticalPadding = 4.dp,
                             tabular = true,
                         )
                     }
 
-                    // Asymmetric Chapter Heading (Left) + Unboxed 64dp Unique Transparent Artwork (Right)
+                    // Asymmetric Editorial Heading (Left) + Illuminated 74dp Unboxed Artwork (Right)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Column(
                             modifier = Modifier.weight(1f),
@@ -1001,9 +1079,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                                 style = banglaStyle(
                                     TextStyle(
                                         color = palette.onSurface,
-                                        fontSize = theme.sp(20f),
+                                        fontSize = theme.sp(21f),
                                         fontWeight = FontWeight.Bold,
-                                        lineHeight = theme.sp(26f),
+                                        lineHeight = theme.sp(27f),
                                     ),
                                 ),
                             )
@@ -1022,19 +1100,19 @@ private fun androidx.compose.foundation.lazy.LazyListScope.unitCurriculumItems(
                             painter = painterResource(id = unitIconRes(unit.number)),
                             contentDescription = null,
                             contentScale = ContentScale.Fit,
-                            modifier = Modifier.size(64.dp),
+                            modifier = Modifier.size(74.dp),
                         )
                     }
 
-                    // Slim Chapter Progress Rule inside the banner
+                    // Slim Tactile Chapter Progress Bar
                     LinearProgressIndicator(
                         progress = { unitProgress.coerceIn(0f, 1f) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(3.5.dp)
+                            .height(4.dp)
                             .clip(CircleShape),
-                        color = bannerAccent,
-                        trackColor = palette.hairline,
+                        color = style.accent,
+                        trackColor = if (theme.isDark) Color(0x1FFFFFFF) else Color(0x1812291E),
                         drawStopIndicator = {},
                     )
                 }
@@ -3225,13 +3303,44 @@ private fun unitIconRes(unitNumber: Int): Int = when (unitNumber) {
     else -> R.drawable.wudu_hero_clay
 }
 
-private fun unitMineralBannerColors(unitNumber: Int, isDark: Boolean): Pair<Color, Color> = when (unitNumber) {
-    1 -> if (isDark) Color(0xFF122326) to Color(0xFF8CD3E0) else Color(0xFFEBF5F7) to Color(0xFF115263)
-    2 -> if (isDark) Color(0xFF231E18) to Color(0xFFF0C49A) else Color(0xFFF6EFE6) to Color(0xFF6B3E26)
-    3 -> if (isDark) Color(0xFF15241B) to Color(0xFFA8EA3B) else Color(0xFFEBF3EA) to Color(0xFF123524)
-    4 -> if (isDark) Color(0xFF241F15) to Color(0xFFF2CF82) else Color(0xFFF7F1E2) to Color(0xFF785210)
-    5 -> if (isDark) Color(0xFF171C24) to Color(0xFFB5C7E8) else Color(0xFFEEF1F6) to Color(0xFF2B4263)
-    else -> if (isDark) Color(0xFF15241B) to Color(0xFFA8EA3B) else Color(0xFFEBF3EA) to Color(0xFF123524)
+private data class UnitMineralStyle(
+    val bgStart: Color,
+    val bgEnd: Color,
+    val accent: Color,
+    val border: Color,
+)
+
+private fun unitMineralBannerStyle(unitNumber: Int, isDark: Boolean): UnitMineralStyle = when (unitNumber) {
+    1 -> if (isDark) {
+        UnitMineralStyle(Color(0xFF152B30), Color(0xFF0E1D21), Color(0xFF7FD4E3), Color(0x287FD4E3))
+    } else {
+        UnitMineralStyle(Color(0xFFE5F4F7), Color(0xFFF3FAFB), Color(0xFF0E5668), Color(0x220E5668))
+    }
+    2 -> if (isDark) {
+        UnitMineralStyle(Color(0xFF2B231B), Color(0xFF1A1511), Color(0xFFF2C194), Color(0x28F2C194))
+    } else {
+        UnitMineralStyle(Color(0xFFF7EDE1), Color(0xFFFDF8F2), Color(0xFF7A421D), Color(0x227A421D))
+    }
+    3 -> if (isDark) {
+        UnitMineralStyle(Color(0xFF172B1F), Color(0xFF0F1C15), Color(0xFFA8EA3B), Color(0x28A8EA3B))
+    } else {
+        UnitMineralStyle(Color(0xFFE6F3E4), Color(0xFFF4FAF3), Color(0xFF14422B), Color(0x2214422B))
+    }
+    4 -> if (isDark) {
+        UnitMineralStyle(Color(0xFF2B2416), Color(0xFF1B170F), Color(0xFFF5D27F), Color(0x28F5D27F))
+    } else {
+        UnitMineralStyle(Color(0xFFF8F0DC), Color(0xFFFEFBF3), Color(0xFF7D530E), Color(0x227D530E))
+    }
+    5 -> if (isDark) {
+        UnitMineralStyle(Color(0xFF1A212D), Color(0xFF11161E), Color(0xFFB3C7EC), Color(0x28B3C7EC))
+    } else {
+        UnitMineralStyle(Color(0xFFEAEEF6), Color(0xFFF6F8FC), Color(0xFF2A4268), Color(0x222A4268))
+    }
+    else -> if (isDark) {
+        UnitMineralStyle(Color(0xFF172B1F), Color(0xFF0F1C15), Color(0xFFA8EA3B), Color(0x28A8EA3B))
+    } else {
+        UnitMineralStyle(Color(0xFFE6F3E4), Color(0xFFF4FAF3), Color(0xFF14422B), Color(0x2214422B))
+    }
 }
 
 @DrawableRes
@@ -3495,6 +3604,26 @@ private fun SinglePageScrollLessonView(
     val hasSemanticGroups = remember(lesson.id) {
         lesson.steps.any { !it.sectionGroup.isNullOrBlank() }
     }
+    val scope = rememberCoroutineScope()
+    val scrollListState = rememberLazyListState()
+    val jumpStripState = rememberLazyListState()
+    val totalScrollItems = lesson.steps.size + if (!lesson.summaryTitleBn.isNullOrBlank()) 1 else 0
+    val activeJumpIndex by remember(totalScrollItems) {
+        derivedStateOf {
+            scrollListState.firstVisibleItemIndex.coerceIn(0, (totalScrollItems - 1).coerceAtLeast(0))
+        }
+    }
+    val scrollProgress by remember(totalScrollItems) {
+        derivedStateOf {
+            if (totalScrollItems <= 1) 1f
+            else ((activeJumpIndex + 1f) / totalScrollItems.toFloat()).coerceIn(0.08f, 1f)
+        }
+    }
+    LaunchedEffect(activeJumpIndex) {
+        if (!hasSemanticGroups && lesson.steps.size >= 3) {
+            jumpStripState.animateScrollToItem(activeJumpIndex.coerceAtLeast(0))
+        }
+    }
 
     Column(
         modifier = modifier
@@ -3560,9 +3689,99 @@ private fun SinglePageScrollLessonView(
             }
         }
 
+        // Live Sticky Scroll Progress Line
+        LinearProgressIndicator(
+            progress = { scrollProgress },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(3.dp)
+                .clip(CircleShape),
+            color = palette.brandPine,
+            trackColor = palette.surfaceRecessed,
+            drawStopIndicator = {},
+        )
+
+        // Sticky 1-Tap Step Jump Strip for multi-step single-page guides (Wudu, Taharah, Shurut, Postures)
+        if (!hasSemanticGroups && lesson.steps.size >= 3) {
+            LazyRow(
+                state = jumpStripState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp, bottom = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                itemsIndexed(lesson.steps, key = { _, st -> "jump_${st.id}" }) { idx, st ->
+                    val isCurrent = activeJumpIndex == idx
+                    val shortTitle = (if (isBn) st.headingBn else st.headingEn)
+                        .replace(Regex("^[০-৯0-9]+\\.\\s*"), "")
+                        .substringBefore(" (")
+                        .substringBefore(" —")
+                        .trim()
+                        .let { if (it.length > 16) it.take(15).trimEnd() + "…" else it }
+                    val numPrefix = if (isBn) "${toBnDigits(idx + 1)}." else "${idx + 1}."
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 36.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (isCurrent) palette.brandPine else palette.surfaceRecessed)
+                            .clickable(role = Role.Tab) {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                scope.launch { scrollListState.animateScrollToItem(idx) }
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = "$numPrefix $shortTitle",
+                            maxLines = 1,
+                            softWrap = false,
+                            style = banglaTabularStyle(
+                                TextStyle(
+                                    color = if (isCurrent) palette.onBrandPine else palette.secondaryText,
+                                    fontSize = theme.chromeSp(13.5f, minFloorSp = 13f),
+                                    fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                            ),
+                        )
+                    }
+                }
+                if (!lesson.summaryTitleBn.isNullOrBlank()) {
+                    item(key = "jump_summary") {
+                        val isCurrent = activeJumpIndex >= lesson.steps.size
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 36.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(if (isCurrent) palette.brandPine else palette.surfaceRecessed)
+                                .clickable(role = Role.Tab) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    scope.launch { scrollListState.animateScrollToItem(lesson.steps.size) }
+                                }
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = if (isBn) "এক নজরে" else "Summary",
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = if (isCurrent) palette.onBrandPine else palette.secondaryText,
+                                        fontSize = theme.chromeSp(13.5f, minFloorSp = 13f),
+                                        fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Medium,
+                                    ),
+                                ),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         HorizontalDivider(thickness = 1.dp, color = palette.hairline)
 
         LazyColumn(
+            state = scrollListState,
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
@@ -3856,7 +4075,11 @@ private fun ScrollTimelineStepSection(
                     softWrap = false,
                     style = banglaTabularStyle(
                         TextStyle(
-                            color = Color.White,
+                            color = if (step.ruleBadgeTone == "fard") {
+                                if (theme.isDark) Color(0xFF2D160B) else Color.White
+                            } else {
+                                palette.onBrandPine
+                            },
                             fontSize = theme.chromeSp(14f),
                             fontWeight = FontWeight.Bold,
                         ),
@@ -3918,6 +4141,14 @@ private fun ScrollTimelineStepSection(
                 ),
             ),
         )
+
+        // Chronological Action Stages (e.g., Lesson 2.1 posture breakdown)
+        if (step.actionStages.isNotEmpty()) {
+            ActionStagesTimeline(
+                stages = step.actionStages,
+                isBn = isBn,
+            )
+        }
 
         // Inline Arabic Phrases & Offline Audio right inside the step
         step.inlinePhrases.forEach { phrase ->
