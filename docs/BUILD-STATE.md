@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** **100% Unified Single-Page Learning Curriculum Complete (All 17 Instructional Guides across Units 1, 2, 4 & 5)** (`Units 1, 2, 4, 5 all single-page scroll` · `12-Rak'ah Sunnah Blueprint` · `Inline Surah & Masbuq` · `Interactive Watch + Recall Walkthrough Player`)
 - **Last Verified Checkpoint:** `sads-checkpoint-units4-5-single-page-complete-20261230` (`29/29` unit tests `--rerun-tasks`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification of `4.1` Sunnah Blueprint & `5.1` Witr/Qunoot)
-- **Latest Audit Release:** `v0.15.0-audit` (`versionCode = 15`, GitHub Releases — `SHAHID8142/muqime`)
+- **Latest Audit Release:** `v0.16.0-audit` (`versionCode = 16`, GitHub Releases — `SHAHID8142/muqime`) · Scholar Review Pack synced (`docs/SCHOLAR_REVIEW_PACK.md` + `docs/SCHOLAR_REVIEW_PACK.html`: `5 Units · 23 Lessons · 117 Steps · 54 Women-specific steps`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
