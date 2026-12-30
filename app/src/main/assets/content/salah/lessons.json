@@ -986,30 +986,31 @@
             },
             {
               "id": "2.1-s5",
-              "heading_bn": "দুই সিজদা ও মাঝের জলসা",
-              "heading_en": "Two Prostrations (Sujud) & Brief Sitting (Jalsah)",
-              "rule_badge_bn": "ফরজ · রুকন",
-              "rule_badge_en": "Fard · Pillar",
+              "heading_bn": "প্রথম সিজদা (১ম বার)",
+              "heading_en": "First Sujud (1st Prostration)",
+              "rule_badge_bn": "ফরজ · ১ম সিজদা",
+              "rule_badge_en": "Fard · 1st Sujud",
               "rule_badge_tone": "fard",
               "illustration_asset": "pose_sujud",
-              "body_bn": "প্রতিটি রাকাতে ২টি সিজদা ফরজ। 'আল্লাহু আকবার' বলে আগে হাঁটু, তারপর হাত, তারপর নাক ও কপাল মাটিতে রাখুন; মাঝে স্থির হয়ে বসে ২য় সিজদা করুন।",
-              "body_en": "Two prostrations per rak'ah are Fard. Say 'Allahu Akbar', place knees, then hands, then nose and forehead on the mat; pause upright in Jalsah between them.",
+              "woman_illustration_asset": "pose_woman_sujud",
+              "body_bn": "কওমা থেকে 'আল্লাহু আকবার' বলে প্রথম সিজদায় যান। আগে দুই হাঁটু, তারপর দুই হাত, এরপর নাক ও কপাল মাটিতে রাখুন এবং অন্তত ৩ বার সিজদার তাসবিহ পড়ুন।",
+              "body_en": "Say 'Allahu Akbar' from Qawmah and go into your first prostration: place knees, then palms, then nose and forehead firmly on the mat, and recite the Sujud tasbih at least 3 times.",
               "action_stages": [
                 {
-                  "cue_tag_bn": "৭ অঙ্গ",
-                  "cue_tag_en": "7 Grounded Points",
-                  "title_bn": "কপাল+নাক, দুই তালু, দুই হাঁটু ও পায়ের আঙুল",
-                  "title_en": "Forehead & Nose, 2 Palms, 2 Knees, Toes Toward Qibla",
-                  "detail_bn": "পুরুষেরা কনুই মাটি থেকে উঁচু ও পেট উরু থেকে আলাদা রাখবেন; পায়ের আঙুলের পেট কিবলামুখী থাকবে।",
-                  "detail_en": "Men raise forearms off the mat and keep torso clear of thighs, with toes bent pointing toward Qibla."
+                  "cue_tag_bn": "তাকবীর ও যাওয়া",
+                  "cue_tag_en": "Takbir & Descent",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদায় যান",
+                  "title_en": "Say 'Allahu Akbar' and enter 1st Sujud",
+                  "detail_bn": "হাঁটু → হাত → নাক ও কপাল ধারাবাহিকভাবে জায়নামাজে রাখুন।",
+                  "detail_en": "Place knees, then hands, then nose and forehead onto the prayer mat."
                 },
                 {
-                  "cue_tag_bn": "দুই সিজদার মাঝে",
-                  "cue_tag_en": "Between Sujuds",
-                  "title_bn": "জলসা (স্থির হয়ে বসা ও ক্ষমা চাওয়া)",
-                  "title_en": "Jalsah (Sit Upright & Say Rabbighfir li)",
-                  "detail_bn": "প্রথম সিজদা শেষে 'আল্লাহু আকবার' বলে সোজা হয়ে বসুন, অন্তত এক তাসবিহ পরিমাণ থেমে 'রাব্বিগফির লী' বলুন, তারপর ২য় সিজদা করুন।",
-                  "detail_en": "Rise calmly to sit upright, pause with stillness while saying 'Rabbighfir li', then perform the second Sujud."
+                  "cue_tag_bn": "স্থিরতা ও তাসবিহ",
+                  "cue_tag_en": "Stillness & Tasbih",
+                  "title_bn": "কমপক্ষে ৩ বার সিজদার তাসবিহ পড়ুন",
+                  "title_en": "Recite Sujud Tasbih at least 3 times",
+                  "detail_bn": "পুরুষের কনুই মাটি থেকে উঁচু থাকবে; নারীর বাহু ও কনুই মাটিতে বিছিয়ে পাঁজরের সাথে লাগানো থাকবে।",
+                  "detail_en": "Men keep elbows lifted off the mat; women rest forearms compactly on the mat."
                 }
               ],
               "inline_phrases": [
@@ -1026,7 +1027,52 @@
                   "audio_asset": "dua-sujud",
                   "reference_bn": "হিসনুল মুসলিম",
                   "reference_en": "Hisnul Muslim Ch. 19"
+                }
+              ],
+              "woman_note_title_bn": "নারীর সিজদা (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Sujud (Hanafi Fiqh)",
+              "woman_note_bn": "নারী শরীর জড়সড় করে সিজদা করবেন—পেট উরুর সাথে মিলিয়ে, বাহু ও কনুই মাটিতে বিছিয়ে পাঁজরের সাথে লাগিয়ে রাখবেন এবং দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দেবেন।",
+              "woman_note_en": "Perform Sujud compactly: rest forearms and elbows flat on the prayer mat tucked closely to the sides, draw the torso close to the thighs, and lay both feet flat out toward the right side.",
+              "woman_key_points_bn": [
+                "কনুই ও বাহু মাটিতে বিছিয়ে পাঁজরের সাথে মিশিয়ে রাখুন।",
+                "দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দিন।"
+              ],
+              "woman_key_points_en": [
+                "Rest forearms/elbows flat on the mat tucked closely against the sides.",
+                "Lay both feet flat toward the right side rather than propping toes upright."
+              ],
+              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874"
+            },
+            {
+              "id": "2.1-s5b",
+              "heading_bn": "দুই সিজদার মাঝের জলসা (স্থির হয়ে বসা)",
+              "heading_en": "Jalsah (Sitting Between the Two Sujuds)",
+              "rule_badge_bn": "ওয়াজিব · মাঝের বসা",
+              "rule_badge_en": "Wajib · Mid-Sitting",
+              "rule_badge_tone": "wajib",
+              "illustration_asset": "pose_tashahhud",
+              "woman_illustration_asset": "pose_woman_tashahhud",
+              "body_bn": "প্রথম সিজদা শেষে 'আল্লাহু আকবার' বলে মাথা তুলে সম্পূর্ণ সোজা হয়ে বসুন। এক তাসবিহ পরিমাণ স্থির হয়ে বসা ওয়াজিব—তাড়াহুড়ো করে সরাসরি ২য় সিজদায় যাওয়া যাবে না।",
+              "body_en": "Say 'Allahu Akbar' and sit completely upright between the two prostrations. Pausing in stillness is Wajib—do not rush straight into the 2nd Sujud.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "স্থির হয়ে বসা",
+                  "cue_tag_en": "Upright Pause",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন",
+                  "title_en": "Say 'Allahu Akbar' and sit upright",
+                  "detail_bn": "দুই হাত উরুর ওপর রাখুন এবং মেরুদণ্ড সোজা করে স্থির হোন।",
+                  "detail_en": "Rest both palms on the thighs and pause calmly upright."
                 },
+                {
+                  "cue_tag_bn": "ক্ষমা প্রার্থনা",
+                  "cue_tag_en": "Supplication",
+                  "title_bn": "'রাব্বিগফিরলী' পড়ুন",
+                  "title_en": "Recite 'Rabbighfir li'",
+                  "detail_bn": "সংক্ষিপ্ত দোয়াটি পড়ে ২য় সিজদার জন্য প্রস্তুত হোন।",
+                  "detail_en": "Recite this brief supplication for forgiveness before the 2nd Sujud."
+                }
+              ],
+              "inline_phrases": [
                 {
                   "id": "dua-jalsah",
                   "label_bn": "দুই সিজদার মাঝে জলসার দোয়া",
@@ -1042,22 +1088,58 @@
                   "reference_en": "Hisnul Muslim Ch. 20"
                 }
               ],
-              "ikhtilaf_bn": "নারীর সিজদা নোট: হানাফি ও শাফিয়ি মাজহাবে নারীদের জন্য সিজদায় কনুই মাটিতে লাগিয়ে ও শরীর গুটিয়ে (সংকুচিত হয়ে) সিজদা করা পর্দা ও শালীনতার কারণে সুন্নত বলা হয়েছে; অন্যদিকে অন্যান্য অনেক আলেমের মতে নারী-পুরুষ উভয়ের সিজদার নিয়ম অভিন্ন।",
-              "ikhtilaf_en": "Women's Sujud Note: Traditional Hanafi and Shafi'i fiqh recommends women adopt a compact posture in Sujud (forearms resting down and body drawn inward) for greater concealment, while other scholars hold men and women share the exact same prostration posture.",
-              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874",
+              "woman_note_title_bn": "নারীর জলসায় বসা (তাওয়াররুক)",
+              "woman_note_title_en": "Women's Sitting in Jalsah (Tawarruk)",
+              "woman_note_bn": "মাঝের জলসাতেও নারী বাম নিতম্বের ওপর বসে দুই পা ডান দিকে বের করে রাখবেন।",
+              "woman_note_en": "During Jalsah, women sit on the left hip with both feet drawn out to the right side.",
+              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874"
+            },
+            {
+              "id": "2.1-s5c",
+              "heading_bn": "দ্বিতীয় সিজদা (২য় বার — প্রতিটি রাকাতে ২টি সিজদা)",
+              "heading_en": "Second Sujud (2nd Prostration)",
+              "rule_badge_bn": "ফরজ · ২য় সিজদা",
+              "rule_badge_en": "Fard · 2nd Sujud",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_sujud",
               "woman_illustration_asset": "pose_woman_sujud",
-              "woman_note_title_bn": "নারীর সিজদা (হানাফি ফিকহ)",
-              "woman_note_title_en": "Women's Sujud (Hanafi Fiqh)",
-              "woman_note_bn": "নারী শরীর জড়সড় করে সিজদা করবেন—পেট উরুর সাথে মিলিয়ে, বাহু ও কনুই মাটিতে বিছিয়ে পাঁজরের সাথে লাগিয়ে রাখবেন এবং দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দেবেন।",
-              "woman_note_en": "Perform Sujud compactly: rest forearms and elbows flat on the prayer mat tucked closely to the sides, draw the torso close to the thighs, and lay both feet flat out toward the right side.",
-              "woman_key_points_bn": [
-                "কনুই ও বাহু মাটিতে বিছিয়ে পাঁজরের সাথে মিশিয়ে রাখুন।",
-                "দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দিন।"
+              "body_bn": "মাঝের জলসা থেকে আবার 'আল্লাহু আকবার' বলে দ্বিতীয়বার সিজদায় যান। প্রথম সিজদার মতোই পূর্ণ স্থিরতার সাথে অন্তত ৩ বার তাসবিহ পড়ুন—প্রতিটি রাকাতে দুটি সিজদা করা ফরজ।",
+              "body_en": "From Jalsah, say 'Allahu Akbar' again and perform the second prostration exactly like the first, reciting the Sujud tasbih at least 3 times. Performing two prostrations in every Rak'ah is Fard.",
+              "action_stages": [
+                {
+                  "cue_tag_bn": "২য় বার সিজদা",
+                  "cue_tag_en": "2nd Prostration",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদায় যান",
+                  "title_en": "Say 'Allahu Akbar' and enter 2nd Sujud",
+                  "detail_bn": "নাক ও কপাল দৃঢ়ভাবে মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place nose and forehead firmly and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "রাকাত সমাপ্তি",
+                  "cue_tag_en": "End of Rak'ah",
+                  "title_bn": "'আল্লাহু আকবার' বলে দাঁড়ান বা বৈঠকে বসুন",
+                  "title_en": "Say 'Allahu Akbar' to rise or sit",
+                  "detail_bn": "১ম ও ৩য় রাকাতের ২য় সিজদা শেষে পরবর্তী রাকাতে দাঁড়ান; ২য় ও শেষ রাকাতের ২য় সিজদা শেষে বৈঠকে বসুন।",
+                  "detail_en": "Stand up after the 2nd Sujud of Rak'ahs 1 & 3; sit for Tashahhud after the 2nd Sujud of Rak'ahs 2 & the final Rak'ah."
+                }
               ],
-              "woman_key_points_en": [
-                "Rest forearms/elbows flat on the mat tucked closely against the sides.",
-                "Lay both feet flat toward the right side rather than propping toes upright."
-              ]
+              "inline_phrases": [
+                {
+                  "id": "dua-sujud",
+                  "label_bn": "সিজদার তাসবিহ (নীরবে ৩ বার)",
+                  "label_en": "Sujud Tasbih (Silently 3x)",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল আ‘লা",
+                  "transliteration_en": "",
+                  "bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+                  "en": "How perfect is my Lord, the Most High (three times).",
+                  "audio_asset": "dua-sujud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 19"
+                }
+              ],
+              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874"
             },
             {
               "id": "2.1-s6",
@@ -1201,10 +1283,10 @@
             }
           ],
           "layout_mode": "scroll",
-          "summary_title_bn": "এক নজরে নামাজের ৭টি মূল ধাপ",
-          "summary_title_en": "The 7 Core Postures at a Glance",
-          "summary_highlight_bn": "ধারাবাহিক ক্রম: ১. তাকবীরে তাহরিমা → ২. কিয়াম ও কিরাত → ৩. রুকু → ৪. কওমা → ৫. দুই সিজদা → ৬. বৈঠক (তাশাহহুদ) → ৭. সালাম।",
-          "summary_highlight_en": "Sequence: 1. Takbir → 2. Qiyam & Qira'at → 3. Ruku → 4. Qawmah → 5. Two Sujuds → 6. Sitting (Tashahhud) → 7. Salam."
+          "summary_title_bn": "এক নজরে প্রতিটি রাকাতের ৯টি ধারাবাহিক ধাপ",
+          "summary_title_en": "9 Explicit Steps of Salah at a Glance",
+          "summary_highlight_bn": "ক্রম: ১. তাকবীর → ২. কিয়াম → ৩. রুকু → ৪. কওমা → ৫. ১ম সিজদা → ৬. মাঝের জলসা → ৭. ২য় সিজদা → ৮. বৈঠক → ৯. সালাম।",
+          "summary_highlight_en": "Sequence: 1. Takbir → 2. Qiyam → 3. Ruku → 4. Qawmah → 5. 1st Sujud → 6. Jalsah → 7. 2nd Sujud → 8. Sitting → 9. Salam."
         },
         {
           "id": "2.2",
@@ -1377,12 +1459,28 @@
                   "detail_en": "Stand straight completely, pause briefly, and say 'Rabbana wa lakal hamd'."
                 },
                 {
-                  "cue_tag_bn": "২ সিজদা + জলসা",
-                  "cue_tag_en": "2 Sujuds",
-                  "title_bn": "১ম সিজদা → জলসায় বসা → ২য় সিজদা → দাঁড়ানো",
-                  "title_en": "1st Sujud → Brief Sit → 2nd Sujud → Stand",
-                  "detail_bn": "প্রতিটি সিজদায় ৩ বার 'সুবহানা রাব্বিয়াল আ'লা' এবং মাঝে বসে 'রাব্বিগফির লী' পড়ুন। ২য় সিজদা শেষে 'আল্লাহু আকবার' বলে সোজা দাঁড়ান।",
-                  "detail_en": "Recite the Sujud tasbih 3x in each prostration and sit calmly between them, then rise directly for the 2nd rak'ah."
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে ২য় রাকাতের জন্য সোজা দাঁড়িয়ে যান।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and stand up for the 2nd Rak'ah."
                 }
               ],
               "inline_phrases": [
@@ -1480,12 +1578,36 @@
                   "detail_en": "Recite silent Bismillah, Surah Al-Fatihah, and another short surah (keeping it slightly shorter than the 1st rak'ah is Sunnah)."
                 },
                 {
-                  "cue_tag_bn": "২য় সিজদার পর",
-                  "cue_tag_en": "Into Sitting",
-                  "title_bn": "রুকু, কওমা ও ২ সিজদা শেষে বৈঠকে বসুন",
-                  "title_en": "After 2nd Sujud, Sit for Final Sitting",
-                  "detail_bn": "২য় সিজদা থেকে উঠে আর দাঁড়াবেন না—'আল্লাহু আকবার' বলে শান্তভাবে শেষ বৈঠকে বসে যান।",
-                  "detail_en": "After the second Sujud of the 2nd rak'ah, say 'Allahu Akbar' and sit down calmly for the final sitting."
+                  "cue_tag_bn": "রুকু ও কওমা",
+                  "cue_tag_en": "Ruku & Qawmah",
+                  "title_bn": "'আল্লাহু আকবার' বলে রুকু ও সোজা হয়ে কওমা",
+                  "title_en": "Perform Ruku (3x) and rise to Qawmah",
+                  "detail_bn": "রুকুতে ৩ বার তাসবিহ পড়ে 'সামিআল্লাহু লিমান হামিদাহ / রাব্বানা লাকাল হামদ' বলে সোজা দাঁড়ান।",
+                  "detail_en": "Recite Ruku tasbih 3x, then stand upright saying Sami'allahu liman hamidah / Rabbana lakal hamd."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে শেষ বৈঠকে বসে যান।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and sit for the final Tashahhud."
                 }
               ],
               "inline_phrases": [
@@ -1739,12 +1861,36 @@
                   "detail_en": "Enter with 'Allahu Akbar', recite silent Thana, Ta'awwudh, Bismillah, Surah Al-Fatihah, and another short surah."
                 },
                 {
-                  "cue_tag_bn": "রুকু থেকে দাঁড়ানো",
-                  "cue_tag_en": "Complete 1st Rak'ah",
-                  "title_bn": "রুকু → কওমা → ২ সিজদা → ২য় রাকাতে দাঁড়ান",
-                  "title_en": "Ruku → Qawmah → 2 Sujuds → Stand for 2nd Rak'ah",
-                  "detail_bn": "তাসবিহসহ রুকু, সোজা হয়ে দাঁড়ানো ও দুটি সিজদা শেষ করে সরাসরি ২য় রাকাতে দাঁড়িয়ে যান।",
-                  "detail_en": "Complete Ruku, Qawmah, and two Sujuds cleanly, then stand straight for the 2nd rak'ah."
+                  "cue_tag_bn": "রুকু ও কওমা",
+                  "cue_tag_en": "Ruku & Qawmah",
+                  "title_bn": "রুকু (৩ বার তাসবিহ) ও সোজা হয়ে কওমা",
+                  "title_en": "Ruku (3x Tasbih) & rise to Qawmah",
+                  "detail_bn": "১ম রাকাতের কিরাত শেষে রুকু ও কওমা সম্পন্ন করুন।",
+                  "detail_en": "Complete Ruku and stand upright in Qawmah after 1st Rak'ah recitation."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে ২য় রাকাতের জন্য দাঁড়িয়ে যান।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and stand up for the 2nd Rak'ah."
                 }
               ],
               "inline_phrases": [
@@ -1829,12 +1975,36 @@
                   "detail_en": "Start straight from silent Bismillah without repeating Thana."
                 },
                 {
-                  "cue_tag_bn": "রুকু ও সিজদা",
-                  "cue_tag_en": "Ruku & Sujud",
-                  "title_bn": "রুকু (তাসবিহ) → কওমা → ২ সিজদা → বসুন",
-                  "title_en": "Ruku → Qawmah → 2 Sujuds → Sit",
-                  "detail_bn": "২য় সিজদার পর 'আল্লাহু আকবার' বলে শান্তভাবে ১ম বৈঠকে বসুন।",
-                  "detail_en": "Complete Ruku, Qawmah, and two Sujuds, then sit calmly for Qa'dah Ula."
+                  "cue_tag_bn": "রুকু ও কওমা",
+                  "cue_tag_en": "Ruku & Qawmah",
+                  "title_bn": "রুকু (৩ বার তাসবিহ) ও কওমা",
+                  "title_en": "Ruku (3x Tasbih) & Qawmah",
+                  "detail_bn": "২য় রাকাতের কিরাত শেষে রুকু ও কওমা সম্পন্ন করুন।",
+                  "detail_en": "Complete Ruku and Qawmah after 2nd Rak'ah recitation."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে প্রথম বৈঠকে (কা'দা উলা) বসুন।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and sit for the first Tashahhud."
                 }
               ],
               "inline_phrases": [
@@ -1956,6 +2126,38 @@
                   "title_en": "Al-Fatihah Only — Silent Even in Jama'at",
                   "detail_bn": "সূরা ফাতিহা শেষে নীরবে 'আমিন' বলেই রুকুতে ঝুঁকে পড়ুন। এরপর কওমা ও ২ সিজদা শেষে শেষ বৈঠকে বসুন।",
                   "detail_en": "Say 'Ameen' softly right after Al-Fatihah and bow into Ruku, followed by Qawmah and two Sujuds."
+                },
+                {
+                  "cue_tag_bn": "রুকু ও কওমা",
+                  "cue_tag_en": "Ruku & Qawmah",
+                  "title_bn": "৩য় রাকাতের রুকু ও কওমা",
+                  "title_en": "3rd Rak'ah Ruku & Qawmah",
+                  "detail_bn": "সূরা ফাতিহা শেষে 'আল্লাহু আকবার' বলে রুকু ও কওমা সম্পন্ন করুন।",
+                  "detail_en": "After Surah Al-Fatihah, perform Ruku and rise into Qawmah."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে শেষ বৈঠকে বসে যান।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and sit for the final Tashahhud."
                 }
               ],
               "inline_phrases": [
@@ -2256,18 +2458,42 @@
                 {
                   "cue_tag_bn": "১ম রাকাত",
                   "cue_tag_en": "1st Rak'ah",
-                  "title_bn": "ছানা + আউজু + বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → ২ সিজদা",
-                  "title_en": "Thana + Ta'awwudh + Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds",
-                  "detail_bn": "প্রতিটি ভঙ্গিমায় তাসবিহসহ ধীরস্থির থাকুন এবং ২য় সিজদা শেষে সোজা দাঁড়িয়ে যান।",
-                  "detail_en": "Pause calmly in Ruku, Qawmah, Jalsah, and Sujud with their recitations, then stand for Rak'ah 2."
+                  "title_bn": "ছানা, ফাতিহা, সূরা → রুকু → কওমা → ১ম সিজদা → জলসা → ২য় সিজদা",
+                  "title_en": "Thana, Fatihah, Surah → Ruku → Qawmah → 1st Sujud → Jalsah → 2nd Sujud",
+                  "detail_bn": "১ম রাকাতে দুটি সিজদা ও মাঝের জলসা শেষ করে 'আল্লাহু আকবার' বলে ২য় রাকাতে দাঁড়ান।",
+                  "detail_en": "Complete both Sujuds with Jalsah in between, then rise for the 2nd Rak'ah."
                 },
                 {
-                  "cue_tag_bn": "২য় রাকাত",
-                  "cue_tag_en": "2nd Rak'ah",
-                  "title_bn": "বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → ২ সিজদা → বসুন",
-                  "title_en": "Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds → Sit",
-                  "detail_bn": "২য় রাকাতের সিজদার পর দাঁড়াবেন না—প্রথম বৈঠকের জন্য বসে পড়ুন।",
-                  "detail_en": "After the 2nd Sujud of the 2nd rak'ah, sit down upright for the first Tashahhud."
+                  "cue_tag_bn": "২য় রাকাত · কিরাত ও রুকু",
+                  "cue_tag_en": "2nd Rak'ah · Recitation & Ruku",
+                  "title_bn": "বিসমিল্লাহ + ফাতিহা + সূরা → রুকু → কওমা",
+                  "title_en": "Bismillah + Fatihah + Surah → Ruku → Qawmah",
+                  "detail_bn": "২য় রাকাতে ছানা পড়তে হয় না; কিরাত শেষে রুকু ও কওমা করুন।",
+                  "detail_en": "Skip Thana in the 2nd Rak'ah; complete recitation, Ruku, and Qawmah."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে প্রথম বৈঠকে বসুন (শুধু তাশাহহুদ)।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and sit for the first Tashahhud."
                 }
               ],
               "inline_phrases": [
@@ -2413,18 +2639,42 @@
                 {
                   "cue_tag_bn": "৩য় রাকাত",
                   "cue_tag_en": "3rd Rak'ah",
-                  "title_bn": "নীরবে বিসমিল্লাহ + শুধু ফাতিহা → রুকু → ২ সিজদা → দাঁড়ান",
-                  "title_en": "Silent Bismillah + Al-Fatihah Only → Ruku → 2 Sujuds → Stand",
-                  "detail_bn": "৩য় রাকাত শেষে বসবেন না; সরাসরি 'আল্লাহু আকবার' বলে ৪র্থ রাকাতে দাঁড়িয়ে যান।",
-                  "detail_en": "Do not sit after the 3rd rak'ah; stand directly for the 4th."
+                  "title_bn": "নীরবে ফাতিহা → রুকু → কওমা → ১ম সিজদা → জলসা → ২য় সিজদা → দাঁড়ান",
+                  "title_en": "Silent Fatihah → Ruku → Qawmah → 1st Sujud → Jalsah → 2nd Sujud → Rise",
+                  "detail_bn": "৩য় রাকাতে শুধু সূরা ফাতিহা পড়ে রুকু, কওমা এবং ১ম সিজদা → জলসা → ২য় সিজদা শেষ করে ৪র্থ রাকাতে দাঁড়ান।",
+                  "detail_en": "Recite only Surah Al-Fatihah silently, then Ruku, Qawmah, 1st Sujud, Jalsah, and 2nd Sujud before standing for Rak'ah 4."
                 },
                 {
-                  "cue_tag_bn": "৪র্থ রাকাত",
-                  "cue_tag_en": "4th Rak'ah",
-                  "title_bn": "নীরবে বিসমিল্লাহ + শুধু ফাতিহা → রুকু → ২ সিজদা → শেষ বৈঠক",
-                  "title_en": "Silent Bismillah + Al-Fatihah Only → Ruku → 2 Sujuds → Final Sitting",
-                  "detail_bn": "৪র্থ রাকাতের ২য় সিজদার পর শান্তভাবে শেষ বৈঠকে বসে পড়ুন।",
-                  "detail_en": "After the 2nd Sujud of the 4th rak'ah, sit cleanly for Qa'dah Akhirah."
+                  "cue_tag_bn": "৪র্থ রাকাত · কিরাত ও রুকু",
+                  "cue_tag_en": "4th Rak'ah · Recitation & Ruku",
+                  "title_bn": "নীরবে শুধু সূরা ফাতিহা → রুকু → কওমা",
+                  "title_en": "Silent Fatihah only → Ruku → Qawmah",
+                  "detail_bn": "৪র্থ রাকাতেও শুধু ফাতিহা পড়ে রুকু ও কওমা সম্পন্ন করুন।",
+                  "detail_en": "Recite only Surah Al-Fatihah silently, then complete Ruku and Qawmah."
+                },
+                {
+                  "cue_tag_bn": "১ম সিজদা",
+                  "cue_tag_en": "1st Sujud",
+                  "title_bn": "'আল্লাহু আকবার' বলে ১ম সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 1st Sujud (3x Tasbih)",
+                  "detail_bn": "কপাল ও নাক মাটিতে রেখে ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ুন।",
+                  "detail_en": "Place forehead and nose on the mat and recite 'Subhana Rabbiyal A'la' 3 times."
+                },
+                {
+                  "cue_tag_bn": "মাঝের জলসা",
+                  "cue_tag_en": "Mid-Sitting (Jalsah)",
+                  "title_bn": "'আল্লাহু আকবার' বলে সোজা হয়ে বসুন (জলসা)",
+                  "title_en": "Say 'Allahu Akbar' → Sit Upright (Jalsah)",
+                  "detail_bn": "এক মুহূর্ত স্থির হয়ে বসে 'রাব্বিগফিরলী' পড়ুন।",
+                  "detail_en": "Pause calmly upright and recite 'Rabbighfir li'."
+                },
+                {
+                  "cue_tag_bn": "২য় সিজদা",
+                  "cue_tag_en": "2nd Sujud",
+                  "title_bn": "আবার 'আল্লাহু আকবার' বলে ২য় সিজদা (৩ বার তাসবিহ)",
+                  "title_en": "Say 'Allahu Akbar' → 2nd Sujud (3x Tasbih)",
+                  "detail_bn": "আবার ৩ বার 'সুবহানা রাব্বিয়াল আ‘লা' পড়ে 'আল্লাহু আকবার' বলে শেষ বৈঠকে বসে যান।",
+                  "detail_en": "Recite 'Subhana Rabbiyal A'la' 3 times again, then say 'Allahu Akbar' and sit for the final Tashahhud."
                 }
               ],
               "inline_phrases": [
