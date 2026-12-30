@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "phase": "phase_2_daily_and_morning_evening",
+  "phase": "phase_3_complete_daily_treasury",
   "content_status": "draft_curated",
   "scholar_verified": false,
   "reviewed_by": null,
@@ -68,6 +68,33 @@
       "subtitle_en": "Boarding transport, travel, returning, farewell, and marketplace",
       "icon_key": "explore",
       "accent_tone": "terracotta"
+    },
+    {
+      "id": "distress_relief",
+      "title_bn": "বিপদ, দুশ্চিন্তা, ঋণ ও রাগ দমন",
+      "title_en": "Distress, Anxiety, Debt & Anger",
+      "subtitle_bn": "দুশ্চিন্তা, কঠিন কাজ, ঋণমুক্তি, মুসিবত ও রাগ নিয়ন্ত্রণের সহীহ দোয়া",
+      "subtitle_en": "Authentic supplications for worry, hardship, debt, calamity & anger",
+      "icon_key": "favorite",
+      "accent_tone": "terracotta"
+    },
+    {
+      "id": "illness_ruqyah",
+      "title_bn": "অসুস্থতা, রোগী দেখা ও রুকইয়াহ",
+      "title_en": "Illness, Visiting the Sick & Ruqyah",
+      "subtitle_bn": "রোগী দেখা, ব্যথার দোয়া, সন্তানদের বদনজর থেকে সুরক্ষা ও কবর জিয়ারত",
+      "subtitle_en": "Visiting the sick, physical pain, protecting children & visiting graves",
+      "icon_key": "healing",
+      "accent_tone": "teal"
+    },
+    {
+      "id": "weather_social",
+      "title_bn": "বৃষ্টি, ঝড়, হাঁচি ও সামাজিক সুন্নত",
+      "title_en": "Rain, Weather, Sneezing & Social Etiquette",
+      "subtitle_bn": "বৃষ্টি, বজ্রপাত, ঝড়, হাঁচি, কৃতজ্ঞতা, বৈঠক শেষে ও নতুন চাঁদের দোয়া",
+      "subtitle_en": "Rain, wind, thunder, sneezing, gratitude, gathering end & new moon",
+      "icon_key": "water",
+      "accent_tone": "indigo"
     }
   ],
   "duas": [
@@ -1993,6 +2020,846 @@
           "arabic": "مِنْ شَرِّ مَا خَلَقَ",
           "pron_bn": "মিন শাররি মা- খালাক্ব",
           "bn": "তাঁর সকল সৃষ্টির অনিষ্ট থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-great",
+      "category_id": "distress_relief",
+      "hisn_number": 122,
+      "title_bn": "চরম বিপদ ও দুর্দশার দোয়া",
+      "title_en": "Supplication During Severe Distress (Karb)",
+      "occasion_bn": "বড় কোনো বিপদ, সংকট বা চরম মানসিক চাপে পড়লে পড়ুন",
+      "occasion_en": "Recite during severe distress, grief, or crisis",
+      "arabic_indopak": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "arabic_uthmani": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "transliteration_bn": "লা- ইলা-হা ইল্লাল্লা-হুল ‘আযীমুল হালীম, লা- ইলা-হা ইল্লাল্লা-হু রাব্বুল ‘আরশিল ‘আযীম, লা- ইলা-হা ইল্লাল্লা-হু রাব্বুস্ সামা-ওয়া-তি ওয়া রাব্বুল আরদ্বি ওয়া রাব্বুল ‘আরশিল কারীম।",
+      "transliteration_en": "La ilaha illallahul-'Azimul-Halim, la ilaha illallahu Rabbul-'Arshil-'Azim, la ilaha illallahu Rabbus-samawati wa Rabbul-ardi wa Rabbul-'Arshil-Karim.",
+      "translation_bn": "মহান ও পরম সহনশীল আল্লাহ ছাড়া কোনো সত্য মাবূদ নেই। মহান আরশের রব আল্লাহ ছাড়া কোনো সত্য মাবূদ নেই। আসমানসমূহ, জমিন ও সম্মানিত আরশের রব আল্লাহ ছাড়া কোনো সত্য মাবূদ নেই।",
+      "translation_en": "None has the right to be worshipped except Allah, the Magnificent, the Forbearing. None has the right to be worshipped except Allah, Lord of the Magnificent Throne. None has the right to be worshipped except Allah, Lord of the heavens, Lord of the earth, and Lord of the Noble Throne.",
+      "virtue_bn": "ইবনে আব্বাস (রা.) বলেন: রাসূলুল্লাহ ﷺ কঠিন বিপদের মুহূর্তে এই দোয়া পড়তেন।",
+      "virtue_en": "Ibn Abbas (RA) narrated that the Prophet (ﷺ) recited this during moments of intense hardship.",
+      "reference_bn": "সহীহ বুখারী: ৬৩৪৬ · সহীহ মুসলিম: ২৭৩০ · হিসনুল মুসলিম: ১২২",
+      "reference_en": "Sahih al-Bukhari 6346 · Sahih Muslim 2730 · Hisn al-Muslim 122",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/122.mp3",
+      "chunks": [
+        {
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ",
+          "pron_bn": "লা- ইলা-হা ইল্লাল্লা-হুল ‘আযীমুল হালীম",
+          "bn": "মহান ও পরম সহনশীল আল্লাহ ছাড়া কোনো মাবূদ নেই"
+        },
+        {
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ",
+          "pron_bn": "লা- ইলা-হা ইল্লাল্লা-হু রাব্বুল ‘আরশিল ‘আযীম",
+          "bn": "মহান আরশের রব আল্লাহ ছাড়া কোনো মাবূদ নেই"
+        },
+        {
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+          "pron_bn": "লা- ইলা-হা ইল্লাল্লা-হু রাব্বুস্ সামা-ওয়া-তি ওয়া রাব্বুল আরদ্বি ওয়া রাব্বুল ‘আরশিল কারীম",
+          "bn": "আসমান, জমিন ও সম্মানিত আরশের রব আল্লাহ ছাড়া কোনো মাবূদ নেই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-yunus",
+      "category_id": "distress_relief",
+      "hisn_number": 124,
+      "title_bn": "বিপদমুক্তির শ্রেষ্ঠ দোয়া (দোয়া ইউনুস)",
+      "title_en": "Dua of Prophet Yunus (AS) in Distress",
+      "occasion_bn": "যেকোনো বিপদ, হতাশা বা কঠিন সময়ে বারবার পড়ুন",
+      "occasion_en": "Recite frequently in any difficulty, worry, or trial",
+      "arabic_indopak": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+      "arabic_uthmani": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+      "transliteration_bn": "লা- ইলা-হা ইল্লা- আন্তা সুবহা-নাকা ইন্নী কুন্তু মিনায্ যা-লিমীন।",
+      "transliteration_en": "La ilaha illa anta subhanaka inni kuntu minaz-zalimin.",
+      "translation_bn": "আপনি ছাড়া কোনো সত্য মাবূদ নেই, আপনি পবিত্র; নিশ্চয়ই আমি জালিমদের (নিজের ওপর অন্যায়কারীদের) অন্তর্ভুক্ত ছিলাম।",
+      "translation_en": "None has the right to be worshipped except You; glory be to You! Indeed, I have been among the wrongdoers.",
+      "virtue_bn": "জামে তিরমিযী ৩৫০৫: যেকোনো মুসলিম যেকোনো বিষয়ে এই দোয়া পড়ে আল্লাহর কাছে চাইলে আল্লাহ অবশ্যই তার ডাকে সাড়া দেন।",
+      "virtue_en": "Jami' at-Tirmidhi 3505: No Muslim calls upon Allah with these words in any matter except that Allah responds to them.",
+      "reference_bn": "সূরা আল-আম্বিয়া ২১:৮৭ · জামে তিরমিযী: ৩৫০৫ (সহীহ) · হিসনুল মুসলিম: ১২৪",
+      "reference_en": "Quran 21:87 · Jami' at-Tirmidhi 3505 (Sahih) · Hisn al-Muslim 124",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/124.mp3",
+      "chunks": [
+        {
+          "arabic": "لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ",
+          "pron_bn": "লা- ইলা-হা ইল্লা- আন্তা সুবহা-নাকা",
+          "bn": "আপনি ছাড়া কোনো মাবূদ নেই, আপনি পবিত্র"
+        },
+        {
+          "arabic": "إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+          "pron_bn": "ইন্নী কুন্তু মিনায্ যা-লিমীন",
+          "bn": "নিশ্চয়ই আমি নিজের ওপর জুলুমকারীদের অন্তর্ভুক্ত ছিলাম"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-anxiety",
+      "category_id": "distress_relief",
+      "hisn_number": 121,
+      "title_bn": "দুশ্চিন্তা, উদ্বেগ, অলসতা ও ঋণের বোঝা থেকে মুক্তির দোয়া",
+      "title_en": "Refuge From Anxiety, Grief, Laziness & Debt",
+      "occasion_bn": "হতাশা, দুশ্চিন্তা, অলসতা বা ঋণের চাপ অনুভব করলে পড়ুন",
+      "occasion_en": "Recite when feeling anxious, sad, unmotivated, or burdened by debt",
+      "arabic_indopak": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "arabic_uthmani": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "transliteration_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিনাল হাম্মি ওয়াল হাযানি, ওয়াল ‘আজযি ওয়াল কাসালি, ওয়াল বুখলি ওয়াল জুবনি, ওয়া দ্বালা‘ইদ্ দাইনি ওয়া গালাবাতির রিজা-ল।",
+      "transliteration_en": "Allahumma inni a'udhu bika minal-hammi wal-hazan, wal-'ajzi wal-kasal, wal-bukhli wal-jubn, wa dala'id-dayni wa ghalabatir-rijal.",
+      "translation_bn": "হে আল্লাহ! আমি আপনার আশ্রয় চাই দুশ্চিন্তা ও দুঃখ-কষ্ট থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও কাপুরুষতা থেকে, এবং ঋণের ভার ও মানুষের আধিপত্য (চাপ) থেকে।",
+      "translation_en": "O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, miserliness and cowardice, the burden of debts and being overpowered by people.",
+      "virtue_bn": "আনাস (রা.) বলেন: রাসূলুল্লাহ ﷺ এই ৮টি বিষয় থেকে নিয়মিত আল্লাহর আশ্রয় চাইতেন।",
+      "virtue_en": "Anas (RA) narrated that the Prophet (ﷺ) frequently sought Allah's refuge from these eight afflictions.",
+      "reference_bn": "সহীহ বুখারী: ৬৩৬৯ · হিসনুল মুসলিম: ১২১",
+      "reference_en": "Sahih al-Bukhari 6369 · Hisn al-Muslim 121",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/121.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",
+          "pron_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিনাল হাম্মি ওয়াল হাযান",
+          "bn": "দুশ্চিন্তা ও দুঃখ-কষ্ট থেকে আপনার আশ্রয় চাই"
+        },
+        {
+          "arabic": "وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ",
+          "pron_bn": "ওয়াল ‘আজযি ওয়াল কাসালি, ওয়াল বুখলি ওয়াল জুবনি",
+          "bn": "অক্ষমতা, অলসতা, কৃপণতা ও কাপুরুষতা থেকে আশ্রয় চাই"
+        },
+        {
+          "arabic": "وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+          "pron_bn": "ওয়া দ্বালা‘ইদ্ দাইনি ওয়া গালাবাতির রিজা-ল",
+          "bn": "ঋণের ভার ও মানুষের আধিপত্য থেকে আশ্রয় চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-debt",
+      "category_id": "distress_relief",
+      "hisn_number": 136,
+      "title_bn": "হালাল রিযিক ও ঋণ পরিশোধের দোয়া",
+      "title_en": "Lawful Provision & Relief From Debt",
+      "occasion_bn": "ঋণমুক্তি ও হালাল উপার্জনের জন্য প্রতিদিন পড়ুন",
+      "occasion_en": "Recite daily for halal sufficiency and paying off debts",
+      "arabic_indopak": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+      "arabic_uthmani": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+      "transliteration_bn": "আল্লা-হুম্মাক্ফিনী বিহালা-লিকা ‘আন হারা-মিকা, ওয়া আগনিনী বিফাদ্বলিকা ‘আম্মান্ সিওয়া-ক।",
+      "transliteration_en": "Allahummakfini bihalalika 'an haramika, wa aghnini bifadlika 'amman siwak.",
+      "translation_bn": "হে আল্লাহ! আপনার হালাল দিয়েই আমাকে হারাম থেকে যথেষ্ট করে দিন এবং আপনার অনুগ্রহে আপনি ছাড়া অন্য সবার মুখাপেক্ষিতা থেকে আমাকে মুক্ত করে দিন।",
+      "translation_en": "O Allah, suffice me with what You have made lawful against what You have forbidden, and enrich me by Your grace so I need none besides You.",
+      "virtue_bn": "আলী (রা.) বলেন: পাহাড় সমান ঋণ থাকলেও এই দোয়া পড়লে আল্লাহ তা পরিশোধের ব্যবস্থা করে দেবেন।",
+      "virtue_en": "Ali (RA) taught this dua, saying that even if one had debt as huge as a mountain, Allah would fulfill it.",
+      "reference_bn": "জামে তিরমিযী: ৩৫৬৩ (হাসান) · হিসনুল মুসলিম: ১৩৬",
+      "reference_en": "Jami' at-Tirmidhi 3563 (Hasan) · Hisn al-Muslim 136",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/136.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ",
+          "pron_bn": "আল্লা-হুম্মাক্ফিনী বিহালা-লিকা ‘আন হারা-মিকা",
+          "bn": "আপনার হালাল দিয়ে আমাকে হারাম থেকে যথেষ্ট করুন"
+        },
+        {
+          "arabic": "وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+          "pron_bn": "ওয়া আগনিনী বিফাদ্বলিকা ‘আম্মান্ সিওয়া-ক",
+          "bn": "আপনার অনুগ্রহে অন্য সবার মুখাপেক্ষিতা থেকে মুক্ত করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-hardship",
+      "category_id": "distress_relief",
+      "hisn_number": 139,
+      "title_bn": "কঠিন কাজ ও পরীক্ষা সহজ হওয়ার দোয়া",
+      "title_en": "When Facing Any Difficult Task or Exam",
+      "occasion_bn": "যেকোনো কঠিন কাজ, পরীক্ষা বা সমস্যায় পড়লে পড়ুন",
+      "occasion_en": "Recite whenever a task, exam, or situation feels hard",
+      "arabic_indopak": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+      "arabic_uthmani": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+      "transliteration_bn": "আল্লা-হুম্মা লা- সাহ্লা ইল্লা- মা- জা‘আলতাহু সাহ্লান, ওয়া আন্তা তাজ‘আলুল হাযনা ইযা- শি’তা সাহ্লান।",
+      "transliteration_en": "Allahumma la sahla illa ma ja'altahu sahla, wa anta taj'alul-hazna idha shi'ta sahla.",
+      "translation_bn": "হে আল্লাহ! আপনি যা সহজ করে দেন তা ছাড়া কোনো কিছুই সহজ নয়; আর আপনি চাইলে কঠিন কাজকেও সহজ করে দিতে পারেন।",
+      "translation_en": "O Allah, there is no ease except in what You make easy, and You make the difficult easy whenever You will.",
+      "virtue_bn": "কঠিন কাজ, পড়াশোনা, ইন্টারভিউ বা জীবনের জটিল সময়ে পড়ার অত্যন্ত প্রসিদ্ধ সহীহ দোয়া।",
+      "virtue_en": "A beloved authentic dua for exams, difficult work, or tough life challenges.",
+      "reference_bn": "সহীহ ইবনে হিব্বান: ৯৭৪ (সহীহ) · হিসনুল মুসলিম: ১৩৯",
+      "reference_en": "Sahih Ibn Hibban 974 (Sahih) · Hisn al-Muslim 139",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/139.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا",
+          "pron_bn": "আল্লা-হুম্মা লা- সাহ্লা ইল্লা- মা- জা‘আলতাহু সাহ্লান",
+          "bn": "হে আল্লাহ! আপনি যা সহজ করেন তা ছাড়া কিছুই সহজ নয়"
+        },
+        {
+          "arabic": "وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+          "pron_bn": "ওয়া আন্তা তাজ‘আলুল হাযনা ইযা- শি’তা সাহ্লান",
+          "bn": "আর আপনি চাইলে কঠিনকেও সহজ করে দেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-calamity",
+      "category_id": "distress_relief",
+      "hisn_number": 154,
+      "title_bn": "কোনো মুসিবত, দুঃসংবাদ বা ক্ষতি হলে",
+      "title_en": "When Struck by Calamity or Loss",
+      "occasion_bn": "ছোট-বড় যেকোনো ক্ষতি, দুঃসংবাদ বা বিপদ আসার সাথে সাথে পড়ুন",
+      "occasion_en": "Recite immediately upon receiving bad news or experiencing loss",
+      "arabic_indopak": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+      "arabic_uthmani": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ، اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+      "transliteration_bn": "ইন্না- লিল্লা-হি ওয়া ইন্না- ইলাইহি রা-জি‘ঊন। আল্লা-হুম্মা’জুরনী ফী মুসীবাতী ওয়া আখলিফ লী খাইরাম্ মিনহা-।",
+      "transliteration_en": "Inna lillahi wa inna ilayhi raji'un. Allahumma'jurni fi musibati wa akhlif li khayran minha.",
+      "translation_bn": "নিশ্চয়ই আমরা আল্লাহর জন্য এবং নিশ্চয়ই আমরা তাঁরই দিকে ফিরে যাবো। হে আল্লাহ! আমাকে আমার এই বিপদে উত্তম প্রতিদান দিন এবং এর চেয়ে উত্তম বিকল্প দান করুন।",
+      "translation_en": "Indeed, we belong to Allah and to Him we shall return. O Allah, reward me in my affliction and replace it for me with something better.",
+      "virtue_bn": "সহীহ মুসলিম ৯১৮: উম্মে সালামা (রা.) বলেন—যে ব্যক্তি বিপদে পড়ে এটি বলে, আল্লাহ তাকে সওয়াব দেন এবং তার চেয়ে উত্তম কিছু দান করেন।",
+      "virtue_en": "Sahih Muslim 918: Whoever recites this upon calamity, Allah rewards them and grants something better in return.",
+      "reference_bn": "সহীহ মুসলিম: ৯১৮ · হিসনুল মুসলিম: ১৫৪",
+      "reference_en": "Sahih Muslim 918 · Hisn al-Muslim 154",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/154.mp3",
+      "chunks": [
+        {
+          "arabic": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ",
+          "pron_bn": "ইন্না- লিল্লা-হি ওয়া ইন্না- ইলাইহি রা-জি‘ঊন",
+          "bn": "আমরা আল্লাহর জন্য এবং তাঁর কাছেই ফিরে যাবো"
+        },
+        {
+          "arabic": "اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+          "pron_bn": "আল্লা-হুম্মা’জুরনী ফী মুসীবাতী ওয়া আখলিফ লী খাইরাম্ মিনহা-",
+          "bn": "আমার এ বিপদে প্রতিদান দিন এবং এর চেয়ে উত্তম বিকল্প দিন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-distress-anger",
+      "category_id": "distress_relief",
+      "hisn_number": 193,
+      "title_bn": "হঠাৎ রাগ উঠে গেলে তাৎক্ষণিক দোয়া",
+      "title_en": "When Feeling Angry",
+      "occasion_bn": "রাগ উঠার সাথে সাথেই পড়ুন (দাঁড়িয়ে থাকলে বসে পড়ুন)",
+      "occasion_en": "Recite immediately when anger rises (and sit down if standing)",
+      "arabic_indopak": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "arabic_uthmani": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+      "transliteration_bn": "আ‘ঊযু বিল্লা-হি মিনাশ্ শাইত্বা-নির রাজীম।",
+      "transliteration_en": "A'udhu billahi minash-shaytanir-rajim.",
+      "translation_bn": "আমি বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় প্রার্থনা করছি।",
+      "translation_en": "I seek refuge in Allah from the accursed Shaytan.",
+      "virtue_bn": "সহীহ বুখারী ৩২৮২ ও সহীহ মুসলিম ২৬১০: তীব্র রাগের মুহূর্তে এই বাক্য পড়লে রাগ প্রশমিত হয়ে যায়।",
+      "virtue_en": "Sahih al-Bukhari 3282 & Sahih Muslim 2610: Saying these words when angry calms and extinguishes anger.",
+      "reference_bn": "সহীহ বুখারী: ৩২৮২ · সহীহ মুসলিম: ২৬১০ · হিসনুল মুসলিম: ১৯৩",
+      "reference_en": "Sahih al-Bukhari 3282 · Sahih Muslim 2610 · Hisn al-Muslim 193",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/193.mp3",
+      "chunks": [
+        {
+          "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "pron_bn": "আ‘ঊযু বিল্লা-হি মিনাশ্ শাইত্বা-নির রাজীম",
+          "bn": "বিতাড়িত শয়তান থেকে আল্লাহর আশ্রয় চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sick-comfort",
+      "category_id": "illness_ruqyah",
+      "hisn_number": 147,
+      "title_bn": "রোগীকে দেখতে গিয়ে সান্ত্বনার দোয়া",
+      "title_en": "Comforting Words When Visiting the Sick",
+      "occasion_bn": "কোনো অসুস্থ মানুষকে দেখতে গেলে হাসিমুখে বলুন",
+      "occasion_en": "Say kindly upon entering to visit someone who is ill",
+      "arabic_indopak": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "arabic_uthmani": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "transliteration_bn": "লা- বা’সা ত্বাহূরুন ইন শা-আল্লা-হ্।",
+      "transliteration_en": "La ba'sa tahurun in sha'Allah.",
+      "translation_bn": "কোনো ভয় নেই, ইনশাআল্লাহ (এ অসুস্থতা) গুনাহ থেকে পবিত্রকারী হবে।",
+      "translation_en": "No harm; it is a purification (from sins), if Allah wills.",
+      "virtue_bn": "সহীহ বুখারী ৩৬১৬: রাসূলুল্লাহ ﷺ কোনো রোগী দেখতে গেলে প্রথমেই এই সান্ত্বনাদায়ক দোয়া বলতেন।",
+      "virtue_en": "Sahih al-Bukhari 3616: The Prophet (ﷺ) greeted sick persons with these reassuring words.",
+      "reference_bn": "সহীহ বুখারী: ৩৬১৬ · হিসনুল মুসলিম: ১৪৭",
+      "reference_en": "Sahih al-Bukhari 3616 · Hisn al-Muslim 147",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/147.mp3",
+      "chunks": [
+        {
+          "arabic": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+          "pron_bn": "লা- বা’সা ত্বাহূরুন ইন শা-আল্লা-হ্",
+          "bn": "ভয়ের কিছু নেই, ইনশাআল্লাহ এটি পবিত্রকারী"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sick-visit",
+      "category_id": "illness_ruqyah",
+      "hisn_number": 148,
+      "title_bn": "রোগীর সুস্থতার জন্য ৭ বার পড়ার দোয়া",
+      "title_en": "7x Supplication for Healing the Sick",
+      "occasion_bn": "রোগীর পাশে বসে ৭ বার পড়ুন",
+      "occasion_en": "Recite 7 times beside the sick person",
+      "arabic_indopak": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",
+      "arabic_uthmani": "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",
+      "transliteration_bn": "আস্আলুল্লা-হাল ‘আযীমা রাব্বাল ‘আরশিল ‘আযীমি আইঁ ইয়াশফিয়াক।",
+      "transliteration_en": "As'alullahal-'Azima Rabbal-'Arshil-'Azimi an yashfiyak.",
+      "translation_bn": "মহান আরশের অধিপতি মহান আল্লাহর কাছে প্রার্থনা করছি—তিনি যেন তোমাকে সুস্থ করে দেন।",
+      "translation_en": "I ask Allah the Almighty, Lord of the Mighty Throne, to heal you.",
+      "virtue_bn": "আবু দাউদ ৩১০৬ ও তিরমিযী ২০৮৩: যার মৃত্যুর সময় উপস্থিত হয়নি, এমন রোগীর পাশে এটি ৭ বার পড়লে আল্লাহ তাকে সুস্থ করে দেন।",
+      "virtue_en": "Abu Dawud 3106 & Tirmidhi 2083: Reciting this 7 times beside a sick person whose time has not come brings Allah's healing.",
+      "reference_bn": "সুনানে আবু দাউদ: ৩১০৬ · জামে তিরমিযী: ২০৮৩ (সহীহ) · হিসনুল মুসলিম: ১৪৮",
+      "reference_en": "Sunan Abi Dawud 3106 · Jami' at-Tirmidhi 2083 (Sahih) · Hisn al-Muslim 148",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 7,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/148.mp3",
+      "chunks": [
+        {
+          "arabic": "أَسْأَلُ اللَّهَ الْعَظِيمَ",
+          "pron_bn": "আস্আলুল্লা-হাল ‘আযীমা",
+          "bn": "আমি মহান আল্লাহর কাছে চাই"
+        },
+        {
+          "arabic": "رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",
+          "pron_bn": "রাব্বাল ‘আরশিল ‘আযীমি আইঁ ইয়াশফিয়াক",
+          "bn": "মহান আরশের রব যেন তোমাকে সুস্থ করেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sick-pain",
+      "category_id": "illness_ruqyah",
+      "hisn_number": 243,
+      "title_bn": "শরীরের কোনো স্থানে ব্যথা হলে (৭ বার)",
+      "title_en": "Placing Hand on Any Bodily Pain (7x)",
+      "occasion_bn": "ব্যথার স্থানে ডান হাত রেখে ৩ বার 'বিসমিল্লাহ', তারপর ৭ বার এই দোয়া পড়ুন",
+      "occasion_en": "Place right hand on the aching spot, say Bismillah 3x, then recite this 7x",
+      "arabic_indopak": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+      "arabic_uthmani": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+      "transliteration_bn": "আ‘ঊযু বিল্লা-হি ওয়া ক্বুদরাতিহী মিন শাররি মা- আজিদু ওয়া উহা-যির।",
+      "transliteration_en": "A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir.",
+      "translation_bn": "আমি আল্লাহ ও তাঁর কুদরতের আশ্রয় প্রার্থনা করছি—আমি যে ব্যথা অনুভব করছি এবং যা নিয়ে আশঙ্কা করছি তার অনিষ্ট থেকে।",
+      "translation_en": "I seek refuge in Allah and His power from the evil of what I feel and what I fear.",
+      "virtue_bn": "সহীহ মুসলিম ২২০২: উসমান ইবনে আবুল আস (রা.) শরীরে তীব্র ব্যথার অভিযোগ করলে রাসূলুল্লাহ ﷺ এই আমলটি শিখিয়ে দেন।",
+      "virtue_en": "Sahih Muslim 2202: The Prophet (ﷺ) taught this exact method to Uthman ibn Abil-'As (RA) for bodily pain.",
+      "reference_bn": "সহীহ মুসলিম: ২২০২ · হিসনুল মুসলিম: ২৪৩",
+      "reference_en": "Sahih Muslim 2202 · Hisn al-Muslim 243",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 7,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/243.mp3",
+      "chunks": [
+        {
+          "arabic": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ",
+          "pron_bn": "আ‘ঊযু বিল্লা-হি ওয়া ক্বুদরাতিহী",
+          "bn": "আমি আল্লাহ ও তাঁর কুদরতের আশ্রয় চাই"
+        },
+        {
+          "arabic": "مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+          "pron_bn": "মিন শাররি মা- আজিদু ওয়া উহা-যির",
+          "bn": "আমি যা অনুভব করছি ও আশঙ্কা করছি তার অনিষ্ট থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sick-children-ruqyah",
+      "category_id": "illness_ruqyah",
+      "hisn_number": 146,
+      "title_bn": "সন্তানদের বদনজর ও শয়তান থেকে সুরক্ষার রুকইয়াহ",
+      "title_en": "Protecting Children From Evil Eye & Harm",
+      "occasion_bn": "সন্তানদের মাথায় হাত রেখে সকাল-সন্ধ্যায় পড়ুন",
+      "occasion_en": "Recite over your children for protection from evil eye & harm",
+      "arabic_indopak": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+      "arabic_uthmani": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+      "transliteration_bn": "উ‘ঈযুকুমা- বিকালিমা-তিল্লা-হিত্ তা-ম্মাতি মিন কুল্লি শাইত্বা-নিওঁ ওয়া হা-ম্মাহ, ওয়া মিন কুল্লি ‘আইনিল্ লা-ম্মাহ।",
+      "transliteration_en": "U'idhukuma bikalimatillahit-tammati min kulli shaytanin wa hammah, wa min kulli 'aynin lammah.",
+      "translation_bn": "আমি তোমাদের দুজনকে আল্লাহর পরিপূর্ণ বাণীসমূহের আশ্রয়ে সোপর্দ করছি—প্রত্যেক শয়তান, বিষাক্ত প্রাণী এবং প্রত্যেক ক্ষতিকর বদনজর থেকে।",
+      "translation_en": "I seek protection for you both in the perfect words of Allah from every devil and venomous creature, and from every harmful evil eye.",
+      "virtue_bn": "সহীহ বুখারী ৩৩৭১: রাসূলুল্লাহ ﷺ হাসান ও হুসাইন (রা.)-কে এই দোয়া পড়ে ঝাড়ফুঁক করতেন (একজন ছেলের জন্য 'أُعِيذُكَ', একজন মেয়ের জন্য 'أُعِيذُكِ', দুইজনের জন্য 'أُعِيذُكُمَا', বহুবচনে 'أُعِيذُكُمْ')।",
+      "virtue_en": "Sahih al-Bukhari 3371: The Prophet (ﷺ) recited this over Hasan & Husayn (RA) (use U'idhuka for 1 boy, U'idhuki for 1 girl, U'idhukuma for 2, U'idhukum for 3+).",
+      "reference_bn": "সহীহ বুখারী: ৩৩৭১ · হিসনুল মুসলিম: ১৪৬",
+      "reference_en": "Sahih al-Bukhari 3371 · Hisn al-Muslim 146",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/146.mp3",
+      "chunks": [
+        {
+          "arabic": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ",
+          "pron_bn": "উ‘ঈযুকুমা- বিকালিমা-তিল্লা-হিত্ তা-ম্মাতি",
+          "bn": "তোমাদেরকে আল্লাহর পরিপূর্ণ বাণীর আশ্রয়ে দিচ্ছি"
+        },
+        {
+          "arabic": "مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "pron_bn": "মিন কুল্লি শাইত্বা-নিওঁ ওয়া হা-ম্মাহ, ওয়া মিন কুল্লি ‘আইনিল্ লা-ম্মাহ",
+          "bn": "সকল শয়তান, বিষাক্ত প্রাণী ও ক্ষতিকর বদনজর থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sick-graveyard",
+      "category_id": "illness_ruqyah",
+      "hisn_number": 165,
+      "title_bn": "কবরস্থান জিয়ারত বা পাশ দিয়ে যাওয়ার দোয়া",
+      "title_en": "When Visiting or Passing a Graveyard",
+      "occasion_bn": "কবরস্থানে প্রবেশ করলে বা পাশ দিয়ে অতিক্রম করলে পড়ুন",
+      "occasion_en": "Recite when visiting or passing by a Muslim graveyard",
+      "arabic_indopak": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+      "arabic_uthmani": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+      "transliteration_bn": "আস্-সালা-মু ‘আলাইকুম আহ্লাদ্ দিয়া-রি মিনাল মু’মিনীনা ওয়াল মুসলিমীন, ওয়া ইন্না- ইন শা-আল্লা-হু বিকুম লা-হিক্বূন, নাস্আলুল্লা-হা লানা- ওয়া লাকুমুল ‘আ-ফিয়াহ্।",
+      "transliteration_en": "As-salamu 'alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in sha'Allahu bikum lahiqun, nas'alullaha lana wa lakumul-'afiyah.",
+      "translation_bn": "হে কবরবাসী মুমিন ও মুসলিমগণ! আপনাদের ওপর শান্তি বর্ষিত হোক। ইনশাআল্লাহ আমরাও আপনাদের সাথে মিলিত হবো। আমরা আল্লাহর কাছে আমাদের ও আপনাদের সবার জন্য নিরাপত্তা ও ক্ষমা প্রার্থনা করছি।",
+      "translation_en": "Peace be upon you, O dwellers of these abodes among the believers and Muslims. Indeed, if Allah wills, we shall join you. We ask Allah for well-being for us and for you.",
+      "virtue_bn": "সহীহ মুসলিম ৯৭৫: কবর জিয়ারতের সময় রাসূলুল্লাহ ﷺ সাহাবীদের এই দোয়া শিখিয়ে দিয়েছেন।",
+      "virtue_en": "Sahih Muslim 975: The Prophet (ﷺ) taught the Companions to recite this when visiting graves.",
+      "reference_bn": "সহীহ মুসলিম: ৯৭৫ · হিসনুল মুসলিম: ১৬৫",
+      "reference_en": "Sahih Muslim 975 · Hisn al-Muslim 165",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/165.mp3",
+      "chunks": [
+        {
+          "arabic": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ",
+          "pron_bn": "আস্-সালা-মু ‘আলাইকুম আহ্লাদ্ দিয়া-রি মিনাল মু’মিনীনা ওয়াল মুসলিমীন",
+          "bn": "হে কবরবাসী মুমিন ও মুসলিমগণ! আপনাদের ওপর শান্তি বর্ষিত হোক"
+        },
+        {
+          "arabic": "وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ",
+          "pron_bn": "ওয়া ইন্না- ইন শা-আল্লা-হু বিকুম লা-হিক্বূন",
+          "bn": "ইনশাআল্লাহ আমরাও আপনাদের সাথে মিলিত হবো"
+        },
+        {
+          "arabic": "نَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
+          "pron_bn": "নাস্আলুল্লা-হা লানা- ওয়া লাকুমুল ‘আ-ফিয়াহ্",
+          "bn": "আল্লাহর কাছে আমাদের ও আপনাদের সবার নিরাপত্তা চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-weather-rain",
+      "category_id": "weather_social",
+      "hisn_number": 172,
+      "title_bn": "বৃষ্টি শুরু হলে পড়ার দোয়া",
+      "title_en": "When It Starts to Rain",
+      "occasion_bn": "বৃষ্টি পড়তে দেখলেই পড়ুন (বৃষ্টির সময় দোয়া কবুল হয়)",
+      "occasion_en": "Recite as soon as rain begins (a blessed time of accepted dua)",
+      "arabic_indopak": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "arabic_uthmani": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "transliteration_bn": "আল্লা-হুম্মা সাইয়্যিবান না-ফি‘আ-।",
+      "transliteration_en": "Allahumma sayyiban nafi'a.",
+      "translation_bn": "হে আল্লাহ! এটিকে উপকারী ও কল্যাণকর বৃষ্টি বানিয়ে দিন।",
+      "translation_en": "O Allah, make it a beneficial downpour.",
+      "virtue_bn": "সহীহ বুখারী ১০৩২: বৃষ্টি দেখলে রাসূলুল্লাহ ﷺ এই ছোট ও বরকতময় দোয়াটি পড়তেন।",
+      "virtue_en": "Sahih al-Bukhari 1032: Whenever the Prophet (ﷺ) saw rain, he said these concise words.",
+      "reference_bn": "সহীহ বুখারী: ১০৩২ · হিসনুল মুসলিম: ১৭২",
+      "reference_en": "Sahih al-Bukhari 1032 · Hisn al-Muslim 172",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/172.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+          "pron_bn": "আল্লা-হুম্মা সাইয়্যিবান না-ফি‘আ-",
+          "bn": "হে আল্লাহ! উপকারী ও কল্যাণকর বৃষ্টি দিন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-weather-after-rain",
+      "category_id": "weather_social",
+      "hisn_number": 173,
+      "title_bn": "বৃষ্টির পর শুকরিয়ার দোয়া",
+      "title_en": "After It Has Rained",
+      "occasion_bn": "বৃষ্টি শেষে আল্লাহর রহমতের শুকরিয়া জানিয়ে পড়ুন",
+      "occasion_en": "Recite after rainfall in gratitude to Allah",
+      "arabic_indopak": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+      "arabic_uthmani": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+      "transliteration_bn": "মুত্বিরনা- বিফাদ্বলিল্লা-হি ওয়া রাহমাতিহ্।",
+      "transliteration_en": "Mutirna bifadlillahi wa rahmatih.",
+      "translation_bn": "আল্লাহর অনুগ্রহ ও রহমতে আমাদের ওপর বৃষ্টি বর্ষিত হয়েছে।",
+      "translation_en": "We have been granted rain by the grace and mercy of Allah.",
+      "virtue_bn": "সহীহ বুখারী ৮৪৬ ও সহীহ মুসলিম ৭১: বৃষ্টির কৃতিত্ব নক্ষত্র বা প্রকৃতিকে নয়, একমাত্র আল্লাহর রহমতকে দেওয়া ঈমানের পরিচয়।",
+      "virtue_en": "Sahih al-Bukhari 846 & Sahih Muslim 71: Attributing rain to Allah's mercy rather than stars or chance affirms true faith.",
+      "reference_bn": "সহীহ বুখারী: ৮৪৬ · সহীহ মুসলিম: ৭১ · হিসনুল মুসলিম: ১৭৩",
+      "reference_en": "Sahih al-Bukhari 846 · Sahih Muslim 71 · Hisn al-Muslim 173",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/173.mp3",
+      "chunks": [
+        {
+          "arabic": "مُطِرْنَا بِفَضْلِ اللَّهِ وَرَحْمَتِهِ",
+          "pron_bn": "মুত্বিরনা- বিফাদ্বলিল্লা-হি ওয়া রাহমাতিহ্",
+          "bn": "আল্লাহর অনুগ্রহ ও রহমতে বৃষ্টি বর্ষিত হয়েছে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-weather-wind",
+      "category_id": "weather_social",
+      "hisn_number": 166,
+      "title_bn": "প্রবল ঝড় বা দমকা বাতাস বইলে দোয়া",
+      "title_en": "When Strong Wind or a Storm Blows",
+      "occasion_bn": "কালবৈশাখী, ঘূর্ণিঝড় বা প্রবল বাতাস শুরু হলে পড়ুন",
+      "occasion_en": "Recite during strong wind or storms",
+      "arabic_indopak": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا",
+      "arabic_uthmani": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّهَا",
+      "transliteration_bn": "আল্লা-হুম্মা ইন্নী আস্আলুকা খাইরাহা-, ওয়া আ‘ঊযু বিকা মিন শাররিহা-।",
+      "transliteration_en": "Allahumma inni as'aluka khayraha, wa a'udhu bika min sharriha.",
+      "translation_bn": "হে আল্লাহ! আমি আপনার কাছে এই বাতাসের কল্যাণ চাই এবং এর অনিষ্ট থেকে আপনার আশ্রয় চাই।",
+      "translation_en": "O Allah, I ask You for its goodness, and I seek refuge in You from its evil.",
+      "virtue_bn": "ঝড়-বাতাসকে গালি দিতে রাসূলুল্লাহ ﷺ নিষেধ করেছেন; বরং আল্লাহর কাছে এর কল্যাণ চাইতে বলেছেন।",
+      "virtue_en": "The Prophet (ﷺ) forbade cursing the wind and instead taught asking Allah for its good and refuge from its harm.",
+      "reference_bn": "সুনানে আবু দাউদ: ৫০৯৭ · ইবনে মাজাহ: ৩৭২৭ (সহীহ) · হিসনুল মুসলিম: ১৬৬",
+      "reference_en": "Sunan Abi Dawud 5097 · Ibn Majah 3727 (Sahih) · Hisn al-Muslim 166",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/166.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا",
+          "pron_bn": "আল্লা-হুম্মা ইন্নী আস্আলুকা খাইরাহা-",
+          "bn": "হে আল্লাহ! এর কল্যাণ আপনার কাছে চাই"
+        },
+        {
+          "arabic": "وَأَعُوذُ بِكَ مِنْ شَرِّهَا",
+          "pron_bn": "ওয়া আ‘ঊযু বিকা মিন শাররিহা-",
+          "bn": "এবং এর অনিষ্ট থেকে আশ্রয় চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-weather-thunder",
+      "category_id": "weather_social",
+      "hisn_number": 168,
+      "title_bn": "বজ্রপাত ও মেঘের গর্জন শুনলে",
+      "title_en": "Upon Hearing Thunder",
+      "occasion_bn": "বজ্রপাতের শব্দ শুনলে কথা থামিয়ে পড়ুন",
+      "occasion_en": "Pause conversation and recite upon hearing thunder",
+      "arabic_indopak": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+      "arabic_uthmani": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+      "transliteration_bn": "সুবহা-নাল্লাযী ইউসাব্বিহুর রা‘দু বিহামদিহী ওয়াল মালা-ইকাতু মিন খীফাতিহ্।",
+      "transliteration_en": "Subhanalladhi yusabbihur-ra'du bihamdihi wal-mala'ikatu min khifatih.",
+      "translation_bn": "পবিত্র সেই মহান সত্তা, যাঁর প্রশংসাসহ বজ্রধ্বনি তাসবিহ পাঠ করে এবং ফেরেশতারা যাঁর ভয়ে তাসবিহ পাঠ করে।",
+      "translation_en": "Glory be to Him whom the thunder glorifies with His praise, and the angels too out of awe of Him.",
+      "virtue_bn": "সাহাবী আবদুল্লাহ ইবনে যুবায়ের (রা.) বজ্রধ্বনি শুনলেই কথা থামিয়ে সূরা আর-রা'দ ১৩:১৩-এর আলোকে এই তাসবিহ পড়তেন।",
+      "virtue_en": "Companion Abdullah ibn az-Zubayr (RA) paused talking upon hearing thunder and recited this (rooted in Quran 13:13).",
+      "reference_bn": "আল-আদাবুল মুফরাদ: ৭২৩ · মুয়াত্তা মালেক (সহীহ আসার) · সূরা রা'দ ১৩:১৩ · হিসনুল মুসলিম: ১৬৮",
+      "reference_en": "Al-Adab al-Mufrad 723 · Muwatta Malik (Sahih Athar) · Quran 13:13 · Hisn al-Muslim 168",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/168.mp3",
+      "chunks": [
+        {
+          "arabic": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ",
+          "pron_bn": "সুবহা-নাল্লাযী ইউসাব্বিহুর রা‘দু বিহামদিহী",
+          "bn": "পবিত্র তিনি, যাঁর প্রশংসায় বজ্র তাসবিহ পড়ে"
+        },
+        {
+          "arabic": "وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+          "pron_bn": "ওয়াল মালা-ইকাতু মিন খীফাতিহ্",
+          "bn": "এবং ফেরেশতারা যাঁর ভয়ে তাসবিহ পড়ে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-social-sneeze",
+      "category_id": "weather_social",
+      "hisn_number": 188,
+      "title_bn": "হাঁচি দিলে ও হাঁচির জবাব",
+      "title_en": "Sneezing Etiquette & Reply",
+      "occasion_bn": "হাঁচিদাতা বলবেন 'আলহামদুলিল্লাহ', শ্রোতা 'ইয়ারহামুকাল্লাহ', উত্তরে হাঁচিদাতা 'ইয়াহদীকুমুল্লাহ'",
+      "occasion_en": "Sneezer says Alhamdulillah -> Listener says YarhamukAllah -> Sneezer replies Yahdikumullah",
+      "arabic_indopak": "الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+      "arabic_uthmani": "الْحَمْدُ لِلَّهِ، يَرْحَمُكَ اللَّهُ، يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+      "transliteration_bn": "১. আলহামদু লিল্লা-হ → ২. ইয়ারহামুকাল্লা-হ → ৩. ইয়াহ্দীকুমুল্লা-হু ওয়া ইউস্লিহু বা-লাকুম।",
+      "transliteration_en": "1. Alhamdulillah -> 2. YarhamukAllah -> 3. Yahdikumullahu wa yuslihu balakum.",
+      "translation_bn": "১. সকল প্রশংসা আল্লাহর → ২. আল্লাহ তোমার ওপর রহম করুন → ৩. আল্লাহ তোমাদের হেদায়াত দিন এবং তোমাদের অবস্থা সুন্দর করে দিন।",
+      "translation_en": "1. All praise is for Allah -> 2. May Allah have mercy on you -> 3. May Allah guide you and improve your condition.",
+      "virtue_bn": "সহীহ বুখারী ৬২২৪: মুসলিম ভাই হাঁচি দিয়ে 'আলহামদুলিল্লাহ' বললে তার জবাব ('ইয়ারহামুকাল্লাহ') দেওয়া একজন মুসলিমের হক।",
+      "virtue_en": "Sahih al-Bukhari 6224: Responding 'YarhamukAllah' when a Muslim sneezes and praises Allah is one of the rights of a Muslim.",
+      "reference_bn": "সহীহ বুখারী: ৬২২৪ · হিসনুল মুসলিম: ১৮৮",
+      "reference_en": "Sahih al-Bukhari 6224 · Hisn al-Muslim 188",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/188.mp3",
+      "chunks": [
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ",
+          "pron_bn": "আলহামদু লিল্লা-হ (হাঁচিদাতা)",
+          "bn": "সকল প্রশংসা আল্লাহর"
+        },
+        {
+          "arabic": "يَرْحَمُكَ اللَّهُ",
+          "pron_bn": "ইয়ারহামুকাল্লা-হ (শ্রোতা)",
+          "bn": "আল্লাহ তোমার ওপর রহম করুন"
+        },
+        {
+          "arabic": "يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ",
+          "pron_bn": "ইয়াহ্দীকুমুল্লা-হু ওয়া ইউস্লিহু বা-লাকুম (উত্তরে হাঁচিদাতা)",
+          "bn": "আল্লাহ তোমাদের হেদায়াত দিন ও অবস্থা সুন্দর করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-social-thanks",
+      "category_id": "weather_social",
+      "hisn_number": 198,
+      "title_bn": "কারো উপকারের প্রতিদানে দোয়া (কৃতজ্ঞতা)",
+      "title_en": "Thanking Someone Who Does You a Favor",
+      "occasion_bn": "কেউ কোনো সাহায্য বা উপকার করলে বলুন",
+      "occasion_en": "Say to anyone who helps you or does you good",
+      "arabic_indopak": "جَزَاكَ اللَّهُ خَيْرًا",
+      "arabic_uthmani": "جَزَاكَ اللَّهُ خَيْرًا",
+      "transliteration_bn": "জাযা-কাল্লা-হু খাইরান।",
+      "transliteration_en": "JazakAllahu khayran.",
+      "translation_bn": "আল্লাহ তোমাকে উত্তম প্রতিদান দান করুন।",
+      "translation_en": "May Allah reward you with goodness.",
+      "virtue_bn": "জামে তিরমিযী ২০৩৫: রাসূলুল্লাহ ﷺ বলেছেন—যে ব্যক্তি উপকারীর উদ্দেশ্যে 'জাযাকাল্লাহু খাইরান' বলে, সে চূড়ান্ত পর্যায়ের প্রশংসা ও কৃতজ্ঞতা আদায় করল।",
+      "virtue_en": "Jami' at-Tirmidhi 2035: Whoever says 'JazakAllahu khayran' to the one who did them a favor has expressed the highest gratitude.",
+      "reference_bn": "জামে তিরমিযী: ২০৩৫ (সহীহ) · হিসনুল মুসলিম: ১৯৮",
+      "reference_en": "Jami' at-Tirmidhi 2035 (Sahih) · Hisn al-Muslim 198",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/198.mp3",
+      "chunks": [
+        {
+          "arabic": "جَزَاكَ اللَّهُ خَيْرًا",
+          "pron_bn": "জাযা-কাল্লা-হু খাইরান",
+          "bn": "আল্লাহ তোমাকে উত্তম প্রতিদান দিন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-social-majlis-end",
+      "category_id": "weather_social",
+      "hisn_number": 196,
+      "title_bn": "যেকোনো বৈঠক বা আড্ডা শেষে (কাফফারাতুল মাজলিস)",
+      "title_en": "At the End of Any Gathering (Kaffaratul Majlis)",
+      "occasion_bn": "ক্লাস, মিটিং, পারিবারিক আড্ডা বা যেকোনো মজলিস থেকে ওঠার সময় পড়ুন",
+      "occasion_en": "Recite before getting up from any meeting, class, or conversation",
+      "arabic_indopak": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+      "arabic_uthmani": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+      "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা, আশহাদু আল্লা- ইলা-হা ইল্লা- আন্তা, আস্তাগ্ফিরুকা ওয়া আতূবু ইলাইক।",
+      "transliteration_en": "Subhanaka Allahumma wa bihamdika, ashhadu an la ilaha illa anta, astaghfiruka wa atubu ilayk.",
+      "translation_bn": "হে আল্লাহ! আপনি পবিত্র এবং আপনারই প্রশংসা করছি। আমি সাক্ষ্য দিচ্ছি আপনি ছাড়া কোনো সত্য মাবূদ নেই। আমি আপনার কাছে ক্ষমা চাইছি এবং আপনার দিকেই তাওবা করছি।",
+      "translation_en": "Glory be to You, O Allah, and praise be to You. I bear witness that none has the right to be worshipped except You. I seek Your forgiveness and repent to You.",
+      "virtue_bn": "তিরমিযী ৩৪৩৩ ও আবু দাউদ ৪৮৫৯: যে ব্যক্তি কোনো বৈঠক থেকে ওঠার সময় এটি পড়ে, সেই বৈঠকে হয়ে যাওয়া অনিচ্ছাকৃত ভুলত্রুটি ক্ষমা করে দেওয়া হয়।",
+      "virtue_en": "Tirmidhi 3433 & Abu Dawud 4859: Reciting this at the end of a gathering expiates unintentional slips that occurred in it.",
+      "reference_bn": "জামে তিরমিযী: ৩৪৩৩ · সুনানে আবু দাউদ: ৪৮৫৯ (সহীহ) · হিসনুল মুসলিম: ১৯৬",
+      "reference_en": "Jami' at-Tirmidhi 3433 · Sunan Abi Dawud 4859 (Sahih) · Hisn al-Muslim 196",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/196.mp3",
+      "chunks": [
+        {
+          "arabic": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ",
+          "pron_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা",
+          "bn": "হে আল্লাহ! আপনি পবিত্র ও আপনারই প্রশংসা"
+        },
+        {
+          "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ",
+          "pron_bn": "আশহাদু আল্লা- ইলা-হা ইল্লা- আন্তা",
+          "bn": "সাক্ষ্য দিচ্ছি আপনি ছাড়া কোনো সত্য মাবূদ নেই"
+        },
+        {
+          "arabic": "أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+          "pron_bn": "আস্তাগ্ফিরুকা ওয়া আতূবু ইলাইক",
+          "bn": "আপনার কাছে ক্ষমা চাই ও তাওবা করি"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-social-new-moon",
+      "category_id": "weather_social",
+      "hisn_number": 175,
+      "title_bn": "নতুন আরবি মাসের চাঁদ দেখার দোয়া",
+      "title_en": "Upon Sighting the New Crescent Moon",
+      "occasion_bn": "রমজান, ঈদ বা যেকোনো হিজরি মাসের নতুন চাঁদ দেখলে পড়ুন",
+      "occasion_en": "Recite upon seeing the crescent moon of any new Hijri month",
+      "arabic_indopak": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ",
+      "arabic_uthmani": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ، وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ",
+      "transliteration_bn": "আল্লা-হুম্মা আহিল্লাহু ‘আলাইনা- বিল্ ইয়ুমনি ওয়াল ঈমা-নি, ওয়াস্ সালা-মাতি ওয়াল ইসলা-মি, রাব্বী ওয়া রাব্বুকাল্লা-হ্।",
+      "transliteration_en": "Allahumma ahillahu 'alayna bil-yumni wal-iman, was-salamati wal-islam, Rabbi wa RabbukAllah.",
+      "translation_bn": "হে আল্লাহ! আপনি এই চাঁদকে আমাদের ওপর বরকত, ঈমান, নিরাপত্তা ও ইসলামের সাথে উদিত করুন। (হে চাঁদ!) আমার রব ও তোমার রব একমাত্র আল্লাহ।",
+      "translation_en": "O Allah, bring this crescent upon us with blessings and faith, safety and Islam. My Lord and your Lord is Allah.",
+      "virtue_bn": "তালহা ইবনে উবাইদুল্লাহ (রা.) বলেন: রাসূলুল্লাহ ﷺ নতুন মাসের চাঁদ দেখলে এই দোয়া পড়তেন।",
+      "virtue_en": "Talhah ibn Ubaydullah (RA) reported that the Prophet (ﷺ) recited this whenever sighting the new crescent.",
+      "reference_bn": "জামে তিরমিযী: ৩৪৫১ (হাসান) · হিসনুল মুসলিম: ১৭৫",
+      "reference_en": "Jami' at-Tirmidhi 3451 (Hasan) · Hisn al-Muslim 175",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": null,
+      "remote_audio_url": "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/175.mp3",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ",
+          "pron_bn": "আল্লা-হুম্মা আহিল্লাহু ‘আলাইনা- বিল্ ইয়ুমনি ওয়াল ঈমা-ন",
+          "bn": "এ চাঁদকে বরকত ও ঈমানের সাথে উদিত করুন"
+        },
+        {
+          "arabic": "وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ",
+          "pron_bn": "ওয়াস্ সালা-মাতি ওয়াল ইসলা-মি, রাব্বী ওয়া রাব্বুকাল্লা-হ্",
+          "bn": "নিরাপত্তা ও ইসলামের সাথে; আমার ও তোমার রব আল্লাহ"
         }
       ],
       "content_status": "draft_curated",

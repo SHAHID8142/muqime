@@ -5,8 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** **Daily Life Dua & Dhikr Treasury Phase 2 (Morning & Evening Adhkar) Complete — 44 Multi-Source Verified Sahih/Hasan Duas across 7 Categories** (`28 Bundled Daily Routine + 16 Resumable-Downloadable Morning & Evening Adhkar` · `4-Stage Trainer with 3x/7x/33x/100x Haptic Counter & Leitner Review`)
-- **Last Verified Checkpoint:** `sads-checkpoint-daily-dua-phase2-20261230` (`32/32` unit tests incl. `DailyDuaContentGuardTest` [44 duas, 7 categories, Sahih/Hasan-only, OpenType cmap in IndoPak + Amiri, allow-listed remote URLs, Leitner scheduler], `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification of Morning & Evening Adhkar & Sayyidul Istighfar)
+- **Current Phase:** **Daily Life Dua & Dhikr Treasury Complete (Phases 1–3) — 64 Multi-Source Verified Sahih/Hasan Duas across 10 Life Categories** (`28 Bundled Daily Routine + 16 Morning/Evening Adhkar + 20 Distress/Illness/Weather/Social Duas` · `4-Stage Trainer with 3x/7x/33x/100x Haptic Counter & Leitner Review`)
+- **Last Verified Checkpoint:** `sads-checkpoint-daily-dua-phase3-complete-20261230` (`32/32` unit tests incl. `DailyDuaContentGuardTest` [64 duas, 10 categories, Sahih/Hasan-only, OpenType cmap in IndoPak + Amiri, allow-listed MIT audio, Leitner scheduler], `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification across all 10 categories & Dua Yunus)
 - **Latest Audit Release:** `v0.16.0-audit` (`versionCode = 16`, GitHub Releases — `SHAHID8142/muqime`) · Scholar Review Pack synced (`docs/SCHOLAR_REVIEW_PACK.md` + `docs/SCHOLAR_REVIEW_PACK.html`: `5 Units · 23 Lessons · 117 Steps · 54 Women-specific steps`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 

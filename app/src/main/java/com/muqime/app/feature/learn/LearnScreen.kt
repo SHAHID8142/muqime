@@ -667,9 +667,9 @@ fun LearnHubScreen(
                                                 )
                                                 Text(
                                                     text = if (isBn) {
-                                                        "ঘুম, খাওয়া, বাথরুম, পোশাক, ঘর ও সফর · ২৮টি সহীহ দোয়া + মুখস্থ ট্রেনার"
+                                                        "সকাল-সন্ধ্যা, ঘুম, খাওয়া, সফর, বিপদ ও অসুস্থতা · ৬৪টি সহীহ দোয়া + মুখস্থ ট্রেনার"
                                                     } else {
-                                                        "Sleep, Meals, Restroom, Home & Travel · 28 Sahih Duas + Trainer"
+                                                        "Morning/Evening, Routine, Travel, Distress & Healing · 64 Sahih Duas + Trainer"
                                                     },
                                                     style = banglaStyle(
                                                         TextStyle(

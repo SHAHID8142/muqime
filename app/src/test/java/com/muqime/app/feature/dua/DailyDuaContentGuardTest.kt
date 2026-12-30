@@ -29,8 +29,8 @@ class DailyDuaContentGuardTest {
 
         val treasury = DailyDuaRepository.parseJson(raw)
         assertFalse("Top-level scholar_verified must stay false until human Alim sign-off", treasury.scholarVerified)
-        assertEquals("Phase 1+2 must have 7 life-moment categories", 7, treasury.categories.size)
-        assertEquals("Phase 1+2 must have 44 verified Sahih/Hasan duas", 44, treasury.duas.size)
+        assertEquals("Phase 1+2+3 must have 10 life-moment categories", 10, treasury.categories.size)
+        assertEquals("Phase 1+2+3 must have 64 verified Sahih/Hasan duas", 64, treasury.duas.size)
 
         val categoryIds = treasury.categories.map { it.id }.toSet()
         val uniqueIds = mutableSetOf<String>()

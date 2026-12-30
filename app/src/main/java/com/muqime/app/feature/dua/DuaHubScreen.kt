@@ -37,6 +37,8 @@ import androidx.compose.material.icons.rounded.Checkroom
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.HealthAndSafety
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Restaurant
@@ -843,6 +845,8 @@ internal fun categoryIcon(key: String): ImageVector = when (key) {
     "checkroom" -> Icons.Rounded.Checkroom
     "home" -> Icons.Rounded.Home
     "explore" -> Icons.Rounded.Explore
+    "favorite" -> Icons.Rounded.Favorite
+    "healing" -> Icons.Rounded.HealthAndSafety
     else -> Icons.Rounded.AutoStories
 }
 
