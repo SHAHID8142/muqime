@@ -4834,19 +4834,23 @@ private fun ScrollTimelineStepSection(
             }
         }
 
-        // Large Unboxed Transparent Visual Diagram / Clay Illustration
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(if (isDiagram) 196.dp else 156.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(id = visualRes),
-                contentDescription = if (isBn) step.headingBn else step.headingEn,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxSize(),
-            )
+        // Large Unboxed Transparent Visual Diagram / Clay Illustration OR 12-Rak'ah Sunnah Blueprint
+        if (step.id == "4.1-s1") {
+            SunnahTwelveRakahBlueprint(isBn = isBn)
+        } else {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(if (isDiagram) 196.dp else 156.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(id = visualRes),
+                    contentDescription = if (isBn) step.headingBn else step.headingEn,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
         }
 
         // Crisp Editorial Heading & Body Copy

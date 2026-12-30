@@ -4931,6 +4931,19 @@
               "source_edition": "Nur al-Idah · SeekersGuidance · Al-Hidayah (Hanafi)",
               "woman_illustration_asset": "pose_woman_qiyam"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে দৈনিক সুন্নত নামাজ",
+          "summary_title_en": "Daily Sunnah Prayers at a Glance",
+          "summary_highlight_bn": "দৈনিক ১২ রাকআত সুন্নতে মুআক্কাদাহ: ফজরের আগে ২ + যোহরের আগে ৪ ও পরে ২ + মাগরিবের পরে ২ + এশার পরে ২ রাকআত।",
+          "summary_highlight_en": "12 daily Sunnah Mu'akkadah rak'ahs: 2 before Fajr + 4 before & 2 after Zuhr + 2 after Maghrib + 2 after Isha.",
+          "summary_points_bn": [
+            "সুন্নাতে গাইরে মুআক্কাদাহ (আসর ও এশার পূর্বে ৪ রাকআত) পড়লে অতিরিক্ত সওয়াব রয়েছে; কোনো ওজরে না পড়লে গুনাহ নেই।",
+            "সকল সুন্নত নামাজ একাকী ও নীরবে (সিররি) আদায় করা হয়।"
+          ],
+          "summary_points_en": [
+            "Sunnah Ghayr Mu'akkadah (4 before Asr and 4 before Isha) carries great reward, with no sin if omitted.",
+            "All daily Sunnah prayers are performed individually and silently (Sirri)."
           ]
         },
         {
@@ -5276,6 +5289,19 @@
               "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582",
               "woman_illustration_asset": "pose_woman_salam"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ২ রাকআত সুন্নত নামাজ",
+          "summary_title_en": "2-Rak'ah Sunnah Prayer at a Glance",
+          "summary_highlight_bn": "১ম রাকআত (ছানা + ফাতিহা + সূরা + রুকু + ২ সিজদা) → ২য় রাকআত (ফাতিহা + সূরা + রুকু + ২ সিজদা) → শেষ বৈঠক → সালাম।",
+          "summary_highlight_en": "1st Rak'ah (Thana + Fatihah + Surah + Ruku + 2 Sujud) -> 2nd Rak'ah (Fatihah + Surah + Ruku + 2 Sujud) -> Final Sitting -> Salam.",
+          "summary_points_bn": [
+            "ফজর, যোহর (পরের), মাগরিব ও এশার ২ রাকআত সুন্নতের কাঠামো হুবহু এক—শুধু নিয়ত ওয়াক্ত অনুযায়ী বদলায়।",
+            "উভয় রাকাআতে নীরবে সূরা ফাতিহা ও আরেকটি সূরা পাঠ করতে হয়।"
+          ],
+          "summary_points_en": [
+            "2-rak'ah Sunnah prayers across Fajr, post-Zuhr, Maghrib, and Isha share the exact same structure—only the intention matches the prayer.",
+            "Both rak'ahs are recited silently with Surah Al-Fatihah and an additional Surah."
           ]
         },
         {
@@ -5706,6 +5732,19 @@
               "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582",
               "woman_illustration_asset": "pose_woman_salam"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৪ রাকআত সুন্নতে মুআক্কাদাহ",
+          "summary_title_en": "4-Rak'ah Sunnah Mu'akkadah at a Glance",
+          "summary_highlight_bn": "১ম ও ২য় রাকআত (ফাতিহা + সূরা) → ১ম বৈঠক (শুধু তাশাহহুদ) → ৩য় ও ৪র্থ রাকআত (ফাতিহা + সূরা!) → শেষ বৈঠক → সালাম।",
+          "summary_highlight_en": "1st & 2nd Rak'ah (Fatihah + Surah) -> 1st Sitting (Tashahhud only) -> 3rd & 4th Rak'ah (Fatihah + Surah!) -> Final Sitting -> Salam.",
+          "summary_points_bn": [
+            "৪ রাকআত ফরজের সাথে মূল পার্থক্য: সুন্নত নামাজের ৩য় ও ৪র্থ রাকাআতেও ফাতিহার পর আরেকটি সূরা মেলানো ওয়াজিব।",
+            "প্রথম বৈঠকে শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়েই ৩য় রাকাআতের জন্য দাঁড়িয়ে যাবেন (দরুদ নয়)।"
+          ],
+          "summary_points_en": [
+            "Key difference from 4-rak'ah Fard: in Sunnah prayers, an additional Surah after Al-Fatihah is Wajib in the 3rd and 4th rak'ahs too.",
+            "In the first sitting, recite only Tashahhud before standing for the 3rd rak'ah (no Durood)."
           ]
         },
         {
@@ -6125,6 +6164,19 @@
               "source_edition": "Nur al-Idah · Sahih Muslim 582",
               "woman_illustration_asset": "pose_woman_salam"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৪ রাকআত গাইরে মুআক্কাদাহ",
+          "summary_title_en": "4-Rak'ah Sunnah Ghayr Mu'akkadah at a Glance",
+          "summary_highlight_bn": "১ম বৈঠকে তাশাহহুদ + দরুদ + দোয়া মাসূরা → ৩য় রাকাআতে দাঁড়িয়ে আবার ছানা ও আউজুবিল্লাহ + ফাতিহা + সূরা → ৪র্থ রাকআত → শেষ বৈঠক ও সালাম।",
+          "summary_highlight_en": "1st Sitting (Tashahhud + Durood + Dua Masurah) -> 3rd Rak'ah (restart with Thana + A'udhubillah + Fatihah + Surah) -> 4th Rak'ah -> Final Sitting & Salam.",
+          "summary_points_bn": [
+            "আসর ও এশার ফরজের পূর্বের ৪ রাকআত সুন্নত এবং ৪ রাকআত নফল নামাজে এই বিশেষ পদ্ধতি উত্তম (হানাফি ফিকহ)।",
+            "সকল ৪ রাকাআতেই নীরবে সূরা ফাতিহার সাথে অন্য সূরা মিলাতে হয়।"
+          ],
+          "summary_points_en": [
+            "This special pattern is preferred in Hanafi fiqh for 4-rak'ah Ghayr Mu'akkadah (before Asr/Isha) and 4-rak'ah Nafl.",
+            "All 4 rak'ahs include Surah Al-Fatihah plus another Surah recited silently."
           ]
         }
       ],
@@ -6635,6 +6687,19 @@
               ],
               "source_edition": "SeekersGuidance Hanafi Fiqh · Radd al-Muhtar · Nur al-Idah"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৩ রাকআত বিতর নামাজ",
+          "summary_title_en": "3-Rak'ah Witr Prayer at a Glance",
+          "summary_highlight_bn": "১ম ও ২য় রাকআত → ১ম বৈঠক (শুধু তাশাহহুদ) → ৩য় রাকআত (ফাতিহা + সূরা → 'আল্লাহু আকবার' বলে হাত তুলে আবার বাঁধা → দোয়া-এ-কুনূত) → রুকু, ২ সিজদা, শেষ বৈঠক ও সালাম।",
+          "summary_highlight_en": "1st & 2nd Rak'ah -> 1st Sitting (Tashahhud only) -> 3rd Rak'ah (Fatihah + Surah -> Takbir raising hands -> Dua-e-Qunoot) -> Ruku, 2 Sujud, Final Sitting & Salam.",
+          "summary_points_bn": [
+            "৩য় রাকাআতে কিরাতের পর রুকুর আগে কান/কাঁধ পর্যন্ত হাত তুলে তাকবীর বলা ও দোয়া-এ-কুনূত পড়া ওয়াজিব (হানাফি ফিকহ)।",
+            "ভুলে দোয়া-এ-কুনূত ছাড়া রুকুতে চলে গেলে ফিরে আসবেন না—শেষে সিজদায়ে সাহু দিলেই বিতর শুদ্ধ হয়ে যাবে।"
+          ],
+          "summary_points_en": [
+            "In the 3rd rak'ah after recitation and before Ruku, raising hands for Takbir and reciting Dua-e-Qunoot is Wajib (Hanafi fiqh).",
+            "If you forget Qunoot and enter Ruku, do not return—perform Sajdah al-Sahw at the end."
           ]
         },
         {
@@ -6755,6 +6820,17 @@
               ],
               "source_edition": "Sahih Muslim 831 · Abu Dawud 1521 · Nur al-Idah"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে দৈনিক নফল নামাজ ও নিষিদ্ধ ৩ সময়",
+          "summary_title_en": "Voluntary (Nafl) Prayers & 3 Prohibited Times",
+          "summary_highlight_bn": "তাহাজ্জুদ (রাতের শেষ তৃতীয়াংশ), ইশরাক/দুহা (সূর্যোদয়ের পর), তাহিয়্যাতুল ওযু/মসজিদ, ইস্তিখারা ও শোকর—সবই ২ রাকআত করে পড়া সবচেয়ে সহজ ও সুন্নত।",
+          "summary_highlight_en": "Tahajjud (last third of night), Ishraq/Duha (after sunrise), Tahiyyatul Wudu/Masjid, Istikhara & Shukr—best prayed in pairs of 2 rak'ahs.",
+          "summary_points_bn": [
+            "নিষিদ্ধ ৩ সময়: ঠিক সূর্যোদয়ের সময়, ঠিক দুপুরের মধ্যগগনে (যাওয়াল), এবং সূর্যাস্তের ঠিক পূর্ব মুহূর্তে নফল পড়া নিষেধ।"
+          ],
+          "summary_points_en": [
+            "3 prohibited times for Nafl: exact sunrise, exact solar zenith (Zawal), and right as the sun is setting."
           ]
         },
         {
@@ -6963,6 +7039,17 @@
               ],
               "source_edition": "Nur al-Idah · Darul Ihsan"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ২ রাকআত ঈদের নামাজ (৬ অতিরিক্ত তাকবীর)",
+          "summary_title_en": "2-Rak'ah Eid Prayer (6 Extra Takbirs) at a Glance",
+          "summary_highlight_bn": "১ম রাকআত: ছানার পর কিরাতের আগে ৩ অতিরিক্ত তাকবীর (২ বার হাত ছেড়ে, ৩য় বার বেঁধে) → ২য় রাকআত: কিরাতের পর রুকুর আগে ৩ অতিরিক্ত তাকবীর (৩ বারই হাত ছেড়ে, ৪র্থ তাকবীরে রুকু)।",
+          "summary_highlight_en": "1st Rak'ah: 3 extra Takbirs after Thana before Qira'ah (fold on 3rd) -> 2nd Rak'ah: 3 extra Takbirs after Qira'ah before Ruku (hands down on all 3, 4th Takbir into Ruku).",
+          "summary_points_bn": [
+            "ঈদের নামাজে কোনো আযান বা ইকামত নেই এবং খুতবা নামাজের পরে দেওয়া হয়—খুতবা মনোযোগ দিয়ে শোনা সুন্নত।"
+          ],
+          "summary_points_en": [
+            "Eid prayer has no Adhan or Iqamah, and the Khutbah is delivered after the prayer—listening calmly is Sunnah."
           ]
         },
         {
@@ -7214,6 +7301,19 @@
               ],
               "source_edition": "Nur al-Idah · SeekersGuidance · Al-Fatawa al-Hindiyyah"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৪ তাকবীরে জানাজার নামাজ",
+          "summary_title_en": "4-Takbir Janazah Prayer at a Glance",
+          "summary_highlight_bn": "১ম তাকবীর (হাত তুলে বেঁধে ছানা) → ২য় তাকবীর (হাত না তুলে দরুদ ইব্রাহীম) → ৩য় তাকবীর (মৃতের জন্য জানাজার দোয়া) → ৪র্থ তাকবীর → ডানে ও বামে সালাম।",
+          "summary_highlight_en": "1st Takbir (raise & fold -> Thana) -> 2nd Takbir (no hand-raising -> Durood) -> 3rd Takbir (Janazah Dua) -> 4th Takbir -> Salam right & left.",
+          "summary_points_bn": [
+            "জানাজার নামাজে কোনো রুকু বা সিজদা নেই—পুরো নামাজ দাঁড়িয়েই ৪ তাকবীরে আদায় করা হয়।",
+            "শুধু ১ম তাকবীরেই হাত তুলতে হয় (হানাফি ফিকহ); পরের ৩ তাকবীরে হাত বাঁধা অবস্থায় থাকবে।"
+          ],
+          "summary_points_en": [
+            "Janazah prayer has zero Ruku or Sujud—the entire prayer is performed standing across 4 Takbirs.",
+            "Raise hands only on the 1st Takbir (Hanafi fiqh); keep hands folded through the remaining 3 Takbirs."
           ]
         }
       ],

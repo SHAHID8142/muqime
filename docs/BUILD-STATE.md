@@ -5,8 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** **Units 1 & 2 100% Unified Single-Page Visual & Walkthrough Experience Complete** (`Lessons 1.1–1.3 & 2.0–2.5 all single-page` · `Inline Surah Al-Fatihah` · `Interactive Masbuq` · `2-Color Semantic 2.5` · `Watch + Recall Walkthrough Player`)
-- **Last Verified Checkpoint:** `sads-checkpoint-unit2-single-page-complete-20261230` (`29/29` unit tests `--rerun-tasks`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification of `2.2` inline Surah/Masbuq/Walkthrough and `2.5` 2-color semantic Terracotta/Sage layout)
+- **Current Phase:** **100% Unified Single-Page Learning Curriculum Complete (All 17 Instructional Guides across Units 1, 2, 4 & 5)** (`Units 1, 2, 4, 5 all single-page scroll` · `12-Rak'ah Sunnah Blueprint` · `Inline Surah & Masbuq` · `Interactive Watch + Recall Walkthrough Player`)
+- **Last Verified Checkpoint:** `sads-checkpoint-units4-5-single-page-complete-20261230` (`29/29` unit tests `--rerun-tasks`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification of `4.1` Sunnah Blueprint & `5.1` Witr/Qunoot)
 - **Latest Audit Release:** `v0.15.0-audit` (`versionCode = 15`, GitHub Releases — `SHAHID8142/muqime`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
@@ -14,7 +14,10 @@
 
 ## Completed Milestones (Goal 1 + Qibla + Persistent Notifications + 4-Pillar Upgrade + Compact Hardening & Learn Redesign)
 
-1. **Unit 2 Complete Single-Page Fard Upgrade (`2.2–2.5`) (`sads-checkpoint-unit2-single-page-complete-20261230`):**
+1. **Units 4 & 5 Single-Page Unification (`4.1–4.4` Sunnah & `5.1–5.4` Witr, Nafl, Eid, Janazah) (`sads-checkpoint-units4-5-single-page-complete-20261230`):**
+   - Converted all 8 remaining instructional lessons (`4.1–4.4`, `5.1–5.4`) in [lessons.json](file:///Volumes/SSD/CODES/muqime/app/src/main/assets/content/salah/lessons.json) to `layout_mode = "scroll"` with authentic bottom quick-summary recap blocks (`summary_title_bn/en`, `summary_highlight_bn/en`, `summary_points_bn/en`).
+   - Wired `SunnahTwelveRakahBlueprint` for `4.1-s1` into `ScrollTimelineStepSection` in [LearnScreen.kt](file:///Volumes/SSD/CODES/muqime/app/src/main/java/com/muqime/app/feature/learn/LearnScreen.kt). Every instructional guide across Units 1, 2, 4, and 5 (17 lessons total) now shares the unified single-page scroll, sticky jump strip, instant `পুরুষ / নারী` visuals, inline audio/Surah/Masbuq, and Watch + Recall Walkthrough Player (while Unit 3 remains the dedicated Surah Mushaf & Dua Study Library).
+2. **Unit 2 Complete Single-Page Fard Upgrade (`2.2–2.5`) (`sads-checkpoint-unit2-single-page-complete-20261230`):**
    - Converted Lessons `2.2` (২ রাকাত ফরজ), `2.3` (৩ রাকাত ফরজ), `2.4` (৪ রাকাত ফরজ), and `2.5` (সাধারণ ভুল ও নামাজ ভঙ্গের কারণ) to `layout_mode = "scroll"` with bottom quick-summary recap blocks in [lessons.json](file:///Volumes/SSD/CODES/muqime/app/src/main/assets/content/salah/lessons.json).
    - Wired full feature parity into `SinglePageScrollLessonView` & `ScrollTimelineStepSection` in [LearnScreen.kt](file:///Volumes/SSD/CODES/muqime/app/src/main/java/com/muqime/app/feature/learn/LearnScreen.kt): hoisted page-level inline Surah Al-Fatihah expandable accordion & mutually-exclusive offline audio controller, inline `MasbuqScenarioSection`, walkthrough filtering (`masbuqScenarios.isEmpty()` so `ধাপে ধাপে অনুশীলন` steps cleanly through the prayer postures), and lesson-aware 2-color semantic headers + rule badges for Lesson `2.5` (Terracotta = Breaks Salah vs. Sage = Sajdah Sahu & Beginner Mistakes).
 2. **Interactive Step-by-Step Visual Walkthrough & Active-Recall Player + Double-Sujud Precision (`sads-checkpoint-walkthrough-player-20261230`):**
