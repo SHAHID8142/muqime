@@ -203,7 +203,8 @@
                 "Gargle thoroughly if you are not fasting.",
                 "When fasting, rinse gently without deep gargling."
               ],
-              "source_edition": "Abu Dawud 142 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Abu Dawud 142 · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "wudu_woman_mouth"
             },
             {
               "id": "1.2-s4",
@@ -223,7 +224,8 @@
                 "Use your right hand to bring water up and left hand to clear it.",
                 "Avoid inhaling water deeply while fasting."
               ],
-              "source_edition": "Abu Dawud 140 · Nur al-Idah"
+              "source_edition": "Abu Dawud 140 · Nur al-Idah",
+              "woman_illustration_asset": "wudu_woman_nose"
             },
             {
               "id": "1.2-s5",
@@ -247,7 +249,8 @@
               "woman_note_title_en": "Practical Note for Women",
               "woman_note_bn": "মুখে ওয়াটারপ্রুফ মেকআপ বা পানি প্রতিরোধী ক্রিম/মাসকারা থাকলে ওযুর আগে পরিষ্কার করে নিন যাতে পানি সরাসরি ত্বকে পৌঁছায়।",
               "woman_note_en": "Remove waterproof makeup or barrier creams beforehand so water directly reaches the skin of the face.",
-              "source_edition": "Quran 5:6 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Quran 5:6 · Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "wudu_woman_face"
             },
             {
               "id": "1.2-s6",
@@ -297,7 +300,8 @@
               "woman_note_en": "Women do not need to undo braids for Wudu—wiping wet hands over at least one-quarter of the head/hair is sufficient. Wiping solely over a thick headscarf where moisture does not reach the hair is not valid in Hanafi fiqh.",
               "ikhtilaf_bn": "হানাফি ফিকহে অন্তত মাথার এক-চতুর্থাংশ মাসেহ করা ফরজ এবং পূর্ণ মাথা মাসেহ করা সুন্নত; মালেকি ও হাম্বলি মাজহাবে পূর্ণ মাথা মাসেহ করা ফরজ এবং শাফেয়ী মাজহাবে সামান্য অংশ মাসেহ করলেই ফরজ আদায় হয়।",
               "ikhtilaf_en": "Hanafi fiqh requires at least one-quarter of the head for validity (and full head as Sunnah). Maliki and Hanbali schools require the full head, while Shafi'i requires wiping any portion.",
-              "source_edition": "Quran 5:6 · Sahih al-Bukhari 185 · Nur al-Idah"
+              "source_edition": "Quran 5:6 · Sahih al-Bukhari 185 · Nur al-Idah",
+              "woman_illustration_asset": "wudu_woman_masah"
             },
             {
               "id": "1.2-s8",

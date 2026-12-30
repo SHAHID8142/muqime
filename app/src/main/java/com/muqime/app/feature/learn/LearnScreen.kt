@@ -1742,7 +1742,7 @@ private fun GuidedStepCard(
         step.illustrationAsset
     }
     val stepAsset = resolvedAssetKey?.let { stepIllustrationOrNull(it) }
-    val isPostureDiagram = resolvedAssetKey?.startsWith("pose_") == true || resolvedAssetKey?.startsWith("wudu_step_") == true
+    val isPostureDiagram = resolvedAssetKey?.startsWith("pose_") == true || resolvedAssetKey?.startsWith("wudu_") == true
     val visualRes = stepAsset ?: lessonIconRes(lessonId)
     val quranFont = remember(scriptStyle) {
         FontFamily(
@@ -3285,6 +3285,10 @@ private fun stepIllustrationOrNull(assetName: String): Int? = when (assetName) {
     "wudu_step_5_arms_elbows" -> R.drawable.wudu_step_5_arms_elbows
     "wudu_step_6_masah_head_ears" -> R.drawable.wudu_step_6_masah_head_ears
     "wudu_step_7_feet_ankles" -> R.drawable.wudu_step_7_feet_ankles
+    "wudu_woman_mouth" -> R.drawable.wudu_woman_mouth
+    "wudu_woman_nose" -> R.drawable.wudu_woman_nose
+    "wudu_woman_face" -> R.drawable.wudu_woman_face
+    "wudu_woman_masah" -> R.drawable.wudu_woman_masah
     "taharah_importance_clay" -> R.drawable.taharah_importance_clay
     "ghusl_purification_clay" -> R.drawable.ghusl_purification_clay
     "nullifier_excretion_clay" -> R.drawable.nullifier_excretion_clay
@@ -3823,7 +3827,7 @@ private fun ScrollTimelineStepSection(
         step.illustrationAsset
     }
     val visualRes = resolvedAssetKey?.let { stepIllustrationOrNull(it) } ?: lessonIconRes(lessonId)
-    val isDiagram = resolvedAssetKey?.startsWith("wudu_step_") == true || resolvedAssetKey?.startsWith("pose_") == true
+    val isDiagram = resolvedAssetKey?.startsWith("wudu_") == true || resolvedAssetKey?.startsWith("pose_") == true
 
     Column(
         modifier = Modifier.fillMaxWidth(),
