@@ -90,6 +90,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.muqime.app.BuildConfig
 import com.muqime.app.core.designsystem.AppLanguage
+import com.muqime.app.core.designsystem.LearnerGender
 import com.muqime.app.core.designsystem.LocalMuqimeStrings
 import com.muqime.app.core.designsystem.LocalMuqimeTheme
 import com.muqime.app.core.designsystem.MuqimeActionButtonRow
@@ -531,6 +532,43 @@ fun SettingsScreen(
                             checkedThumbColor = palette.onPrimary,
                             checkedTrackColor = palette.primary,
                         ),
+                    )
+                }
+
+                HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = if (isBn) "নামাজ ও ওযু শিক্ষা গাইড" else "Salah & Wudu Guide Mode",
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.onSurface,
+                                fontSize = theme.sp(15f),
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                        ),
+                    )
+                    Text(
+                        text = if (isBn) {
+                            "হানাফি ফিকহ অনুযায়ী পুরুষ বা নারীর জন্য আলাদা ভঙ্গিমা ও মাসআলা দেখাবে"
+                        } else {
+                            "Adapts Hanafi posture diagrams and practical rulings for Men or Women"
+                        },
+                        style = banglaStyle(
+                            TextStyle(
+                                color = palette.secondaryText,
+                                fontSize = theme.sp(14f),
+                                lineHeight = theme.sp(20f),
+                            ),
+                        ),
+                    )
+                    CleanSegmentedPill(
+                        options = listOf(
+                            LearnerGender.MEN to if (isBn) "পুরুষ" else "Men",
+                            LearnerGender.WOMEN to if (isBn) "নারী" else "Women",
+                        ),
+                        selected = uiState.learnerGender,
+                        onSelect = { store.setLearnerGender(it) },
                     )
                 }
 

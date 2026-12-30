@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.muqime.app.core.designsystem.AppLanguage
+import com.muqime.app.core.designsystem.LearnerGender
 import com.muqime.app.core.designsystem.TextSizeMode
 import com.muqime.app.core.designsystem.ThemeMode
 import com.muqime.app.core.model.BangladeshCities
@@ -39,6 +40,7 @@ private data class PersistedPrefs(
     val wifiOnlyAudioDownload: Boolean = true,
     val showSurahTransliteration: Boolean = true,
     val showComparativeIkhtilaf: Boolean = false,
+    val learnerGender: LearnerGender = LearnerGender.MEN,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 )
 
@@ -55,6 +57,7 @@ data class PrayerTimesUiState(
     val wifiOnlyAudioDownload: Boolean = true,
     val showSurahTransliteration: Boolean = true,
     val showComparativeIkhtilaf: Boolean = false,
+    val learnerGender: LearnerGender = LearnerGender.MEN,
     val configs: Map<PrayerKey, PrayerAlarmConfig> = defaultPrayerConfigs(),
 ) {
     val schedule: DailyPrayerSchedule
@@ -136,6 +139,10 @@ class PrayerTimesStore(private val appContext: Context) {
         it.copy(showComparativeIkhtilaf = show)
     }
 
+    fun setLearnerGender(gender: LearnerGender) = mutate {
+        it.copy(learnerGender = gender)
+    }
+
     fun savePrayerConfig(key: PrayerKey, config: PrayerAlarmConfig) = mutate { current ->
         val nextMap = current.configs.toMutableMap().apply { put(key, config) }
         current.copy(configs = nextMap)
@@ -192,6 +199,7 @@ class PrayerTimesStore(private val appContext: Context) {
             wifiOnlyAudioDownload = p.wifiOnlyAudioDownload,
             showSurahTransliteration = p.showSurahTransliteration,
             showComparativeIkhtilaf = p.showComparativeIkhtilaf,
+            learnerGender = p.learnerGender,
             configs = defaultPrayerConfigs() + p.configs,
         )
     }
@@ -207,6 +215,7 @@ class PrayerTimesStore(private val appContext: Context) {
         wifiOnlyAudioDownload = s.wifiOnlyAudioDownload,
         showSurahTransliteration = s.showSurahTransliteration,
         showComparativeIkhtilaf = s.showComparativeIkhtilaf,
+        learnerGender = s.learnerGender,
         configs = s.configs,
     )
 

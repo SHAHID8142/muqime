@@ -8,145 +8,137 @@
       "number": 1,
       "title_bn": "পবিত্রতা ও ওযু",
       "title_en": "Taharah & Wudu",
-      "subtitle_bn": "নামাজের শর্ত, ওযুর ফরজ-সুন্নত ও ওযু ভঙ্গের কারণ",
-      "subtitle_en": "Prerequisites, step-by-step Wudu, and nullifiers",
+      "subtitle_bn": "পবিত্রতার গুরুত্ব, গোসল, এক-পেইজে পূর্ণ ওযু ও ওযু ভঙ্গের কারণ",
+      "subtitle_en": "Importance of Taharah, Ghusl, step-by-step Wudu & nullifiers",
       "lessons": [
         {
           "id": "1.1",
-          "title_bn": "নামাজের শর্তসমূহ",
-          "title_en": "Prerequisites of Salah",
-          "duration_min": 3,
+          "title_bn": "পবিত্রতার গুরুত্ব, প্রকারভেদ ও গোসল",
+          "title_en": "Importance of Purity, Taharah & Ghusl",
+          "duration_min": 4,
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে পবিত্রতার মূলনীতি",
+          "summary_title_en": "Taharah at a Glance",
+          "summary_highlight_bn": "গোসলের ৩টি ফরজ: ১. গড়গড়াসহ কুলি করা · ২. নাকের নরম হাড় পর্যন্ত পানি পৌঁছানো · ৩. সারা শরীরে চুল পরিমাণ জায়গা শুকনো না রেখে ধোয়া।",
+          "summary_highlight_en": "3 Fard Acts of Ghusl: 1. Rinse mouth thoroughly · 2. Rinse nose up to soft bone · 3. Wash entire body leaving no spot dry.",
+          "summary_points_bn": [
+            "ছোট অপবিত্রতা (হাদাসে আসগার) দূর করতে ওযু করতে হয়।",
+            "বড় অপবিত্রতা (হাদাসে আকবার) দূর করতে গোসল ফরজ হয়।",
+            "দৃশ্যমান নাপাকি (নাজাসাত) শরীর, পোশাক ও নামাজের স্থান থেকে ধুয়ে পবিত্র করতে হয়।"
+          ],
+          "summary_points_en": [
+            "Minor ritual impurity (Hadath Asghar) is lifted by Wudu.",
+            "Major ritual impurity (Hadath Akbar) requires obligatory Ghusl.",
+            "Tangible impurities (Najasah) must be washed from body, clothes, and prayer area."
+          ],
           "steps": [
             {
               "id": "1.1-s1",
-              "heading_bn": "শরীর, পোশাক ও স্থানের পবিত্রতা",
-              "heading_en": "Purity of Body, Clothes & Place",
-              "rule_badge_bn": "শর্ত · ফরজ",
-              "rule_badge_en": "Prerequisite · Fard",
-              "rule_badge_tone": "fard",
-              "body_bn": "নামাজ শুরু করার আগে পবিত্রতা অর্জন করা বাধ্যতামূলক শর্ত। কোনো একটি শর্ত অনুপস্থিত থাকলে নামাজ শুদ্ধ হয় না। পবিত্রতা দুই ধরনের: অদৃশ্য অপবিত্রতা (ওযু বা গোসলের প্রয়োজন) থেকে পবিত্র হওয়া এবং দৃশ্যমান নাপাকি থেকে শরীর, পোশাক ও নামাজের জায়গা পবিত্র রাখা।",
-              "body_en": "Achieving ritual and physical purity before beginning Salah is an obligatory prerequisite (shart). If any prerequisite is missing, the prayer is not valid. Purity covers both ritual purity (wudu or ghusl) and physical cleanliness from tangible impurities (najasah).",
+              "heading_bn": "পবিত্রতা ঈমানের অর্ধেক",
+              "heading_en": "Purity Is Half of Faith",
+              "rule_badge_bn": "মূলনীতি · ফজিলত",
+              "rule_badge_en": "Foundation · Virtue",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "taharah_importance_clay",
+              "body_bn": "ইসলামে পবিত্রতা (তাহারাত) কেবল শারীরিক পরিচ্ছন্নতা নয়—এটি ইবাদত কবুল হওয়ার চাবি। রাসূলুল্লাহ (ﷺ) বলেছেন: 'পবিত্রতা ঈমানের অর্ধেক' (সহীহ মুসলিম: ২২৩)। নামাজ, কুরআন স্পর্শ ও তাওয়াফের মতো ইবাদতের আগে পবিত্রতা অর্জন করা বাধ্যতামূলক।",
+              "body_en": "In Islam, Taharah (ritual and physical purity) is the key to valid worship. The Prophet (ﷺ) said: 'Purity is half of faith' (Sahih Muslim 223). Achieving purity is mandatory before Salah and touching the Mushaf.",
               "key_points_bn": [
-                "ওযু না থাকলে ওযু করুন; গোসল ফরজ হলে আগে গোসল সম্পন্ন করুন।",
-                "শরীর ও পরিহিত পোশাকে কোনো দৃশ্যমান নাপাকি থাকলে ধুয়ে পবিত্র করুন।",
-                "যে স্থানে দাঁড়িয়ে ও সিজদা করে নামাজ পড়বেন, সেই জায়গাটি পবিত্র হতে হবে।"
+                "আল্লাহ তায়ালা পবিত্রতা অর্জনকারীদের ভালোবাসেন (সূরা আল-বাকারা ২:২২২)।",
+                "পবিত্রতা ছাড়া নামাজ আদায় হয় না (সহীহ মুসলিম: ২২৪)।"
               ],
               "key_points_en": [
-                "Perform Wudu if without ablution, or Ghusl if in a state of major ritual impurity.",
-                "Ensure your body and clothing are free from tangible impurities (najasah).",
-                "Confirm that the prayer space where your feet, knees, hands, and forehead rest is pure."
+                "Allah loves those who repent and purify themselves (Quran 2:222).",
+                "No prayer is accepted without ritual purity (Sahih Muslim 224)."
               ],
-              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_1_purity"
+              "source_edition": "Sahih Muslim 223, 224 · Quran 2:222 · Nur al-Idah"
             },
             {
               "id": "1.1-s2",
-              "heading_bn": "সতর ঢাকা (আওরাহ)",
-              "heading_en": "Covering the Awrah (Satr)",
-              "rule_badge_bn": "শর্ত · ফরজ",
-              "rule_badge_en": "Prerequisite · Fard",
+              "heading_bn": "পবিত্রতার ২টি ধরন: হাদাস ও নাজাসাত",
+              "heading_en": "Two Types of Impurity: Hadath & Najasah",
+              "rule_badge_bn": "জেনে রাখা জরুরি",
+              "rule_badge_en": "Core Concept",
               "rule_badge_tone": "fard",
-              "body_bn": "নামাজে শরীরের নির্ধারিত অংশ (সতর) অস্বচ্ছ ও শালীন পোশাকে ঢেকে রাখা ফরজ। পোশাক যেন এতটা পাতলা না হয় যে ভেতরের চামড়ার রং দেখা যায়।",
-              "body_en": "Concealing the mandatory area of the body (awrah) with opaque, modest clothing is obligatory throughout Salah. Garments must not be sheer or transparent.",
+              "illustration_asset": "lesson_1_1_purity",
+              "body_bn": "ইসলামি ফিকহে অপবিত্রতা দুই ধরনের। উভয়টি থেকে পবিত্র হওয়াই পূর্ণ তাহারাত:",
+              "body_en": "Islamic jurisprudence distinguishes between two kinds of impurity—both must be addressed for complete purity:",
               "key_points_bn": [
-                "পুরুষের সতর: নাভির নিচ থেকে হাঁটুর নিচ পর্যন্ত (হাঁটুসহ) ঢেকে রাখা।",
-                "নারীর সতর: মুখমণ্ডল, কবজি পর্যন্ত দুই হাত ও গোড়ালির নিচ থেকে দুই পায়ের পাতা ছাড়া সম্পূর্ণ শরীর ঢেকে রাখা।",
-                "নামাজের সময় সতর খুলে গেলে দ্রুত ঢেকে নিতে হবে।"
+                "১. অদৃশ্য বা বিধানগত অপবিত্রতা (হাদাস): চোখে দেখা যায় না, কিন্তু নামাজ পড়ার আগে ওযু (ছোট হাদাস) বা গোসল (বড় হাদাস) করতে হয়।",
+                "২. দৃশ্যমান নাপাকি (নাজাসাত): যেমন পেশাব, পায়খানা বা প্রবাহিত রক্ত—শরীর, কাপড় বা জায়নামাজে লাগলে পবিত্র পানি দিয়ে ধুয়ে পরিষ্কার করতে হয়।"
               ],
               "key_points_en": [
-                "For men: from below the navel down to and including the knees.",
-                "For women (Hanafi school): the entire body except the face, hands up to the wrists, and feet.",
-                "Wear loose, non-transparent clothing that remains secure while bowing and prostrating."
+                "1. Ritual Impurity (Hadath): Non-physical state lifted by Wudu (minor) or Ghusl (major).",
+                "2. Tangible Impurity (Najasah): Physical impurities like urine or flowing blood that must be washed off body, clothes, and prayer mat."
               ],
-              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_1_satr"
+              "source_edition": "Nur al-Idah (Kitab al-Taharah) · SeekersGuidance Hanafi Fiqh"
             },
             {
               "id": "1.1-s3",
-              "heading_bn": "কিবলামুখী হওয়া ও সঠিক ওয়াক্ত",
-              "heading_en": "Facing Qibla & Prescribed Time",
-              "rule_badge_bn": "শর্ত · ফরজ",
-              "rule_badge_en": "Prerequisite · Fard",
+              "heading_bn": "গোসল কখন ফরজ হয় ও গোসলের ৩টি ফরজ",
+              "heading_en": "When Ghusl Is Obligatory & Its 3 Fard Acts",
+              "rule_badge_bn": "ফরজ · বড় পবিত্রতা",
+              "rule_badge_en": "Fard · Major Purity",
               "rule_badge_tone": "fard",
-              "body_bn": "নামাজ আদায়ের জন্য বুক পবিত্র কাবা শরীফের দিকে ফিরিয়ে দাঁড়ানো এবং নির্দিষ্ট নামাজের ওয়াক্ত শুরু হওয়া জরুরি। ওয়াক্ত শুরু হওয়ার আগে নামাজ পড়লে তা আদায় হয় না।",
-              "body_en": "Your chest must face the direction of the Kaaba in Makkah (Qibla), and the prescribed time window (waqt) for that prayer must have entered before starting.",
+              "illustration_asset": "ghusl_purification_clay",
+              "body_bn": "স্ত্রী-সহবাস বা স্বপ্নদোষ/উত্তেজনাসহ বীর্যপাতের পর (জানাবাত) এবং নারীদের মাসিক (হায়েয) ও সন্তান প্রসবোত্তর স্রাব (নিফাস) শেষ হওয়ার পর ফরজ গোসল করা বাধ্যতামূলক। হানাফি ফিকহে গোসলে ৩টি কাজ ফরজ:",
+              "body_en": "Ghusl becomes obligatory after major ritual impurity (janabah), and for women after menstruation (hayd) or postnatal bleeding (nifas) ends. In Hanafi fiqh, Ghusl has 3 obligatory (Fard) acts:",
               "key_points_bn": [
-                "মুক্বীম অ্যাপের কিবলা কম্পাস ব্যবহার করে আপনার শহরের সঠিক কিবলা দিক নিশ্চিত করুন।",
-                "অজানা জায়গায় দিক নির্ণয় করতে না পারলে সাধ্যমতো অনুসন্ধান করে যে দিকটি সঠিক মনে হয় সেদিকে মুখ করে নামাজ পড়বেন।",
-                "সূর্যোদয়, দ্বিপ্রহর (ঠিক দুপুর) ও সূর্যাস্তের নিষিদ্ধ সময়ে নামাজ পড়া থেকে বিরত থাকুন।"
+                "১. ভালোভাবে কুলি করা (রোজা না থাকলে গড়গড়া করা সুন্নত)।",
+                "২. নাকের নরম হাড় পর্যন্ত পানি পৌঁছানো।",
+                "৩. মাথা থেকে পা পর্যন্ত সারা শরীরে একবার এমনভাবে পানি ঢালা যেন চুল পরিমাণ জায়গাও শুকনো না থাকে।"
               ],
               "key_points_en": [
-                "Direct your chest toward the Kaaba using MUQIME's built-in Qibla Compass.",
-                "If traveling and unable to verify Qibla, make an honest effort (taharri) and pray toward your best determination.",
-                "Confirm the prayer's time window has started, and avoid prohibited times (sunrise, zenith, sunset)."
+                "1. Rinse the mouth thoroughly (gargling when not fasting).",
+                "2. Rinse the inside of the nose up to the soft cartilage.",
+                "3. Wash the entire body from head to toe leaving not a single dry spot."
               ],
-              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "kaaba_qibla_clay"
-            },
-            {
-              "id": "1.1-s4",
-              "heading_bn": "নিয়ত (অন্তরের দৃঢ় সংকল্প)",
-              "heading_en": "Niyyah (Intention of the Heart)",
-              "rule_badge_bn": "শর্ত · ফরজ",
-              "rule_badge_en": "Prerequisite · Fard",
-              "rule_badge_tone": "fard",
-              "body_bn": "নিয়ত হলো অন্তরের সংকল্প—অর্থাৎ মনে মনে স্পষ্ট জানা যে আপনি কোন ওয়াক্তের ফরজ বা সুন্নত নামাজ আল্লাহর সন্তুষ্টির জন্য পড়তে দাঁড়াচ্ছেন। মুখে কোনো নির্দিষ্ট আরবি বাক্য উচ্চারণ করা আবশ্যক নয়।",
-              "body_en": "Niyyah is an inward resolve of the heart—knowing clearly which specific prayer (for example, today's Dhuhr Fard) you are standing to perform for Allah. Verbalizing a set formula is not required.",
-              "key_points_bn": [
-                "ফরজ নামাজে কোন ওয়াক্তের নামাজ পড়ছেন (যেমন: আজকের যোহরের ফরজ) তা অন্তরে স্থির করুন।",
-                "জামাতে ইমামের পেছনে পড়লে ইমামের ইকতিদা (অনুসরণ) করার সংকল্প রাখুন।",
-                "তাকবীরে তাহরিমা ('আল্লাহু আকবার') বলার সময় নিয়ত অন্তরে উপস্থিত থাকাই যথেষ্ট।"
+              "woman_note_title_bn": "নারীদের গোসল ও মাসিকের জরুরি মাসআলা",
+              "woman_note_title_en": "Women's Ghusl & Braided Hair Ruling",
+              "woman_note_bn": "নারীদের মাথার চুল বেণী করা থাকলে ফরজ গোসলের সময় বেণী খোলা জরুরি নয়—শুধু চুলের গোড়ায় (মাথার ত্বকে) ভালোভাবে পানি পৌঁছালেই গোসল শুদ্ধ হয়ে যাবে (সহীহ মুসলিম: ৩৩০, হযরত উম্মে সালামাহ রা.)। এছাড়া হায়েয (মাসিক) ও নিফাস চলাকালীন নামাজ মাফ (পরে কাযা করতে হয় না) এবং রক্ত বন্ধ হলে ফরজ গোসল করে নামাজ শুরু করতে হয়।",
+              "woman_note_en": "A woman with braided hair does NOT need to undo her braids for Ghusl as long as water thoroughly reaches the roots/scalp (Sahih Muslim 330, Umm Salamah). During menstruation (hayd) and postnatal bleeding (nifas), Salah is excused and not made up afterward; Ghusl is performed once bleeding stops.",
+              "woman_key_points_bn": [
+                "বেণী করা চুল খোলার প্রয়োজন নেই; তিন আঁজলা পানি ঢেলে চুলের গোড়া ভালোভাবে ভিজিয়ে নিন (সহীহ মুসলিম: ৩৩০)।",
+                "নাকফুল বা কানের দুল থাকলে নেড়েচেড়ে ছিদ্রের ভেতর পানি পৌঁছে দিন এবং ওয়াটারপ্রুফ নেইলপলিশ আগেই তুলে ফেলুন।"
               ],
-              "key_points_en": [
-                "For Fard prayers, specify inwardly which daily prayer you are offering (e.g., today's Asr Fard).",
-                "When praying in congregation, intend to follow the Imam.",
-                "Having this clear awareness in your heart as you say the opening Takbir is completely sufficient."
+              "woman_key_points_en": [
+                "No need to undo braids—ensure water reaches the scalp thoroughly (Sahih Muslim 330).",
+                "Move nose/ear studs gently so water reaches underneath, and remove waterproof nail polish beforehand."
               ],
-              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_1_niyyah"
+              "source_edition": "Sahih Muslim 330 · Nur al-Idah · Bahishti Zewar · SeekersGuidance Hanafi Fiqh"
             }
           ]
         },
         {
           "id": "1.2",
-          "title_bn": "ওযুর পূর্ণ নিয়ম",
-          "title_en": "Wudu Step-by-Step",
+          "title_bn": "ওযুর পূর্ণ নিয়ম (ধাপে ধাপে)",
+          "title_en": "Complete Step-by-Step Wudu",
           "duration_min": 6,
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে পূর্ণ ওযু (শুরু থেকে শেষ)",
+          "summary_title_en": "Complete Wudu at a Glance",
+          "summary_highlight_bn": "মনে রাখুন — ওযুর ৪টি ফরজ (বাদ পড়লে ওযু হবে না): ১. সম্পূর্ণ মুখমণ্ডল ধোয়া · ২. কনুইসহ দুই হাত ধোয়া · ৩. মাথার কমপক্ষে ১/৪ মাসেহ · ৪. টাখনুসহ দুই পা ধোয়া (সূরা মায়েদা ৫:৬)।",
+          "summary_highlight_en": "Remember the 4 Fard Acts (Quran 5:6): 1. Wash entire face · 2. Wash both arms including elbows · 3. Wipe at least 1/4 of head · 4. Wash both feet including ankles.",
+          "summary_points_bn": [
+            "১. নিয়ত ও 'বিসমিল্লাহ' → ২. কবজি পর্যন্ত দুই হাত (৩ বার) → ৩. কুলি (৩ বার) → ৪. নাকে পানি (৩ বার)",
+            "৫. পূর্ণ মুখমণ্ডল (৩ বার — ফরজ) → ৬. কনুইসহ দুই হাত (৩ বার — ফরজ)",
+            "৭. মাথা ও কান মাসেহ (১ বার — ফরজ) → ৮. টাখনুসহ দুই পা (৩ বার — ফরজ) ও শেষের দোয়া (শাহাদাত)।"
+          ],
+          "summary_points_en": [
+            "1. Intention & Bismillah → 2. Hands to wrists (3x) → 3. Rinse mouth (3x) → 4. Rinse nose (3x)",
+            "5. Entire face (3x — Fard) → 6. Arms past elbows (3x — Fard)",
+            "7. Wipe head & ears (1x — Fard) → 8. Feet past ankles (3x — Fard) & closing Shahadah dua."
+          ],
           "steps": [
             {
               "id": "1.2-s1",
-              "heading_bn": "ওযুর ৪টি ফরজ (কুরআনের নির্দেশ)",
-              "heading_en": "The 4 Obligatory (Fard) Acts of Wudu",
-              "rule_badge_bn": "ফরজ · বাধ্যতামূলক",
-              "rule_badge_en": "Fard · Obligatory",
-              "rule_badge_tone": "fard",
-              "illustration_asset": "wudu_hero_clay",
-              "body_bn": "সূরা আল-মায়েদার ৬ নম্বর আয়াত অনুযায়ী ওযুতে ৪টি কাজ ফরজ। এই ৪টির যেকোনো একটি বাদ পড়লে বা চুল পরিমাণ জায়গা শুকনো থাকলে ওযু শুদ্ধ হবে না।",
-              "body_en": "Derived directly from Surah Al-Ma'idah (5:6), four acts are strictly obligatory (fard) in Hanafi fiqh. If any one of these is missed or even a tiny spot remains dry, Wudu is invalid.",
-              "key_points_bn": [
-                "১. সম্পূর্ণ মুখমণ্ডল একবার ধোয়া (কপালের চুলের গোড়া থেকে থুতনির নিচ এবং এক কানের লতি থেকে অপর কানের লতি পর্যন্ত)।",
-                "২. কনুইসহ উভয় হাত একবার ধোয়া।",
-                "৩. মাথার কমপক্ষে এক-চতুর্থাংশ (চার ভাগের এক ভাগ) ভেজা হাতে মাসেহ করা।",
-                "৪. টাখনুসহ (গোড়ালির উপরের গাঁট) উভয় পা একবার ধোয়া।"
-              ],
-              "key_points_en": [
-                "1. Wash the entire face once (hairline to chin, earlobe to earlobe).",
-                "2. Wash both arms up to and including the elbows once.",
-                "3. Wipe (masah) at least one-fourth of the head with wet hands.",
-                "4. Wash both feet up to and including the ankles once."
-              ],
-              "source_edition": "Quran 5:6 (Surah Al-Ma'idah) · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
-            },
-            {
-              "id": "1.2-s2",
               "heading_bn": "১. নিয়ত ও 'বিসমিল্লাহ' বলে শুরু",
               "heading_en": "1. Intention & Saying Bismillah",
               "rule_badge_bn": "সুন্নত · শুরু",
               "rule_badge_en": "Sunnah · Beginning",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "lesson_1_1_niyyah",
-              "body_bn": "মনে মনে পবিত্রতা অর্জনের নিয়ত করে মুখে 'বিসমিল্লাহ' বলে ওযু শুরু করুন।",
-              "body_en": "Make the sincere intention in your heart for purification and begin Wudu by saying Bismillah.",
+              "illustration_asset": "learn_1_2_wudu_steps",
+              "body_bn": "মনে মনে পবিত্রতা অর্জনের নিয়ত করে মুখে 'বিসমিল্লাহ' বলে ওযু শুরু করুন। সহীহ সুন্নত অনুযায়ী ওযুর শুরুতে বিসমিল্লাহ ও শেষে শাহাদাত-দোয়া পড়াই যথেষ্ট—প্রতিটি অঙ্গ ধোয়ার জন্য আলাদা কোনো প্রমাণিত দোয়া নেই।",
+              "body_en": "Make a sincere intention in your heart for purification and begin with 'Bismillah'. In authentic Sunnah, saying Bismillah at the start and the Shahadah dua at the end is complete—there are no authenticated limb-by-limb duas.",
               "inline_phrases": [
                 {
                   "id": "wudu-bismillah",
@@ -164,147 +156,159 @@
                 }
               ],
               "key_points_bn": [
-                "নিয়ত অন্তরের সংকল্প—মুখে উচ্চারণ করা জরুরি নয়।",
-                "বিসমিল্লাহ পড়ে ডান দিক থেকে প্রতিটি অঙ্গ ধোয়া শুরু করা সুন্নত।"
+                "নিয়ত অন্তরের সংকল্প—মুখে নির্দিষ্ট কোনো বাক্য পড়া আবশ্যক নয়।",
+                "প্রতিটি অঙ্গ ডান দিক থেকে ধোয়া শুরু করা এবং পানির অপচয় না করা সুন্নত।"
               ],
               "key_points_en": [
                 "Intention is a resolve of the heart; no spoken formula is required.",
-                "Beginning from the right side on each limb is a Sunnah."
+                "Start from the right side on each limb and avoid wasting water."
               ],
-              "source_edition": "Hisnul Muslim Ch. 8 (Abu Dawud 101) · Nur al-Idah"
+              "source_edition": "Hisnul Muslim Ch. 8 (Abu Dawud 101) · Nur al-Idah · SeekersGuidance"
             },
             {
-              "id": "1.2-s3",
+              "id": "1.2-s2",
               "heading_bn": "২. দুই হাত কবজি পর্যন্ত ধোয়া",
               "heading_en": "2. Wash Both Hands to the Wrists",
               "rule_badge_bn": "সুন্নত · ৩ বার",
               "rule_badge_en": "Sunnah · 3 times",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "lesson_1_2_wash_limbs",
-              "body_bn": "প্রথমে ডান হাত, তারপর বাম হাতসহ উভয় হাত কবজি পর্যন্ত তিনবার ভালোভাবে ধুয়ে নিন। আঙুলের ফাঁক খেলাল করে পরিষ্কার করুন যাতে পানির পাত্রে হাত পরিষ্কার অবস্থায় যায়।",
-              "body_en": "Wash both hands thoroughly up to the wrists three times, starting with the right and rubbing between every finger so no dry spot remains.",
+              "illustration_asset": "wudu_step_1_hands_wrists",
+              "body_bn": "কতটুকু ধুবেন: আঙুলের ডগা থেকে দুই হাতের কবজি (মণিবন্ধ) পর্যন্ত। কীভাবে ধুবেন: প্রথমে ডান হাত, তারপর বাম হাত ৩ বার ধুয়ে দুই হাতের আঙুলের ফাঁক পরস্পরের মধ্যে ঢুকিয়ে (খেলাল করে) পরিষ্কার করুন।",
+              "body_en": "Boundary: Fingertips up to both wrists. How: Wash the right hand then left hand three times, interlacing fingers (khilal) so water reaches every gap.",
               "key_points_bn": [
-                "দুই হাতের আঙুল পরস্পরের মধ্যে প্রবেশ করিয়ে (খেলাল করে) ধুয়ে নিন।",
-                "হাতে আংটি বা ঘড়ি থাকলে নেড়েচেড়ে নিচে পানি পৌঁছে দিন।"
+                "হাতে আংটি বা ঘড়ি থাকলে নেড়েচেড়ে নিচে পানি পৌঁছে দিন।",
+                "নখে ওয়াটারপ্রুফ নেইলপলিশ বা শক্ত রঙ থাকলে ওযুর আগেই তুলে ফেলুন।"
               ],
               "key_points_en": [
-                "Interlace the fingers to clean thoroughly between them.",
-                "Shift rings or watches gently so water reaches underneath."
+                "Move rings or watches gently so water reaches the skin underneath.",
+                "Remove waterproof nail polish or paint before Wudu so water touches the nail."
               ],
               "source_edition": "Sahih al-Bukhari 159 · Nur al-Idah"
             },
             {
-              "id": "1.2-s4",
-              "heading_bn": "৩. কুলি করা — মাদমাদাহ (৩ বার)",
-              "heading_en": "3. Rinse the Mouth (3 times)",
+              "id": "1.2-s3",
+              "heading_bn": "৩. কুলি করা — মাদমাদাহ",
+              "heading_en": "3. Rinse the Mouth (Madmadah)",
               "rule_badge_bn": "সুন্নত · ৩ বার",
               "rule_badge_en": "Sunnah · 3 times",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "lesson_1_2_mouth_nose",
-              "body_bn": "ডান হাতে পরিষ্কার পানি নিয়ে মুখের ভেতরে তিনবার ভালোভাবে ঘুরিয়ে কুলি করুন এবং ফেলে দিন।",
-              "body_en": "Take fresh water in your right palm, swirl it thoroughly around the mouth three times, and spit it out.",
+              "illustration_asset": "wudu_step_2_mouth",
+              "body_bn": "কীভাবে করবেন: ডান হাতের তালুতে পরিষ্কার পানি নিয়ে মুখের ভেতরে ভালোভাবে ঘুরিয়ে ৩ বার কুলি করুন এবং ফেলে দিন।",
+              "body_en": "How: Cup fresh water in your right palm, swirl it thoroughly around the mouth three times, and spit it out.",
               "key_points_bn": [
                 "রোজা না থাকলে গড়গড়া করা (গলার গোড়া পর্যন্ত পানি পৌঁছানো) সুন্নত।",
                 "রোজা অবস্থায় গড়গড়া করবেন না, যেন পানি ভেতরে চলে না যায়।"
               ],
               "key_points_en": [
                 "Gargle thoroughly if you are not fasting.",
-                "When fasting, rinse gently without deep gargling so water is not swallowed."
+                "When fasting, rinse gently without deep gargling."
               ],
               "source_edition": "Abu Dawud 142 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             },
             {
-              "id": "1.2-s5",
-              "heading_bn": "৪. নাকে পানি দেওয়া — ইসতিনশাক (৩ বার)",
-              "heading_en": "4. Rinse the Nose (3 times)",
+              "id": "1.2-s4",
+              "heading_bn": "৪. নাকে পানি দেওয়া — ইসতিনশাক",
+              "heading_en": "4. Rinse the Nose (Istinshaq)",
               "rule_badge_bn": "সুন্নত · ৩ বার",
               "rule_badge_en": "Sunnah · 3 times",
               "rule_badge_tone": "sunnah",
-              "illustration_asset": "lesson_1_2_mouth_nose",
-              "body_bn": "ডান হাতের তালুতে পানি নিয়ে নাকে হালকা করে তিনবার টেনে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে নাকের ভেতরটা পরিষ্কার করে ঝেড়ে ফেলুন।",
-              "body_en": "Sniff water gently into the nostrils three times with your right hand, then clean and blow it out using your left little finger.",
+              "illustration_asset": "wudu_step_3_nose",
+              "body_bn": "কীভাবে করবেন: ডান হাতে পানি নিয়ে নাকে হালকা করে ৩ বার টেনে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে নাকের ভেতরটা পরিষ্কার করে ঝেড়ে ফেলুন।",
+              "body_en": "How: Gently sniff water into the nostrils three times using your right palm, then clean and blow it out using your left little finger.",
               "key_points_bn": [
-                "নাকে পানি দেওয়ার জন্য ডান হাত এবং নাক পরিষ্কারের জন্য বাম হাত ব্যবহার করুন।",
+                "নাকে পানি দেওয়ার জন্য ডান হাত এবং নাক ঝাড়ার জন্য বাম হাত ব্যবহার করুন।",
                 "রোজা অবস্থায় খুব জোরে ভেতরে পানি টানবেন না।"
               ],
               "key_points_en": [
-                "Use your right hand to bring water up and your left hand to clear it.",
-                "Avoid inhaling deeply while fasting."
+                "Use your right hand to bring water up and left hand to clear it.",
+                "Avoid inhaling water deeply while fasting."
               ],
               "source_edition": "Abu Dawud 140 · Nur al-Idah"
             },
             {
-              "id": "1.2-s6",
+              "id": "1.2-s5",
               "heading_bn": "৫. সম্পূর্ণ মুখমণ্ডল ধোয়া (ফরজ)",
               "heading_en": "5. Wash the Entire Face (Fard)",
               "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
               "rule_badge_en": "Fard (1x) · Sunnah (3x)",
               "rule_badge_tone": "fard",
-              "illustration_asset": "lesson_1_2_wash_limbs",
-              "body_bn": "কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অন্য কানের লতি পর্যন্ত পুরো মুখমণ্ডল ৩ বার ধুয়ে নিন।",
-              "body_en": "Wash the full face three times vertically from the hairline down past the chin, and horizontally from earlobe to earlobe.",
+              "illustration_asset": "wudu_step_4_face",
+              "body_bn": "কতটুকু ধুবেন (হালকা নীল সীমানা দেখুন): কপালের চুলের গোড়া থেকে থুতনির নিচ পর্যন্ত এবং এক কানের লতি থেকে অন্য কানের লতি পর্যন্ত পুরো মুখ ৩ বার ধুয়ে নিন।",
+              "body_en": "Boundary (see aqua highlight): Vertically from hairline to below the chin, and horizontally from earlobe to earlobe—wash 3 times.",
               "key_points_bn": [
                 "দুই চোখের কোণা, ভ্রু ও ঠোঁটের সংযোগস্থল যেন শুকনো না থাকে।",
-                "ঘন দাড়ি হলে ভেজা আঙুল দিয়ে দাড়ির ভেতরে খেলাল করা সুন্নত।"
+                "পুরুষদের ঘন দাড়ি হলে ভেজা আঙুল দিয়ে দাড়ির ভেতরে খেলাল করা সুন্নত।"
               ],
               "key_points_en": [
                 "Ensure inner eye corners, eyebrows, and lips are thoroughly wetted.",
-                "If you have a thick beard, run wet fingers through it gently."
+                "For men with thick beards, running wet fingers through the beard is Sunnah."
               ],
+              "woman_note_title_bn": "নারীদের জন্য লক্ষণীয়",
+              "woman_note_title_en": "Practical Note for Women",
+              "woman_note_bn": "মুখে ওয়াটারপ্রুফ মেকআপ বা পানি প্রতিরোধী ক্রিম/মাসকারা থাকলে ওযুর আগে পরিষ্কার করে নিন যাতে পানি সরাসরি ত্বকে পৌঁছায়।",
+              "woman_note_en": "Remove waterproof makeup or barrier creams beforehand so water directly reaches the skin of the face.",
               "source_edition": "Quran 5:6 · Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             },
             {
-              "id": "1.2-s7",
+              "id": "1.2-s6",
               "heading_bn": "৬. কনুইসহ দুই হাত ধোয়া (ফরজ)",
               "heading_en": "6. Wash Both Arms Including Elbows (Fard)",
               "rule_badge_bn": "ফরজ (১ বার) · সুন্নত (৩ বার)",
               "rule_badge_en": "Fard (1x) · Sunnah (3x)",
               "rule_badge_tone": "fard",
-              "illustration_asset": "lesson_1_2_wash_limbs",
-              "body_bn": "প্রথমে ডান হাত আঙুলের ডগা থেকে কনুইসহ (কনুইয়ের সামান্য ওপর পর্যন্ত) তিনবার ধুয়ে নিন, তারপর একইভাবে বাম হাত ধুয়ে নিন।",
-              "body_en": "Wash the right arm from the fingertips up to and slightly past the elbow three times, then repeat on the left arm.",
+              "illustration_asset": "wudu_step_5_arms_elbows",
+              "body_bn": "কতটুকু ধুবেন (হালকা নীল সীমানা দেখুন): আঙুলের ডগা থেকে কনুইসহ (কনুইয়ের সামান্য ওপর পর্যন্ত)। প্রথমে ডান হাত ৩ বার, তারপর একইভাবে বাম হাত ৩ বার ধুয়ে নিন।",
+              "body_en": "Boundary (see aqua highlight): From fingertips up to and slightly past the elbow joint. Wash the right arm 3 times, then the left arm 3 times.",
               "key_points_bn": [
-                "কনুই অবশ্যই ধোয়ার ভেতরে থাকতে হবে—সামান্য শুকনো থাকলে ওযু হবে না।",
-                "জামার হাতা আগে থেকেই কনুইয়ের ওপরে গুটিয়ে নিন।"
+                "কনুইয়ের হাড় অবশ্যই ধোয়ার ভেতরে থাকতে হবে—সামান্য শুকনো থাকলে ওযু হবে না।",
+                "জামার হাতা আগেই কনুইয়ের ওপরে গুটিয়ে নিন।"
               ],
               "key_points_en": [
                 "The elbow joint itself is obligatory to wash completely.",
-                "Roll sleeves well above the elbows beforehand."
+                "Roll sleeves well above the elbows before washing."
               ],
+              "woman_note_title_bn": "চুড়ি ও ঘড়ির ক্ষেত্রে",
+              "woman_note_title_en": "Bangles & Watches",
+              "woman_note_bn": "হাতে আঁটসাঁট চুড়ি বা ব্রেসলেট থাকলে ওপর-নিচ সরিয়ে নিচে পানি পৌঁছানো নিশ্চিত করুন।",
+              "woman_note_en": "Slide tight bangles or bracelets up and down so water thoroughly wets the skin underneath.",
               "source_edition": "Quran 5:6 · Nur al-Idah"
             },
             {
-              "id": "1.2-s8",
-              "heading_bn": "৭. মাথা ও কান মাসেহ করা",
-              "heading_en": "7. Wipe (Masah) the Head & Ears",
-              "rule_badge_bn": "ফরজ (মাথা) · সুন্নত (কান)",
-              "rule_badge_en": "Fard (Head) · Sunnah (Ears)",
+              "id": "1.2-s7",
+              "heading_bn": "৭. মাথা ও কান মাসেহ করা (ফরজ)",
+              "heading_en": "7. Wipe (Masah) the Head & Ears (Fard)",
+              "rule_badge_bn": "ফরজ (মাথা ১/৪) · সুন্নত (কান)",
+              "rule_badge_en": "Fard (1/4 Head) · Sunnah (Ears)",
               "rule_badge_tone": "fard",
-              "illustration_asset": "lesson_1_2_masah",
-              "body_bn": "ভেজা হাত দিয়ে একবার মাথার সামনে থেকে পেছনে ও পেছন থেকে সামনে এনে পূর্ণ মাথা মাসেহ করুন, এরপর একই ভেজা হাতে দুই কান ও ঘাড় মাসেহ করুন।",
-              "body_en": "With wet hands, wipe the head once from front to back and back to front, then wipe inside and behind both ears.",
+              "illustration_asset": "wudu_step_6_masah_head_ears",
+              "body_bn": "কীভাবে করবেন: ভেজা দুই হাত মাথার সামনে থেকে পেছনে ও পেছন থেকে সামনে একবার বুলিয়ে পূর্ণ মাথা মাসেহ করুন। এরপর একই ভেজা হাতে শাহাদাত আঙুল দিয়ে কানের ভেতর ও বৃদ্ধাঙ্গুল দিয়ে কানের পেছন মুছে নিন।",
+              "body_en": "How: Glide wet hands once from the front of the head to the back and back to the front, then wipe inside both ears with index fingers and behind them with thumbs.",
               "key_points_bn": [
-                "সুন্নত: পূর্ণ মাথা একবার মাসেহ করা। ফরজ: কমপক্ষে মাথার এক-চতুর্থাংশ মাসেহ করা।",
-                "শাহাদাত আঙুল দিয়ে কানের ভেতরের ভাঁজ ও বৃদ্ধাঙ্গুল দিয়ে কানের পেছনের অংশ মুছুন।"
+                "ফরজ: মাথার কমপক্ষে চার ভাগের এক ভাগ (১/৪) মাসেহ করা। সুন্নত: পূর্ণ মাথা একবার মাসেহ করা।",
+                "মাথা মাসেহ করতে নতুন পানি নেওয়া সুন্নত (অবশিষ্ট আর্দ্রতায় নয়)।"
               ],
               "key_points_en": [
                 "Fard minimum: one-quarter of the head; Sunnah: wiping the full head once.",
-                "Use index fingers inside the ears and thumbs behind them."
+                "Use fresh water to wet the hands before wiping the head."
               ],
+              "woman_note_title_bn": "নারীদের মাথা মাসেহ (বেণী ও হিজাব)",
+              "woman_note_title_en": "Women's Head Masah (Braids & Hijab)",
+              "woman_note_bn": "ওযুর মাসেহের জন্য বেণী বা খোঁপা খোলার প্রয়োজন নেই—মাথার কমপক্ষে ১/৪ অংশের চুলের ওপর ভেজা হাত বুলিয়ে নিলেই ফরজ আদায় হবে। তবে মোটা ওড়না বা হিজাবের ওপর দিয়ে মাসেহ করলে (পানি চুলে না পৌঁছালে) মাসেহ শুদ্ধ হবে না।",
+              "woman_note_en": "Women do not need to undo braids for Wudu—wiping wet hands over at least one-quarter of the head/hair is sufficient. Wiping solely over a thick headscarf where moisture does not reach the hair is not valid in Hanafi fiqh.",
               "ikhtilaf_bn": "হানাফি ফিকহে অন্তত মাথার এক-চতুর্থাংশ মাসেহ করা ফরজ এবং পূর্ণ মাথা মাসেহ করা সুন্নত; মালেকি ও হাম্বলি মাজহাবে পূর্ণ মাথা মাসেহ করা ফরজ এবং শাফেয়ী মাজহাবে সামান্য অংশ মাসেহ করলেই ফরজ আদায় হয়।",
               "ikhtilaf_en": "Hanafi fiqh requires at least one-quarter of the head for validity (and full head as Sunnah). Maliki and Hanbali schools require the full head, while Shafi'i requires wiping any portion.",
               "source_edition": "Quran 5:6 · Sahih al-Bukhari 185 · Nur al-Idah"
             },
             {
-              "id": "1.2-s9",
+              "id": "1.2-s8",
               "heading_bn": "৮. টাখনুসহ পা ধোয়া ও ওযু শেষের পূর্ণ দোয়া",
               "heading_en": "8. Wash Feet to Ankles & Closing Wudu Duas",
               "rule_badge_bn": "ফরজ ও সুন্নত দোয়া",
               "rule_badge_en": "Fard & Closing Sunnah",
               "rule_badge_tone": "fard",
-              "illustration_asset": "learn_1_2_wudu_steps",
-              "body_bn": "প্রথমে ডান পা এবং তারপর বাম পা গোড়ালি ও টাখনুসহ (গোড়ালির ওপরের উঁচু হাড় পর্যন্ত) ৩ বার ধুয়ে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে পায়ের আঙুলের ফাঁক খেলাল করুন। ওযু শেষে নিচের পূর্ণ দোয়াটি পড়ুন:",
-              "body_en": "Wash your right foot then left foot three times up to and including the ankle bones, cleaning between the toes with the left pinky. Upon finishing Wudu cleanly, recite the closing Sunnah duas inline below:",
+              "illustration_asset": "wudu_step_7_feet_ankles",
+              "body_bn": "কতটুকু ধুবেন (হালকা নীল সীমানা দেখুন): প্রথমে ডান পা, তারপর বাম পা গোড়ালি ও টাখনুর উঁচু হাড়সহ ৩ বার ধুয়ে নিন এবং বাম হাতের কনিষ্ঠা আঙুল দিয়ে পায়ের আঙুলের ফাঁক খেলাল করুন। ওযু শেষে নিচের দোয়া পড়ুন:",
+              "body_en": "Boundary (see aqua highlight): Wash the right foot then left foot 3 times covering the entire heel and ankle bones, cleaning between the toes with your left pinky. Upon finishing, recite the closing Sunnah duas:",
               "inline_phrases": [
                 {
                   "id": "wudu-after-1",
@@ -336,12 +340,12 @@
                 }
               ],
               "key_points_bn": [
-                "কোনো অঙ্গ একবারও ধুতে বাদ পড়লে আবার প্রথম থেকে ওযু নয়—ওযু শেষ করার আগেই বাদ পড়া অংশ ধুয়ে নিলে ওযু হয়ে যাবে।",
-                "গায়ের চামড়ায় পানি পৌঁছাতে বাধা দেয় এমন রঙ বা নেলপলিশ ওযুর আগেই তুলে ফেলতে হবে।"
+                "গোড়ালির পেছনের অংশ অনেক সময় শুকনো থেকে যায়—ভালোভাবে খেয়াল করে ধুয়ে নিন।",
+                "কোনো অঙ্গ একবারও ধুতে বাদ পড়লে পুরো ওযু আবার নয়—শুধু বাদ পড়া অংশটি ধুয়ে নিলেই হানাফি মতে ওযু শুদ্ধ হয়ে যাবে।"
               ],
               "key_points_en": [
-                "Remove waterproof nail polish or paint before Wudu so water touches the skin directly.",
-                "In Hanafi fiqh, sequence (tartib) and continuity are emphasized Sunnahs."
+                "Pay careful attention to the back of the heels so no dry patch remains.",
+                "In Hanafi fiqh, if a dry spot is noticed, simply wash that spot to complete Wudu."
               ],
               "source_edition": "Sahih Muslim 234 · At-Tirmidhi 55 · Nur al-Idah"
             }
@@ -352,66 +356,100 @@
           "title_bn": "ওযু ভঙ্গের কারণসমূহ",
           "title_en": "What Invalidates Wudu",
           "duration_min": 3,
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ওযু ভঙ্গের নিয়ম",
+          "summary_title_en": "Wudu Nullifiers Summary",
+          "summary_highlight_bn": "মনে রাখুন: নিশ্চিত প্রমাণ ছাড়া শুধু মনের সন্দেহে (ওয়াসওয়াসা) ওযু ভাঙে না।",
+          "summary_highlight_en": "Remember: Mere doubt (waswasa) without certainty never invalidates Wudu.",
+          "summary_points_bn": [
+            "মলমূত্র/বায়ু, ক্ষত থেকে গড়িয়ে পড়া রক্ত/পুঁজ, মুখভর্তি বমি — ওযু ভেঙে যায়।",
+            "হেলান দিয়ে বা শুয়ে গভীর ঘুম, অজ্ঞানতা, ও প্রাপ্তবয়স্কের নামাজে অট্টহাসি — ওযু ভেঙে যায়।",
+            "নখ/চুল কাটা, কাপড় বদলানো, না গড়ানো রক্ত ও সাধারণ স্পর্শে ওযু ভাঙে না (হানাফি ফিকহ)।"
+          ],
+          "summary_points_en": [
+            "Excretions/wind, flowing blood/pus, and mouthful vomit invalidate Wudu.",
+            "Deep reclining/lying sleep, unconsciousness, and audible laughter in Salah invalidate Wudu.",
+            "Trimming nails/hair, changing clothes, non-flowing blood, and casual touch do NOT break Wudu (Hanafi)."
+          ],
           "steps": [
             {
               "id": "1.3-s1",
-              "heading_bn": "মলমূত্র, বায়ু, প্রবাহিত রক্ত ও মুখভর্তি বমি",
-              "heading_en": "Excretions, Flowing Blood & Mouthful Vomit",
+              "heading_bn": "১. মলমূত্র ও বায়ু ত্যাগ",
+              "heading_en": "1. Natural Excretions & Passing Wind",
               "rule_badge_bn": "ওযু ভেঙে যায়",
               "rule_badge_en": "Breaks Wudu",
               "rule_badge_tone": "warning",
-              "body_bn": "হানাফি ফিকহ অনুযায়ী নিচের যেকোনো একটি ঘটলে ওযু ভেঙে যায় এবং নামাজের আগে পুনরায় ওযু করতে হয়:",
-              "body_en": "According to Hanafi fiqh (Nur al-Idah), any of the following events breaks Wudu and requires renewing ablution before Salah:",
-              "key_points_bn": [
-                "পেশাব, পায়খানা, বায়ু বা লজ্জাস্থান দিয়ে অন্য কোনো তরল বের হওয়া।",
-                "শরীরের ক্ষত থেকে রক্ত বা পুঁজ বের হয়ে ক্ষতস্থান থেকে গড়িয়ে পড়া (শুধু ক্ষতের মুখে জমে থাকলে ওযু ভাঙে না)।",
-                "মুখভর্তি বমি হওয়া (অর্থাৎ যা কষ্ট ছাড়া মুখে আটকে রাখা সম্ভব নয়)।",
-                "মুখ বা গলা থেকে এমন রক্ত আসা যা থুথুর সমান বা তার চেয়ে বেশি (থুথু লালচে হলে ওযু ভাঙবে, হালকা হলুদাভ হলে নয়)।"
-              ],
-              "key_points_en": [
-                "Anything exiting the front or back passages (urine, stool, wind, or other discharge).",
-                "Blood or pus exiting a wound and flowing beyond its exit point (pooled blood that does not flow does not break wudu).",
-                "Vomiting a full mouthful (an amount that cannot be held back without difficulty).",
-                "Blood from the mouth or gums equal to or exceeding saliva (reddish spit breaks wudu; faint yellow does not)."
-              ],
-              "ikhtilaf_bn": "তুলনামূলক ফিকহি নোট: মলমূত্র ও বায়ুতে সব মাজহাব একমত। তবে ক্ষত থেকে প্রবাহিত রক্ত ও মুখভর্তি বমিতে হানাফি ও হাম্বলি (অধিক হলে) মতে ওযু ভাঙে; শাফিয়ি ও মালিকি মতে রক্ত বা বমিতে ওযু ভাঙে না—শুধু নাপাকি ধুয়ে ফেলা যথেষ্ট। সবগুলোই গ্রহণযোগ্য ফিকহি মত।",
-              "ikhtilaf_en": "Scholarly Note: All four schools agree on excretions and wind. Regarding flowing blood and mouthful vomit, Hanafi (and Hanbali for copious amounts) holds they break Wudu, whereas Shafi'i and Maliki hold they do not break Wudu (only washing the impurity is required). Both are recognized Sunni positions.",
-              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com",
-              "illustration_asset": "learn_1_3_wudu_nullifiers"
+              "section_group": "breaks",
+              "illustration_asset": "nullifier_excretion_clay",
+              "body_bn": "পেশাব, পায়খানা, বায়ু বা লজ্জাস্থান দিয়ে যেকোনো তরল/স্রাব বের হলে সর্বসম্মতিক্রমে ওযু ভেঙে যায়।",
+              "body_en": "Anything exiting the front or back passages—urine, stool, wind, or any discharge—breaks Wudu by unanimous scholarly consensus.",
+              "source_edition": "Quran 4:43 · Sahih al-Bukhari 135 · Nur al-Idah"
             },
             {
               "id": "1.3-s2",
-              "heading_bn": "গভীর ঘুম, অচেতনতা ও নামাজে অট্টহাসি",
-              "heading_en": "Deep Sleep, Unconsciousness & Loud Laughter in Salah",
+              "heading_bn": "২. প্রবাহিত রক্ত বা পুঁজ",
+              "heading_en": "2. Flowing Blood or Pus",
               "rule_badge_bn": "ওযু ভেঙে যায়",
               "rule_badge_en": "Breaks Wudu",
               "rule_badge_tone": "warning",
-              "body_bn": "সচেতনতা হারিয়ে ফেলা বা হেলান দিয়ে/শুয়ে ঘুমিয়ে পড়লে শরীরের নিয়ন্ত্রণ শিথিল হয়ে যায়, ফলে ওযু ভেঙে যায়।",
-              "body_en": "Losing conscious awareness or sleeping in a posture where body support is relaxed invalidates Wudu.",
-              "key_points_bn": [
-                "চিত, কাত বা কোনো কিছুতে এমনভাবে হেলান দিয়ে ঘুমানো যে অবলম্বন সরালে পড়ে যাওয়ার সম্ভাবনা থাকে।",
-                "তবে মাটিতে দৃঢ়ভাবে বসে থাকা অবস্থায় হালকা তন্দ্রা এলে ওযু ভাঙে না।",
-                "অজ্ঞান হওয়া, পাগল হয়ে যাওয়া বা নেশাগ্রস্ত হওয়া।",
-                "প্রাপ্তবয়স্ক ব্যক্তি রুকু-সিজদাবিশিষ্ট নামাজের ভেতরে শব্দ করে (পাশের মানুষ শোনার মতো) হাসলে নামাজ ও ওযু উভয়ই ভেঙে যায়।"
-              ],
-              "key_points_en": [
-                "Sleeping lying down or reclining such that removing the support would cause one to fall.",
-                "Light dozing while firmly seated on the ground does NOT break Wudu.",
-                "Fainting, temporary loss of sanity, or intoxication.",
-                "Audible laughter (qahqaha, heard by nearby people) by an adult during a prayer with Ruku and Sujud breaks both Salah and Wudu (Hanafi school)."
-              ],
-              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_1_3_sleep"
+              "section_group": "breaks",
+              "illustration_asset": "nullifier_flowing_drop_clay",
+              "body_bn": "হানাফি ফিকহ অনুযায়ী শরীরের কোনো ক্ষত থেকে রক্ত বা পুঁজ বের হয়ে ক্ষতস্থান থেকে গড়িয়ে পড়লে ওযু ভেঙে যায়। আর মুখ বা মাড়ি থেকে আসা রক্ত যদি থুথুর সমান বা বেশি হয় (থুথু লালচে দেখায়), তবে ওযু ভাঙবে; হালকা হলুদাভ হলে নয়।",
+              "body_en": "In Hanafi fiqh, blood or pus exiting a wound and flowing past its exit point breaks Wudu. Blood from the gums/mouth breaks Wudu only if equal to or exceeding saliva (reddish spit).",
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
             },
             {
               "id": "1.3-s3",
+              "heading_bn": "৩. মুখভর্তি বমি",
+              "heading_en": "3. Mouthful Vomit",
+              "rule_badge_bn": "ওযু ভেঙে যায়",
+              "rule_badge_en": "Breaks Wudu",
+              "rule_badge_tone": "warning",
+              "section_group": "breaks",
+              "illustration_asset": "nullifier_vomit_clay",
+              "body_bn": "এমন পরিমাণ বমি হওয়া যা কষ্ট ছাড়া মুখে আটকে রাখা সম্ভব নয় (মুখভর্তি বমি)—তাতে হানাফি মতে ওযু ভেঙে যায়। সামান্য ঢেকুর বা কফ উঠলে ওযু ভাঙে না।",
+              "body_en": "Vomiting a full mouthful (an amount that cannot be held back without difficulty) breaks Wudu in Hanafi fiqh. Minor reflux or phlegm does not.",
+              "ikhtilaf_bn": "তুলনামূলক ফিকহি নোট: মলমূত্র ও বায়ুতে সব মাজহাব একমত। তবে ক্ষত থেকে প্রবাহিত রক্ত ও মুখভর্তি বমিতে হানাফি ও হাম্বলি (অধিক হলে) মতে ওযু ভাঙে; শাফিয়ি ও মালিকি মতে রক্ত বা বমিতে ওযু ভাঙে না—শুধু নাপাকি ধুয়ে ফেলা যথেষ্ট। সবগুলোই গ্রহণযোগ্য ফিকহি মত।",
+              "ikhtilaf_en": "Scholarly Note: All four schools agree on excretions and wind. Regarding flowing blood and mouthful vomit, Hanafi (and Hanbali for copious amounts) holds they break Wudu, whereas Shafi'i and Maliki hold they do not break Wudu (only washing the impurity is required). Both are recognized Sunni positions.",
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali)"
+            },
+            {
+              "id": "1.3-s4",
+              "heading_bn": "৪. হেলান দিয়ে বা শুয়ে গভীর ঘুম",
+              "heading_en": "4. Deep Sleep While Lying or Reclining",
+              "rule_badge_bn": "ওযু ভেঙে যায়",
+              "rule_badge_en": "Breaks Wudu",
+              "rule_badge_tone": "warning",
+              "section_group": "breaks",
+              "illustration_asset": "lesson_1_3_sleep",
+              "body_bn": "চিত হয়ে, কাত হয়ে বা কোনো কিছুতে এমনভাবে হেলান দিয়ে ঘুমিয়ে পড়া যে অবলম্বন সরালে পড়ে যাওয়ার সম্ভাবনা থাকে—এতে শরীরের নিয়ন্ত্রণ শিথিল হয়ে ওযু ভেঙে যায়। তবে মাটিতে দৃঢ়ভাবে বসে থাকা অবস্থায় হালকা তন্দ্রা এলে ওযু ভাঙে না।",
+              "body_en": "Sleeping lying down or reclining such that removing the support would cause one to fall breaks Wudu. Light dozing while firmly seated on the ground does NOT break Wudu.",
+              "source_edition": "Nur al-Idah · Abu Dawud 203"
+            },
+            {
+              "id": "1.3-s5",
+              "heading_bn": "৫. অজ্ঞানতা, নেশা ও নামাজে অট্টহাসি",
+              "heading_en": "5. Unconsciousness & Loud Laughter in Salah",
+              "rule_badge_bn": "ওযু ভেঙে যায়",
+              "rule_badge_en": "Breaks Wudu",
+              "rule_badge_tone": "warning",
+              "section_group": "breaks",
+              "illustration_asset": "nullifier_faint_laughter_clay",
+              "body_bn": "অজ্ঞান হওয়া, মানসিক ভারসাম্য হারানো বা নেশাগ্রস্ত হলে ওযু ভেঙে যায়। এছাড়া প্রাপ্তবয়স্ক ব্যক্তি রুকু-সিজদাবিশিষ্ট নামাজের ভেতরে শব্দ করে (পাশের মানুষ শোনার মতো) হাসলে হানাফি মতে নামাজ ও ওযু উভয়ই ভেঙে যায়।",
+              "body_en": "Fainting, temporary loss of sanity, or intoxication breaks Wudu. Additionally, audible laughter (qahqaha) by an adult during a prayer with Ruku and Sujud breaks both Salah and Wudu in Hanafi fiqh.",
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+            },
+            {
+              "id": "1.3-s6",
               "heading_bn": "যেসব কাজে ওযু ভাঙে না (ভুল ধারণা দূর করুন)",
               "heading_en": "What Does NOT Break Wudu (Common Misconceptions)",
-              "rule_badge_bn": "জেনে রাখুন",
-              "rule_badge_en": "Good to Know",
+              "rule_badge_bn": "ওযু অটুট থাকে",
+              "rule_badge_en": "Wudu Remains Valid",
               "rule_badge_tone": "sunnah",
-              "body_bn": "দৈনন্দিন জীবনে অনেক সময় অহেতুক সন্দেহের কারণে মানুষ বারবার ওযু করেন। হানাফি ফিকহ অনুযায়ী নিচের কাজগুলোতে ওযু ভাঙে না:",
-              "body_en": "Many beginners repeat Wudu unnecessarily due to misconceptions or doubts. Under Hanafi fiqh, the following do NOT break Wudu:",
+              "section_group": "safe",
+              "illustration_asset": "lesson_1_3_valid_shield",
+              "body_bn": "অনেক সময় অহেতুক সন্দেহের কারণে মানুষ বারবার ওযু করেন। হানাফি ফিকহ অনুযায়ী নিচের কাজগুলোতে ওযু ভাঙে না:",
+              "body_en": "Many beginners repeat Wudu unnecessarily due to doubts. Under Hanafi fiqh, the following do NOT invalidate Wudu:",
               "key_points_bn": [
                 "নখ বা চুল কাটা, কিংবা পোশাক পরিবর্তন করা।",
                 "ক্ষত থেকে সামান্য রক্ত উঁকি দেওয়া কিন্তু গড়িয়ে না পড়া।",
@@ -426,8 +464,7 @@
               ],
               "ikhtilaf_bn": "তুলনামূলক ফিকহি নোট: সরাসরি লজ্জাস্থান স্পর্শ করলে শাফিয়ি ও হাম্বলি মতে ওযু ভাঙে এবং মালিকি মতে কামভাবসহ স্পর্শে ভাঙে; হানাফি মতে এতে ওযু ভাঙে না। তেমনি বিপরীত লিঙ্গের গায়রে-মাহরামের সাথে সরাসরি চামড়ার স্পর্শে শাফিয়ি মতে ওযু ভাঙে, কিন্তু হানাফি ও মালিকি মতে সাধারণ স্পর্শে ওযু ভাঙে না।",
               "ikhtilaf_en": "Scholarly Note: Direct bare-hand touching of the private parts breaks Wudu in Shafi'i and Hanbali fiqh (and Maliki if with desire), while Hanafi fiqh views it as not breaking Wudu. Similarly, bare skin contact with a non-mahram breaks Wudu in Shafi'i fiqh (and Hanbali if with desire), whereas Hanafi and Maliki hold mere physical touch does not break Wudu.",
-              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali) · Sunnah.com",
-              "illustration_asset": "lesson_1_3_valid_shield"
+              "source_edition": "Nur al-Idah · Comparative Sunni Fiqh (Hanafi, Shafi'i, Maliki, Hanbali)"
             }
           ]
         }
@@ -534,6 +571,107 @@
       "subtitle_en": "Illustrated postures, pillars, and 2, 3, and 4 rak'ah flows",
       "lessons": [
         {
+          "id": "2.0",
+          "title_bn": "নামাজের শর্তসমূহ (বাইরের ফরজ)",
+          "title_en": "Prerequisites of Salah",
+          "duration_min": 3,
+          "layout_mode": "paged",
+          "steps": [
+            {
+              "id": "2.0-s1",
+              "heading_bn": "শরীর, পোশাক ও স্থানের পবিত্রতা",
+              "heading_en": "Purity of Body, Clothes & Place",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজ শুরু করার আগে পবিত্রতা অর্জন করা বাধ্যতামূলক শর্ত। কোনো একটি শর্ত অনুপস্থিত থাকলে নামাজ শুদ্ধ হয় না। পবিত্রতা দুই ধরনের: অদৃশ্য অপবিত্রতা (ওযু বা গোসলের প্রয়োজন) থেকে পবিত্র হওয়া এবং দৃশ্যমান নাপাকি থেকে শরীর, পোশাক ও নামাজের জায়গা পবিত্র রাখা।",
+              "body_en": "Achieving ritual and physical purity before beginning Salah is an obligatory prerequisite (shart). If any prerequisite is missing, the prayer is not valid. Purity covers both ritual purity (wudu or ghusl) and physical cleanliness from tangible impurities (najasah).",
+              "key_points_bn": [
+                "ওযু না থাকলে ওযু করুন; গোসল ফরজ হলে আগে গোসল সম্পন্ন করুন।",
+                "শরীর ও পরিহিত পোশাকে কোনো দৃশ্যমান নাপাকি থাকলে ধুয়ে পবিত্র করুন।",
+                "যে স্থানে দাঁড়িয়ে ও সিজদা করে নামাজ পড়বেন, সেই জায়গাটি পবিত্র হতে হবে।"
+              ],
+              "key_points_en": [
+                "Perform Wudu if without ablution, or Ghusl if in a state of major ritual impurity.",
+                "Ensure your body and clothing are free from tangible impurities (najasah).",
+                "Confirm that the prayer space where your feet, knees, hands, and forehead rest is pure."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
+              "illustration_asset": "lesson_1_1_purity"
+            },
+            {
+              "id": "2.0-s2",
+              "heading_bn": "সতর ঢাকা (আওরাহ)",
+              "heading_en": "Covering the Awrah (Satr)",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজে শরীরের নির্ধারিত অংশ (সতর) অস্বচ্ছ ও শালীন পোশাকে ঢেকে রাখা ফরজ। পোশাক যেন এতটা পাতলা না হয় যে ভেতরের চামড়ার রং দেখা যায়।",
+              "body_en": "Concealing the mandatory area of the body (awrah) with opaque, modest clothing is obligatory throughout Salah. Garments must not be sheer or transparent.",
+              "key_points_bn": [
+                "পুরুষের সতর: নাভির নিচ থেকে হাঁটুর নিচ পর্যন্ত (হাঁটুসহ) ঢেকে রাখা।",
+                "নারীর সতর: মুখমণ্ডল, কবজি পর্যন্ত দুই হাত ও গোড়ালির নিচ থেকে দুই পায়ের পাতা ছাড়া সম্পূর্ণ শরীর ঢেকে রাখা।",
+                "নামাজের সময় সতর খুলে গেলে দ্রুত ঢেকে নিতে হবে।"
+              ],
+              "key_points_en": [
+                "For men: from below the navel down to and including the knees.",
+                "For women (Hanafi school): the entire body except the face, hands up to the wrists, and feet.",
+                "Wear loose, non-transparent clothing that remains secure while bowing and prostrating."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
+              "illustration_asset": "lesson_1_1_satr",
+              "woman_note_title_bn": "নারীর সতর (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Awrah / Satr (Hanafi Fiqh)",
+              "woman_note_bn": "নামাজে নারীর মুখমণ্ডল, কবজি পর্যন্ত দুই হাত ও গোড়ালির নিচ থেকে দুই পায়ের পাতা ছাড়া সম্পূর্ণ শরীর ঢিলেঢালা ও অস্বচ্ছ পোশাকে ঢেকে রাখা ফরজ। মাথা ও চুল, কান, গলা এবং বাহু সম্পূর্ণ ঢাকা থাকতে হবে।",
+              "woman_note_en": "In Hanafi fiqh, a woman's entire body except the face, hands up to the wrists, and feet must be covered in loose, opaque clothing throughout Salah—including hair, ears, neck, and arms."
+            },
+            {
+              "id": "2.0-s3",
+              "heading_bn": "কিবলামুখী হওয়া ও সঠিক ওয়াক্ত",
+              "heading_en": "Facing Qibla & Prescribed Time",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নামাজ আদায়ের জন্য বুক পবিত্র কাবা শরীফের দিকে ফিরিয়ে দাঁড়ানো এবং নির্দিষ্ট নামাজের ওয়াক্ত শুরু হওয়া জরুরি। ওয়াক্ত শুরু হওয়ার আগে নামাজ পড়লে তা আদায় হয় না।",
+              "body_en": "Your chest must face the direction of the Kaaba in Makkah (Qibla), and the prescribed time window (waqt) for that prayer must have entered before starting.",
+              "key_points_bn": [
+                "মুক্বীম অ্যাপের কিবলা কম্পাস ব্যবহার করে আপনার শহরের সঠিক কিবলা দিক নিশ্চিত করুন।",
+                "অজানা জায়গায় দিক নির্ণয় করতে না পারলে সাধ্যমতো অনুসন্ধান করে যে দিকটি সঠিক মনে হয় সেদিকে মুখ করে নামাজ পড়বেন।",
+                "সূর্যোদয়, দ্বিপ্রহর (ঠিক দুপুর) ও সূর্যাস্তের নিষিদ্ধ সময়ে নামাজ পড়া থেকে বিরত থাকুন।"
+              ],
+              "key_points_en": [
+                "Direct your chest toward the Kaaba using MUQIME's built-in Qibla Compass.",
+                "If traveling and unable to verify Qibla, make an honest effort (taharri) and pray toward your best determination.",
+                "Confirm the prayer's time window has started, and avoid prohibited times (sunrise, zenith, sunset)."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
+              "illustration_asset": "kaaba_qibla_clay"
+            },
+            {
+              "id": "2.0-s4",
+              "heading_bn": "নিয়ত (অন্তরের দৃঢ় সংকল্প)",
+              "heading_en": "Niyyah (Intention of the Heart)",
+              "rule_badge_bn": "শর্ত · ফরজ",
+              "rule_badge_en": "Prerequisite · Fard",
+              "rule_badge_tone": "fard",
+              "body_bn": "নিয়ত হলো অন্তরের সংকল্প—অর্থাৎ মনে মনে স্পষ্ট জানা যে আপনি কোন ওয়াক্তের ফরজ বা সুন্নত নামাজ আল্লাহর সন্তুষ্টির জন্য পড়তে দাঁড়াচ্ছেন। মুখে কোনো নির্দিষ্ট আরবি বাক্য উচ্চারণ করা আবশ্যক নয়।",
+              "body_en": "Niyyah is an inward resolve of the heart—knowing clearly which specific prayer (for example, today's Dhuhr Fard) you are standing to perform for Allah. Verbalizing a set formula is not required.",
+              "key_points_bn": [
+                "ফরজ নামাজে কোন ওয়াক্তের নামাজ পড়ছেন (যেমন: আজকের যোহরের ফরজ) তা অন্তরে স্থির করুন।",
+                "জামাতে ইমামের পেছনে পড়লে ইমামের ইকতিদা (অনুসরণ) করার সংকল্প রাখুন।",
+                "তাকবীরে তাহরিমা ('আল্লাহু আকবার') বলার সময় নিয়ত অন্তরে উপস্থিত থাকাই যথেষ্ট।"
+              ],
+              "key_points_en": [
+                "For Fard prayers, specify inwardly which daily prayer you are offering (e.g., today's Asr Fard).",
+                "When praying in congregation, intend to follow the Imam.",
+                "Having this clear awareness in your heart as you say the opening Takbir is completely sufficient."
+              ],
+              "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
+              "illustration_asset": "lesson_1_1_niyyah"
+            }
+          ]
+        },
+        {
           "id": "2.1",
           "title_bn": "নামাজের রুকন ও ভঙ্গিমা (পূর্ণ আরবি ও অডিওসহ)",
           "title_en": "Core Postures & Pillars (with Inline Arabic & Audio)",
@@ -593,7 +731,20 @@
               ],
               "ikhtilaf_bn": "ইখতিলাফ নোট (রফউল ইয়াদাইন): হানাফি ও মালিকি মাজহাবে শুধু শুরুতে (তাকবীরে তাহরিমায়) হাত তোলা সুন্নত। শাফিয়ি ও হাম্বলি মাজহাবে ৪ স্থানে হাত তোলা সুন্নত—শুরুতে, রুকুতে যাওয়ার আগে, রুকু থেকে ওঠার সময় এবং প্রথম বৈঠক থেকে ৩য় রাকাতে দাঁড়ানোর সময়। উভয় মতই সহীহ হাদীসসম্মত।",
               "ikhtilaf_en": "Scholarly Note (Raf' al-Yadayn): In Hanafi and Maliki fiqh, hands are raised only at the opening Takbir. In Shafi'i and Hanbali fiqh, hands are raised at four points: opening Takbir, before Ruku, rising from Ruku, and rising after the first Tashahhud. Both practices are grounded in authentic narrations.",
-              "source_edition": "Nur al-Idah · Sahih al-Bukhari 757 · Sahih Muslim 397"
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 757 · Sahih Muslim 397",
+              "woman_illustration_asset": "pose_woman_takbir",
+              "woman_note_title_bn": "নারীর তাকবীরে তাহরিমা (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Takbir-e-Tahrima (Hanafi Fiqh)",
+              "woman_note_bn": "হানাফি ফিকহে নারীর নামাজের মূল নীতি হলো সর্বোচ্চ শালীনতা ও আড়াল (সতর)। তাই নারী কান পর্যন্ত নয়, বরং ওড়নার ভেতরে রেখে দুই হাত শুধু কাঁধ বরাবর তুলে 'আল্লাহু আকবার' বলবেন।",
+              "woman_note_en": "In Hanafi fiqh, a woman's prayer emphasizes modesty and concealment (sitr). Raise both hands gently only up to shoulder height (kept modestly inside the outer garment/dupatta) while saying 'Allahu Akbar'.",
+              "woman_key_points_bn": [
+                "দুই হাত কাঁধ বরাবর তুলবেন (কানের লতি পর্যন্ত নয়) এবং কনুই শরীরের কাছাকাছি রাখবেন।",
+                "দাঁড়ানোর সময় দুই পা কাছাকাছি মিলিয়ে রাখবেন।"
+              ],
+              "woman_key_points_en": [
+                "Raise hands to shoulder level (not earlobes) with elbows kept close to the sides.",
+                "Keep both feet close together while standing."
+              ]
             },
             {
               "id": "2.1-s2",
@@ -670,7 +821,20 @@
               "inline_surah_step_id": "3.2-s1",
               "ikhtilaf_bn": "ইখতিলাফ নোট (হাত বাঁধা, বিসমিল্লাহ ও আমিন): (১) হাত বাঁধা: হানাফি মতে পুরুষেরা নাভির নিচে, শাফিয়ি ও হাম্বলি মতে বুকের ওপর/নিচে এবং মালিকি ঐতিহ্যে হাত ছেড়ে রাখা (সাদল) বা বাঁধা প্রচলিত। (২) বিসমিল্লাহ ও আমিন: হানাফি ও মালিকি মতে উচ্চস্বরের নামাজে বিসমিল্লাহ ও আমিন নীরবে বলা সুন্নত; শাফিয়ি ও হাম্বলি মতে আমিন (এবং শাফিয়ি মতে বিসমিল্লাহ) উচ্চস্বরে বলা সুন্নত। সবগুলোই গ্রহণযোগ্য আহলুস সুন্নাহর মত।",
               "ikhtilaf_en": "Scholarly Note (Hand Placement, Bismillah & Ameen): (1) Hands: Below the navel for men in Hanafi fiqh, on/below the chest in Shafi'i/Hanbali, and resting at the sides (sadl) or folded in Maliki. (2) Bismillah & Ameen: Recited silently in Hanafi/Maliki audible prayers, whereas Shafi'i/Hanbali recommend saying Ameen aloud (and Shafi'i recites Bismillah aloud). All are valid mainstream views.",
-              "source_edition": "Nur al-Idah · Abu Dawud 776 · Sahih al-Bukhari 757"
+              "source_edition": "Nur al-Idah · Abu Dawud 776 · Sahih al-Bukhari 757",
+              "woman_illustration_asset": "pose_woman_qiyam",
+              "woman_note_title_bn": "নারীর কিয়াম ও হাত বাঁধা (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Qiyam & Hand Placement (Hanafi Fiqh)",
+              "woman_note_bn": "নারী নাভির নিচে নয়, বরং বুকের ওপর হাত বাঁধবেন—ডান হাতের তালু বাম হাতের পিঠের ওপর হালকাভাবে রাখবেন (কবজি চেপে ধরার প্রয়োজন নেই)। এছাড়া একাকী বা গায়রে-মাহরামের সামনে ফজর, মাগরিব ও এশাতেও কিরাত অনুচ্চস্বরে পড়বেন।",
+              "woman_note_en": "Place the right palm gently over the back of the left hand on the chest (without gripping the wrist), keep feet close together, and recite silently even in Fajr, Maghrib, and Isha.",
+              "woman_key_points_bn": [
+                "বুকের ওপর ডান হাত বাম হাতের পিঠের ওপর রেখে দুই পা কাছাকাছি রাখবেন।",
+                "তুলনামূলক ফিকহি নোট: হানাফি ও অধিকাংশ ক্লাসিক্যাল মাজহাবে নারীর এই জড়সড় ভঙ্গিমা সুন্নত; অপর গ্রহণযোগ্য মত (সহীহ বুখারী: ৬৩১) অনুযায়ী পুরুষ ও নারীর ভঙ্গিমা এক।"
+              ],
+              "woman_key_points_en": [
+                "Place right palm over the back of the left hand on the chest with feet close together.",
+                "Scholarly Note: Traditional Hanafi fiqh teaches these compact postures for concealment, while another respected scholarly view (Sahih al-Bukhari 631) holds identical postures for men and women."
+              ]
             },
             {
               "id": "2.1-s3",
@@ -732,7 +896,20 @@
               ],
               "ikhtilaf_bn": "নারীর ভঙ্গিমা নোট: রুকন ও ফরজ নারী-পুরুষ সবার জন্য অভিন্ন। হানাফি ও শাফিয়ি ঐতিহ্যে শালীনতা ও সতর রক্ষার লক্ষ্যে নারীদের জন্য রুকুতে সামান্য কম ঝোঁকা ও হাত পাঁজরের সাথে মিলিয়ে রাখা সুন্নত ধরা হয়; অপরদিকে অনেক আলেম সাধারণ হাদীসের আলোকে নারী-পুরুষের একই ভঙ্গিমার মত অনুসরণ করেন। উভয় মতই সম্মানজনক।",
               "ikhtilaf_en": "Women's Posture Note: Core pillars are identical for men and women. Classical Hanafi and Shafi'i scholars recommend a slightly more compact posture for women out of modesty (arms close to sides), while other respected scholars hold postures are identical for men and women based on general prophetic narrations. Both views are respected.",
-              "source_edition": "Nur al-Idah · Sahih Muslim 772 · Sunnah.com"
+              "source_edition": "Nur al-Idah · Sahih Muslim 772 · Sunnah.com",
+              "woman_illustration_asset": "pose_woman_ruku",
+              "woman_note_title_bn": "নারীর রুকু (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Ruku (Hanafi Fiqh)",
+              "woman_note_bn": "নারী পুরুষের মতো পিঠ একদম সমতল (৯০ ডিগ্রি) না করে অল্প ঝুঁকবেন—শুধু এতটুকু যাতে হাত হাঁটু পর্যন্ত পৌঁছে। আঙুল ফাঁকা না করে মিলিয়ে হাঁটুর ওপর রাখবেন এবং কনুই পাঁজরের সাথে মিলিয়ে রাখবেন।",
+              "woman_note_en": "Bow moderately (rather than completely flat at 90 degrees) just enough for hands to reach the knees. Keep fingers together (not spread), elbows tucked close to the sides, and knees slightly bent.",
+              "woman_key_points_bn": [
+                "আঙুলগুলো একসাথে মিলিয়ে হাঁটুর ওপর আলতোভাবে রাখুন (হাঁটু আঁকড়ে ধরবেন না)।",
+                "হাঁটু সামান্য বাঁকা ও কনুই শরীরের দু'পাশে মিশিয়ে রাখুন।"
+              ],
+              "woman_key_points_en": [
+                "Rest fingers together gently on the knees without gripping them tightly.",
+                "Keep knees slightly bent and elbows tucked close to the torso."
+              ]
             },
             {
               "id": "2.1-s4",
@@ -792,7 +969,12 @@
                   "reference_en": "Hisnul Muslim Ch. 18"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 789 · Nur al-Idah"
+              "source_edition": "Sahih al-Bukhari 789 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_qawmah",
+              "woman_note_title_bn": "নারীর কওমা (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Qawmah (Hanafi Fiqh)",
+              "woman_note_bn": "রুকু থেকে সোজা হয়ে দাঁড়িয়ে দুই হাত শরীরের দু'পাশে স্বাভাবিকভাবে ছেড়ে দেবেন এবং দুই পা কাছাকাছি রেখে এক মুহূর্ত স্থির থাকবেন।",
+              "woman_note_en": "Rise calmly upright from Ruku, letting both arms rest modestly at your sides with feet close together, pausing momentarily in stillness."
             },
             {
               "id": "2.1-s5",
@@ -854,7 +1036,20 @@
               ],
               "ikhtilaf_bn": "নারীর সিজদা নোট: হানাফি ও শাফিয়ি মাজহাবে নারীদের জন্য সিজদায় কনুই মাটিতে লাগিয়ে ও শরীর গুটিয়ে (সংকুচিত হয়ে) সিজদা করা পর্দা ও শালীনতার কারণে সুন্নত বলা হয়েছে; অন্যদিকে অন্যান্য অনেক আলেমের মতে নারী-পুরুষ উভয়ের সিজদার নিয়ম অভিন্ন।",
               "ikhtilaf_en": "Women's Sujud Note: Traditional Hanafi and Shafi'i fiqh recommends women adopt a compact posture in Sujud (forearms resting down and body drawn inward) for greater concealment, while other scholars hold men and women share the exact same prostration posture.",
-              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874"
+              "source_edition": "Sahih al-Bukhari 812 · Sahih Muslim 490 · Abu Dawud 874",
+              "woman_illustration_asset": "pose_woman_sujud",
+              "woman_note_title_bn": "নারীর সিজদা (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Sujud (Hanafi Fiqh)",
+              "woman_note_bn": "নারী শরীর জড়সড় করে সিজদা করবেন—পেট উরুর সাথে মিলিয়ে, বাহু ও কনুই মাটিতে বিছিয়ে পাঁজরের সাথে লাগিয়ে রাখবেন এবং দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দেবেন।",
+              "woman_note_en": "Perform Sujud compactly: rest forearms and elbows flat on the prayer mat tucked closely to the sides, draw the torso close to the thighs, and lay both feet flat out toward the right side.",
+              "woman_key_points_bn": [
+                "কনুই ও বাহু মাটিতে বিছিয়ে পাঁজরের সাথে মিশিয়ে রাখুন।",
+                "দুই পা খাড়া না রেখে ডান দিকে বিছিয়ে দিন।"
+              ],
+              "woman_key_points_en": [
+                "Rest forearms/elbows flat on the mat tucked closely against the sides.",
+                "Lay both feet flat toward the right side rather than propping toes upright."
+              ]
             },
             {
               "id": "2.1-s6",
@@ -930,7 +1125,20 @@
               ],
               "ikhtilaf_bn": "ইখতিলাফ নোট (তাশাহহুদে শাহাদাত আঙুল): হানাফি মতে 'লা ইলাহা' বলার সময় ডান হাতের তর্জনী আঙুল তুলে 'ইল্লাল্লাহ' বলার সময় নামিয়ে নেওয়া হয়। শাফিয়ি মতে 'ইল্লাল্লাহ'-তে তুলে শেষ পর্যন্ত ধরে রাখা হয়, হাম্বলি মতে আল্লাহর নামের সাথে তোলা হয়, আর মালিকি মতে তাশাহহুদে মৃদু নাড়ানো হয়। নারীর বসার ক্ষেত্রে হানাফি মতে বাম নিতম্বে বসে উভয় পা ডান পাশে বের করে দেওয়া (তাওয়াররুক) উত্তম।",
               "ikhtilaf_en": "Scholarly Note (Index Finger in Tashahhud): Hanafi raises the right index finger at 'La ilaha' and lowers it at 'illallah'; Shafi'i raises it once at 'illallah' and holds it steady; Hanbali points when mentioning Allah; Maliki moves it gently throughout. For women, Hanafi recommends sitting on the left hip with legs drawn out to the right.",
-              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 402 · Nur al-Idah"
+              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 402 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_tashahhud",
+              "woman_note_title_bn": "নারীর বৈঠক / তাশাহহুদ (তাওয়াররুক — হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Sitting / Tashahhud (Tawarruk — Hanafi Fiqh)",
+              "woman_note_bn": "নারী প্রতিটি বৈঠকে বাম নিতম্বের ওপর বসবেন (তাওয়াররুক), দুই পা ডান দিকে বের করে দেবেন এবং ডান উরু বাম উরুর ওপর ও ডান পায়ের নলা বাম পায়ের নলার ওপর রাখবেন।",
+              "woman_note_en": "In every sitting position, sit on the left hip (Tawarruk) with both legs folded and both feet drawn out to the right side, hands resting calmly on the thighs with fingers together.",
+              "woman_key_points_bn": [
+                "বাম নিতম্বের ওপর বসে দুই পা ডান দিকে বের করে দিন।",
+                "দুই হাতের আঙুল মিলিয়ে উরুর ওপর স্বাভাবিকভাবে রাখুন।"
+              ],
+              "woman_key_points_en": [
+                "Sit comfortably on the left hip with both feet emerging to the right side.",
+                "Rest hands on the thighs with fingers neatly together."
+              ]
             },
             {
               "id": "2.1-s7",
@@ -976,7 +1184,12 @@
                   "reference_en": "Sahih Muslim 582 · Turning right then left (Wajib)"
                 }
               ],
-              "source_edition": "Sahih Muslim 582 · Nur al-Idah"
+              "source_edition": "Sahih Muslim 582 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_salam",
+              "woman_note_title_bn": "নারীর সালাম (হানাফি ফিকহ)",
+              "woman_note_title_en": "Women's Salam (Hanafi Fiqh)",
+              "woman_note_bn": "বাম নিতম্বের ওপর বসা (তাওয়াররুক) অবস্থা বজায় রেখেই প্রথমে ডান কাঁধের দিকে এবং পরে বাম কাঁধের দিকে মুখ ঘুরিয়ে 'আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ' বলে নামাজ শেষ করবেন।",
+              "woman_note_en": "Remaining seated in Tawarruk, turn your head calmly toward your right shoulder and then your left shoulder saying 'Assalamu 'alaykum wa rahmatullah'."
             }
           ]
         },
@@ -1030,7 +1243,8 @@
                   "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih al-Bukhari 1, 757"
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 1, 757",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "2.2-s2",
@@ -1119,7 +1333,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "2.2-s3",
@@ -1229,7 +1444,8 @@
                   "reference_en": "Hisnul Muslim Ch. 20"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih Muslim 490"
+              "source_edition": "Nur al-Idah · Sahih Muslim 490",
+              "woman_illustration_asset": "pose_woman_ruku"
             },
             {
               "id": "2.2-s4",
@@ -1290,7 +1506,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · Darul Ifta Deoband"
+              "source_edition": "Nur al-Idah · Darul Ifta Deoband",
+              "woman_illustration_asset": "pose_woman_sujud"
             },
             {
               "id": "2.2-s5",
@@ -1356,7 +1573,8 @@
                   "reference_en": "Hisnul Muslim Ch. 24"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 402"
+              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 402",
+              "woman_illustration_asset": "pose_woman_tashahhud"
             },
             {
               "id": "2.2-s6",
@@ -1394,7 +1612,8 @@
                   "reference_en": "Sahih Muslim 582 · Turning right then left (Wajib)"
                 }
               ],
-              "source_edition": "Sahih Muslim 582 · Nur al-Idah"
+              "source_edition": "Sahih Muslim 582 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_salam"
             },
             {
               "id": "2.2-s7",
@@ -1574,7 +1793,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "2.3-s2",
@@ -1649,7 +1869,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · Darul Ifta Deoband"
+              "source_edition": "Nur al-Idah · Darul Ifta Deoband",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "2.3-s3",
@@ -1701,7 +1922,8 @@
                   "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
                 }
               ],
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_tashahhud"
             },
             {
               "id": "2.3-s4",
@@ -1768,7 +1990,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · Darul Ifta Deoband"
+              "source_edition": "Nur al-Idah · Darul Ifta Deoband",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "2.3-s5",
@@ -1848,7 +2071,8 @@
                   "reference_en": "Sahih Muslim 582 · Turning right then left (Wajib)"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582"
+              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             },
             {
               "id": "2.3-s6",
@@ -2106,7 +2330,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "2.4-s3",
@@ -2158,7 +2383,8 @@
                   "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih al-Bukhari 831"
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 831",
+              "woman_illustration_asset": "pose_woman_tashahhud"
             },
             {
               "id": "2.4-s4",
@@ -2247,7 +2473,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · Darul Ifta Deoband"
+              "source_edition": "Nur al-Idah · Darul Ifta Deoband",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "2.4-s5",
@@ -2327,7 +2554,8 @@
                   "reference_en": "Sahih Muslim 582 · Turning right then left (Wajib)"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 582"
+              "source_edition": "Sahih al-Bukhari 831, 3370 · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             },
             {
               "id": "2.4-s6",
@@ -4382,7 +4610,8 @@
                   ]
                 }
               ],
-              "source_edition": "Nur al-Idah · SeekersGuidance · Al-Hidayah (Hanafi)"
+              "source_edition": "Nur al-Idah · SeekersGuidance · Al-Hidayah (Hanafi)",
+              "woman_illustration_asset": "pose_woman_qiyam"
             }
           ]
         },
@@ -4428,7 +4657,8 @@
                   "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih al-Bukhari 757"
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 757",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "4.2-s2",
@@ -4495,7 +4725,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Sahih Muslim 726 · Nur al-Idah"
+              "source_edition": "Sahih Muslim 726 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "4.2-s3",
@@ -4589,7 +4820,8 @@
                   "reference_en": "Hisnul Muslim Ch. 20"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih Muslim 490"
+              "source_edition": "Nur al-Idah · Sahih Muslim 490",
+              "woman_illustration_asset": "pose_woman_ruku"
             },
             {
               "id": "4.2-s4",
@@ -4642,7 +4874,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · Sahih Muslim 726"
+              "source_edition": "Nur al-Idah · Sahih Muslim 726",
+              "woman_illustration_asset": "pose_woman_sujud"
             },
             {
               "id": "4.2-s5",
@@ -4722,7 +4955,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582"
+              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             }
           ]
         },
@@ -4881,7 +5115,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "4.3-s3",
@@ -4933,7 +5168,8 @@
                   "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
                 }
               ],
-              "source_edition": "Nur al-Idah · Radd al-Muhtar"
+              "source_edition": "Nur al-Idah · Radd al-Muhtar",
+              "woman_illustration_asset": "pose_woman_tashahhud"
             },
             {
               "id": "4.3-s4",
@@ -5014,7 +5250,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "SeekersGuidance · Radd al-Muhtar"
+              "source_edition": "SeekersGuidance · Radd al-Muhtar",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "4.3-s5",
@@ -5067,7 +5304,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance"
+              "source_edition": "Nur al-Idah · SeekersGuidance",
+              "woman_illustration_asset": "pose_woman_ruku"
             },
             {
               "id": "4.3-s6",
@@ -5147,7 +5385,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582"
+              "source_edition": "Sahih al-Bukhari 831 · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             }
           ]
         },
@@ -5321,7 +5560,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Nur al-Idah · SeekersGuidance"
+              "source_edition": "Nur al-Idah · SeekersGuidance",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "4.4-s3",
@@ -5387,7 +5627,8 @@
                   "reference_en": "Hisnul Muslim Ch. 24"
                 }
               ],
-              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_tashahhud"
             },
             {
               "id": "4.4-s4",
@@ -5482,7 +5723,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Radd al-Muhtar · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "4.4-s5",
@@ -5562,7 +5804,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih Muslim 582"
+              "source_edition": "Nur al-Idah · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             }
           ]
         }
@@ -5805,7 +6048,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Abu Dawud 1423 · Nur al-Idah"
+              "source_edition": "Abu Dawud 1423 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "5.1-s3",
@@ -5894,7 +6138,8 @@
                 }
               ],
               "inline_surah_step_id": "3.2-s1",
-              "source_edition": "Ibn Abi Shaybah 6965 · Tirmidhi 464 · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Ibn Abi Shaybah 6965 · Tirmidhi 464 · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "5.1-s4",
@@ -6002,7 +6247,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Nur al-Idah · Sahih Muslim 582"
+              "source_edition": "Nur al-Idah · Sahih Muslim 582",
+              "woman_illustration_asset": "pose_woman_salam"
             },
             {
               "id": "5.1-s5",
@@ -6297,7 +6543,8 @@
                   "reference_en": "Hisnul Muslim Ch. 16"
                 }
               ],
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "5.3-s3",
@@ -6357,7 +6604,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh"
+              "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Fiqh",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "5.3-s4",
@@ -6425,7 +6673,8 @@
                   "detail_en": "Stand with Wudu in straight odd rows facing Qibla behind the Imam (make silent heart intention for the deceased)."
                 }
               ],
-              "source_edition": "Abu Dawud 3166 · Sahih Muslim 945 · Nur al-Idah"
+              "source_edition": "Abu Dawud 3166 · Sahih Muslim 945 · Nur al-Idah",
+              "woman_illustration_asset": "pose_woman_qiyam"
             },
             {
               "id": "5.4-s2",
@@ -6501,7 +6750,8 @@
               ],
               "ikhtilaf_bn": "ইখতিলাফ নোট (১ম তাকবীরের পর কিরাত ও হাত তোলা): হানাফি ও মালিকি মাজহাবে ১ম তাকবীরের পর ছানা পড়া হয় ও কেবল ১ম তাকবীরে হাত তোলা হয়। শাফিয়ি ও হাম্বলি মাজহাবে ১ম তাকবীরের পর সূরা আল-ফাতিহা পড়া হয় (সহীহ বুখারী ১৩৩৫) এবং সবগুলো তাকবীরে হাত তোলারও অনুমোদন রয়েছে। উভয়ই প্রমাণিত সুন্নত।",
               "ikhtilaf_en": "Scholarly Note: Hanafi and Maliki schools recite Thana after the 1st Takbir and raise hands only at opening Takbir. Shafi'i and Hanbali schools recite Surah Al-Fatihah after the 1st Takbir (Bukhari 1335) and may raise hands at each Takbir.",
-              "source_edition": "Nur al-Idah · Sahih al-Bukhari 1335 · SeekersGuidance"
+              "source_edition": "Nur al-Idah · Sahih al-Bukhari 1335 · SeekersGuidance",
+              "woman_illustration_asset": "pose_woman_takbir"
             },
             {
               "id": "5.4-s3",
@@ -6605,7 +6855,8 @@
                   "reference_en": "Sahih Muslim 582"
                 }
               ],
-              "source_edition": "Nur al-Idah · SeekersGuidance"
+              "source_edition": "Nur al-Idah · SeekersGuidance",
+              "woman_illustration_asset": "pose_woman_salam"
             },
             {
               "id": "5.4-s5",

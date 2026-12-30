@@ -470,6 +470,8 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                 onSelectCategory = { learnCategory = it },
                                 listStates = learnListStates,
                                 progressVersion = learnProgressVersion,
+                                learnerGender = uiState.learnerGender,
+                                onChangeLearnerGender = { store.setLearnerGender(it) },
                                 onOpenLesson = { lessonId, stepIndex ->
                                     rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, stepIndex))
                                 },
@@ -611,6 +613,8 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     onSelectCategory = {},
                     listStates = learnListStates,
                     progressVersion = learnProgressVersion,
+                    learnerGender = uiState.learnerGender,
+                    onChangeLearnerGender = { store.setLearnerGender(it) },
                     standaloneTitle = title,
                     onBack = { rootNavController.popBackStack() },
                     onOpenLesson = { lessonId, stepIndex ->
@@ -649,6 +653,8 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     showPronunciationOverride = uiState.showSurahTransliteration,
                     onTogglePronunciationOverride = { store.setShowSurahTransliteration(it) },
                     showIkhtilafDefault = uiState.showComparativeIkhtilaf,
+                    learnerGender = uiState.learnerGender,
+                    onChangeLearnerGender = { store.setLearnerGender(it) },
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }

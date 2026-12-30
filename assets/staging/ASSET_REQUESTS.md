@@ -54,15 +54,42 @@ Generated in official MUQIME Google Flow project, manually background-removed by
 
 ## Batch 6 — Unit 1 & Lesson 2.5 Distinct Step Visuals (2026-12-28)
 
-- [x] `lesson_1_1_purity.webp` (`15.6 KB`) — 1.1-s1 Purity of Body, Clothes & Place
-- [x] `lesson_1_1_satr.webp` (`28.0 KB`) — 1.1-s2 Covering Awrah (Satr)
-- [x] `lesson_1_1_niyyah.webp` (`22.1 KB`) — 1.1-s4 Niyyah (Intention)
-- [x] `lesson_1_2_mouth_nose.webp` (`15.6 KB`) — 1.2-s2 Rinsing Mouth & Nose
-- [x] `lesson_1_2_wash_limbs.webp` (`21.8 KB`) — 1.2-s3 Washing Face & Arms
-- [x] `lesson_1_2_masah.webp` (`21.2 KB`) — 1.2-s4 Wiping Head & Ears
-- [x] `lesson_1_3_sleep.webp` (`21.0 KB`) — 1.3-s2 Deep Sleep & Unconsciousness
-- [x] `lesson_1_3_valid_shield.webp` (`26.1 KB`) — 1.3-s3 What Does NOT Break Wudu
+- [x] `lesson_1_1_purity.webp` (`15.6 KB`) — 1.1-s2 Types of Purity (Hadath & Najasah)
+- [x] `lesson_1_1_satr.webp` (`28.0 KB`) — 2.0-s2 Covering Awrah (Satr)
+- [x] `lesson_1_1_niyyah.webp` (`22.1 KB`) — 2.0-s4 Niyyah (Intention)
+- [x] `lesson_1_2_mouth_nose.webp` (`15.6 KB`) — Archived (superseded by `wudu_step_2_mouth` & `wudu_step_3_nose`)
+- [x] `lesson_1_2_wash_limbs.webp` (`21.8 KB`) — Archived (superseded by `wudu_step_1_hands_wrists`, `wudu_step_4_face`, `wudu_step_5_arms_elbows`)
+- [x] `lesson_1_2_masah.webp` (`21.2 KB`) — Archived (superseded by `wudu_step_6_masah_head_ears`)
+- [x] `lesson_1_3_sleep.webp` (`21.0 KB`) — 1.3-s4 Deep Sleep & Unconsciousness
+- [x] `lesson_1_3_valid_shield.webp` (`26.1 KB`) — 1.3-s6 What Does NOT Break Wudu
 - [x] `lesson_2_5_scale_sahw.webp` (`28.4 KB`) — 2.5-s2 Fard vs. Wajib & Sajdah al-Sahw
+
+## Batch 7 — Unit 1 Single-Page Overhaul, Unit 4/5 Banners & Women's Salah Postures (2026-12-30)
+
+All 22 assets generated in official MUQIME Google Flow project, manually background-removed by founder in Photoshop, archived in `assets/staging/{raw,bg-removed}/`, and compressed to transparent `.webp` (`11.9 KB – 31.7 KB` each).
+
+- [x] `wudu_step_1_hands_wrists.webp` (`20.8 KB`) — Tier 3 faceless Wudu Step 2 (Hands to wrists)
+- [x] `wudu_step_2_mouth.webp` (`20.7 KB`) — Tier 3 faceless Wudu Step 3 (Mouth / Madmadah)
+- [x] `wudu_step_3_nose.webp` (`20.9 KB`) — Tier 3 faceless Wudu Step 4 (Nose / Istinshaq)
+- [x] `wudu_step_4_face.webp` (`25.2 KB`) — Tier 3 faceless Wudu Step 5 (Full face Fard boundary)
+- [x] `wudu_step_5_arms_elbows.webp` (`17.6 KB`) — Tier 3 faceless Wudu Step 6 (Arms past elbows)
+- [x] `wudu_step_6_masah_head_ears.webp` (`21.0 KB`) — Tier 3 faceless Wudu Step 7 (Head & ears masah)
+- [x] `wudu_step_7_feet_ankles.webp` (`31.7 KB`) — Tier 3 faceless Wudu Step 8 (Feet past ankles)
+- [x] `pose_woman_takbir.webp` (`16.2 KB`) — Tier 3 faceless Women's Takbir (shoulder height)
+- [x] `pose_woman_qiyam.webp` (`15.7 KB`) — Tier 3 faceless Women's Qiyam (hands on chest)
+- [x] `pose_woman_ruku.webp` (`17.5 KB`) — Tier 3 faceless Women's Ruku (compact bow)
+- [x] `pose_woman_qawmah.webp` (`13.6 KB`) — Tier 3 faceless Women's Qawmah
+- [x] `pose_woman_sujud.webp` (`12.6 KB`) — Tier 3 faceless Women's Sujud (compact, forearms on mat)
+- [x] `pose_woman_tashahhud.webp` (`19.4 KB`) — Tier 3 faceless Women's Tashahhud (Tawarruk)
+- [x] `pose_woman_salam.webp` (`20.8 KB`) — Tier 3 faceless Women's Salam (Tawarruk)
+- [x] `taharah_importance_clay.webp` (`11.9 KB`) — Tier 2 clay Taharah importance
+- [x] `ghusl_purification_clay.webp` (`17.6 KB`) — Tier 2 clay Ghusl 3 Fard acts
+- [x] `nullifier_excretion_clay.webp` (`13.2 KB`) — Tier 2 symbolic nullifier (excretions/wind)
+- [x] `nullifier_flowing_drop_clay.webp` (`12.8 KB`) — Tier 2 symbolic nullifier (flowing blood/pus)
+- [x] `nullifier_vomit_clay.webp` (`15.5 KB`) — Tier 2 symbolic nullifier (mouthful vomit)
+- [x] `nullifier_faint_laughter_clay.webp` (`24.5 KB`) — Tier 2 symbolic nullifier (unconsciousness/laughter)
+- [x] `unit_4_sunnah_clay.webp` (`23.2 KB`) — Tier 2 clay Unit 4 Banner (Sunnah Prayers)
+- [x] `unit_5_special_prayers_clay.webp` (`16.2 KB`) — Tier 2 clay Unit 5 Banner (Witr, Nafl, Eid & Janazah)
 
 ## Batch 3 — Prayer Times feature (Goal 1, owner pivot 2026-12-25)
 Prompts: `FLOW_PROMPTS_PRAYER_TIMES.md`. All Tier 2 clay, inanimate only.

@@ -16,6 +16,9 @@ import kotlin.math.roundToInt
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
+@kotlinx.serialization.Serializable
+enum class LearnerGender { MEN, WOMEN }
+
 enum class TextSizeMode(val scale: Float, val labelBn: String) {
     DEFAULT(1.0f, "সাধারণ"),
     LARGER(1.125f, "বড়"),

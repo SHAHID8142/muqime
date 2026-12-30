@@ -44,7 +44,7 @@ class SalahContentGuardTest {
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
-        assertEquals(22, allLessons.size)
+        assertEquals(23, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
@@ -53,6 +53,12 @@ class SalahContentGuardTest {
                 step.illustrationAsset?.let { asset ->
                     assertTrue(
                         "Illustration drawable $asset.webp missing in drawable-nodpi/",
+                        File(drawableDir, "$asset.webp").exists(),
+                    )
+                }
+                step.womanIllustrationAsset?.let { asset ->
+                    assertTrue(
+                        "Woman illustration drawable $asset.webp missing in drawable-nodpi/",
                         File(drawableDir, "$asset.webp").exists(),
                     )
                 }
