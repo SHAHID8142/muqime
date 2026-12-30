@@ -57,7 +57,86 @@ data class SurahAyah(
     @SerialName("transliteration_en") val transliterationEn: String? = null,
     val bn: String,
     val en: String,
+    @SerialName("word_timings") val wordTimings: List<List<Int>> = emptyList(),
 )
+
+/**
+ * Pure, deterministic resolver for the 1-based spoken word index at [positionMs].
+ * Uses verified Al-Husary millisecond segments `[[wordIndex1Based, startMs, endMs], ...]`.
+ * Bridges brief micro-pauses (< 260ms) between adjacent words so the highlight never flickers.
+ */
+fun SurahAyah.activeWordIndexAt(positionMs: Int): Int? {
+    if (wordTimings.isEmpty() || positionMs < 0) return null
+    var lastStartedWord: Int? = null
+    var lastStartedEnd = -1
+    for (seg in wordTimings) {
+        if (seg.size < 3) continue
+        val wordIdx = seg[0]
+        val startMs = seg[1]
+        val endMs = seg[2]
+        if (positionMs in startMs until endMs) {
+            return wordIdx
+        }
+        if (startMs <= positionMs) {
+            lastStartedWord = wordIdx
+            lastStartedEnd = endMs
+        }
+    }
+    if (lastStartedWord != null && positionMs <= lastStartedEnd + 260) {
+        return lastStartedWord
+    }
+    return null
+}
+
+/**
+ * Maps a 1-based spoken word index to its exact character `[start, endExclusive)` range
+ * inside [arabicText], skipping standalone Quranic waqf/pause tokens so both Indo-Pak and
+ * Uthmani strings align 1:1 with Al-Husary word timing segments without breaking cursive shaping.
+ */
+fun findQuranWordRange(arabicText: String, wordIndex1Based: Int): IntRange? {
+    if (wordIndex1Based <= 0 || arabicText.isBlank()) return null
+    val len = arabicText.length
+    var i = 0
+    var wordCount = 0
+    while (i < len) {
+        while (i < len && arabicText[i].isWhitespace()) i++
+        if (i >= len) break
+        val start = i
+        while (i < len && !arabicText[i].isWhitespace()) i++
+        val token = arabicText.substring(start, i)
+        if (!isStandaloneWaqfToken(token)) {
+            wordCount++
+            if (wordCount == wordIndex1Based) {
+                return start until i
+            }
+        }
+    }
+    return null
+}
+
+fun countSpokenQuranWords(arabicText: String): Int {
+    val len = arabicText.length
+    var i = 0
+    var count = 0
+    while (i < len) {
+        while (i < len && arabicText[i].isWhitespace()) i++
+        if (i >= len) break
+        val start = i
+        while (i < len && !arabicText[i].isWhitespace()) i++
+        if (!isStandaloneWaqfToken(arabicText.substring(start, i))) {
+            count++
+        }
+    }
+    return count
+}
+
+private fun isStandaloneWaqfToken(token: String): Boolean {
+    if (token.isEmpty()) return true
+    return token.all { ch ->
+        val c = ch.code
+        c in 0x06D6..0x06ED || c in 0x0615..0x061A || c == 0x06DD || c == 0x06DE || c == 0x06E9
+    }
+}
 
 @Serializable
 data class DuaItem(

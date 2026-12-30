@@ -13,6 +13,8 @@ import com.muqime.app.core.audio.OfflineAudioStorage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -28,6 +30,7 @@ enum class AudioRepeatMode {
 
 data class SurahAudioState(
     val activeAyahNumber: Int? = null,
+    val activeWordIndex: Int? = null,
     val isPlaying: Boolean = false,
     val isLoading: Boolean = false,
     val isFullSurahMode: Boolean = false,
@@ -91,6 +94,7 @@ class SurahAudioController(
 
     private var player: MediaPlayer? = null
     private var playJob: Job? = null
+    private var positionJob: Job? = null
     private var downloadJob: Job? = null
     private var focusRequest: AudioFocusRequest? = null
 
@@ -214,10 +218,12 @@ class SurahAudioController(
     fun stop() {
         playJob?.cancel()
         playJob = null
+        stopPositionTracking()
         releaseMediaPlayerOnly()
         abandonFocus()
         state = state.copy(
             activeAyahNumber = null,
+            activeWordIndex = null,
             isPlaying = false,
             isLoading = false,
             isFullSurahMode = false,
@@ -264,6 +270,7 @@ class SurahAudioController(
 
         state = state.copy(
             activeAyahNumber = ayah.number,
+            activeWordIndex = null,
             isPlaying = false,
             isLoading = localCached == null,
             isFullSurahMode = fullSurah,
@@ -331,7 +338,12 @@ class SurahAudioController(
                 }
                 player = mp
                 mp.start()
-                state = state.copy(isLoading = false, isPlaying = true)
+                state = state.copy(
+                    isLoading = false,
+                    isPlaying = true,
+                    activeWordIndex = ayah.activeWordIndexAt(0),
+                )
+                startPositionTracking(ayah)
             } catch (_: Throwable) {
                 try {
                     mp.release()
@@ -381,16 +393,22 @@ class SurahAudioController(
 
     private fun replayCurrentPlayer() {
         val mp = player ?: return
+        val ayah = ayahs.firstOrNull { it.number == state.activeAyahNumber }
         runCatching {
             mp.seekTo(0)
             mp.start()
-            state = state.copy(isPlaying = true)
+            state = state.copy(
+                isPlaying = true,
+                activeWordIndex = ayah?.activeWordIndexAt(0),
+            )
+            if (ayah != null) startPositionTracking(ayah)
         }.onFailure {
             stop()
         }
     }
 
     private fun pauseInternal() {
+        stopPositionTracking()
         val mp = player
         if (mp != null) {
             try {
@@ -406,14 +424,47 @@ class SurahAudioController(
         val mp = player
         if (mp != null) {
             requestFocus()
+            val ayah = ayahs.firstOrNull { it.number == state.activeAyahNumber }
             runCatching {
                 mp.start()
-                state = state.copy(isPlaying = true)
+                val pos = runCatching { mp.currentPosition }.getOrDefault(0)
+                state = state.copy(
+                    isPlaying = true,
+                    activeWordIndex = ayah?.activeWordIndexAt(pos) ?: state.activeWordIndex,
+                )
+                if (ayah != null) startPositionTracking(ayah)
             }.onFailure {
-                val ayah = ayahs.firstOrNull { it.number == state.activeAyahNumber }
                 if (ayah != null) startAyah(ayah, state.isFullSurahMode, state.currentRepeatIteration)
             }
         }
+    }
+
+    private fun startPositionTracking(ayah: SurahAyah) {
+        positionJob?.cancel()
+        if (ayah.wordTimings.isEmpty()) return
+        positionJob = scope.launch {
+            while (isActive) {
+                val mp = player
+                if (mp == null || !state.isPlaying || state.activeAyahNumber != ayah.number) {
+                    break
+                }
+                val posMs = runCatching {
+                    if (mp.isPlaying) mp.currentPosition else -1
+                }.getOrDefault(-1)
+                if (posMs >= 0) {
+                    val wordIdx = ayah.activeWordIndexAt(posMs)
+                    if (wordIdx != state.activeWordIndex) {
+                        state = state.copy(activeWordIndex = wordIdx)
+                    }
+                }
+                delay(40L)
+            }
+        }
+    }
+
+    private fun stopPositionTracking() {
+        positionJob?.cancel()
+        positionJob = null
     }
 
     private fun requestFocus() {

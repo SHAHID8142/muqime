@@ -3367,7 +3367,29 @@
                   "global_number": 1,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3",
                   "transliteration_en": "Bismillaahir Rahmaanir Raheem",
-                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম"
+                  "transliteration_bn": "বিসমিল্লা-হির রাহমা-নির রাহীম",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      540
+                    ],
+                    [
+                      2,
+                      540,
+                      1350
+                    ],
+                    [
+                      3,
+                      1350,
+                      2356
+                    ],
+                    [
+                      4,
+                      2356,
+                      4810
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3378,7 +3400,29 @@
                   "global_number": 2,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/2.mp3",
                   "transliteration_en": "Alhamdu lillaahi Rabbil 'aalameen",
-                  "transliteration_bn": "আলহামদু লিল্লা-হি রাব্বিল ‘আ-লামীন"
+                  "transliteration_bn": "আলহামদু লিল্লা-হি রাব্বিল ‘আ-লামীন",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1470
+                    ],
+                    [
+                      2,
+                      1470,
+                      2350
+                    ],
+                    [
+                      3,
+                      2350,
+                      2910
+                    ],
+                    [
+                      4,
+                      2910,
+                      5310
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3389,7 +3433,19 @@
                   "global_number": 3,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/3.mp3",
                   "transliteration_en": "Ar-Rahmaanir-Raheem",
-                  "transliteration_bn": "আর-রাহমা-নির রাহীম"
+                  "transliteration_bn": "আর-রাহমা-নির রাহীম",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1470
+                    ],
+                    [
+                      2,
+                      1470,
+                      3800
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3400,7 +3456,24 @@
                   "global_number": 4,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/4.mp3",
                   "transliteration_en": "Maaliki Yawmid-Deen",
-                  "transliteration_bn": "মা-লিকি ইয়াওমিদ্দীন"
+                  "transliteration_bn": "মা-লিকি ইয়াওমিদ্দীন",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1050
+                    ],
+                    [
+                      2,
+                      1050,
+                      1700
+                    ],
+                    [
+                      3,
+                      1700,
+                      3680
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -3411,7 +3484,29 @@
                   "global_number": 5,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/5.mp3",
                   "transliteration_en": "Iyyaaka na'budu wa lyyaaka nasta'een",
-                  "transliteration_bn": "ইয়্যা-কা না‘বুদু ওয়া ইয়্যা-কা নাসতা‘ঈন"
+                  "transliteration_bn": "ইয়্যা-কা না‘বুদু ওয়া ইয়্যা-কা নাসতা‘ঈন",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1370
+                    ],
+                    [
+                      2,
+                      1370,
+                      2280
+                    ],
+                    [
+                      3,
+                      2280,
+                      3550
+                    ],
+                    [
+                      4,
+                      3550,
+                      5940
+                    ]
+                  ]
                 },
                 {
                   "number": 6,
@@ -3422,7 +3517,24 @@
                   "global_number": 6,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6.mp3",
                   "transliteration_en": "Ihdinas-Siraatal-Mustaqeem",
-                  "transliteration_bn": "ইহদিনাস-সিরা-তাল মুসতাক্বীম"
+                  "transliteration_bn": "ইহদিনাস-সিরা-তাল মুসতাক্বীম",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      900
+                    ],
+                    [
+                      2,
+                      900,
+                      1910
+                    ],
+                    [
+                      3,
+                      1910,
+                      4750
+                    ]
+                  ]
                 },
                 {
                   "number": 7,
@@ -3433,7 +3545,54 @@
                   "global_number": 7,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/7.mp3",
                   "transliteration_en": "Siraatal-lazeena an'amta 'alaihim ghayril-maghdoobi 'alaihim wa lad-daaalleen",
-                  "transliteration_bn": "সিরা-তাল্লাযীনা আন‘আমতা ‘আলাইহিম গাইরিল মাগদূবি ‘আলাইহিম ওয়ালাদ-দা-ল্লীন"
+                  "transliteration_bn": "সিরা-তাল্লাযীনা আন‘আমতা ‘আলাইহিম গাইরিল মাগদূবি ‘আলাইহিম ওয়ালাদ-দা-ল্লীন",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1210
+                    ],
+                    [
+                      2,
+                      1210,
+                      2160
+                    ],
+                    [
+                      3,
+                      2160,
+                      3190
+                    ],
+                    [
+                      4,
+                      3190,
+                      4250
+                    ],
+                    [
+                      5,
+                      4250,
+                      4980
+                    ],
+                    [
+                      6,
+                      4980,
+                      6310
+                    ],
+                    [
+                      7,
+                      6310,
+                      7460
+                    ],
+                    [
+                      8,
+                      7460,
+                      7780
+                    ],
+                    [
+                      9,
+                      7780,
+                      13849
+                    ]
+                  ]
                 }
               ],
               "ikhtilaf_bn": "ইখতিলাফ নোট (বিসমিল্লাহ ও আমিন): (১) বিসমিল্লাহ: হানাফি ও হাম্বলি মতে ফরজ নামাজে সূরা ফাতিহার আগে ‘বিসমিল্লাহ’ নীরবে পড়া সুন্নত; শাফিয়ি মতে উচ্চস্বরের নামাজে বিসমিল্লাহ জোরে পড়া সুন্নত (ফাতিহার অংশ গণ্য করে), আর মালিকি মতে ফরজ নামাজে ফাতিহার আগে তা ছাড়া বা নীরবে পড়ার মত রয়েছে। (২) আমিন: হানাফি ও মালিকি মতে ‘আমিন’ নীরবে বলা উত্তম; শাফিয়ি ও হাম্বলি মতে উচ্চস্বরের নামাজে তা জোরে বলা সুন্নত। সবগুলোই সহীহ দলিলসম্মত আহলুস সুন্নাহর মত।",
@@ -3478,7 +3637,44 @@
                   "transliteration_en": "Alam tara kaifa fa'ala rabbuka bi ashaabil feel",
                   "transliteration_bn": "আলাম তারা কাইফা ফা‘আলা রাব্বুকা বিআসহা-বিল ফীল",
                   "bn": "আপনি কি দেখেননি আপনার পালনকর্তা হস্তীবাহিনীর সাথে কিরূপ ব্যবহার করেছেন?",
-                  "en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?"
+                  "en": "Have you not considered, [O Muhammad], how your Lord dealt with the companions of the elephant?",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      780
+                    ],
+                    [
+                      2,
+                      780,
+                      1530
+                    ],
+                    [
+                      3,
+                      1530,
+                      2620
+                    ],
+                    [
+                      4,
+                      2620,
+                      3700
+                    ],
+                    [
+                      5,
+                      3700,
+                      5140
+                    ],
+                    [
+                      6,
+                      5140,
+                      7360
+                    ],
+                    [
+                      7,
+                      7360,
+                      9960
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3489,7 +3685,34 @@
                   "transliteration_en": "Alam yaj'al kai dahum fee tad leel",
                   "transliteration_bn": "আলাম ইয়াজ‘আল কাইদাহুম ফী তাদলীল",
                   "bn": "তিনি কি তাদের চক্রান্ত নস্যাৎ করে দেননি?",
-                  "en": "Did He not make their plan into misguidance?"
+                  "en": "Did He not make their plan into misguidance?",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1110
+                    ],
+                    [
+                      2,
+                      1110,
+                      2520
+                    ],
+                    [
+                      3,
+                      2520,
+                      4280
+                    ],
+                    [
+                      4,
+                      4280,
+                      5190
+                    ],
+                    [
+                      5,
+                      5190,
+                      7960
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3500,7 +3723,29 @@
                   "transliteration_en": "Wa arsala 'alaihim tairan abaabeel",
                   "transliteration_bn": "ওয়া আরসালা ‘আলাইহিম তাইরান আবা-বীল",
                   "bn": "তিনি তাদের উপর প্রেরণ করেছেন ঝাঁকে ঝাঁকে পাখী,",
-                  "en": "And He sent against them birds in flocks,"
+                  "en": "And He sent against them birds in flocks,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1780
+                    ],
+                    [
+                      2,
+                      1780,
+                      3710
+                    ],
+                    [
+                      3,
+                      3710,
+                      5250
+                    ],
+                    [
+                      4,
+                      5250,
+                      8890
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3511,7 +3756,29 @@
                   "transliteration_en": "Tar meehim bi hi jaaratim min sij jeel",
                   "transliteration_bn": "তারমীহিম বিহিজা-রাতিম মিন সিজ্জীল",
                   "bn": "যারা তাদের উপর পাথরের কংকর নিক্ষেপ করছিল।",
-                  "en": "Striking them with stones of hard clay,"
+                  "en": "Striking them with stones of hard clay,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2440
+                    ],
+                    [
+                      2,
+                      2440,
+                      5423
+                    ],
+                    [
+                      3,
+                      5423,
+                      6422
+                    ],
+                    [
+                      4,
+                      6422,
+                      8740
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -3522,7 +3789,24 @@
                   "transliteration_en": "Faja 'alahum ka'asfim m'akool",
                   "transliteration_bn": "ফাজা‘আলাহুম কা‘আসফিম মা’কূল",
                   "bn": "অতঃপর তিনি তাদেরকে ভক্ষিত তৃণসদৃশ করে দেন।",
-                  "en": "And He made them like eaten straw."
+                  "en": "And He made them like eaten straw.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1960
+                    ],
+                    [
+                      2,
+                      1960,
+                      4484
+                    ],
+                    [
+                      3,
+                      4484,
+                      7330
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -3559,7 +3843,19 @@
                   "transliteration_en": "Li-ilaafi quraish",
                   "transliteration_bn": "লিঈলা-ফি কুরাইশ",
                   "bn": "কোরাইশের আসক্তির কারণে,",
-                  "en": "For the accustomed security of the Quraysh -"
+                  "en": "For the accustomed security of the Quraysh -",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2430
+                    ],
+                    [
+                      2,
+                      2430,
+                      5440
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3570,7 +3866,29 @@
                   "transliteration_en": "Elaafihim rihlatash shitaa-i wass saif",
                   "transliteration_bn": "ঈলা-ফিহিম রিহলাতাশ-শিতা-য়ি ওয়াস-সাইফ",
                   "bn": "আসক্তির কারণে তাদের শীত ও গ্রীষ্মকালীন সফরের।",
-                  "en": "Their accustomed security [in] the caravan of winter and summer -"
+                  "en": "Their accustomed security [in] the caravan of winter and summer -",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2780
+                    ],
+                    [
+                      2,
+                      2780,
+                      4250
+                    ],
+                    [
+                      3,
+                      4250,
+                      7120
+                    ],
+                    [
+                      4,
+                      7120,
+                      10069
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3581,7 +3899,29 @@
                   "transliteration_en": "Fal y'abudu rabba haazal-bait",
                   "transliteration_bn": "ফালইয়া‘বুদূ রাব্বা হা-যাল বাইত",
                   "bn": "অতএব তারা যেন এবাদত করে এই ঘরের পালনকর্তার",
-                  "en": "Let them worship the Lord of this House,"
+                  "en": "Let them worship the Lord of this House,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      3210
+                    ],
+                    [
+                      2,
+                      3210,
+                      4360
+                    ],
+                    [
+                      3,
+                      4360,
+                      5510
+                    ],
+                    [
+                      4,
+                      5510,
+                      8810
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3592,7 +3932,44 @@
                   "transliteration_en": "Allazi at'amahum min ju'inw-wa-aamana hum min khawf",
                   "transliteration_bn": "আল্লাযী আত‘আমাহুম মিন জূ‘ইও ওয়া আ-মানাহুম মিন খাওফ",
                   "bn": "যিনি তাদেরকে ক্ষুধায় আহার দিয়েছেন এবং যুদ্ধভীতি থেকে তাদেরকে নিরাপদ করেছেন।",
-                  "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear."
+                  "en": "Who has fed them, [saving them] from hunger and made them safe, [saving them] from fear.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2950
+                    ],
+                    [
+                      2,
+                      2950,
+                      5214
+                    ],
+                    [
+                      3,
+                      5214,
+                      6410
+                    ],
+                    [
+                      4,
+                      6410,
+                      8319
+                    ],
+                    [
+                      5,
+                      8319,
+                      11241
+                    ],
+                    [
+                      6,
+                      11241,
+                      12030
+                    ],
+                    [
+                      7,
+                      12030,
+                      13840
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -3629,7 +4006,29 @@
                   "transliteration_en": "Ara-aital lazee yu kazzibu bid deen",
                   "transliteration_bn": "আরাআইতাল্লাযী ইউকাযযিবু বিদ্দীন",
                   "bn": "আপনি কি দেখেছেন তাকে, যে বিচারদিবসকে মিথ্যা বলে?",
-                  "en": "Have you seen the one who denies the Recompense?"
+                  "en": "Have you seen the one who denies the Recompense?",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1660
+                    ],
+                    [
+                      2,
+                      1660,
+                      3160
+                    ],
+                    [
+                      3,
+                      3160,
+                      4780
+                    ],
+                    [
+                      4,
+                      4780,
+                      6980
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3640,7 +4039,29 @@
                   "transliteration_en": "Fa zaalikal lazi yadu'ul-yateem",
                   "transliteration_bn": "ফাযা-লিকাল্লাযী ইয়াদু‘‘উল ইয়াতীম",
                   "bn": "সে সেই ব্যক্তি, যে এতীমকে গলা ধাক্কা দেয়",
-                  "en": "For that is the one who drives away the orphan"
+                  "en": "For that is the one who drives away the orphan",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1830
+                    ],
+                    [
+                      2,
+                      1830,
+                      3160
+                    ],
+                    [
+                      3,
+                      3160,
+                      4580
+                    ],
+                    [
+                      4,
+                      4580,
+                      7430
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3651,7 +4072,34 @@
                   "transliteration_en": "Wa la ya huddu 'alaa ta'amil miskeen",
                   "transliteration_bn": "ওয়ালা- ইয়াহুদ্দু ‘আলা- তা‘আ-মিল মিসকীন",
                   "bn": "এবং মিসকীনকে অন্ন দিতে উৎসাহিত করে না।",
-                  "en": "And does not encourage the feeding of the poor."
+                  "en": "And does not encourage the feeding of the poor.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1100
+                    ],
+                    [
+                      2,
+                      1100,
+                      2470
+                    ],
+                    [
+                      3,
+                      2470,
+                      3560
+                    ],
+                    [
+                      4,
+                      3560,
+                      5130
+                    ],
+                    [
+                      5,
+                      5130,
+                      8940
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3662,7 +4110,19 @@
                   "transliteration_en": "Fa wai lul-lil mu salleen",
                   "transliteration_bn": "ফাওয়াইলুল্লিল মুসাল্লীন",
                   "bn": "অতএব দুর্ভোগ সেসব নামাযীর,",
-                  "en": "So woe to those who pray"
+                  "en": "So woe to those who pray",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1720
+                    ],
+                    [
+                      2,
+                      1720,
+                      5680
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -3673,7 +4133,34 @@
                   "transliteration_en": "Al lazeena hum 'an salaatihim sahoon",
                   "transliteration_bn": "আল্লাযীনা হুম ‘আন সালা-তিহিম সা-হূন",
                   "bn": "যারা তাদের নামায সম্বন্ধে বে-খবর;",
-                  "en": "[But] who are heedless of their prayer -"
+                  "en": "[But] who are heedless of their prayer -",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2450
+                    ],
+                    [
+                      2,
+                      2450,
+                      3170
+                    ],
+                    [
+                      3,
+                      3170,
+                      4490
+                    ],
+                    [
+                      4,
+                      4490,
+                      6750
+                    ],
+                    [
+                      5,
+                      6750,
+                      9400
+                    ]
+                  ]
                 },
                 {
                   "number": 6,
@@ -3684,7 +4171,24 @@
                   "transliteration_en": "Al lazeena hum yuraa-oon",
                   "transliteration_bn": "আল্লাযীনা হুম ইউরা-ঊন",
                   "bn": "যারা তা লোক-দেখানোর জন্য করে",
-                  "en": "Those who make show [of their deeds]"
+                  "en": "Those who make show [of their deeds]",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2510
+                    ],
+                    [
+                      2,
+                      2510,
+                      3360
+                    ],
+                    [
+                      3,
+                      3360,
+                      6910
+                    ]
+                  ]
                 },
                 {
                   "number": 7,
@@ -3695,7 +4199,19 @@
                   "transliteration_en": "Wa yamna'oonal ma'oon",
                   "transliteration_bn": "ওয়া ইয়ামনা‘ঊনাল মা-‘ঊন",
                   "bn": "এবং নিত্য ব্যবহার্য্য বস্তু অন্যকে দেয় না।",
-                  "en": "And withhold [simple] assistance."
+                  "en": "And withhold [simple] assistance.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2740
+                    ],
+                    [
+                      2,
+                      2740,
+                      5900
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -3734,7 +4250,24 @@
                   "global_number": 6205,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6205.mp3",
                   "transliteration_en": "Innaa a'taina kal kauthar",
-                  "transliteration_bn": "ইন্না- আ‘তাইনা-কাল কাউসার"
+                  "transliteration_bn": "ইন্না- আ‘তাইনা-কাল কাউসার",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      3015
+                    ],
+                    [
+                      2,
+                      3015,
+                      5700
+                    ],
+                    [
+                      3,
+                      5700,
+                      8350
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3745,7 +4278,24 @@
                   "global_number": 6206,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6206.mp3",
                   "transliteration_en": "Fa salli li rabbika wanhar",
-                  "transliteration_bn": "ফাসাল্লি লিরাব্বিকা ওয়ানহার"
+                  "transliteration_bn": "ফাসাল্লি লিরাব্বিকা ওয়ানহার",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1350
+                    ],
+                    [
+                      2,
+                      1350,
+                      3170
+                    ],
+                    [
+                      3,
+                      3170,
+                      4580
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3756,7 +4306,29 @@
                   "global_number": 6207,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6207.mp3",
                   "transliteration_en": "Inna shani-aka huwal abtar",
-                  "transliteration_bn": "ইন্না শা-নিআকা হুওয়াল আবতার"
+                  "transliteration_bn": "ইন্না শা-নিআকা হুওয়াল আবতার",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1460
+                    ],
+                    [
+                      2,
+                      1460,
+                      3260
+                    ],
+                    [
+                      3,
+                      3260,
+                      4120
+                    ],
+                    [
+                      4,
+                      4120,
+                      5920
+                    ]
+                  ]
                 }
               ],
               "ikhtilaf_bn": null,
@@ -3794,7 +4366,24 @@
                   "transliteration_en": "Qul yaa-ai yuhal kaafiroon",
                   "transliteration_bn": "কুল ইয়া- আইয়্যুহাল কা-ফিরূন",
                   "bn": "বলুন, হে কাফেরকূল,",
-                  "en": "Say, \"O disbelievers,"
+                  "en": "Say, \"O disbelievers,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1630
+                    ],
+                    [
+                      2,
+                      1630,
+                      4950
+                    ],
+                    [
+                      3,
+                      4950,
+                      8600
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3805,7 +4394,29 @@
                   "transliteration_en": "Laa a'budu ma t'abudoon",
                   "transliteration_bn": "লা- আ‘বুদু মা- তা‘বুদূন",
                   "bn": "আমি এবাদত করিনা, তোমরা যার এবাদত কর।",
-                  "en": "I do not worship what you worship."
+                  "en": "I do not worship what you worship.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2270
+                    ],
+                    [
+                      2,
+                      2270,
+                      3590
+                    ],
+                    [
+                      3,
+                      3590,
+                      4380
+                    ],
+                    [
+                      4,
+                      4380,
+                      6930
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3816,7 +4427,34 @@
                   "transliteration_en": "Wa laa antum 'aabidoona maa a'bud",
                   "transliteration_bn": "ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ",
                   "bn": "এবং তোমরাও এবাদতকারী নও, যার এবাদত আমি করি",
-                  "en": "Nor are you worshippers of what I worship."
+                  "en": "Nor are you worshippers of what I worship.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2550
+                    ],
+                    [
+                      2,
+                      2550,
+                      4160
+                    ],
+                    [
+                      3,
+                      4160,
+                      6660
+                    ],
+                    [
+                      4,
+                      6660,
+                      8388
+                    ],
+                    [
+                      5,
+                      8388,
+                      9570
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3827,7 +4465,34 @@
                   "transliteration_en": "Wa laa ana 'abidum maa 'abattum",
                   "transliteration_bn": "ওয়ালা- আনা ‘আ-বিদুম মা- ‘আবাত্তুম",
                   "bn": "এবং আমি এবাদতকারী নই, যার এবাদত তোমরা কর।",
-                  "en": "Nor will I be a worshipper of what you worship."
+                  "en": "Nor will I be a worshipper of what you worship.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2435
+                    ],
+                    [
+                      2,
+                      2435,
+                      2970
+                    ],
+                    [
+                      3,
+                      2970,
+                      5438
+                    ],
+                    [
+                      4,
+                      5438,
+                      6250
+                    ],
+                    [
+                      5,
+                      6250,
+                      7880
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -3838,7 +4503,34 @@
                   "transliteration_en": "Wa laa antum 'aabidoona ma a'bud",
                   "transliteration_bn": "ওয়ালা- আনতুম ‘আ-বিদূনা মা- আ‘বুদ",
                   "bn": "তোমরা এবাদতকারী নও, যার এবাদত আমি করি।",
-                  "en": "Nor will you be worshippers of what I worship."
+                  "en": "Nor will you be worshippers of what I worship.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2265
+                    ],
+                    [
+                      2,
+                      2265,
+                      4020
+                    ],
+                    [
+                      3,
+                      4020,
+                      6620
+                    ],
+                    [
+                      4,
+                      6620,
+                      8432
+                    ],
+                    [
+                      5,
+                      8432,
+                      9590
+                    ]
+                  ]
                 },
                 {
                   "number": 6,
@@ -3849,7 +4541,29 @@
                   "transliteration_en": "Lakum deenukum wa liya deen.",
                   "transliteration_bn": "লাকুম দীনুকুম ওয়ালিয়া দীন",
                   "bn": "তোমাদের কর্ম ও কর্মফল তোমাদের জন্যে এবং আমার কর্ম ও কর্মফল আমার জন্যে।",
-                  "en": "For you is your religion, and for me is my religion.\""
+                  "en": "For you is your religion, and for me is my religion.\"",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1570
+                    ],
+                    [
+                      2,
+                      1570,
+                      3570
+                    ],
+                    [
+                      3,
+                      3570,
+                      4710
+                    ],
+                    [
+                      4,
+                      4710,
+                      6250
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -3886,7 +4600,34 @@
                   "transliteration_en": "Iza jaa-a nas rullahi walfath",
                   "transliteration_bn": "ইযা- জা-আ নাসরুল্লাহি ওয়াল ফাতহ",
                   "bn": "যখন আসবে আল্লাহর সাহায্য ও বিজয়",
-                  "en": "When the victory of Allah has come and the conquest,"
+                  "en": "When the victory of Allah has come and the conquest,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      3540
+                    ],
+                    [
+                      2,
+                      3540,
+                      3950
+                    ],
+                    [
+                      3,
+                      3950,
+                      4990
+                    ],
+                    [
+                      4,
+                      4990,
+                      6710
+                    ],
+                    [
+                      5,
+                      6710,
+                      8370
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3897,7 +4638,44 @@
                   "transliteration_en": "Wa ra-aitan naasa yadkhuloona fee deenil laahi afwajah",
                   "transliteration_bn": "ওয়া রাআইতান না-সা ইয়াদখুলূনা ফী দীনিল্লা-হি আফওয়া-জা-",
                   "bn": "এবং আপনি মানুষকে দলে দলে আল্লাহর দ্বীনে প্রবেশ করতে দেখবেন,",
-                  "en": "And you see the people entering into the religion of Allah in multitudes,"
+                  "en": "And you see the people entering into the religion of Allah in multitudes,",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2440
+                    ],
+                    [
+                      2,
+                      2440,
+                      4310
+                    ],
+                    [
+                      3,
+                      4310,
+                      6300
+                    ],
+                    [
+                      4,
+                      6300,
+                      7340
+                    ],
+                    [
+                      5,
+                      7340,
+                      8290
+                    ],
+                    [
+                      6,
+                      8290,
+                      9810
+                    ],
+                    [
+                      7,
+                      9810,
+                      11860
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3908,7 +4686,44 @@
                   "transliteration_en": "Fa sab bih bihamdi rabbika was taghfir, innahu kaana tawwaaba",
                   "transliteration_bn": "ফাসাব্বিহ বিহামদি রাব্বিকা ওয়াসতাগফিরহু ইন্নাহূ কা-না তাওওয়া-বা-",
                   "bn": "তখন আপনি আপনার পালনকর্তার পবিত্রতা বর্ণনা করুন এবং তাঁর কাছে ক্ষমা প্রার্থনা করুন। নিশ্চয় তিনি ক্ষমাকারী।",
-                  "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."
+                  "en": "Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2040
+                    ],
+                    [
+                      2,
+                      2040,
+                      3520
+                    ],
+                    [
+                      3,
+                      3520,
+                      5070
+                    ],
+                    [
+                      4,
+                      5070,
+                      7450
+                    ],
+                    [
+                      5,
+                      7469,
+                      11209
+                    ],
+                    [
+                      6,
+                      11209,
+                      12389
+                    ],
+                    [
+                      7,
+                      12389,
+                      14759
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -3945,7 +4760,34 @@
                   "transliteration_en": "Tab bat yadaa abee Lahabinw-wa tabb",
                   "transliteration_bn": "তাব্বাত ইয়াদা- আবী লাহাবিও ওয়া তাব্ব",
                   "bn": "আবু লাহাবের হস্তদ্বয় ধ্বংস হোক এবং ধ্বংস হোক সে নিজে,",
-                  "en": "May the hands of Abu Lahab be ruined, and ruined is he."
+                  "en": "May the hands of Abu Lahab be ruined, and ruined is he.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2250
+                    ],
+                    [
+                      2,
+                      2250,
+                      4309
+                    ],
+                    [
+                      3,
+                      4309,
+                      5360
+                    ],
+                    [
+                      4,
+                      5360,
+                      7377
+                    ],
+                    [
+                      5,
+                      7377,
+                      8730
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -3956,7 +4798,39 @@
                   "transliteration_en": "Maa aghna 'anhu maaluhu wa ma kasab",
                   "transliteration_bn": "মা- আগনা- ‘আনহু মা-লুহূ ওয়ামা- কাসাব",
                   "bn": "কোন কাজে আসেনি তার ধন-সম্পদ ও যা সে উপার্জন করেছে।",
-                  "en": "His wealth will not avail him or that which he gained."
+                  "en": "His wealth will not avail him or that which he gained.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2365
+                    ],
+                    [
+                      2,
+                      2365,
+                      3780
+                    ],
+                    [
+                      3,
+                      3780,
+                      5050
+                    ],
+                    [
+                      4,
+                      5050,
+                      7040
+                    ],
+                    [
+                      5,
+                      7040,
+                      8190
+                    ],
+                    [
+                      6,
+                      8190,
+                      9170
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -3967,7 +4841,29 @@
                   "transliteration_en": "Sa yas laa naran zaata lahab",
                   "transliteration_bn": "সাইয়াসলা- না-রান যা-তা লাহাব",
                   "bn": "সত্বরই সে প্রবেশ করবে লেলিহান অগ্নিতে",
-                  "en": "He will [enter to] burn in a Fire of [blazing] flame"
+                  "en": "He will [enter to] burn in a Fire of [blazing] flame",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2450
+                    ],
+                    [
+                      2,
+                      2450,
+                      4474
+                    ],
+                    [
+                      3,
+                      4474,
+                      5770
+                    ],
+                    [
+                      4,
+                      5770,
+                      6600
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -3978,7 +4874,24 @@
                   "transliteration_en": "Wam ra-atuh hamma latal-hatab",
                   "transliteration_bn": "ওয়ামরাআতুহূ হাম্মা-লাতাল হাতাব",
                   "bn": "এবং তার স্ত্রীও-যে ইন্ধন বহন করে,",
-                  "en": "And his wife [as well] - the carrier of firewood."
+                  "en": "And his wife [as well] - the carrier of firewood.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2810
+                    ],
+                    [
+                      2,
+                      2810,
+                      5490
+                    ],
+                    [
+                      3,
+                      5490,
+                      6720
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -3989,7 +4902,34 @@
                   "transliteration_en": "Fee jeediha hab lum mim-masad",
                   "transliteration_bn": "ফী জীদিহা- হাবলুম মিম মাসাদ",
                   "bn": "তার গলদেশে খর্জুরের রশি নিয়ে।",
-                  "en": "Around her neck is a rope of [twisted] fiber."
+                  "en": "Around her neck is a rope of [twisted] fiber.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1320
+                    ],
+                    [
+                      2,
+                      1320,
+                      3130
+                    ],
+                    [
+                      3,
+                      3130,
+                      5182
+                    ],
+                    [
+                      4,
+                      5182,
+                      6399
+                    ],
+                    [
+                      5,
+                      6399,
+                      7260
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",
@@ -4028,7 +4968,29 @@
                   "global_number": 6222,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6222.mp3",
                   "transliteration_en": "Qul huwal laahu ahad",
-                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ"
+                  "transliteration_bn": "কুল হুওয়াল্লা-হু আহাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1420
+                    ],
+                    [
+                      2,
+                      1420,
+                      2650
+                    ],
+                    [
+                      3,
+                      2650,
+                      3680
+                    ],
+                    [
+                      4,
+                      3680,
+                      4660
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -4039,7 +5001,19 @@
                   "global_number": 6223,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6223.mp3",
                   "transliteration_en": "Allah hus-samad",
-                  "transliteration_bn": "আল্লা-হুস সামাদ"
+                  "transliteration_bn": "আল্লা-হুস সামাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1460
+                    ],
+                    [
+                      2,
+                      1460,
+                      3770
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -4050,7 +5024,29 @@
                   "global_number": 6224,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6224.mp3",
                   "transliteration_en": "Lam yalid wa lam yoolad",
-                  "transliteration_bn": "লাম ইয়ালিদ ওয়ালাম ইউলাদ"
+                  "transliteration_bn": "লাম ইয়ালিদ ওয়ালাম ইউলাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      980
+                    ],
+                    [
+                      2,
+                      980,
+                      2010
+                    ],
+                    [
+                      3,
+                      2010,
+                      3400
+                    ],
+                    [
+                      4,
+                      3400,
+                      4860
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -4061,7 +5057,34 @@
                   "global_number": 6225,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6225.mp3",
                   "transliteration_en": "Wa lam yakul-lahu kufuwan ahad",
-                  "transliteration_bn": "ওয়ালাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ"
+                  "transliteration_bn": "ওয়ালাম ইয়াকুল্লাহূ কুফুওয়ান আহাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1180
+                    ],
+                    [
+                      2,
+                      1180,
+                      2048
+                    ],
+                    [
+                      3,
+                      2048,
+                      3620
+                    ],
+                    [
+                      4,
+                      3620,
+                      5380
+                    ],
+                    [
+                      5,
+                      5380,
+                      6180
+                    ]
+                  ]
                 }
               ],
               "ikhtilaf_bn": null,
@@ -4101,7 +5124,29 @@
                   "global_number": 6226,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6226.mp3",
                   "transliteration_en": "Qul a'uzoo bi rabbil-falaq",
-                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিল ফালাক"
+                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিল ফালাক",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1140
+                    ],
+                    [
+                      2,
+                      1140,
+                      2510
+                    ],
+                    [
+                      3,
+                      2510,
+                      4150
+                    ],
+                    [
+                      4,
+                      4150,
+                      5460
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -4112,7 +5157,29 @@
                   "global_number": 6227,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6227.mp3",
                   "transliteration_en": "Min sharri ma khalaq",
-                  "transliteration_bn": "মিন শাররি মা- খালাক"
+                  "transliteration_bn": "মিন শাররি মা- খালাক",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1450
+                    ],
+                    [
+                      2,
+                      1450,
+                      2680
+                    ],
+                    [
+                      3,
+                      2680,
+                      3480
+                    ],
+                    [
+                      4,
+                      3480,
+                      4590
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -4123,7 +5190,34 @@
                   "global_number": 6228,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6228.mp3",
                   "transliteration_en": "Wa min sharri ghasiqin iza waqab",
-                  "transliteration_bn": "ওয়ামিন শাররি গা-সিকিন ইযা- ওয়াকাব"
+                  "transliteration_bn": "ওয়ামিন শাররি গা-সিকিন ইযা- ওয়াকাব",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1430
+                    ],
+                    [
+                      2,
+                      1430,
+                      2590
+                    ],
+                    [
+                      3,
+                      2590,
+                      4650
+                    ],
+                    [
+                      4,
+                      4650,
+                      5830
+                    ],
+                    [
+                      5,
+                      5830,
+                      6770
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -4134,7 +5228,34 @@
                   "global_number": 6229,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6229.mp3",
                   "transliteration_en": "Wa min sharrin-naffaa-thaati fil 'uqad",
-                  "transliteration_bn": "ওয়ামিন শাররিন নাফফা-সা-তি ফিল ‘উকাদ"
+                  "transliteration_bn": "ওয়ামিন শাররিন নাফফা-সা-তি ফিল ‘উকাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1754
+                    ],
+                    [
+                      2,
+                      1754,
+                      2870
+                    ],
+                    [
+                      3,
+                      2870,
+                      6460
+                    ],
+                    [
+                      4,
+                      6460,
+                      7080
+                    ],
+                    [
+                      5,
+                      7080,
+                      8160
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -4145,7 +5266,34 @@
                   "global_number": 6230,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6230.mp3",
                   "transliteration_en": "Wa min shar ri haasidin iza hasad",
-                  "transliteration_bn": "ওয়ামিন শাররি হা-সিদিন ইযা- হাসাদ"
+                  "transliteration_bn": "ওয়ামিন শাররি হা-সিদিন ইযা- হাসাদ",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1706
+                    ],
+                    [
+                      2,
+                      1706,
+                      2750
+                    ],
+                    [
+                      3,
+                      2750,
+                      4770
+                    ],
+                    [
+                      4,
+                      4770,
+                      5920
+                    ],
+                    [
+                      5,
+                      5920,
+                      6880
+                    ]
+                  ]
                 }
               ],
               "ikhtilaf_bn": null,
@@ -4185,7 +5333,29 @@
                   "global_number": 6231,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6231.mp3",
                   "transliteration_en": "Qul a'uzu birabbin naas",
-                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিন না-স"
+                  "transliteration_bn": "কুল আ‘ঊযু বিরাব্বিন না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      970
+                    ],
+                    [
+                      2,
+                      970,
+                      2490
+                    ],
+                    [
+                      3,
+                      2490,
+                      4010
+                    ],
+                    [
+                      4,
+                      4010,
+                      6990
+                    ]
+                  ]
                 },
                 {
                   "number": 2,
@@ -4196,7 +5366,19 @@
                   "global_number": 6232,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6232.mp3",
                   "transliteration_en": "Malikin naas",
-                  "transliteration_bn": "মালিকিন না-স"
+                  "transliteration_bn": "মালিকিন না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1340
+                    ],
+                    [
+                      2,
+                      1340,
+                      4120
+                    ]
+                  ]
                 },
                 {
                   "number": 3,
@@ -4207,7 +5389,19 @@
                   "global_number": 6233,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6233.mp3",
                   "transliteration_en": "Ilaahin naas",
-                  "transliteration_bn": "ইলা-হিন না-স"
+                  "transliteration_bn": "ইলা-হিন না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1760
+                    ],
+                    [
+                      2,
+                      1760,
+                      4430
+                    ]
+                  ]
                 },
                 {
                   "number": 4,
@@ -4218,7 +5412,29 @@
                   "global_number": 6234,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6234.mp3",
                   "transliteration_en": "Min sharril was waasil khannaas",
-                  "transliteration_bn": "মিন শাররিল ওয়াসওয়া-সিল খান্না-স"
+                  "transliteration_bn": "মিন শাররিল ওয়াসওয়া-সিল খান্না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1372
+                    ],
+                    [
+                      2,
+                      1372,
+                      2500
+                    ],
+                    [
+                      3,
+                      2500,
+                      4860
+                    ],
+                    [
+                      4,
+                      4860,
+                      8820
+                    ]
+                  ]
                 },
                 {
                   "number": 5,
@@ -4229,7 +5445,34 @@
                   "global_number": 6235,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6235.mp3",
                   "transliteration_en": "Al lazee yuwas wisu fee sudoorin naas",
-                  "transliteration_bn": "আল্লাযী ইউওয়াসউইসু ফী সুদূরিন না-স"
+                  "transliteration_bn": "আল্লাযী ইউওয়াসউইসু ফী সুদূরিন না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2350
+                    ],
+                    [
+                      2,
+                      2350,
+                      4260
+                    ],
+                    [
+                      3,
+                      4260,
+                      5190
+                    ],
+                    [
+                      4,
+                      5190,
+                      6720
+                    ],
+                    [
+                      5,
+                      6720,
+                      9830
+                    ]
+                  ]
                 },
                 {
                   "number": 6,
@@ -4240,7 +5483,24 @@
                   "global_number": 6236,
                   "audio_url": "https://cdn.islamic.network/quran/audio/64/ar.husary/6236.mp3",
                   "transliteration_en": "Minal jinnati wan naas",
-                  "transliteration_bn": "মিনাল জিন্নাতি ওয়ান-না-স"
+                  "transliteration_bn": "মিনাল জিন্নাতি ওয়ান-না-স",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      1210
+                    ],
+                    [
+                      2,
+                      1210,
+                      3770
+                    ],
+                    [
+                      3,
+                      3770,
+                      7270
+                    ]
+                  ]
                 }
               ],
               "ikhtilaf_bn": null,
@@ -4392,7 +5652,259 @@
                   "transliteration_en": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa ma khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
                   "transliteration_bn": "আল্লা-হু লা- ইলা-হা ইল্লা- হুওয়াল হাইয়্যুল কাইয়্যূম; লা- তা’খুযুহূ সিনাতুও ওয়ালা- নাওম; লাহূ মা- ফিস সামা-ওয়া-তি ওয়ামা- ফিল আরদ; মান যাল্লাযী ইয়াশফা‘উ ‘ইনদাহূ ইল্লা- বিইযনিহ; ইয়া‘লামু মা- বাইনা আইদীহিম ওয়ামা- খালফাহুম; ওয়ালা- ইউহীতূনা বিশাইয়িম মিন ‘ইলমিহী ইল্লা- বিমা- শা-আ; ওয়াসি‘আ কুরসিয়্যুহুস সামা-ওয়া-তি ওয়াল আরদা ওয়ালা- ইয়াঊদুহূ হিফযুহুমা-; ওয়া হুওয়াল ‘আলিয়্যুল ‘আযীম",
                   "bn": "আল্লাহ ছাড়া অন্য কোন উপাস্য নেই, তিনি জীবিত, সবকিছুর ধারক। তাঁকে তন্দ্রাও স্পর্শ করতে পারে না এবং নিদ্রাও নয়। আসমান ও যমীনে যা কিছু রয়েছে, সবই তাঁর। কে আছ এমন, যে সুপারিশ করবে তাঁর কাছে তাঁর অনুমতি ছাড়া? দৃষ্টির সামনে কিংবা পিছনে যা কিছু রয়েছে সে সবই তিনি জানেন। তাঁর জ্ঞানসীমা থেকে তারা কোন কিছুকেই পরিবেষ্টিত করতে পারে না, কিন্তু যতটুকু তিনি ইচ্ছা করেন। তাঁর সিংহাসন সমস্ত আসমান ও যমীনকে পরিবেষ্টিত করে আছে। আর সেগুলোকে ধারণ করা তাঁর পক্ষে কঠিন নয়। তিনিই সর্বোচ্চ এবং সর্বাপেক্ষা মহান।",
-                  "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great."
+                  "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of [all] existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is [presently] before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.",
+                  "word_timings": [
+                    [
+                      1,
+                      0,
+                      2040
+                    ],
+                    [
+                      2,
+                      2040,
+                      4014
+                    ],
+                    [
+                      3,
+                      4014,
+                      4750
+                    ],
+                    [
+                      4,
+                      4750,
+                      5460
+                    ],
+                    [
+                      5,
+                      5460,
+                      5870
+                    ],
+                    [
+                      6,
+                      5870,
+                      6570
+                    ],
+                    [
+                      7,
+                      6570,
+                      8950
+                    ],
+                    [
+                      8,
+                      8970,
+                      10560
+                    ],
+                    [
+                      9,
+                      10560,
+                      11740
+                    ],
+                    [
+                      10,
+                      11740,
+                      13093
+                    ],
+                    [
+                      11,
+                      13093,
+                      13680
+                    ],
+                    [
+                      12,
+                      13680,
+                      15100
+                    ],
+                    [
+                      13,
+                      15120,
+                      16850
+                    ],
+                    [
+                      14,
+                      16850,
+                      17240
+                    ],
+                    [
+                      15,
+                      17240,
+                      17540
+                    ],
+                    [
+                      16,
+                      17540,
+                      18980
+                    ],
+                    [
+                      17,
+                      18980,
+                      19570
+                    ],
+                    [
+                      18,
+                      19570,
+                      19930
+                    ],
+                    [
+                      19,
+                      19930,
+                      20740
+                    ],
+                    [
+                      20,
+                      20760,
+                      23360
+                    ],
+                    [
+                      21,
+                      23360,
+                      23600
+                    ],
+                    [
+                      22,
+                      23600,
+                      24440
+                    ],
+                    [
+                      23,
+                      24440,
+                      25290
+                    ],
+                    [
+                      24,
+                      25290,
+                      28140
+                    ],
+                    [
+                      25,
+                      28140,
+                      28880
+                    ],
+                    [
+                      26,
+                      28880,
+                      29880
+                    ],
+                    [
+                      27,
+                      29900,
+                      31850
+                    ],
+                    [
+                      28,
+                      31850,
+                      32200
+                    ],
+                    [
+                      29,
+                      32200,
+                      32820
+                    ],
+                    [
+                      30,
+                      32820,
+                      34070
+                    ],
+                    [
+                      31,
+                      34070,
+                      34610
+                    ],
+                    [
+                      32,
+                      34610,
+                      35760
+                    ],
+                    [
+                      33,
+                      35760,
+                      36250
+                    ],
+                    [
+                      34,
+                      36250,
+                      37460
+                    ],
+                    [
+                      35,
+                      37460,
+                      39002
+                    ],
+                    [
+                      36,
+                      39002,
+                      39290
+                    ],
+                    [
+                      37,
+                      39290,
+                      41560
+                    ],
+                    [
+                      38,
+                      41560,
+                      42300
+                    ],
+                    [
+                      39,
+                      42300,
+                      43030
+                    ],
+                    [
+                      40,
+                      43030,
+                      44900
+                    ],
+                    [
+                      41,
+                      44920,
+                      48480
+                    ],
+                    [
+                      42,
+                      48480,
+                      49590
+                    ],
+                    [
+                      43,
+                      49590,
+                      51060
+                    ],
+                    [
+                      44,
+                      51060,
+                      51980
+                    ],
+                    [
+                      45,
+                      51980,
+                      52480
+                    ],
+                    [
+                      46,
+                      52480,
+                      53620
+                    ],
+                    [
+                      47,
+                      53620,
+                      55070
+                    ],
+                    [
+                      48,
+                      55090,
+                      56840
+                    ],
+                    [
+                      49,
+                      56840,
+                      57390
+                    ],
+                    [
+                      50,
+                      57390,
+                      60050
+                    ]
+                  ]
                 }
               ],
               "source_edition": "DigitalKhatt (indopak corpus) + api.alquran.cloud (quran-uthmani, bn.bengali, en.sahih, en.transliteration, ar.husary)",

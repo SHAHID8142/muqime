@@ -26,13 +26,13 @@ Everything an everyday Muslim faces in real-world Salah, verified from authentic
 
 ---
 
-### Queue Item 3 — Surah Audio Word-by-Word Highlighting & Stronger Active-Ayah Focus *(NEXT UP)*
-- [ ] **Stronger Active-Ayah Visual Highlight (Quick Polish):** Upgrade `SurahStudyView.kt` active Ayah from subtle gray `surfaceRecessed` to a clear, calm Sanctuary emerald border + subtle highlight tint + active Arabic color emphasis.
-- [ ] **Word-by-Word Karaoke Color Highlighting (Real-Time Sync):** Fetch verified millisecond word-level timing segments for Sheikh Al-Husary across all 11 Surahs + Ayatul Kursi (`56` ayahs), store offline in `lessons.json` (or companion `surah_word_timings.json`), and color-highlight the exact Arabic word currently being recited in real time!
+### Queue Item 3 — Surah Audio Word-by-Word Highlighting & Stronger Active-Ayah Focus *(COMPLETE — `sads-checkpoint-surah-word-by-word-20261231`)*
+- [x] **Stronger Active-Ayah Visual Highlight:** Upgraded `SurahStudyView.kt` active Ayah container to calm Sanctuary Emerald tint + `1.5dp` Pine/Emerald border (`#EAF5EC` Light / `#14271D` Dark) + illuminated Deep Pine/Lime Ayah badge.
+- [x] **Word-by-Word Real-Time Color Highlighting:** Embedded all `280` verified Al-Husary millisecond word segments across all `56` ayahs (`11` Surahs + Ayatul Kursi) offline in `lessons.json`, added `40ms` change-gated position tracking in `SurahAudioPlayer.kt` + HarfBuzz-safe `AnnotatedString` word color highlighting in `SurahStudyView.kt` + live `"আয়াত X/Y · শব্দ M/N"` dock readout + 56-ayah Indo-Pak/Uthmani alignment guard test.
 
 ---
 
-### Queue Item 4 — Complete Adhan & Iqamah Guide (`Unit 7: unit-7-adhan-iqamah`) *(Owner Request 2026-12-31)*
+### Queue Item 4 — Complete Adhan & Iqamah Guide (`Unit 7: unit-7-adhan-iqamah`) *(NEXT UP — Owner Request 2026-12-31)*
 Deep multi-source verified module covering everything a Muslim needs to know about **Adhan & Iqamah** (Hanafi primary sources: *Nur al-Idah*, *Al-Hidayah*, *Radd al-Muhtar*, *Sahih al-Bukhari/Muslim/Abu Dawud/Tirmidhi* + respectful comparative Ikhtilaf notes + verified Arabic/Indo-Pak/Bangla pronunciation/meaning + bundled offline audio):
 - [ ] **7.1 — আযানের পূর্ণ বাক্য, অর্থ ও মুয়াযযিনের সুন্নত নিয়ম:**
   - Complete Hanafi Adhan wording (4× Takbir, 2× Shahadatayn, 2× Hayya 'alas-Salah, 2× Hayya 'alal-Falah, 2× Takbir, 1× Tahlil) + Fajr addition (*As-Salatu Khayrum Minan-Nawm* 2×) — with Arabic, Indo-Pak, Bangla pronunciation, Bangla/English meaning, and audio.

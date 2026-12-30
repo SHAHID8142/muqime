@@ -301,6 +301,52 @@ class SalahContentGuardTest {
     }
 
     @Test
+    fun allSurahAyahsHaveAlignedAlHusaryWordTimingsForIndoPakAndUthmani() {
+        val lessonsFile = listOf(
+            File("src/main/assets/content/salah/lessons.json"),
+            File("app/src/main/assets/content/salah/lessons.json"),
+        ).first { it.exists() }
+        val curriculum = SalahContentRepository.parse(lessonsFile.readText())
+        val allAyahs = curriculum.units.flatMap { it.lessons }.flatMap { it.steps }.flatMap { it.ayahs }
+        assertEquals("Expected all 56 bundled ayahs", 56, allAyahs.size)
+
+        allAyahs.forEach { ayah ->
+            assertTrue("Ayah ${ayah.globalNumber} must include word_timings", ayah.wordTimings.isNotEmpty())
+            val uthWords = countSpokenQuranWords(ayah.arabic)
+            val indoWords = countSpokenQuranWords(ayah.arabicIndopak)
+            assertEquals("Indo-Pak & Uthmani word count mismatch on global ayah ${ayah.globalNumber}", uthWords, indoWords)
+
+            val coveredWords = ayah.wordTimings.map { seg ->
+                assertTrue("Timing segment must have [wordIdx, startMs, endMs]", seg.size == 3)
+                assertTrue("Segment endMs must exceed startMs on global ayah ${ayah.globalNumber}", seg[2] > seg[1])
+                seg[0]
+            }.toSet()
+            assertEquals(
+                "word_timings must cover exact words 1..$uthWords on global ayah ${ayah.globalNumber}",
+                (1..uthWords).toSet(),
+                coveredWords,
+            )
+
+            // Verify every word index maps cleanly to a valid character range in both scripts
+            for (w in 1..uthWords) {
+                val rUth = findQuranWordRange(ayah.arabic, w)
+                val rIndo = findQuranWordRange(ayah.arabicIndopak, w)
+                assertTrue("Missing Uthmani range for word $w on ${ayah.globalNumber}", rUth != null && !rUth.isEmpty())
+                assertTrue("Missing Indo-Pak range for word $w on ${ayah.globalNumber}", rIndo != null && !rIndo.isEmpty())
+            }
+        }
+
+        // Verify live position resolver on Al-Fatihah 1:1 (global 1: [[1,0,540],[2,540,1350],[3,1350,2356],[4,2356,4810]])
+        val fatihah1 = allAyahs.first { it.globalNumber == 1 }
+        assertEquals(1, fatihah1.activeWordIndexAt(0))
+        assertEquals(1, fatihah1.activeWordIndexAt(300))
+        assertEquals(2, fatihah1.activeWordIndexAt(600))
+        assertEquals(3, fatihah1.activeWordIndexAt(1500))
+        assertEquals(4, fatihah1.activeWordIndexAt(2400))
+        assertEquals(null, fatihah1.activeWordIndexAt(-1))
+    }
+
+    @Test
     fun audioCacheEnforcesStrictHostAllowlistAndFileValidation() {
         assertTrue(SurahAudioCache.isAllowedUrl("https://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))
         assertFalse(SurahAudioCache.isAllowedUrl("http://cdn.islamic.network/quran/audio/64/ar.husary/1.mp3"))

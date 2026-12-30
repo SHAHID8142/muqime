@@ -80,11 +80,14 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -846,11 +849,21 @@ fun SurahStudyView(
 
             val rowBg by animateColorAsState(
                 targetValue = if (isThisAyahActive) {
-                    palette.surfaceRecessed.copy(alpha = 0.72f)
+                    if (theme.isDark) Color(0xFF14271D) else Color(0xFFEAF5EC)
                 } else {
                     Color.Transparent
                 },
+                animationSpec = MuqimeMotion.colorTween(200, motionEnabled),
                 label = "ayahActiveBg",
+            )
+            val rowBorder by animateColorAsState(
+                targetValue = if (isThisAyahActive) {
+                    if (theme.isDark) Color(0xFF3E7B5A) else palette.brandPine.copy(alpha = 0.38f)
+                } else {
+                    Color.Transparent
+                },
+                animationSpec = MuqimeMotion.colorTween(200, motionEnabled),
+                label = "ayahActiveBorder",
             )
 
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -863,6 +876,16 @@ fun SurahStudyView(
                         .clip(RoundedCornerShape(18.dp))
                         .background(rowBg)
                         .then(
+                            if (isThisAyahActive) {
+                                Modifier.border(
+                                    BorderStroke(1.5.dp, rowBorder),
+                                    RoundedCornerShape(18.dp),
+                                )
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .then(
                             if (mode != SurahStudyMode.READ) {
                                 Modifier.tactileClickable(pressedScale = 0.99f) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -873,7 +896,7 @@ fun SurahStudyView(
                             },
                         )
                         .padding(
-                            horizontal = if (isThisAyahActive) 12.dp else 2.dp,
+                            horizontal = if (isThisAyahActive) 14.dp else 2.dp,
                             vertical = 14.dp,
                         ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -888,17 +911,27 @@ fun SurahStudyView(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            val badgeBg = when {
+                                isThisAyahActive -> palette.brandPine
+                                isMemorized -> palette.badgeSage
+                                else -> palette.surfaceRecessed
+                            }
+                            val badgeFg = when {
+                                isThisAyahActive -> palette.onBrandPine
+                                isMemorized -> palette.onBadgeSage
+                                else -> palette.secondaryText
+                            }
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isMemorized) palette.badgeSage else palette.surfaceRecessed)
+                                    .background(badgeBg)
                                     .padding(horizontal = 10.dp, vertical = 5.dp),
                             ) {
                                 Text(
                                     text = if (isBn) "আয়াত ${toBnDigitsSurah(ayah.number)}" else "Ayah ${ayah.number}",
                                     style = banglaTabularStyle(
                                         TextStyle(
-                                            color = if (isMemorized) palette.onBadgeSage else palette.secondaryText,
+                                            color = badgeFg,
                                             fontSize = theme.sp(14f),
                                             fontWeight = FontWeight.Bold,
                                         ),
@@ -1060,10 +1093,62 @@ fun SurahStudyView(
                             } else {
                                 " \uFD3F${toArabicIndicDigits(ayah.number)}\uFD3E"
                             }
+                            val activeWordIdx = if (isThisAyahActive) audioState.activeWordIndex else null
+                            val activeWordRange = remember(ayahArabicText, activeWordIdx) {
+                                activeWordIdx?.let { findQuranWordRange(ayahArabicText, it) }
+                            }
+                            val activeWordInk = if (theme.isDark) Color(0xFFA8EA3B) else Color(0xFF0A6838)
+                            val activeWordBg = if (theme.isDark) Color(0x2EA8EA3B) else Color(0x42A8EA3B)
+                            val inactiveInk = if (activeWordRange != null) {
+                                palette.onSurface.copy(alpha = 0.78f)
+                            } else {
+                                palette.onSurface
+                            }
+                            val endMarkInk = if (theme.isDark) Color(0xFF8CD99F) else palette.brandPine
+                            val annotatedAyah = remember(
+                                ayahArabicText,
+                                ayahEndMark,
+                                activeWordRange,
+                                activeWordInk,
+                                activeWordBg,
+                                inactiveInk,
+                                endMarkInk,
+                            ) {
+                                buildAnnotatedString {
+                                    if (activeWordRange != null) {
+                                        val start = activeWordRange.first
+                                        val endExcl = (activeWordRange.last + 1).coerceAtMost(ayahArabicText.length)
+                                        if (start > 0) {
+                                            withStyle(SpanStyle(color = inactiveInk)) {
+                                                append(ayahArabicText.substring(0, start))
+                                            }
+                                        }
+                                        withStyle(
+                                            SpanStyle(
+                                                color = activeWordInk,
+                                                background = activeWordBg,
+                                            ),
+                                        ) {
+                                            append(ayahArabicText.substring(start, endExcl))
+                                        }
+                                        if (endExcl < ayahArabicText.length) {
+                                            withStyle(SpanStyle(color = inactiveInk)) {
+                                                append(ayahArabicText.substring(endExcl))
+                                            }
+                                        }
+                                    } else {
+                                        withStyle(SpanStyle(color = inactiveInk)) {
+                                            append(ayahArabicText)
+                                        }
+                                    }
+                                    withStyle(SpanStyle(color = endMarkInk)) {
+                                        append(ayahEndMark)
+                                    }
+                                }
+                            }
                             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                                 Text(
-                                    text = ayahArabicText + ayahEndMark,
-                                    color = palette.onSurface,
+                                    text = annotatedAyah,
                                     style = TextStyle(
                                         fontFamily = activeQuranFont,
                                         fontSize = arabicSizeSp.sp,
@@ -1279,8 +1364,19 @@ fun SurahStudyView(
                                 }
                                 audioState.activeAyahNumber != null -> {
                                     val n = audioState.activeAyahNumber
+                                    val activeAyahObj = step.ayahs.firstOrNull { it.number == n }
+                                    val totalWords = activeAyahObj?.wordTimings?.maxOfOrNull { it.firstOrNull() ?: 0 } ?: 0
+                                    val curWord = audioState.activeWordIndex
                                     if (audioState.isPlaying) {
-                                        if (isBn) "আয়াত ${toBnDigitsSurah(n)}/${toBnDigitsSurah(totalAyahs)} চলছে" else "Playing Ayah $n/$totalAyahs"
+                                        if (curWord != null && totalWords > 0) {
+                                            if (isBn) {
+                                                "আয়াত ${toBnDigitsSurah(n)}/${toBnDigitsSurah(totalAyahs)} · শব্দ ${toBnDigitsSurah(curWord)}/${toBnDigitsSurah(totalWords)}"
+                                            } else {
+                                                "Ayah $n/$totalAyahs · Word $curWord/$totalWords"
+                                            }
+                                        } else {
+                                            if (isBn) "আয়াত ${toBnDigitsSurah(n)}/${toBnDigitsSurah(totalAyahs)} চলছে" else "Playing Ayah $n/$totalAyahs"
+                                        }
                                     } else if (audioState.isLoading) {
                                         if (isBn) "আয়াত ${toBnDigitsSurah(n)} লোড হচ্ছে..." else "Loading Ayah $n..."
                                     } else {
