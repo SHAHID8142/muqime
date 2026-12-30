@@ -1833,6 +1833,19 @@
               ],
               "source_edition": "Nur al-Idah · SeekersGuidance Hanafi Masbuq Fiqh"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ২ রাকাত ফরজ (ফজর)",
+          "summary_title_en": "2-Rak'ah Fard (Fajr) at a Glance",
+          "summary_highlight_bn": "১ম রাকাত (ছানা + ফাতিহা + সূরা + রুকু + ২ সিজদা) → ২য় রাকাত (ফাতিহা + সূরা + রুকু + ২ সিজদা) → শেষ বৈঠক (তাশাহহুদ + দরুদ + দোয়া মাসূরা) → সালাম।",
+          "summary_highlight_en": "1st Rak'ah (Thana + Fatihah + Surah + Ruku + 2 Sujud) -> 2nd Rak'ah (Fatihah + Surah + Ruku + 2 Sujud) -> Final Sitting (Tashahhud + Durood + Dua Masurah) -> Salam.",
+          "summary_points_bn": [
+            "জামাতে ইমাম উভয় রাকাতে উচ্চস্বরে (জাহরি) কিরাত পড়েন; একা পড়লে আস্তে বা নিচু স্বরে পড়া যায়।",
+            "১ রাকাত ছুটে গেলে (মাসবুক): ইমামের সালামের পর দাঁড়িয়ে ছানা, ফাতিহা ও সূরা পড়ে ১ রাকাত পূর্ণ করুন।"
+          ],
+          "summary_points_en": [
+            "In congregation, the Imam recites aloud (Jahri) in both rak'ahs; praying alone may be silent or softly audible.",
+            "If you miss 1 rak'ah (Masbuq): after the Imam's Salam, stand and complete 1 rak'ah with Thana, Fatihah, and a Surah."
           ]
         },
         {
@@ -2390,6 +2403,19 @@
               ],
               "source_edition": "Nur al-Idah · SeekersGuidance · Darul Ihsan Hanafi Masbuq Fiqh"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৩ রাকাত ফরজ (মাগরিব)",
+          "summary_title_en": "3-Rak'ah Fard (Maghrib) at a Glance",
+          "summary_highlight_bn": "১ম ও ২য় রাকাত (ফাতিহা + সূরা) → ১ম বৈঠক (শুধু তাশাহহুদ) → ৩য় রাকাত (শুধু সূরা ফাতিহা, নীরবে) → শেষ বৈঠক (তাশাহহুদ + দরুদ + দোয়া মাসূরা) → সালাম।",
+          "summary_highlight_en": "1st & 2nd Rak'ah (Fatihah + Surah) -> 1st Sitting (Tashahhud only) -> 3rd Rak'ah (Fatihah only, silently) -> Final Sitting -> Salam.",
+          "summary_points_bn": [
+            "২য় রাকাতের পর প্রথম বৈঠকে শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়ে 'আল্লাহু আকবার' বলে ৩য় রাকাতের জন্য দাঁড়াতে হয়।",
+            "৩য় রাকাতে সূরা ফাতিহার পর অন্য কোনো সূরা মেলাতে হয় না (নীরবে শুধু ফাতিহা)।"
+          ],
+          "summary_points_en": [
+            "In the 1st sitting after Rak'ah 2, recite only Tashahhud then rise with 'Allahu Akbar' for the 3rd rak'ah.",
+            "In the 3rd rak'ah, recite only Surah Al-Fatihah silently with no extra Surah."
           ]
         },
         {
@@ -2950,6 +2976,19 @@
               ],
               "source_edition": "Nur al-Idah · SeekersGuidance · IslamQA Hanafi Fiqh"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ৪ রাকাত ফরজ (যোহর, আসর, এশা)",
+          "summary_title_en": "4-Rak'ah Fard (Zuhr, Asr, Isha) at a Glance",
+          "summary_highlight_bn": "১ম ও ২য় রাকাত (ফাতিহা + সূরা) → ১ম বৈঠক (শুধু তাশাহহুদ) → ৩য় ও ৪র্থ রাকাত (শুধু ফাতিহা, নীরবে) → শেষ বৈঠক → সালাম।",
+          "summary_highlight_en": "1st & 2nd Rak'ah (Fatihah + Surah) -> 1st Sitting (Tashahhud only) -> 3rd & 4th Rak'ah (Fatihah only, silently) -> Final Sitting -> Salam.",
+          "summary_points_bn": [
+            "যোহর ও আসরে সব রাকাত নীরবে (সিররি); এশার প্রথম ২ রাকাত জামাতে উচ্চস্বরে এবং শেষ ২ রাকাত নীরবে পড়া হয়।",
+            "মাসবুক অবস্থায় শেষের যে কয় রাকাত ছুটেছে, ইমামের সালামের পর ফাতিহা + সূরা ও সঠিক বৈঠক বজায় রেখে পূর্ণ করবেন।"
+          ],
+          "summary_points_en": [
+            "Zuhr and Asr are silent (Sirri) throughout; in Isha congregation, the first 2 rak'ahs are aloud and the last 2 are silent.",
+            "As a Masbuq, complete missed rak'ahs after the Imam's Salam following the proper sitting and Surah order shown above."
           ]
         },
         {
@@ -2982,7 +3021,8 @@
                 "Breaking Wudu during prayer, or audible laughter (breaks both Salah and Wudu)."
               ],
               "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "learn_2_5_mistakes"
+              "illustration_asset": "learn_2_5_mistakes",
+              "section_group": "breaks"
             },
             {
               "id": "2.5-s2",
@@ -3004,7 +3044,8 @@
                 "Minor unintentional pronunciation slips do not invalidate Salah (Ibn Abidin / SeekersGuidance), while steadily improving Tajweed."
               ],
               "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "lesson_2_5_scale_sahw"
+              "illustration_asset": "lesson_2_5_scale_sahw",
+              "section_group": "safe"
             },
             {
               "id": "2.5-s3",
@@ -3028,8 +3069,22 @@
                 "Ignore baseless doubts (waswasa): certainty is never removed by mere doubt."
               ],
               "source_edition": "Nur al-Idah (Imam al-Shurunbulali) · SeekersGuidance Hanafi Fiqh",
-              "illustration_asset": "learn_3_5_post_salah_clay"
+              "illustration_asset": "learn_3_5_post_salah_clay",
+              "section_group": "safe"
             }
+          ],
+          "layout_mode": "scroll",
+          "summary_title_bn": "এক নজরে ফরজ, ওয়াজিব ও প্রশান্ত নামাজ",
+          "summary_title_en": "Fard, Wajib & Calm Salah at a Glance",
+          "summary_highlight_bn": "ফরজ (রুকন) ছুটে গেলে নামাজ পুনরায় পড়তে হয়; ভুলে ওয়াজিব ছুটে গেলে সিজদায়ে সাহু দিলেই নামাজ শুদ্ধ হয়ে যায়।",
+          "summary_highlight_en": "A missed Fard requires repeating Salah; an unintentional missed Wajib is repaired by Sajdah al-Sahw.",
+          "summary_points_bn": [
+            "কথা বলা, খাওয়া-পান করা, অতিরিক্ত নড়াচড়া, ওযু ভাঙা বা শব্দ করে হাসলে নামাজ ভেঙে যায়।",
+            "প্রতিটি ভঙ্গিমায় তাড়াহুড়ো না করে ধীরস্থির (তুমআনীনা) থাকুন এবং নিছক সন্দেহ (ওয়াসওয়াসা) উপেক্ষা করুন।"
+          ],
+          "summary_points_en": [
+            "Speaking, eating/drinking, excessive movement, breaking Wudu, or audible laughter invalidates Salah.",
+            "Maintain calmness (tuma'ninah) in every posture and ignore baseless doubts (waswasa)."
           ]
         }
       ],

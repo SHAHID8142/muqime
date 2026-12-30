@@ -1403,6 +1403,7 @@ fun LearnLessonPlayerScreen(
     if (isSinglePageScroll) {
         SinglePageScrollLessonView(
             lesson = lesson,
+            curriculum = curriculum,
             isBn = isBn,
             scriptStyle = scriptStyle,
             showIkhtilafDefault = showIkhtilafDefault,
@@ -3565,6 +3566,7 @@ private fun WomenRuleCalloutBlock(
 @Composable
 private fun SinglePageScrollLessonView(
     lesson: SalahLesson,
+    curriculum: SalahCurriculum?,
     isBn: Boolean,
     scriptStyle: QuranScriptStyle,
     showIkhtilafDefault: Boolean,
@@ -3601,13 +3603,38 @@ private fun SinglePageScrollLessonView(
     val pageAudio = remember(lesson.id, allPageTracks) {
         DuaAudioController(context = context, tracks = allPageTracks)
     }
+    val surahScope = rememberCoroutineScope()
+    val inlineSurahStepsById = remember(curriculum, lesson.id) {
+        val neededIds = lesson.steps.mapNotNull { it.inlineSurahStepId }.toSet()
+        if (neededIds.isEmpty()) emptyMap()
+        else curriculum?.units
+            ?.flatMap { it.lessons }
+            ?.flatMap { it.steps }
+            ?.filter { it.id in neededIds }
+            ?.associateBy { it.id }
+            .orEmpty()
+    }
+    val primaryInlineSurahStep = remember(inlineSurahStepsById) {
+        inlineSurahStepsById.values.firstOrNull()
+    }
+    val inlineSurahAudio = remember(lesson.id, primaryInlineSurahStep?.id) {
+        primaryInlineSurahStep?.let {
+            SurahAudioController(context = context, ayahs = it.ayahs, scope = surahScope)
+        }
+    }
     DisposableEffect(lesson.id) {
-        onDispose { pageAudio.release() }
+        onDispose {
+            pageAudio.release()
+            inlineSurahAudio?.release()
+        }
     }
     val audioState = pageAudio.state
 
     val hasSemanticGroups = remember(lesson.id) {
         lesson.steps.any { !it.sectionGroup.isNullOrBlank() }
+    }
+    val walkthroughSteps = remember(lesson.id, lesson.steps) {
+        lesson.steps.filter { it.masbuqScenarios.isEmpty() }
     }
     val scope = rememberCoroutineScope()
     val scrollListState = rememberLazyListState()
@@ -3794,9 +3821,10 @@ private fun SinglePageScrollLessonView(
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             if (hasSemanticGroups) {
-                // Lesson 1.3: Semantic 2-Color Section Layout (Terracotta = Breaks Wudu, Sage = Safe)
+                // Semantic 2-Color Section Layout (Lesson 1.3 Wudu Nullifiers & Lesson 2.5 Salah Invalidators)
                 val breaksSteps = lesson.steps.filter { it.sectionGroup == "breaks" }
                 val safeSteps = lesson.steps.filter { it.sectionGroup == "safe" }
+                val isSalahInvalidators = lesson.id == "2.5"
 
                 if (breaksSteps.isNotEmpty()) {
                     item(key = "grp_breaks_header") {
@@ -3817,10 +3845,14 @@ private fun SinglePageScrollLessonView(
                                     .background(palette.destructiveInk),
                             )
                             Text(
-                                text = if (isBn) {
-                                    "যেসব কারণে ওযু ভেঙে যায় (${toBnDigits(breaksSteps.size)}টি মূল কারণ)"
+                                text = if (isSalahInvalidators) {
+                                    if (isBn) "যেসব কারণে নামাজ ভেঙে যায় (পুনরায় পড়তে হবে)" else "What Invalidates Salah (Must Restart)"
                                 } else {
-                                    "What Breaks Wudu (${breaksSteps.size} Core Nullifiers)"
+                                    if (isBn) {
+                                        "যেসব কারণে ওযু ভেঙে যায় (${toBnDigits(breaksSteps.size)}টি মূল কারণ)"
+                                    } else {
+                                        "What Breaks Wudu (${breaksSteps.size} Core Nullifiers)"
+                                    }
                                 },
                                 style = banglaStyle(
                                     TextStyle(
@@ -3865,7 +3897,11 @@ private fun SinglePageScrollLessonView(
                                     .background(palette.brandPine),
                             )
                             Text(
-                                text = if (isBn) "যেসব কাজে ওযু ভাঙে না (নিশ্চিন্ত থাকুন)" else "What Does NOT Break Wudu",
+                                text = if (isSalahInvalidators) {
+                                    if (isBn) "সাহু সিজদার মূলনীতি ও সাধারণ ভুল (প্রশান্ত থাকুন)" else "Sajdah al-Sahw & Common Beginner Mistakes"
+                                } else {
+                                    if (isBn) "যেসব কাজে ওযু ভাঙে না (নিশ্চিন্ত থাকুন)" else "What Does NOT Break Wudu"
+                                },
                                 style = banglaStyle(
                                     TextStyle(
                                         color = palette.onBadgeSage,
@@ -3889,13 +3925,16 @@ private fun SinglePageScrollLessonView(
                     }
                 }
             } else {
-                // Lessons 1.1 & 1.2: Continuous Visual Step-by-Step Timeline on One Seamless Page
+                // Continuous Visual Step-by-Step Timeline on One Seamless Page
                 itemsIndexed(lesson.steps, key = { _, st -> "scroll_step_${st.id}" }) { idx, step ->
+                    val stepInlineSurah = step.inlineSurahStepId?.let { inlineSurahStepsById[it] }
                     ScrollTimelineStepSection(
                         stepIndex = idx,
                         totalSteps = lesson.steps.size,
                         lessonId = lesson.id,
                         step = step,
+                        inlineSurahStep = stepInlineSurah,
+                        inlineSurahAudio = if (stepInlineSurah?.id == primaryInlineSurahStep?.id) inlineSurahAudio else null,
                         isBn = isBn,
                         scriptStyle = scriptStyle,
                         quranFont = quranFont,
@@ -3906,18 +3945,21 @@ private fun SinglePageScrollLessonView(
                         audioState = audioState,
                         onToggleTrack = { tr ->
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            inlineSurahAudio?.stop()
                             pageAudio.toggleTrack(tr)
                         },
+                        onStopPageAudio = { pageAudio.stop() },
+                        onOpenOfflineAudioSettings = onOpenOfflineAudioSettings,
                     )
                 }
             }
 
             // Interactive Step-by-Step Visual Walkthrough & Active-Recall Simulator
-            if (!hasSemanticGroups && lesson.steps.size >= 3) {
+            if (!hasSemanticGroups && walkthroughSteps.size >= 3) {
                 item(key = "lesson_visual_walkthrough") {
                     LessonVisualWalkthroughPlayer(
                         lessonId = lesson.id,
-                        steps = lesson.steps,
+                        steps = walkthroughSteps,
                         isBn = isBn,
                         scriptStyle = scriptStyle,
                         quranFont = quranFont,
@@ -3927,6 +3969,7 @@ private fun SinglePageScrollLessonView(
                         audioState = audioState,
                         onToggleTrack = { tr ->
                             haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            inlineSurahAudio?.stop()
                             pageAudio.toggleTrack(tr)
                         },
                     )
@@ -4707,6 +4750,8 @@ private fun ScrollTimelineStepSection(
     totalSteps: Int,
     lessonId: String,
     step: SalahStep,
+    inlineSurahStep: SalahStep?,
+    inlineSurahAudio: SurahAudioController?,
     isBn: Boolean,
     scriptStyle: QuranScriptStyle,
     quranFont: FontFamily,
@@ -4716,10 +4761,14 @@ private fun ScrollTimelineStepSection(
     allPageTracks: List<AssetAudioTrack>,
     audioState: DuaAudioState,
     onToggleTrack: (AssetAudioTrack) -> Unit,
+    onStopPageAudio: () -> Unit,
+    onOpenOfflineAudioSettings: (() -> Unit)?,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
+    val haptics = LocalHapticFeedback.current
     var showIkhtilaf by remember(step.id, showIkhtilafDefault) { mutableStateOf(showIkhtilafDefault) }
+    var showInlineSurah by rememberSaveable(step.id) { mutableStateOf(false) }
 
     val resolvedAssetKey = if (learnerGender == LearnerGender.WOMEN && !step.womanIllustrationAsset.isNullOrBlank()) {
         step.womanIllustrationAsset
@@ -4823,10 +4872,19 @@ private fun ScrollTimelineStepSection(
             ),
         )
 
-        // Chronological Action Stages (e.g., Lesson 2.1 posture breakdown)
+        // Chronological Action Stages (e.g., Lesson 2.1–2.4 posture & Rak'ah breakdown)
         if (step.actionStages.isNotEmpty()) {
             ActionStagesTimeline(
                 stages = step.actionStages,
+                isBn = isBn,
+            )
+        }
+
+        // Interactive Masbuq (Congregation Latecomer) Switcher & Rak'ah Breakdown
+        if (step.masbuqScenarios.isNotEmpty()) {
+            MasbuqScenarioSection(
+                stepId = step.id,
+                scenarios = step.masbuqScenarios,
                 isBn = isBn,
             )
         }
@@ -4964,6 +5022,209 @@ private fun ScrollTimelineStepSection(
             )
         }
 
+        // Inline Expandable Surah (e.g. Surah Al-Fatihah inside Qiyam — zero cross-navigation!)
+        if (inlineSurahStep != null && inlineSurahAudio != null) {
+            val sState = inlineSurahAudio.state
+            val isFatihahPlaying = sState.isPlaying || sState.isLoading
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(palette.surfaceRecessed.copy(alpha = 0.45f))
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            showInlineSurah = !showInlineSurah
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                        Text(
+                            text = if (isBn) "সূরা আল-ফাতিহা (৭ আয়াত)" else "Surah Al-Fatihah (7 Ayahs)",
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.onSurface,
+                                    fontSize = theme.sp(15.5f),
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            ),
+                        )
+                        Text(
+                            text = if (showInlineSurah) {
+                                if (isBn) "লুকান" else "Collapse"
+                            } else {
+                                if (isBn) "পূর্ণ আরবি, অর্থ ও তিলাওয়াত এখানেই খুলুন" else "Tap to expand full text & recitation inline"
+                            },
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.brandPine,
+                                    fontSize = theme.sp(14f),
+                                    fontWeight = FontWeight.Medium,
+                                ),
+                            ),
+                        )
+                    }
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .heightIn(min = 40.dp)
+                                .clip(RoundedCornerShape(999.dp))
+                                .background(if (isFatihahPlaying) palette.brandPine else palette.surfaceCard)
+                                .clickable(role = Role.Button) {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onStopPageAudio()
+                                    if (!isFatihahPlaying) {
+                                        showInlineSurah = true
+                                    }
+                                    inlineSurahAudio.toggleFullSurah()
+                                }
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (isFatihahPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                contentDescription = if (isBn) "ফাতিহা শুনুন" else "Play Al-Fatihah",
+                                tint = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = when {
+                                    sState.isLoading -> if (isBn) "লোড..." else "Loading"
+                                    sState.isPlaying -> if (isBn) "চলছে" else "Playing"
+                                    else -> if (isBn) "শুনুন" else "Play"
+                                },
+                                maxLines = 1,
+                                softWrap = false,
+                                style = banglaStyle(
+                                    TextStyle(
+                                        color = if (isFatihahPlaying) palette.onBrandPine else palette.onSurface,
+                                        fontSize = theme.chromeSp(14f),
+                                        fontWeight = FontWeight.Bold,
+                                    ),
+                                ),
+                            )
+                        }
+                        Icon(
+                            imageVector = if (showInlineSurah) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = palette.mutedText,
+                        )
+                    }
+                }
+
+                AnimatedVisibility(
+                    visible = showInlineSurah,
+                    enter = expandVertically(MuqimeMotion.decelTween(220, motionEnabled)) + fadeIn(MuqimeMotion.decelTween(180, motionEnabled)),
+                    exit = shrinkVertically(MuqimeMotion.accelTween(180, motionEnabled)) + fadeOut(MuqimeMotion.accelTween(140, motionEnabled)),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        val err = if (isBn) sState.errorBn else sState.errorEn
+                        if (!err.isNullOrBlank()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Text(
+                                    text = err,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.destructiveInk,
+                                            fontSize = theme.sp(14f),
+                                            lineHeight = theme.sp(20f),
+                                        ),
+                                    ),
+                                )
+                                if (sState.isOfflineMissingError && onOpenOfflineAudioSettings != null) {
+                                    Text(
+                                        text = if (isBn) "সেটিংস → অফলাইন অডিও" else "Settings → Offline Audio",
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.brandPine,
+                                                fontSize = theme.sp(14f),
+                                                fontWeight = FontWeight.SemiBold,
+                                            ),
+                                        ),
+                                        modifier = Modifier
+                                            .clickable(role = Role.Button) { onOpenOfflineAudioSettings() }
+                                            .padding(vertical = 6.dp),
+                                    )
+                                }
+                            }
+                        }
+                        inlineSurahStep.ayahs.forEach { ayah ->
+                            val isActiveAyah = sState.activeAyahNumber == ayah.number && sState.isPlaying
+                            HorizontalDivider(thickness = 1.dp, color = palette.hairline)
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (isActiveAyah) palette.surfaceCard else Color.Transparent)
+                                    .clickable {
+                                        onStopPageAudio()
+                                        inlineSurahAudio.toggleAyah(ayah)
+                                    }
+                                    .padding(horizontal = 6.dp, vertical = 8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                val ayahArabic = if (scriptStyle == QuranScriptStyle.INDOPAK && ayah.arabicIndopak.isNotBlank()) {
+                                    ayah.arabicIndopak
+                                } else {
+                                    ayah.arabic
+                                }
+                                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                                    Text(
+                                        text = "${ayahArabic} ﴿${if (isBn) toBnDigits(ayah.number) else ayah.number}﴾",
+                                        color = if (isActiveAyah) palette.brandPine else palette.onSurface,
+                                        style = TextStyle(
+                                            fontFamily = quranFont,
+                                            fontSize = theme.sp(23f),
+                                            lineHeight = theme.sp(48f),
+                                            textAlign = TextAlign.Start,
+                                            platformStyle = PlatformTextStyle(includeFontPadding = true),
+                                        ),
+                                        modifier = Modifier.fillMaxWidth(),
+                                    )
+                                }
+                                val pronBn = ayah.transliterationBn
+                                if (isBn && !pronBn.isNullOrBlank()) {
+                                    Text(
+                                        text = pronBn,
+                                        style = banglaStyle(
+                                            TextStyle(
+                                                color = palette.mutedText,
+                                                fontSize = theme.sp(14f),
+                                                lineHeight = theme.sp(21f),
+                                            ),
+                                        ),
+                                    )
+                                }
+                                Text(
+                                    text = if (isBn) ayah.bn else ayah.en,
+                                    style = banglaStyle(
+                                        TextStyle(
+                                            color = palette.secondaryText,
+                                            fontSize = theme.sp(14.5f),
+                                            lineHeight = theme.sp(22f),
+                                        ),
+                                    ),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Concise Open-Spine Takeaways
         val points = if (isBn) step.keyPointsBn else step.keyPointsEn
         points.forEach { pt ->
@@ -5083,6 +5344,22 @@ private fun SemanticNullifierRow(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
+                val badgeText = if (isBn) step.ruleBadgeBn else step.ruleBadgeEn
+                if (!badgeText.isNullOrBlank()) {
+                    val (badgeBg, badgeFg) = when {
+                        isWarning || step.ruleBadgeTone == "warning" -> palette.destructiveBg to palette.destructiveInk
+                        step.ruleBadgeTone == "wajib" || step.ruleBadgeTone == "fard" -> palette.badgePeach to palette.onBadgePeach
+                        else -> palette.badgeSage to palette.onBadgeSage
+                    }
+                    MuqimePillBadge(
+                        text = badgeText,
+                        backgroundColor = badgeBg,
+                        contentColor = badgeFg,
+                        cornerRadius = 8.dp,
+                        horizontalPadding = 8.dp,
+                        verticalPadding = 3.dp,
+                    )
+                }
                 Text(
                     text = if (isBn) step.headingBn else step.headingEn,
                     style = banglaStyle(
