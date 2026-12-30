@@ -116,13 +116,29 @@ object UnifiedAudioManifest {
         @SerialName("audio_asset") val audioAsset: String? = null,
     )
 
+    @Serializable
+    private data class RawDailyDuaTreasury(val duas: List<RawDailyDua> = emptyList())
+
+    @Serializable
+    private data class RawDailyDua(
+        val id: String = "",
+        @SerialName("title_bn") val titleBn: String = "",
+        @SerialName("title_en") val titleEn: String = "",
+        @SerialName("audio_asset") val audioAsset: String? = null,
+    )
+
     fun loadFromContext(context: Context): List<AudioManifestItem> {
         cachedItems?.let { return it }
         val appContext = context.applicationContext
         val raw = appContext.assets.open("content/salah/lessons.json")
             .bufferedReader()
             .use { it.readText() }
-        val built = parseFromJson(raw) { assetPath ->
+        val dailyRaw = runCatching {
+            appContext.assets.open("content/duas/daily_duas.json")
+                .bufferedReader()
+                .use { it.readText() }
+        }.getOrNull()
+        val sizeProvider: (String) -> Long = { assetPath ->
             runCatching {
                 appContext.assets.openFd(assetPath).use { afd -> afd.length }
             }.getOrElse {
@@ -131,6 +147,7 @@ object UnifiedAudioManifest {
                 }.getOrDefault(FALLBACK_ASSET_BYTES)
             }.coerceAtLeast(1024L)
         }
+        val built = parseFromJson(raw, sizeProvider, dailyRaw)
         cachedItems = built
         return built
     }
@@ -138,6 +155,7 @@ object UnifiedAudioManifest {
     fun parseFromJson(
         rawJson: String,
         assetSizeProvider: (String) -> Long = { FALLBACK_ASSET_BYTES },
+        dailyDuasJson: String? = null,
     ): List<AudioManifestItem> {
         val parsed = json.decodeFromString<RawCurriculum>(rawJson)
         val items = mutableListOf<AudioManifestItem>()
@@ -165,6 +183,26 @@ object UnifiedAudioManifest {
                             )
                         }
                     }
+                }
+            }
+        }
+
+        // 1B. Register Phase 1+ Daily Life Dua Treasury bundled offline clips under DUA_LIBRARY
+        if (!dailyDuasJson.isNullOrBlank()) {
+            runCatching { json.decodeFromString<RawDailyDuaTreasury>(dailyDuasJson) }.getOrNull()?.duas?.forEach { d ->
+                val rel = d.audioAsset?.trim().orEmpty()
+                if (rel.isNotEmpty() && rel.startsWith("daily_duas/") && seenAssets.add(rel)) {
+                    val assetPath = "audio/$rel"
+                    items += AudioManifestItem(
+                        id = "daily_dua:${d.id}",
+                        packId = AudioPackId.DUA_LIBRARY,
+                        storageKind = AudioStorageKind.BUNDLED_ASSET,
+                        titleBn = d.titleBn,
+                        titleEn = d.titleEn,
+                        assetPath = assetPath,
+                        localRelativePath = assetPath,
+                        expectedSizeBytes = assetSizeProvider(assetPath),
+                    )
                 }
             }
         }

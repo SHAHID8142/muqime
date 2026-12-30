@@ -1,0 +1,1271 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "phase_1_daily_routine",
+  "content_status": "draft_curated",
+  "scholar_verified": false,
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "categories": [
+    {
+      "id": "sleep_waking",
+      "title_bn": "ঘুম ও জেগে ওঠা",
+      "title_en": "Sleep & Waking Up",
+      "subtitle_bn": "ঘুমানোর আগে, রাতে ঘুম ভাঙলে ও সকালে জাগার সহীহ দোয়া",
+      "subtitle_en": "Authentic supplications for bedtime, night waking, and morning",
+      "icon_key": "bedtime",
+      "accent_tone": "indigo"
+    },
+    {
+      "id": "bathroom_purity",
+      "title_bn": "বাথরুম ও পবিত্রতা",
+      "title_en": "Restroom & Purity",
+      "subtitle_bn": "টয়লেটে প্রবেশ ও বের হওয়ার মাসনূন দোয়া",
+      "subtitle_en": "Sunnah supplications for entering and leaving the restroom",
+      "icon_key": "water",
+      "accent_tone": "teal"
+    },
+    {
+      "id": "eating_drinking",
+      "title_bn": "খাওয়া ও পান করা",
+      "title_en": "Eating & Drinking",
+      "subtitle_bn": "খাবারের শুরু, ভুলে গেলে, শেষে, দুধ পান ও মেজবানের দোয়া",
+      "subtitle_en": "Before/after meals, forgetting Bismillah, milk, and thanking hosts",
+      "icon_key": "restaurant",
+      "accent_tone": "amber"
+    },
+    {
+      "id": "dressing",
+      "title_bn": "পোশাক ও পরিচ্ছন্নতা",
+      "title_en": "Dressing & Clothes",
+      "subtitle_bn": "পোশাক পরা, নতুন কাপড় পরা ও কাপড় খোলার সুন্নত দোয়া",
+      "subtitle_en": "Wearing clothes, new garments, blessing others, and undressing",
+      "icon_key": "checkroom",
+      "accent_tone": "plum"
+    },
+    {
+      "id": "home_entry_exit",
+      "title_bn": "ঘরে প্রবেশ ও বের হওয়া",
+      "title_en": "Entering & Leaving Home",
+      "subtitle_bn": "ঘর থেকে বের হওয়ার নিরাপত্তা ও ঘরে প্রবেশের বরকতময় আমল",
+      "subtitle_en": "Protection when leaving home and Sunnah upon entering",
+      "icon_key": "home",
+      "accent_tone": "pine"
+    },
+    {
+      "id": "travel_market",
+      "title_bn": "সফর, যানবাহন ও বাজার",
+      "title_en": "Travel, Riding & Market",
+      "subtitle_bn": "গাড়ি/যানবাহনে ওঠা, সফর, ফেরা, বিদায় ও বাজারে প্রবেশের দোয়া",
+      "subtitle_en": "Boarding transport, travel, returning, farewell, and marketplace",
+      "icon_key": "explore",
+      "accent_tone": "terracotta"
+    }
+  ],
+  "duas": [
+    {
+      "id": "dd-wake-main",
+      "category_id": "sleep_waking",
+      "hisn_number": 1,
+      "title_bn": "ঘুম থেকে জেগে ওঠার মূল দোয়া",
+      "title_en": "Waking Up From Sleep",
+      "occasion_bn": "সকালে বা যেকোনো সময় ঘুম ভাঙার সাথে সাথেই পড়ুন",
+      "occasion_en": "Recite immediately upon waking up",
+      "arabic_indopak": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "arabic_uthmani": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "transliteration_bn": "আলহামদু লিল্লা-হিল্লাযী আহ্ইয়া-না- বা‘দা মা- আমা-তানা- ওয়া ইলাইহিন্ নুশূর।",
+      "transliteration_en": "Alhamdu lillahil-ladhi ahyana ba'da ma amatana wa ilayhin-nushur.",
+      "translation_bn": "সকল প্রশংসা সেই আল্লাহর জন্য, যিনি আমাদের মৃত্যু (ঘুম) দেওয়ার পর আবার জীবিত করলেন; আর তাঁরই কাছে আমাদের পুনরুত্থান।",
+      "translation_en": "All praise is for Allah who gave us life after causing us to die (sleep), and to Him is the resurrection.",
+      "virtue_bn": "ঘুমকে ছোট মৃত্যু বলা হয়—জেগে উঠেই আল্লাহর শুকরিয়া আদায় করে দিন শুরু করা রাসূলুল্লাহ ﷺ-এর নিয়মিত সুন্নত।",
+      "virtue_en": "Sleep is a minor death; beginning the day with gratitude to Allah was the constant Sunnah of the Prophet (ﷺ).",
+      "reference_bn": "সহীহ বুখারী: ৬৩১২, ৬৩২৪ · হিসনুল মুসলিম: ১",
+      "reference_en": "Sahih al-Bukhari 6312, 6324 · Hisn al-Muslim 1",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-wake-main.m4a",
+      "chunks": [
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا",
+          "pron_bn": "আলহামদু লিল্লা-হিল্লাযী আহ্ইয়া-না-",
+          "bn": "সকল প্রশংসা আল্লাহর, যিনি আমাদের জীবিত করলেন"
+        },
+        {
+          "arabic": "بَعْدَ مَا أَمَاتَنَا",
+          "pron_bn": "বা‘দা মা- আমা-তানা-",
+          "bn": "আমাদের মৃত্যু (ঘুম) দেওয়ার পর"
+        },
+        {
+          "arabic": "وَإِلَيْهِ النُّشُورُ",
+          "pron_bn": "ওয়া ইলাইহিন্ নুশূর",
+          "bn": "আর তাঁরই দিকে পুনরুত্থান"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-wake-health",
+      "category_id": "sleep_waking",
+      "hisn_number": 3,
+      "title_bn": "সুস্থতা ও রূহ ফেরত পাওয়ার শুকরিয়া",
+      "title_en": "Gratitude for Health & Soul on Waking",
+      "occasion_bn": "ঘুম থেকে জেগে সুস্থ দেহে নতুন দিন পাওয়ার শুকরিয়া",
+      "occasion_en": "Upon waking in good health",
+      "arabic_indopak": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",
+      "arabic_uthmani": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ",
+      "transliteration_bn": "আলহামদু লিল্লা-হিল্লাযী ‘আ-ফা-নী ফী জাসাদী, ওয়া রাদ্দা ‘আলাইয়্যা রূহী, ওয়া আযিনা লী বিযিকরিহ্।",
+      "transliteration_en": "Alhamdu lillahil-ladhi 'afani fi jasadi, wa radda 'alayya ruhi, wa adhina li bidhikrih.",
+      "translation_bn": "সকল প্রশংসা আল্লাহর জন্য, যিনি আমার দেহকে সুস্থ রেখেছেন, আমার রূহ আমাকে ফিরিয়ে দিয়েছেন এবং তাঁর যিকির করার অনুমতি দিয়েছেন।",
+      "translation_en": "All praise is for Allah who restored my bodily health, returned my soul to me, and permitted me to remember Him.",
+      "virtue_bn": "আবু হুরায়রা (রা.) থেকে বর্ণিত—ঘুম থেকে জেগে এ দোয়া পড়া সুন্নত।",
+      "virtue_en": "Narrated by Abu Hurairah (RA) as a Sunnah remembrance upon waking.",
+      "reference_bn": "জামে তিরমিযী: ৩৪০১ (হাসান) · হিসনুল মুসলিম: ৩",
+      "reference_en": "Jami' at-Tirmidhi 3401 (Hasan) · Hisn al-Muslim 3",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-wake-health.m4a",
+      "chunks": [
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي",
+          "pron_bn": "আলহামদু লিল্লা-হিল্লাযী ‘আ-ফা-নী ফী জাসাদী",
+          "bn": "সকল প্রশংসা আল্লাহর যিনি আমার দেহকে সুস্থ রেখেছেন"
+        },
+        {
+          "arabic": "وَرَدَّ عَلَيَّ رُوحِي",
+          "pron_bn": "ওয়া রাদ্দা ‘আলাইয়্যা রূহী",
+          "bn": "এবং আমার রূহ ফিরিয়ে দিয়েছেন"
+        },
+        {
+          "arabic": "وَأَذِنَ لِي بِذِكْرِهِ",
+          "pron_bn": "ওয়া আযিনা লী বিযিকরিহ্",
+          "bn": "এবং আমাকে তাঁর যিকির করার অনুমতি দিয়েছেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sleep-short",
+      "category_id": "sleep_waking",
+      "hisn_number": 105,
+      "title_bn": "ঘুমানোর মূল ছোট দোয়া",
+      "title_en": "Essential Bedtime Dua",
+      "occasion_bn": "বিছানায় শুয়ে ঘুমানোর আগে পড়ুন",
+      "occasion_en": "Recite right before falling asleep",
+      "arabic_indopak": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "arabic_uthmani": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "transliteration_bn": "বিস্মিকাল্লা-হুম্মা আমূতু ওয়া আহ্ইয়া-।",
+      "transliteration_en": "Bismika Allahumma amutu wa ahya.",
+      "translation_bn": "হে আল্লাহ! আপনারই নামে আমি মৃত্যুবরণ করি (ঘুমাই) এবং আপনারই নামে জীবিত হই (জাগি)।",
+      "translation_en": "In Your name, O Allah, I die and I live.",
+      "virtue_bn": "সবচেয়ে সংক্ষিপ্ত ও সহজে মুখস্থ করার মতো সহীহ দোয়া—রাসূলুল্লাহ ﷺ ঘুমানোর আগে নিয়মিত এটি পড়তেন।",
+      "virtue_en": "The shortest, easiest Sahih bedtime dua regularly recited by the Prophet (ﷺ).",
+      "reference_bn": "সহীহ বুখারী: ৬৩২৪ · সহীহ মুসলিম: ২৭১১ · হিসনুল মুসলিম: ১০৫",
+      "reference_en": "Sahih al-Bukhari 6324 · Sahih Muslim 2711 · Hisn al-Muslim 105",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-sleep-short.m4a",
+      "chunks": [
+        {
+          "arabic": "بِاسْمِكَ اللَّهُمَّ",
+          "pron_bn": "বিস্মিকাল্লা-হুম্মা",
+          "bn": "হে আল্লাহ! আপনারই নামে"
+        },
+        {
+          "arabic": "أَمُوتُ وَأَحْيَا",
+          "pron_bn": "আমূতু ওয়া আহ্ইয়া-",
+          "bn": "আমি মৃত্যুবরণ করি (ঘুমাই) এবং জীবিত হই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sleep-side",
+      "category_id": "sleep_waking",
+      "hisn_number": 102,
+      "title_bn": "ডান কাতে শোয়ার পরের দোয়া",
+      "title_en": "Lying Down on the Right Side",
+      "occasion_bn": "বিছানা ঝেড়ে ডান কাতে শোয়ার সময় পড়ুন",
+      "occasion_en": "After dusting the bed and lying on the right side",
+      "arabic_indopak": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+      "arabic_uthmani": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+      "transliteration_bn": "বিস্মিকা রাব্বী ওয়াদা‘তু জান্বী, ওয়া বিকা আরফা‘উহু; ফা-ইন আমসাকতা নাফসী ফারহামহা-, ওয়া ইন আরসালতাহা- ফাহফায্হা- বিমা- তাহফাযু বিহী ‘ইবা-দাকাস্ সা-লিহীন।",
+      "transliteration_en": "Bismika Rabbi wada'tu janbi, wa bika arfa'uhu; fa in amsakta nafsi farhamha, wa in arsaltaha fahfazha bima tahfazu bihi 'ibadakas-salihin.",
+      "translation_bn": "হে আমার রব! আপনারই নামে আমার পার্শ্বদেশ রাখলাম এবং আপনারই সাহায্যে তা উঠাবো। আপনি যদি আমার প্রাণ আটকিয়ে রাখেন তবে এর ওপর দয়া করুন; আর যদি ফিরিয়ে দেন তবে একে হেফাজত করুন যেভাবে আপনার নেককার বান্দাদের হেফাজত করেন।",
+      "translation_en": "In Your name, my Lord, I lay my side down and by You I raise it. If You withhold my soul, have mercy on it; and if You return it, protect it as You protect Your righteous servants.",
+      "virtue_bn": "শোয়ার আগে বিছানা ঝেড়ে ডান কাতে শুয়ে এই দোয়া পড়তে রাসূলুল্লাহ ﷺ নির্দেশ দিয়েছেন।",
+      "virtue_en": "The Prophet (ﷺ) taught dusting the bed and reciting this dua upon lying down.",
+      "reference_bn": "সহীহ বুখারী: ৬৩২০ · সহীহ মুসলিম: ২৭১৪ · হিসনুল মুসলিম: ১০২",
+      "reference_en": "Sahih al-Bukhari 6320 · Sahih Muslim 2714 · Hisn al-Muslim 102",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-sleep-side.m4a",
+      "chunks": [
+        {
+          "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ",
+          "pron_bn": "বিস্মিকা রাব্বী ওয়াদা‘তু জান্বী, ওয়া বিকা আরফা‘উহু",
+          "bn": "আপনার নামে পার্শ্বদেশ রাখলাম ও আপনার সাহায্যে উঠাবো"
+        },
+        {
+          "arabic": "فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا",
+          "pron_bn": "ফা-ইন আমসাকতা নাফসী ফারহামহা-",
+          "bn": "যদি আমার প্রাণ রেখে দেন তবে দয়া করুন"
+        },
+        {
+          "arabic": "وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+          "pron_bn": "ওয়া ইন আরসালতাহা- ফাহফায্হা- বিমা- তাহফাযু বিহী ‘ইবা-দাকাস্ সা-লিহীন",
+          "bn": "আর ফিরিয়ে দিলে নেককার বান্দাদের মতো হেফাজত করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sleep-qini",
+      "category_id": "sleep_waking",
+      "hisn_number": 104,
+      "title_bn": "কিয়ামতের আযাব থেকে বাঁচার দোয়া (৩ বার)",
+      "title_en": "Protection on the Day of Resurrection (3x)",
+      "occasion_bn": "ডান হাত ডান গালের নিচে রেখে ৩ বার পড়ুন",
+      "occasion_en": "Place right hand under right cheek and recite 3 times",
+      "arabic_indopak": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+      "arabic_uthmani": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+      "transliteration_bn": "আল্লা-হুম্মা ক্বিনী ‘আযা-বাকা ইয়াওমা তাব্‘আছু ‘ইবা-দাক।",
+      "transliteration_en": "Allahumma qini 'adhabaka yawma tab'athu 'ibadak.",
+      "translation_bn": "হে আল্লাহ! যেদিন আপনি আপনার বান্দাদের পুনরুত্থিত করবেন, সেদিনের আযাব থেকে আমাকে রক্ষা করুন।",
+      "translation_en": "O Allah, protect me from Your punishment on the Day You resurrect Your servants.",
+      "virtue_bn": "রাসূলুল্লাহ ﷺ ঘুমানোর সময় ডান হাত গালের নিচে রেখে এ দোয়া ৩ বার পড়তেন।",
+      "virtue_en": "The Prophet (ﷺ) placed his right hand under his cheek and recited this 3 times before sleep.",
+      "reference_bn": "সুনানে আবু দাউদ: ৫০৪৫ · জামে তিরমিযী: ৩৩৯৮ (সহীহ) · হিসনুল মুসলিম: ১০৪",
+      "reference_en": "Sunan Abi Dawud 5045 · Jami' at-Tirmidhi 3398 (Sahih) · Hisn al-Muslim 104",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 3,
+      "audio_asset": "daily_duas/dd-sleep-qini.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ",
+          "pron_bn": "আল্লা-হুম্মা ক্বিনী ‘আযা-বাকা",
+          "bn": "হে আল্লাহ! আমাকে আপনার আযাব থেকে বাঁচান"
+        },
+        {
+          "arabic": "يَوْمَ تَبْعَثُ عِبَادَكَ",
+          "pron_bn": "ইয়াওমা তাব্‘আছু ‘ইবা-দাক",
+          "bn": "যেদিন আপনি আপনার বান্দাদের পুনরুত্থিত করবেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-night-wake",
+      "category_id": "sleep_waking",
+      "hisn_number": 2,
+      "title_bn": "রাতে ঘুম ভেঙে গেলে পড়ার বিশেষ জিকির",
+      "title_en": "Waking Up During the Night",
+      "occasion_bn": "রাতে হঠাৎ ঘুম ভেঙে গেলে ও পাশ ফিরলে পড়ুন",
+      "occasion_en": "When waking up suddenly or turning over at night",
+      "arabic_indopak": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، اللَّهُمَّ اغْفِرْ لِي",
+      "arabic_uthmani": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، اللَّهُمَّ اغْفِرْ لِي",
+      "transliteration_bn": "লা- ইলা-হা ইল্লাল্লা-হু ওয়াহ্দাহু লা- শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুওয়া ‘আলা- কুল্লি শাই-ইন ক্বাদীর। সুবহা-নাল্লা-হি, ওয়ালহামদু লিল্লা-হি, ওয়া লা- ইলা-হা ইল্লাল্লা-হু, ওয়াল্লা-হু আকবার, ওয়া লা- হাওলা ওয়া লা- ক্বুউওয়াতা ইল্লা- বিল্লা-হ। আল্লা-হুম্মাগ্ফির লী।",
+      "transliteration_en": "La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu, wa huwa 'ala kulli shay'in qadir. Subhanallahi, wal-hamdu lillahi, wa la ilaha illallahu, wallahu akbar, wa la hawla wa la quwwata illa billah. Allahummaghfir li.",
+      "translation_bn": "আল্লাহ ছাড়া কোনো সত্য মাবূদ নেই, তিনি এক, তাঁর কোনো শরীক নেই। রাজত্ব তাঁরই, সমস্ত প্রশংসা তাঁরই, এবং তিনি সবকিছুর ওপর সর্বশক্তিমান। আল্লাহ পবিত্র, সকল প্রশংসা আল্লাহর, আল্লাহ ছাড়া কোনো মাবূদ নেই, আল্লাহ সর্বশ্রেষ্ঠ। আল্লাহর সাহায্য ছাড়া কোনো শক্তি বা সামর্থ্য নেই। হে আল্লাহ! আমাকে ক্ষমা করুন।",
+      "translation_en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs dominion and praise, and He is over all things capable. Glory be to Allah, praise be to Allah, none has the right to be worshipped except Allah, Allah is the Greatest, and there is no power nor might except with Allah. O Allah, forgive me.",
+      "virtue_bn": "সহীহ বুখারী ১১৫৪: যে ব্যক্তি রাতে ঘুম ভেঙে এটি পড়ে ক্ষমা চায় বা দোয়া করে, তার দোয়া কবুল হয়; আর ওযু করে নামাজ পড়লে নামাজ কবুল হয়।",
+      "virtue_en": "Sahih al-Bukhari 1154: Whoever wakes at night, says this, and asks forgiveness or makes dua, it is answered; if they make Wudu and pray, their prayer is accepted.",
+      "reference_bn": "সহীহ বুখারী: ১১৫৪ · হিসনুল মুসলিম: ২",
+      "reference_en": "Sahih al-Bukhari 1154 · Hisn al-Muslim 2",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-night-wake.m4a",
+      "chunks": [
+        {
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+          "pron_bn": "লা- ইলা-হা ইল্লাল্লা-হু ওয়াহ্দাহু লা- শারীকা লাহু",
+          "bn": "আল্লাহ ছাড়া সত্য মাবূদ নেই, তিনি এক, তাঁর শরীক নেই"
+        },
+        {
+          "arabic": "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "pron_bn": "লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুওয়া ‘আলা- কুল্লি শাই-ইন ক্বাদীর",
+          "bn": "রাজত্ব ও প্রশংসা তাঁরই, তিনি সবকিছুর ওপর ক্ষমতাবান"
+        },
+        {
+          "arabic": "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",
+          "pron_bn": "সুবহা-নাল্লা-হি, ওয়ালহামদু লিল্লা-হি, ওয়া লা- ইলা-হা ইল্লাল্লা-হু, ওয়াল্লা-হু আকবার",
+          "bn": "আল্লাহ পবিত্র, সব প্রশংসা আল্লাহর, তিনি ছাড়া মাবূদ নেই, তিনি মহান"
+        },
+        {
+          "arabic": "وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، اللَّهُمَّ اغْفِرْ لِي",
+          "pron_bn": "ওয়া লা- হাওলা ওয়া লা- ক্বুউওয়াতা ইল্লা- বিল্লা-হ, আল্লা-হুম্মাগ্ফির লী",
+          "bn": "আল্লাহ ছাড়া কোনো শক্তি নেই; হে আল্লাহ আমাকে ক্ষমা করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-sleep-fear",
+      "category_id": "sleep_waking",
+      "hisn_number": 113,
+      "title_bn": "ঘুমে ভয়, অস্থিরতা বা দুঃস্বপ্নে দোয়া",
+      "title_en": "Fear, Unrest or Bad Dreams During Sleep",
+      "occasion_bn": "ঘুমে ভয় পেলে বা অস্থির লাগলে পড়ুন",
+      "occasion_en": "Recite upon feeling fear, unrest, or waking from a nightmare",
+      "arabic_indopak": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+      "arabic_uthmani": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ، وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+      "transliteration_bn": "আ‘ঊযু বিকালিমা-তিল্লা-হিত্ তা-ম্মা-তি মিন গাদাবিহী ওয়া ‘ইক্বা-বিহী, ওয়া শাররি ‘ইবা-দিহী, ওয়া মিন হামাযা-তিশ্ শায়া-ত্বীনি ওয়া আইঁ ইয়াহ্দুরূন।",
+      "transliteration_en": "A'udhu bikalimatillahit-tammati min ghadabihi wa 'iqabihi, wa sharri 'ibadihi, wa min hamazatish-shayatini wa an yahdurun.",
+      "translation_bn": "আমি আল্লাহর পরিপূর্ণ বাণীসমূহের আশ্রয় প্রার্থনা করছি তাঁর ক্রোধ ও শাস্তি থেকে, তাঁর বান্দাদের অনিষ্ট থেকে এবং শয়তানদের প্ররোচনা ও তাদের উপস্থিতি থেকে।",
+      "translation_en": "I seek refuge in the perfect words of Allah from His anger and punishment, from the evil of His servants, and from the whisperings of devils and their presence.",
+      "virtue_bn": "দুঃস্বপ্ন দেখলে (সহীহ মুসলিম ২২৬১): বাম দিকে ৩ বার হালকা ফুঁ দিন, শয়তানের অনিষ্ট থেকে আশ্রয় চান, কাউকে বলবেন না এবং পাশ ফিরে শোন।",
+      "virtue_en": "For a bad dream (Sahih Muslim 2261): puff lightly 3 times to your left, seek refuge in Allah, tell no one, and turn over.",
+      "reference_bn": "সুনানে আবু দাউদ: ৩৮৯৩ · জামে তিরমিযী: ৩৫২৮ (হাসান) · সহীহ মুসলিম: ২২৬১ · হিসনুল মুসলিম: ১১৩",
+      "reference_en": "Sunan Abi Dawud 3893 · Jami' at-Tirmidhi 3528 (Hasan) · Sahih Muslim 2261 · Hisn al-Muslim 113",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-sleep-fear.m4a",
+      "chunks": [
+        {
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ",
+          "pron_bn": "আ‘ঊযু বিকালিমা-তিল্লা-হিত্ তা-ম্মা-তি",
+          "bn": "আমি আল্লাহর পরিপূর্ণ বাণীসমূহের আশ্রয় চাইছি"
+        },
+        {
+          "arabic": "مِنْ غَضَبِهِ وَعِقَابِهِ، وَشَرِّ عِبَادِهِ",
+          "pron_bn": "মিন গাদাবিহী ওয়া ‘ইক্বা-বিহী, ওয়া শাররি ‘ইবা-দিহী",
+          "bn": "তাঁর ক্রোধ, শাস্তি ও বান্দাদের অনিষ্ট থেকে"
+        },
+        {
+          "arabic": "وَمِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَنْ يَحْضُرُونِ",
+          "pron_bn": "ওয়া মিন হামাযা-তিশ্ শায়া-ত্বীনি ওয়া আইঁ ইয়াহ্দুরূন",
+          "bn": "এবং শয়তানদের কুমন্ত্রণা ও উপস্থিতি থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-toilet-enter",
+      "category_id": "bathroom_purity",
+      "hisn_number": 10,
+      "title_bn": "বাথরুম / টয়লেটে প্রবেশের দোয়া",
+      "title_en": "Before Entering the Restroom",
+      "occasion_bn": "বাম পা দিয়ে প্রবেশের ঠিক আগে (বাইরে দাঁড়িয়ে) পড়ুন",
+      "occasion_en": "Recite outside right before stepping in with the left foot",
+      "arabic_indopak": "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      "transliteration_bn": "বিস্মিল্লা-হ, আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিনাল খুবুছি ওয়াল খাবা-ইছ।",
+      "transliteration_en": "Bismillah, Allahumma inni a'udhu bika minal-khubuthi wal-khaba'ith.",
+      "translation_bn": "আল্লাহর নামে (প্রবেশ করছি)। হে আল্লাহ! আমি আপনার কাছে দুষ্ট পুরুষ ও নারী জিন/শয়তানের অনিষ্ট থেকে আশ্রয় চাই।",
+      "translation_en": "In the name of Allah. O Allah, I seek refuge in You from male and female evil spirits.",
+      "virtue_bn": "মনে রাখবেন: দোয়াটি বাথরুমের ভেতরে ঢুকে নয়, বরং ঢোকার আগে বাইরে পড়তে হয় এবং বাম পা আগে রাখতে হয়।",
+      "virtue_en": "Recite this before entering the restroom (not inside), stepping in with the left foot first.",
+      "reference_bn": "সহীহ বুখারী: ১৪২ · সহীহ মুসলিম: ৩৭৫ · তিরমিযী: ৬০৬ · হিসনুল মুসলিম: ১০",
+      "reference_en": "Sahih al-Bukhari 142 · Sahih Muslim 375 · Tirmidhi 606 · Hisn al-Muslim 10",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-toilet-enter.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ",
+          "pron_bn": "বিস্মিল্লা-হ, আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা",
+          "bn": "আল্লাহর নামে, হে আল্লাহ আমি আপনার আশ্রয় চাই"
+        },
+        {
+          "arabic": "مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+          "pron_bn": "মিনাল খুবুছি ওয়াল খাবা-ইছ",
+          "bn": "দুষ্ট পুরুষ ও নারী শয়তানের অনিষ্ট থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-toilet-leave",
+      "category_id": "bathroom_purity",
+      "hisn_number": 11,
+      "title_bn": "বাথরুম / টয়লেট থেকে বের হওয়ার দোয়া",
+      "title_en": "After Leaving the Restroom",
+      "occasion_bn": "ডান পা দিয়ে বের হয়ে এসেই পড়ুন",
+      "occasion_en": "Recite upon stepping out with the right foot",
+      "arabic_indopak": "غُفْرَانَكَ",
+      "arabic_uthmani": "غُفْرَانَكَ",
+      "transliteration_bn": "গুফরা-নাক।",
+      "transliteration_en": "Ghufranaka.",
+      "translation_bn": "হে আল্লাহ! আমি আপনার ক্ষমা প্রার্থনা করছি।",
+      "translation_en": "I seek Your forgiveness.",
+      "virtue_bn": "রাসূলুল্লাহ ﷺ টয়লেট থেকে বের হয়েই ডান পা আগে রেখে 'গুফরানাকা' বলতেন।",
+      "virtue_en": "The Prophet (ﷺ) stepped out with the right foot and immediately said 'Ghufranaka'.",
+      "reference_bn": "সুনানে আবু দাউদ: ৩০ · জামে তিরমিযী: ৭ · ইবনে মাজাহ: ৩০০ (সহীহ) · হিসনুল মুসলিম: ১১",
+      "reference_en": "Sunan Abi Dawud 30 · Jami' at-Tirmidhi 7 · Ibn Majah 300 (Sahih) · Hisn al-Muslim 11",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-toilet-leave.m4a",
+      "chunks": [
+        {
+          "arabic": "غُفْرَانَكَ",
+          "pron_bn": "গুফরা-নাক",
+          "bn": "হে আল্লাহ! আপনার ক্ষমা চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-start",
+      "category_id": "eating_drinking",
+      "hisn_number": 178,
+      "title_bn": "খাওয়া ও পান করার শুরুতে দোয়া",
+      "title_en": "Before Eating or Drinking",
+      "occasion_bn": "ডান হাতে খাবার বা পানি মুখে দেওয়ার আগে পড়ুন",
+      "occasion_en": "Before taking the first bite or sip with the right hand",
+      "arabic_indopak": "بِسْمِ اللَّهِ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ",
+      "transliteration_bn": "বিস্মিল্লা-হ্।",
+      "transliteration_en": "Bismillah.",
+      "translation_bn": "আল্লাহর নামে (শুরু করছি)।",
+      "translation_en": "In the name of Allah.",
+      "virtue_bn": "সহীহ বুখারী ৫৩৭৬: 'হে বৎস! আল্লাহর নাম নাও (বিসমিল্লাহ বলো), ডান হাতে খাও এবং নিজের কাছের দিক থেকে খাও।' বিসমিল্লাহ বললে খাবারে শয়তান অংশ নিতে পারে না (সহীহ মুসলিম ২০১৮)।",
+      "virtue_en": "Sahih al-Bukhari 5376: 'Mention Allah's name, eat with your right hand, and eat from what is nearest to you.' Mentioning Allah keeps Shaytan from sharing the meal (Sahih Muslim 2018).",
+      "reference_bn": "সহীহ বুখারী: ৫৩৭৬ · সহীহ মুসলিম: ২০১৮, ২০২২ · হিসনুল মুসলিম: ১৭৮",
+      "reference_en": "Sahih al-Bukhari 5376 · Sahih Muslim 2018, 2022 · Hisn al-Muslim 178",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "duas/dua-wudu-before.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ",
+          "pron_bn": "বিস্মিল্লা-হ্",
+          "bn": "আল্লাহর নামে (শুরু করছি)"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-forgot",
+      "category_id": "eating_drinking",
+      "hisn_number": 178,
+      "title_bn": "খাওয়ার শুরুতে বিসমিল্লাহ ভুলে গেলে",
+      "title_en": "If You Forget Bismillah Before Eating",
+      "occasion_bn": "খাওয়ার মাঝে হঠাৎ মনে পড়লে তখনই পড়ুন",
+      "occasion_en": "Say immediately whenever you remember mid-meal",
+      "arabic_indopak": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ",
+      "transliteration_bn": "বিস্মিল্লা-হি ফী আওওয়ালিহী ওয়া আ-খিরিহ্।",
+      "transliteration_en": "Bismillahi fi awwalihi wa akhirih.",
+      "translation_bn": "এর শুরুতে ও শেষে আল্লাহর নামে (খাচ্ছি)।",
+      "translation_en": "In the name of Allah at its beginning and at its end.",
+      "virtue_bn": "শুরুতে বিসমিল্লাহ বলতে ভুলে গেলে খাওয়ার মাঝে এই দোয়া পড়লেই খাবারে বরকত ফিরে আসে।",
+      "virtue_en": "If you forget Bismillah at the start, reciting this when you remember restores blessing to the meal.",
+      "reference_bn": "সুনানে আবু দাউদ: ৩৭৬৭ · জামে তিরমিযী: ১৮৫৮ (সহীহ) · হিসনুল মুসলিম: ১৭৮",
+      "reference_en": "Sunan Abi Dawud 3767 · Jami' at-Tirmidhi 1858 (Sahih) · Hisn al-Muslim 178",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-eat-forgot.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ",
+          "pron_bn": "বিস্মিল্লা-হি",
+          "bn": "আল্লাহর নামে"
+        },
+        {
+          "arabic": "فِي أَوَّلِهِ وَآخِرِهِ",
+          "pron_bn": "ফী আওওয়ালিহী ওয়া আ-খিরিহ্",
+          "bn": "এর শুরুতে ও শেষে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-after",
+      "category_id": "eating_drinking",
+      "hisn_number": 180,
+      "title_bn": "খাওয়া শেষ করার পরের দোয়া",
+      "title_en": "After Finishing a Meal",
+      "occasion_bn": "খাওয়া শেষ করেই পড়ুন",
+      "occasion_en": "Recite upon finishing your meal",
+      "arabic_indopak": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "arabic_uthmani": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "transliteration_bn": "আলহামদু লিল্লা-হিল্লাযী আত্ব্‘আমানী হা-যা-, ওয়া রাযাক্বানীহি মিন গাইরি হাওলিম্ মিন্নী ওয়া লা- ক্বুউওয়াহ্।",
+      "transliteration_en": "Alhamdu lillahil-ladhi at'amani hadha, wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+      "translation_bn": "সকল প্রশংসা আল্লাহর জন্য, যিনি আমাকে এই খাবার খাইয়েছেন এবং আমার কোনো কৌশল ও শক্তি ছাড়াই আমাকে এ রিযিক দান করেছেন।",
+      "translation_en": "All praise is for Allah who fed me this and provided it for me without any might or power from myself.",
+      "virtue_bn": "আবু দাউদ ৪০২৩ ও তিরমিযী ৩৪৫৮: যে ব্যক্তি খাওয়ার পর এই দোয়া পড়ে, তার পূর্বের সগীরা গুনাহ মাফ করে দেওয়া হয়।",
+      "virtue_en": "Abu Dawud 4023 & Tirmidhi 3458: Whoever says this after eating has their past minor sins forgiven.",
+      "reference_bn": "সুনানে আবু দাউদ: ৪০২৩ · জামে তিরমিযী: ৩৪৫৮ · ইবনে মাজাহ: ৩২৮৫ (হাসান) · হিসনুল মুসলিম: ১৮০",
+      "reference_en": "Sunan Abi Dawud 4023 · Jami' at-Tirmidhi 3458 · Ibn Majah 3285 (Hasan) · Hisn al-Muslim 180",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-eat-after.m4a",
+      "chunks": [
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا",
+          "pron_bn": "আলহামদু লিল্লা-হিল্লাযী আত্ব্‘আমানী হা-যা-",
+          "bn": "সব প্রশংসা আল্লাহর যিনি আমাকে এটি খাওয়ালেন"
+        },
+        {
+          "arabic": "وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "pron_bn": "ওয়া রাযাক্বানীহি মিন গাইরি হাওলিম্ মিন্নী ওয়া লা- ক্বুউওয়াহ্",
+          "bn": "আমার কোনো শক্তি ও কৌশল ছাড়াই রিযিক দিলেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-milk",
+      "category_id": "eating_drinking",
+      "hisn_number": 179,
+      "title_bn": "দুধ পান করার দোয়া",
+      "title_en": "When Drinking Milk",
+      "occasion_bn": "দুধ পান করার সময় পড়ুন",
+      "occasion_en": "Recite when given milk to drink",
+      "arabic_indopak": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+      "arabic_uthmani": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ وَزِدْنَا مِنْهُ",
+      "transliteration_bn": "আল্লা-হুম্মা বা-রিক লানা- ফীহি ওয়া যিদ্না- মিন্হু।",
+      "transliteration_en": "Allahumma barik lana fihi wa zidna minhu.",
+      "translation_bn": "হে আল্লাহ! এতে আমাদের জন্য বরকত দান করুন এবং আমাদেরকে তা আরও বাড়িয়ে দিন।",
+      "translation_en": "O Allah, bless us in it and give us more of it.",
+      "virtue_bn": "রাসূলুল্লাহ ﷺ বলেছেন: দুধ ছাড়া এমন আর কোনো খাবার নেই যা একাধারে খাদ্য ও পানীয়—উভয়ের কাজ করে।",
+      "virtue_en": "The Prophet (ﷺ) noted that nothing suffices as both food and drink like milk.",
+      "reference_bn": "জামে তিরমিযী: ৩৪৫৫ · সুনানে আবু দাউদ: ৩৭৩০ (হাসান) · হিসনুল মুসলিম: ১৭৯",
+      "reference_en": "Jami' at-Tirmidhi 3455 · Sunan Abi Dawud 3730 (Hasan) · Hisn al-Muslim 179",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-eat-milk.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِيهِ",
+          "pron_bn": "আল্লা-হুম্মা বা-রিক লানা- ফীহি",
+          "bn": "হে আল্লাহ! এতে আমাদের বরকত দিন"
+        },
+        {
+          "arabic": "وَزِدْنَا مِنْهُ",
+          "pron_bn": "ওয়া যিদ্না- মিন্হু",
+          "bn": "এবং তা আরও বাড়িয়ে দিন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-host",
+      "category_id": "eating_drinking",
+      "hisn_number": 182,
+      "title_bn": "মেজবানের (দাওয়াতদাতার) জন্য দোয়া",
+      "title_en": "Guest's Dua for the Host",
+      "occasion_bn": "কারো বাসায় দাওয়াত খেয়ে ওঠার সময় পড়ুন",
+      "occasion_en": "Recite after dining as a guest at someone's home",
+      "arabic_indopak": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+      "arabic_uthmani": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ، وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+      "transliteration_bn": "আল্লা-হুম্মা বা-রিক লাহুম ফীমা- রাযাক্বতাহুম, ওয়াগ্ফির লাহুম ওয়ারহামহুম।",
+      "transliteration_en": "Allahumma barik lahum fima razaqtahum, waghfir lahum warhamhum.",
+      "translation_bn": "হে আল্লাহ! আপনি তাদেরকে যে রিযিক দিয়েছেন তাতে বরকত দান করুন, তাদের ক্ষমা করুন এবং তাদের ওপর রহম করুন।",
+      "translation_en": "O Allah, bless them in what You have provided them, forgive them, and have mercy upon them.",
+      "virtue_bn": "কারো বাড়িতে আতিথেয়তা গ্রহণ করার পর তাঁর জন্য এভাবে দোয়া করা সুন্দর সুন্নত।",
+      "virtue_en": "A noble Sunnah of expressing gratitude to your host after a meal.",
+      "reference_bn": "সহীহ মুসলিম: ২০৪২ · হিসনুল মুসলিম: ১৮২",
+      "reference_en": "Sahih Muslim 2042 · Hisn al-Muslim 182",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-eat-host.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ",
+          "pron_bn": "আল্লা-হুম্মা বা-রিক লাহুম ফীমা- রাযাক্বতাহুম",
+          "bn": "হে আল্লাহ! তাদের রিযিকে বরকত দিন"
+        },
+        {
+          "arabic": "وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+          "pron_bn": "ওয়াগ্ফির লাহুম ওয়ারহামহুম",
+          "bn": "তাদের ক্ষমা করুন ও রহম করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-eat-feed",
+      "category_id": "eating_drinking",
+      "hisn_number": 183,
+      "title_bn": "যে খাওয়ালো বা পানি পান করালো তার জন্য দোয়া",
+      "title_en": "For Someone Who Gives You Food or Drink",
+      "occasion_bn": "কেউ খাবার বা এক গ্লাস পানি এগিয়ে দিলে পড়ুন",
+      "occasion_en": "When someone offers you a meal or a drink",
+      "arabic_indopak": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي، وَاسْقِ مَنْ سَقَانِي",
+      "arabic_uthmani": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي، وَاسْقِ مَنْ سَقَانِي",
+      "transliteration_bn": "আল্লা-হুম্মা আত্ব্‘ইম মান আত্ব্‘আমানী, ওয়াস্ক্বি মান সাক্বা-নী।",
+      "transliteration_en": "Allahumma at'im man at'amani, wasqi man saqani.",
+      "translation_bn": "হে আল্লাহ! যে আমাকে খাওয়ালো আপনি তাকে খাওয়ান, আর যে আমাকে পান করালো আপনি তাকে পান করান।",
+      "translation_en": "O Allah, feed the one who fed me, and give drink to the one who gave me drink.",
+      "virtue_bn": "পরিবারের সদস্য বা বন্ধু কেউ পানি/খাবার এনে দিলে তাঁর জন্য এ ছোট দোয়াটি পড়ুন।",
+      "virtue_en": "A concise Prophetic blessing for anyone who serves you food or water.",
+      "reference_bn": "সহীহ মুসলিম: ২০৫৫ · হিসনুল মুসলিম: ১৮৩",
+      "reference_en": "Sahih Muslim 2055 · Hisn al-Muslim 183",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-eat-feed.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي",
+          "pron_bn": "আল্লা-হুম্মা আত্ব্‘ইম মান আত্ব্‘আমানী",
+          "bn": "হে আল্লাহ! যে আমাকে খাওয়ালো তাকে খাওয়ান"
+        },
+        {
+          "arabic": "وَاسْقِ مَنْ سَقَانِي",
+          "pron_bn": "ওয়াস্ক্বি মান সাক্বা-নী",
+          "bn": "আর যে আমাকে পান করালো তাকে পান করান"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-cloth-wear",
+      "category_id": "dressing",
+      "hisn_number": 5,
+      "title_bn": "পোশাক পরার দোয়া",
+      "title_en": "When Putting on Clothes",
+      "occasion_bn": "প্রতিদিন জামা-কাপড় পরার সময় (ডান দিক থেকে শুরু করে) পড়ুন",
+      "occasion_en": "Recite when getting dressed (starting from the right side)",
+      "arabic_indopak": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "arabic_uthmani": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      "transliteration_bn": "আলহামদু লিল্লা-হিল্লাযী কাসা-নী হা-যাস্ সাওবা ওয়া রাযাক্বানীহি মিন গাইরি হাওলিম্ মিন্নী ওয়া লা- ক্বুউওয়াহ্।",
+      "transliteration_en": "Alhamdu lillahil-ladhi kasani hadhath-thawba wa razaqanihi min ghayri hawlin minni wa la quwwah.",
+      "translation_bn": "সকল প্রশংসা আল্লাহর জন্য, যিনি আমাকে এই পোশাক পরিয়েছেন এবং আমার কোনো কৌশল ও শক্তি ছাড়াই আমাকে এটি দান করেছেন।",
+      "translation_en": "All praise is for Allah who has clothed me with this garment and provided it for me without any might or power from myself.",
+      "virtue_bn": "আবু দাউদ ৪০২৩: যে ব্যক্তি পোশাক পরার সময় এ দোয়া পড়ে, তার পূর্বের সগীরা গুনাহ মাফ করে দেওয়া হয়।",
+      "virtue_en": "Abu Dawud 4023: Whoever recites this when wearing a garment has their past minor sins forgiven.",
+      "reference_bn": "সুনানে আবু দাউদ: ৪০২৩ · জামে তিরমিযী: ৩৪৫৮ (হাসান) · হিসনুল মুসলিম: ৫",
+      "reference_en": "Sunan Abi Dawud 4023 · Jami' at-Tirmidhi 3458 (Hasan) · Hisn al-Muslim 5",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-cloth-wear.m4a",
+      "chunks": [
+        {
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا الثَّوْبَ",
+          "pron_bn": "আলহামদু লিল্লা-হিল্লাযী কাসা-নী হা-যাস্ সাওবা",
+          "bn": "সব প্রশংসা আল্লাহর যিনি আমাকে এ পোশাক পরালেন"
+        },
+        {
+          "arabic": "وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+          "pron_bn": "ওয়া রাযাক্বানীহি মিন গাইরি হাওলিম্ মিন্নী ওয়া লা- ক্বুউওয়াহ্",
+          "bn": "আমার কোনো শক্তি ও কৌশল ছাড়াই এটি দান করলেন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-cloth-new",
+      "category_id": "dressing",
+      "hisn_number": 6,
+      "title_bn": "নতুন পোশাক পরার দোয়া",
+      "title_en": "When Wearing a New Garment",
+      "occasion_bn": "নতুন জামা, জুতা বা পাগড়ি প্রথমবার পরার সময় পড়ুন",
+      "occasion_en": "When putting on a brand new garment for the first time",
+      "arabic_indopak": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+      "arabic_uthmani": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+      "transliteration_bn": "আল্লা-হুম্মা লাকাল হামদু আন্তা কাসাওতানীহি, আস্আলুকা মিন খাইরিহী ওয়া খাইরি মা- সুনি‘আ লাহু, ওয়া আ‘ঊযু বিকা মিন শাররিহী ওয়া শাররি মা- সুনি‘আ লাহু।",
+      "transliteration_en": "Allahumma lakal-hamdu anta kasawtanihi, as'aluka min khayrihi wa khayri ma suni'a lahu, wa a'udhu bika min sharrihi wa sharri ma suni'a lahu.",
+      "translation_bn": "হে আল্লাহ! সমস্ত প্রশংসা আপনারই, আপনি আমাকে এটি পরিয়েছেন। আমি আপনার কাছে এর কল্যাণ ও এটি যে উদ্দেশ্যে তৈরি হয়েছে তার কল্যাণ প্রার্থনা করছি; এবং এর অনিষ্ট ও যে উদ্দেশ্যে এটি তৈরি হয়েছে তার অনিষ্ট থেকে আশ্রয় চাইছি।",
+      "translation_en": "O Allah, to You belongs all praise, You have clothed me with it. I ask You for its goodness and the goodness of what it was made for, and I seek refuge in You from its evil and the evil of what it was made for.",
+      "virtue_bn": "রাসূলুল্লাহ ﷺ নতুন কোনো পোশাক পরলে এই দোয়া পড়তেন।",
+      "virtue_en": "Whenever the Prophet (ﷺ) put on a new garment, he recited this dua.",
+      "reference_bn": "সুনানে আবু দাউদ: ৪০২০ · জামে তিরমিযী: ১৭৬৭ (সহীহ) · হিসনুল মুসলিম: ৬",
+      "reference_en": "Sunan Abi Dawud 4020 · Jami' at-Tirmidhi 1767 (Sahih) · Hisn al-Muslim 6",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-cloth-new.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ",
+          "pron_bn": "আল্লা-হুম্মা লাকাল হামদু আন্তা কাসাওতানীহি",
+          "bn": "হে আল্লাহ! সব প্রশংসা আপনার, আপনি এটি পরিয়েছেন"
+        },
+        {
+          "arabic": "أَسْأَلُكَ مِنْ خَيْرِهِ وَخَيْرِ مَا صُنِعَ لَهُ",
+          "pron_bn": "আস্আলুকা মিন খাইরিহী ওয়া খাইরি মা- সুনি‘আ লাহু",
+          "bn": "এর কল্যাণ ও যেজন্য তৈরি হয়েছে তার কল্যাণ চাই"
+        },
+        {
+          "arabic": "وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
+          "pron_bn": "ওয়া আ‘ঊযু বিকা মিন শাররিহী ওয়া শাররি মা- সুনি‘আ লাহু",
+          "bn": "এবং এর ও এর উদ্দেশ্যের অনিষ্ট থেকে আশ্রয় চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-cloth-other",
+      "category_id": "dressing",
+      "hisn_number": 8,
+      "title_bn": "কাউকে নতুন পোশাক পরতে দেখলে দোয়া",
+      "title_en": "For Someone Wearing New Clothes",
+      "occasion_bn": "পরিবার বা বন্ধুকে নতুন পোশাকে দেখলে এই দোয়া করুন",
+      "occasion_en": "Say when you see someone wearing a new garment",
+      "arabic_indopak": "اِلْبَسْ جَدِيدًا، وَعِشْ حَمِيدًا، وَمُتْ شَهِيدًا",
+      "arabic_uthmani": "اِلْبَسْ جَدِيدًا، وَعِشْ حَمِيدًا، وَمُتْ شَهِيدًا",
+      "transliteration_bn": "ইল্বাস্ জাদীদান, ওয়া ‘ইশ্ হামীদান, ওয়া মুত্ শাহীদান।",
+      "transliteration_en": "Ilbas jadidan, wa 'ish hamidan, wa mut shahidan.",
+      "translation_bn": "নতুন পোশাক পরো, প্রশংসিত জীবন যাপন করো এবং শহীদী মৃত্যু লাভ করো।",
+      "translation_en": "Wear new clothes, live a praiseworthy life, and die as a martyr.",
+      "virtue_bn": "রাসূলুল্লাহ ﷺ উমর (রা.)-কে নতুন সাদা জামা পরতে দেখে এ সুন্দর দোয়া করেছিলেন।",
+      "virtue_en": "The Prophet (ﷺ) made this joyful dua when seeing Umar (RA) in a new white garment.",
+      "reference_bn": "সুনানে ইবনে মাজাহ: ৩৫৫৮ (সহীহ) · হিসনুল মুসলিম: ৮",
+      "reference_en": "Sunan Ibn Majah 3558 (Sahih) · Hisn al-Muslim 8",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-cloth-other.m4a",
+      "chunks": [
+        {
+          "arabic": "اِلْبَسْ جَدِيدًا",
+          "pron_bn": "ইল্বাস্ জাদীদান",
+          "bn": "নতুন পোশাক পরো"
+        },
+        {
+          "arabic": "وَعِشْ حَمِيدًا، وَمُتْ شَهِيدًا",
+          "pron_bn": "ওয়া ‘ইশ্ হামীদান, ওয়া মুত্ শাহীদান",
+          "bn": "প্রশংসিত জীবন যাপন করো ও শহীদী মৃত্যু লাভ করো"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-cloth-undress",
+      "category_id": "dressing",
+      "hisn_number": 9,
+      "title_bn": "পোশাক খোলার সময় বিসমিল্লাহ",
+      "title_en": "When Undressing / Changing Clothes",
+      "occasion_bn": "কাপড় খোলার বা পরিবর্তন করার আগে পড়ুন",
+      "occasion_en": "Say before taking off or changing clothes",
+      "arabic_indopak": "بِسْمِ اللَّهِ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ",
+      "transliteration_bn": "বিস্মিল্লা-হ্।",
+      "transliteration_en": "Bismillah.",
+      "translation_bn": "আল্লাহর নামে।",
+      "translation_en": "In the name of Allah.",
+      "virtue_bn": "জামে তিরমিযী ৬০৬: আদম সন্তানের লজ্জাস্থান ও জিনদের চোখের মাঝে পর্দা হলো পোশাক খোলার বা টয়লেটে ঢোকার সময় 'বিসমিল্লাহ' বলা।",
+      "virtue_en": "Jami' at-Tirmidhi 606: The screen between the eyes of the jinn and a person's nakedness is saying 'Bismillah'.",
+      "reference_bn": "জামে তিরমিযী: ৬০৬ (সহীহ) · হিসনুল মুসলিম: ৯",
+      "reference_en": "Jami' at-Tirmidhi 606 (Sahih) · Hisn al-Muslim 9",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "duas/dua-wudu-before.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ",
+          "pron_bn": "বিস্মিল্লা-হ্",
+          "bn": "আল্লাহর নামে (পর্দা ও হেফাজতের জন্য)"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-home-leave",
+      "category_id": "home_entry_exit",
+      "hisn_number": 16,
+      "title_bn": "ঘর থেকে বের হওয়ার মূল দোয়া",
+      "title_en": "When Leaving the Home",
+      "occasion_bn": "অফিস, স্কুল, বাজার বা যেকোনো কাজে ঘর থেকে বের হওয়ার সময় পড়ুন",
+      "occasion_en": "Recite every time you step out of your house",
+      "arabic_indopak": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "transliteration_bn": "বিস্মিল্লা-হি তাওয়াক্কালতু ‘আলাল্লা-হি, ওয়া লা- হাওলা ওয়া লা- ক্বুউওয়াতা ইল্লা- বিল্লা-হ্।",
+      "transliteration_en": "Bismillahi, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah.",
+      "translation_bn": "আল্লাহর নামে (বের হচ্ছি), আল্লাহর ওপরই ভরসা করলাম। আর আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই।",
+      "translation_en": "In the name of Allah, I place my trust in Allah, and there is no might nor power except with Allah.",
+      "virtue_bn": "আবু দাউদ ৫০৯৫ ও তিরমিযী ৩৪২৬: এটি পড়লে ফেরেশতা বলে—'তুমি হেদায়াতপ্রাপ্ত, যথেষ্টকৃত ও সুরক্ষিত হয়েছ', আর শয়তান তার থেকে দূরে সরে যায়।",
+      "virtue_en": "Abu Dawud 5095 & Tirmidhi 3426: It is announced to you: 'You are guided, sufficed, and protected,' and Shaytan turns away from you.",
+      "reference_bn": "সুনানে আবু দাউদ: ৫০৯৫ · জামে তিরমিযী: ৩৪২৬ (সহীহ) · হিসনুল মুসলিম: ১৬",
+      "reference_en": "Sunan Abi Dawud 5095 · Jami' at-Tirmidhi 3426 (Sahih) · Hisn al-Muslim 16",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-home-leave.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ",
+          "pron_bn": "বিস্মিল্লা-হি তাওয়াক্কালতু ‘আলাল্লা-হি",
+          "bn": "আল্লাহর নামে, আল্লাহর ওপরই ভরসা করলাম"
+        },
+        {
+          "arabic": "وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          "pron_bn": "ওয়া লা- হাওলা ওয়া লা- ক্বুউওয়াতা ইল্লা- বিল্লা-হ্",
+          "bn": "আল্লাহর সাহায্য ছাড়া কোনো শক্তি ও সামর্থ্য নেই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-home-protect",
+      "category_id": "home_entry_exit",
+      "hisn_number": 17,
+      "title_bn": "ঘর থেকে বের হওয়ার সময় সার্বিক নিরাপত্তার দোয়া",
+      "title_en": "Protection From Error & Injustice Upon Leaving",
+      "occasion_bn": "ঘর থেকে বের হয়ে পথে-ঘাটে সব ধরনের বিপদ ও ভুল থেকে বাঁচার দোয়া",
+      "occasion_en": "Seeking protection from straying, erring, or oppression outside",
+      "arabic_indopak": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",
+      "arabic_uthmani": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",
+      "transliteration_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা আন আদ্বিল্লা আও উদ্বাল্লা, আও আযিল্লা আও উযাল্লা, আও আয্লিমা আও উয্লামা, আও আজহালা আও ইউজহালা ‘আলাইয়্যা।",
+      "transliteration_en": "Allahumma inni a'udhu bika an adilla aw udalla, aw azilla aw uzalla, aw azlima aw uzlama, aw ajhala aw yujhala 'alayya.",
+      "translation_bn": "হে আল্লাহ! আমি আপনার কাছে আশ্রয় চাই—আমি যেন পথভ্রষ্ট না হই বা অন্যকে পথভ্রষ্ট না করি, পদস্খলিত না হই বা অন্যকে পদস্খলিত না করি, জুলুম না করি বা মজলুম না হই, এবং অজ্ঞতাসুলভ আচরণ না করি বা আমার সাথে তা করা না হয়।",
+      "translation_en": "O Allah, I seek refuge in You lest I stray or be led astray, slip or be made to slip, oppress or be oppressed, or behave ignorantly or be treated ignorantly.",
+      "virtue_bn": "উম্মে সালামা (রা.) বলেন: রাসূলুল্লাহ ﷺ যখনই ঘর থেকে বের হতেন, আকাশের দিকে তাকিয়ে এই দোয়া পড়তেন।",
+      "virtue_en": "Umm Salamah (RA) reported that whenever the Prophet (ﷺ) left his home, he recited this comprehensive prayer.",
+      "reference_bn": "সুনানে আবু দাউদ: ৫০৯৪ · জামে তিরমিযী: ৩৪২৭ · ইবনে মাজাহ: ৩৮৮৪ (সহীহ) · হিসনুল মুসলিম: ১৭",
+      "reference_en": "Sunan Abi Dawud 5094 · Jami' at-Tirmidhi 3427 · Ibn Majah 3884 (Sahih) · Hisn al-Muslim 17",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-home-protect.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ",
+          "pron_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা আন আদ্বিল্লা আও উদ্বাল্লা",
+          "bn": "আশ্রয় চাই পথভ্রষ্ট হওয়া বা করার থেকে"
+        },
+        {
+          "arabic": "أَوْ أَزِلَّ أَوْ أُزَلَّ",
+          "pron_bn": "আও আযিল্লা আও উযাল্লা",
+          "bn": "অথবা পদস্খলিত হওয়া বা করার থেকে"
+        },
+        {
+          "arabic": "أَوْ أَظْلِمَ أَوْ أُظْلَمَ",
+          "pron_bn": "আও আয্লিমা আও উয্লামা",
+          "bn": "অথবা জুলুম করা বা মজলুম হওয়া থেকে"
+        },
+        {
+          "arabic": "أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",
+          "pron_bn": "আও আজহালা আও ইউজহালা ‘আলাইয়্যা",
+          "bn": "অথবা মূর্খতা করা বা আমার সাথে মূর্খতা হওয়া থেকে"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-home-enter",
+      "category_id": "home_entry_exit",
+      "hisn_number": 18,
+      "title_bn": "ঘরে প্রবেশের সহীহ সুন্নত (বিসমিল্লাহ ও সালাম)",
+      "title_en": "Entering the Home (Bismillah & Salam)",
+      "occasion_bn": "ঘরে ঢোকার সময় আল্লাহর নাম নিন ও পরিবারের সবাইকে সালাম দিন",
+      "occasion_en": "Mention Allah's name and greet your household with Salam",
+      "arabic_indopak": "بِسْمِ اللَّهِ، السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ، السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+      "transliteration_bn": "বিস্মিল্লা-হ্ — আস্-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহ্।",
+      "transliteration_en": "Bismillah — As-salamu 'alaykum wa rahmatullahi wa barakatuh.",
+      "translation_bn": "আল্লাহর নামে (প্রবেশ করছি) — আপনাদের ওপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক।",
+      "translation_en": "In the name of Allah — Peace, mercy, and blessings of Allah be upon you.",
+      "virtue_bn": "সহীহ মুসলিম ২০১৮: যে ব্যক্তি ঘরে প্রবেশের সময় ও খাওয়ার সময় আল্লাহর নাম স্মরণ করে, শয়তান বলে—'আজ রাতে তোমাদের এখানে থাকার জায়গা ও খাবার কোনোটিই নেই।' (সূরা আন-নূর ২৪:৬১ অনুযায়ী ঘরে ঢুকে সালাম দেওয়া বরকতের কারণ।)",
+      "virtue_en": "Sahih Muslim 2018: When a person mentions Allah upon entering home and eating, Shaytan says, 'You have no lodging and no dinner tonight.' Greeting with Salam brings blessing (Quran 24:61).",
+      "reference_bn": "সহীহ মুসলিম: ২০১৮ · সূরা আন-নূর ২৪:৬১ · জামে তিরমিযী: ২৬৯৮ (সহীহ)",
+      "reference_en": "Sahih Muslim 2018 · Quran 24:61 · Jami' at-Tirmidhi 2698 (Sahih)",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "duas/phrase-salam.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ",
+          "pron_bn": "বিস্মিল্লা-হ্",
+          "bn": "আল্লাহর নামে প্রবেশ"
+        },
+        {
+          "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ",
+          "pron_bn": "আস্-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহ্",
+          "bn": "আপনাদের ওপর শান্তি, আল্লাহর রহমত ও বরকত বর্ষিত হোক"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false,
+      "fiqh_note_bn": "হাদীস যাচাই নোট: সুনানে আবু দাউদ ৫০৯৬-এর বর্ধিত শব্দ ('বিসমিল্লাহি ওয়ালাজনা...')-এর সনদকে অনেক মুহাদ্দিস (যেমন শাইখ আলবানী) দুর্বল/যঈফ বলেছেন। তাই এখানে শতভাগ সহীহ (সহীহ মুসলিম ২০১৮ ও সূরা নূর ২৪:৬১)-এর আমলটি দেওয়া হয়েছে।",
+      "fiqh_note_en": "Verification note: The extended wording in Abu Dawud 5096 ('Bismillahi walajna...') has an interrupted chain graded weak by several hadith scholars, so MUQIME prioritizes the 100% Sahih practice from Sahih Muslim 2018 & Quran 24:61."
+    },
+    {
+      "id": "dd-travel-mount",
+      "category_id": "travel_market",
+      "hisn_number": 206,
+      "title_bn": "যানবাহনে (গাড়ি, বাস, ট্রেন, প্লেন) ওঠার দোয়া",
+      "title_en": "When Boarding Any Vehicle or Transport",
+      "occasion_bn": "যেকোনো যানবাহনে উঠে বসার সময় পড়ুন",
+      "occasion_en": "Recite whenever boarding a car, bus, train, boat, or plane",
+      "arabic_indopak": "بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "arabic_uthmani": "بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، الْحَمْدُ لِلَّهِ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "transliteration_bn": "বিস্মিল্লা-হি, ওয়ালহামদু লিল্লা-হ। সুবহা-নাল্লাযী সাখ্খারা লানা- হা-যা- ওয়া মা- কুন্না- লাহু মুক্বরিনীন, ওয়া ইন্না- ইলা- রাব্বিনা- লামুনক্বালিবূন। আলহামদু লিল্লা-হ (৩ বার), আল্লা-হু আকবার (৩ বার)। সুবহা-নাকাল্লা-হুম্মা ইন্নী যালামতু নাফসী ফাগ্ফির লী, ফাইন্নাহু লা- ইয়াগ্ফিরুয্ যুনূবা ইল্লা- আন্তা।",
+      "transliteration_en": "Bismillahi wal-hamdu lillah. Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun. Alhamdu lillah (3x), Allahu Akbar (3x). Subhanaka Allahumma inni zalamtu nafsi faghfir li, fa innahu la yaghfirudh-dhunuba illa anta.",
+      "translation_bn": "আল্লাহর নামে ও সকল প্রশংসা আল্লাহর। পবিত্র সেই সত্তা যিনি আমাদের জন্য এটিকে বশীভূত করে দিয়েছেন, অথচ আমরা একে বশ করতে সক্ষম ছিলাম না। নিশ্চয়ই আমরা আমাদের রবের কাছে ফিরে যাবো। আলহামদুলিল্লাহ (৩ বার), আল্লাহু আকবার (৩ বার)। হে আল্লাহ! আপনি পবিত্র, আমি নিজের ওপর জুলুম করেছি—আমাকে ক্ষমা করুন; আপনি ছাড়া গুনাহ ক্ষমা করার আর কেউ নেই।",
+      "translation_en": "In the name of Allah and all praise is for Allah. Glory be to Him who has subjected this to us, and we could never have had it by our efforts. Indeed, to our Lord we shall return. Alhamdulillah (3x), Allahu Akbar (3x). Glory be to You, O Allah, I have wronged myself so forgive me, for none forgives sins except You.",
+      "virtue_bn": "আলী (রা.) থেকে বর্ণিত—পা রাখার সময় 'বিসমিল্লাহ', বসে 'আলহামদুলিল্লাহ' তারপর এ দোয়া পড়া সহীহ সুন্নত।",
+      "virtue_en": "Narrated by Ali (RA): Say Bismillah when stepping on, Alhamdulillah upon sitting, then this supplication.",
+      "reference_bn": "সূরা যুখরুফ ৪৩:১৩–১৪ · আবু দাউদ: ২৬০২ · তিরমিযী: ৩৪৪৬ (সহীহ) · হিসনুল মুসলিম: ২০৬",
+      "reference_en": "Quran 43:13-14 · Sunan Abi Dawud 2602 · Tirmidhi 3446 (Sahih) · Hisn al-Muslim 206",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-travel-mount.m4a",
+      "chunks": [
+        {
+          "arabic": "بِسْمِ اللَّهِ، وَالْحَمْدُ لِلَّهِ",
+          "pron_bn": "বিস্মিল্লা-হি, ওয়ালহামদু লিল্লা-হ",
+          "bn": "আল্লাহর নামে ও সব প্রশংসা আল্লাহর"
+        },
+        {
+          "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ",
+          "pron_bn": "সুবহা-নাল্লাযী সাখ্খারা লানা- হা-যা- ওয়া মা- কুন্না- লাহু মুক্বরিনীন",
+          "bn": "পবিত্র তিনি যিনি এটিকে আমাদের বশীভূত করেছেন"
+        },
+        {
+          "arabic": "وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",
+          "pron_bn": "ওয়া ইন্না- ইলা- রাব্বিনা- লামুনক্বালিবূন",
+          "bn": "আর আমরা আমাদের রবের কাছেই ফিরে যাবো"
+        },
+        {
+          "arabic": "سُبْحَانَكَ اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "pron_bn": "সুবহা-নাকাল্লা-হুম্মা ইন্নী যালামতু নাফসী ফাগ্ফির লী, ফাইন্নাহু লা- ইয়াগ্ফিরুয্ যুনূবা ইল্লা- আন্তা",
+          "bn": "আপনি পবিত্র, আমি নিজের ওপর জুলুম করেছি—আমাকে ক্ষমা করুন"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-travel-full",
+      "category_id": "travel_market",
+      "hisn_number": 207,
+      "title_bn": "পূর্ণ সফর দোয়া (দূরপাল্লার যাত্রা)",
+      "title_en": "Complete Travel Supplication",
+      "occasion_bn": "যেকোনো সফরের উদ্দেশ্যে যাত্রা শুরু করার সময় পড়ুন",
+      "occasion_en": "Recite when departing on a journey",
+      "arabic_indopak": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "arabic_uthmani": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "transliteration_bn": "আল্লা-হু আকবার (৩ বার)। সুবহা-নাল্লাযী সাখ্খারা লানা- হা-যা- ওয়া মা- কুন্না- লাহু মুক্বরিনীন, ওয়া ইন্না- ইলা- রাব্বিনা- লামুনক্বালিবূন। আল্লা-হুম্মা ইন্না- নাস্আলুকা ফী সাফারিনা- হা-যাল বিররা ওয়াত্ তাক্বওয়া-, ওয়া মিনাল ‘আমালি মা- তারদ্বা-। আল্লা-হুম্মা হাউউইন ‘আলাইনা- সাফারানা- হা-যা- ওয়াত্ব্বি ‘আন্না- বু‘দাহু। আল্লা-হুম্মা আন্তাস্ সা-হিবু ফিস্ সাফারি ওয়াল খালীফাতু ফিল আহ্ল। আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিন ওয়া‘ছা-ইস্ সাফারি, ওয়া কাআ-বাতিল মানযারি, ওয়া সূইল মুনক্বালাবি ফিল মা-লি ওয়াল আহ্ল।",
+      "transliteration_en": "Allahu Akbar (3x). Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun. Allahumma inna nas'aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda. Allahumma hawwin 'alayna safarana hadha watwi 'anna bu'dah. Allahumma antas-sahibu fis-safari wal-khalifatu fil-ahl. Allahumma inni a'udhu bika min wa'tha'is-safari, wa ka'abatil-manzari, wa su'il-munqalabi fil-mali wal-ahl.",
+      "translation_bn": "আল্লাহ সর্বশ্রেষ্ঠ (৩ বার)। পবিত্র তিনি যিনি এটিকে আমাদের বশীভূত করেছেন... হে আল্লাহ! আমরা এই সফরে আপনার কাছে কল্যাণ, তাকওয়া ও আপনার সন্তুষ্টিমূলক আমল চাই। হে আল্লাহ! আমাদের এই সফর সহজ করে দিন এবং এর দূরত্ব কমিয়ে দিন। হে আল্লাহ! আপনিই সফরের সাথী এবং পরিবারের তত্ত্বাবধায়ক। হে আল্লাহ! আমি আপনার আশ্রয় চাই সফরের কষ্ট, দুঃখজনক দৃশ্য এবং সম্পদ ও পরিবারে মন্দ প্রত্যাবর্তন থেকে।",
+      "translation_en": "Allah is the Greatest (3x). Glory be to Him who subjected this to us... O Allah, we ask You in this journey for righteousness, piety, and deeds pleasing to You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion in travel and the Guardian over the family. O Allah, I seek refuge in You from the hardships of travel, distressing sights, and an ill return to wealth and family.",
+      "virtue_bn": "সফরের শুরুতে নিরাপত্তা, সহজতা এবং বাড়িতে রেখে যাওয়া পরিবারের হেফাজতের জন্য সর্বশ্রেষ্ঠ সহীহ দোয়া।",
+      "virtue_en": "The premier Sahih travel dua asking for ease, safety, and protection of the family left behind.",
+      "reference_bn": "সহীহ মুসলিম: ১৩৪২ · হিসনুল মুসলিম: ২০৭",
+      "reference_en": "Sahih Muslim 1342 · Hisn al-Muslim 207",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-travel-full.m4a",
+      "chunks": [
+        {
+          "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ",
+          "pron_bn": "আল্লা-হু আকবার (৩), সুবহা-নাল্লাযী সাখ্খারা লানা- হা-যা-...",
+          "bn": "আল্লাহ মহান (৩), পবিত্র তিনি যিনি এটিকে বশীভূত করেছেন ও তাঁর কাছেই প্রত্যাবর্তন"
+        },
+        {
+          "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى",
+          "pron_bn": "আল্লা-হুম্মা ইন্না- নাস্আলুকা ফী সাফারিনা- হা-যাল বিররা ওয়াত্ তাক্বওয়া-, ওয়া মিনাল ‘আমালি মা- তারদ্বা-",
+          "bn": "এই সফরে কল্যাণ, তাকওয়া ও আপনার পছন্দনীয় আমল চাই"
+        },
+        {
+          "arabic": "اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ",
+          "pron_bn": "আল্লা-হুম্মা হাউউইন ‘আলাইনা- সাফারানা- হা-যা- ওয়াত্ব্বি ‘আন্না- বু‘দাহু, আল্লা-হুম্মা আন্তাস্ সা-হিবু ফিস্ সাফারি ওয়াল খালীফাতু ফিল আহ্ল",
+          "bn": "সফর সহজ ও দূরত্ব কম করুন; আপনিই সফরের সাথী ও পরিবারের অভিভাবক"
+        },
+        {
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+          "pron_bn": "আল্লা-হুম্মা ইন্নী আ‘ঊযু বিকা মিন ওয়া‘ছা-ইস্ সাফারি, ওয়া কাআ-বাতিল মানযারি, ওয়া সূইল মুনক্বালাবি ফিল মা-লি ওয়াল আহ্ল",
+          "bn": "সফরের কষ্ট, দুঃখজনক দৃশ্য ও পরিবার-সম্পদে অশুভ প্রত্যাবর্তন থেকে আশ্রয় চাই"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-travel-return",
+      "category_id": "travel_market",
+      "hisn_number": 217,
+      "title_bn": "সফর থেকে ফিরে আসার দোয়া",
+      "title_en": "Upon Returning From a Journey",
+      "occasion_bn": "সফর শেষে বাড়ির পথে ফেরার সময় পড়ুন",
+      "occasion_en": "Recite when returning home from a trip",
+      "arabic_indopak": "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+      "arabic_uthmani": "آيِبُونَ، تَائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+      "transliteration_bn": "আ-য়িবূনা, তা-ইবূনা, ‘আ-বিদূনা, লিরাব্বিনা- হা-মিদূন।",
+      "transliteration_en": "Ayibuna, ta'ibuna, 'abiduna, li-Rabbina hamidun.",
+      "translation_bn": "আমরা প্রত্যাবর্তনকারী, তাওবাকারী, ইবাদতকারী এবং আমাদের রবের প্রশংসাকারী।",
+      "translation_en": "Returning, repenting, worshipping, and praising our Lord.",
+      "virtue_bn": "সফর থেকে ফেরার পথে সফর দোয়ার সাথে এই ৪টি সুন্দর শব্দ যোগ করা রাসূলুল্লাহ ﷺ-এর নিয়মিত আমল ছিল।",
+      "virtue_en": "The Prophet (ﷺ) added these four rhythmic words to the travel supplication whenever returning home.",
+      "reference_bn": "সহীহ বুখারী: ১৭৯৭ · সহীহ মুসলিম: ১৩৪২ · হিসনুল মুসলিম: ২০৭, ২১৭",
+      "reference_en": "Sahih al-Bukhari 1797 · Sahih Muslim 1342 · Hisn al-Muslim 207, 217",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-travel-return.m4a",
+      "chunks": [
+        {
+          "arabic": "آيِبُونَ، تَائِبُونَ",
+          "pron_bn": "আ-য়িবূনা, তা-ইবূনা",
+          "bn": "আমরা প্রত্যাবর্তনকারী ও তাওবাকারী"
+        },
+        {
+          "arabic": "عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+          "pron_bn": "‘আ-বিদূনা, লিরাব্বিনা- হা-মিদূন",
+          "bn": "ইবাদতকারী ও আমাদের রবের প্রশংসাকারী"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-market-enter",
+      "category_id": "travel_market",
+      "hisn_number": 209,
+      "title_bn": "বাজার বা শপিং মলে প্রবেশের দোয়া",
+      "title_en": "When Entering a Marketplace",
+      "occasion_bn": "বাজার, দোকান বা ব্যস্ত শপিং মলে প্রবেশের সময় পড়ুন",
+      "occasion_en": "Recite when entering a market or shopping area",
+      "arabic_indopak": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "arabic_uthmani": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ، بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+      "transliteration_bn": "লা- ইলা-হা ইল্লাল্লা-হু ওয়াহ্দাহু লা- শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ইউহ্য়ী ওয়া ইউমীতু, ওয়া হুওয়া হাইয়্যুল্ লা- ইয়ামূতু, বিয়াদিহিল খাইরু, ওয়া হুওয়া ‘আলা- কুল্লি শাই-ইন ক্বাদীর।",
+      "transliteration_en": "La ilaha illallahu wahdahu la sharika lahu, lahul-mulku wa lahul-hamdu, yuhyi wa yumitu, wa huwa hayyun la yamutu, biyadihil-khayru, wa huwa 'ala kulli shay'in qadir.",
+      "translation_bn": "আল্লাহ ছাড়া কোনো সত্য মাবূদ নেই, তিনি এক, তাঁর কোনো শরীক নেই। রাজত্ব ও সমস্ত প্রশংসা তাঁরই। তিনি জীবন দেন ও মৃত্যু দেন, আর তিনি চিরঞ্জীব—কখনো মৃত্যুবরণ করবেন না। তাঁরই হাতে সকল কল্যাণ এবং তিনি সবকিছুর ওপর সর্বশক্তিমান।",
+      "translation_en": "None has the right to be worshipped except Allah alone, without partner. To Him belongs dominion and praise. He gives life and causes death, and He is Ever-Living and never dies. In His hand is all good, and He is over all things capable.",
+      "virtue_bn": "বাজারের কোলাহল ও দুনিয়াবী ব্যস্ততার মাঝে আল্লাহকে স্মরণ করার বিরাট ফজিলত তিরমিযী ৩৪২৮ ও ইবনে মাজাহ ২২৩৫-এ বর্ণিত হয়েছে।",
+      "virtue_en": "Remembering Allah amid the bustle and heedlessness of the marketplace carries immense reward (Tirmidhi 3428, Ibn Majah 2235).",
+      "reference_bn": "জামে তিরমিযী: ৩৪২৮ · সুনানে ইবনে মাজাহ: ২২৩৫ (হাসান) · হিসনুল মুসলিম: ২০৯",
+      "reference_en": "Jami' at-Tirmidhi 3428 · Sunan Ibn Majah 2235 (Hasan) · Hisn al-Muslim 209",
+      "grading": "hasan",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-market-enter.m4a",
+      "chunks": [
+        {
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ",
+          "pron_bn": "লা- ইলা-হা ইল্লাল্লা-হু ওয়াহ্দাহু লা- শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু",
+          "bn": "আল্লাহ ছাড়া মাবূদ নেই, তিনি এক, রাজত্ব ও প্রশংসা তাঁরই"
+        },
+        {
+          "arabic": "يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ",
+          "pron_bn": "ইউহ্য়ী ওয়া ইউমীতু, ওয়া হুওয়া হাইয়্যুল্ লা- ইয়ামূতু",
+          "bn": "তিনি জীবন ও মৃত্যু দেন, তিনি চিরঞ্জীব কখনো মরেন না"
+        },
+        {
+          "arabic": "بِيَدِهِ الْخَيْرُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          "pron_bn": "বিয়াদিহিল খাইরু, ওয়া হুওয়া ‘আলা- কুল্লি শাই-ইন ক্বাদীর",
+          "bn": "তাঁর হাতেই সব কল্যাণ ও তিনি সর্বশক্তিমান"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-farewell-resident",
+      "category_id": "travel_market",
+      "hisn_number": 212,
+      "title_bn": "মুসাফিরকে বিদায় দেওয়ার সময় দোয়া",
+      "title_en": "Bidding Farewell to a Traveler",
+      "occasion_bn": "কেউ সফরে বের হলে তাঁকে বিদায় জানানোর সময় পড়ুন",
+      "occasion_en": "Recite for someone who is setting out on a journey",
+      "arabic_indopak": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
+      "arabic_uthmani": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
+      "transliteration_bn": "আস্তাওদি‘উল্লা-হা দীনাকা, ওয়া আমা-নাতাকা, ওয়া খাওয়া-তীমা ‘আমালিক।",
+      "transliteration_en": "Astawdi'ullaha dinaka, wa amanataka, wa khawatima 'amalik.",
+      "translation_bn": "আমি তোমার দ্বীন, তোমার আমানত (পরিবার ও সম্পদ) এবং তোমার শেষ আমলসমূহকে আল্লাহর হেফাজতে সোপর্দ করলাম।",
+      "translation_en": "I entrust to Allah your religion, your trusts (family and safety), and the final outcomes of your deeds.",
+      "virtue_bn": "আবদুল্লাহ ইবনে উমর (রা.) বলতেন: রাসূলুল্লাহ ﷺ আমাদেরকে ঠিক এভাবেই বিদায় জানাতেন।",
+      "virtue_en": "Ibn Umar (RA) used to say: 'This is exactly how the Messenger of Allah (ﷺ) would bid us farewell.'",
+      "reference_bn": "জামে তিরমিযী: ৩৪৪৩ · সুনানে আবু দাউদ: ২৬০০ (সহীহ) · হিসনুল মুসলিম: ২১২",
+      "reference_en": "Jami' at-Tirmidhi 3443 · Sunan Abi Dawud 2600 (Sahih) · Hisn al-Muslim 212",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-farewell-resident.m4a",
+      "chunks": [
+        {
+          "arabic": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ",
+          "pron_bn": "আস্তাওদি‘উল্লা-হা দীনাকা, ওয়া আমা-নাতাকা",
+          "bn": "তোমার দ্বীন ও আমানত আল্লাহর জিম্মায় দিলাম"
+        },
+        {
+          "arabic": "وَخَوَاتِيمَ عَمَلِكَ",
+          "pron_bn": "ওয়া খাওয়া-তীমা ‘আমালিক",
+          "bn": "এবং তোমার শেষ আমলসমূহ"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    },
+    {
+      "id": "dd-farewell-traveler",
+      "category_id": "travel_market",
+      "hisn_number": 211,
+      "title_bn": "মুসাফিরের পক্ষ থেকে বাড়ির মানুষের জন্য দোয়া",
+      "title_en": "Traveler's Farewell Dua for Family Left Behind",
+      "occasion_bn": "সফরে যাওয়ার সময় বাড়ির আপনজনদের উদ্দেশ্যে পড়ুন",
+      "occasion_en": "Recite for those you are leaving behind when traveling",
+      "arabic_indopak": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+      "arabic_uthmani": "أَسْتَوْدِعُكُمُ اللَّهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+      "transliteration_bn": "আস্তাওদি‘উকুমুল্লা-হাল্লাযী লা- তাদ্বী‘উ ওয়াদা-ই‘উহ্।",
+      "transliteration_en": "Astawdi'ukumullaha alladhi la tadi'u wada'i'uh.",
+      "translation_bn": "আমি তোমাদেরকে সেই আল্লাহর হেফাজতে সোপর্দ করলাম, যাঁর কাছে রাখা আমানত কখনো নষ্ট হয় না।",
+      "translation_en": "I place you in the trust of Allah, Whose trusts are never lost.",
+      "virtue_bn": "আবু হুরায়রা (রা.) বলেন: রাসূলুল্লাহ ﷺ আমাকে বিদায় দেওয়ার সময় এই দোয়া বলেছিলেন।",
+      "virtue_en": "Narrated by Abu Hurairah (RA) when the Prophet (ﷺ) saw him off.",
+      "reference_bn": "সুনানে ইবনে মাজাহ: ২৮২৫ · মুসনাদে আহমাদ: ২/৪০৩ (সহীহ) · হিসনুল মুসলিম: ২১১",
+      "reference_en": "Sunan Ibn Majah 2825 · Musnad Ahmad 2/403 (Sahih) · Hisn al-Muslim 211",
+      "grading": "sahih",
+      "sources_compared": [
+        "Hisn al-Muslim (Shaykh Sa'id al-Qahtani)",
+        "Sunnah.com (Primary Hadith Collections)",
+        "IslamQA / Authentic Hadith Grading Cross-Check"
+      ],
+      "repeat_count": 1,
+      "audio_asset": "daily_duas/dd-farewell-traveler.m4a",
+      "chunks": [
+        {
+          "arabic": "أَسْتَوْدِعُكُمُ اللَّهَ",
+          "pron_bn": "আস্তাওদি‘উকুমুল্লা-হা",
+          "bn": "আমি তোমাদেরকে আল্লাহর জিম্মায় রাখলাম"
+        },
+        {
+          "arabic": "الَّذِي لَا تَضِيعُ وَدَائِعُهُ",
+          "pron_bn": "আল্লাযী লা- তাদ্বী‘উ ওয়াদা-ই‘উহ্",
+          "bn": "যাঁর কাছে রাখা আমানত কখনো নষ্ট হয় না"
+        }
+      ],
+      "content_status": "draft_curated",
+      "scholar_verified": false
+    }
+  ]
+}

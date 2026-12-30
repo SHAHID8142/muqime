@@ -80,6 +80,9 @@ import com.muqime.app.core.designsystem.MuqimeTheme
 import com.muqime.app.core.designsystem.ThemeMode
 import com.muqime.app.feature.calendar.CalendarScreen
 import com.muqime.app.feature.calendar.DayPrayerPreview
+import com.muqime.app.feature.dua.DuaCategoryScreen
+import com.muqime.app.feature.dua.DuaHubScreen
+import com.muqime.app.feature.dua.DuaTrainerScreen
 import com.muqime.app.feature.home.HomeDashboardState
 import com.muqime.app.feature.home.HomeScreen
 import com.muqime.app.feature.learn.LearnCategory
@@ -127,10 +130,15 @@ private object MuqimeChildRoutes {
     const val LEARN_CATEGORY_PATTERN = "learn_category/{categoryName}"
     const val LEARN_LESSON_PATTERN = "learn_lesson/{lessonId}/{stepIndex}"
     const val LEARN_QUIZ_PATTERN = "learn_quiz/{unitId}"
+    const val DUA_HUB = "dua_hub"
+    const val DUA_CATEGORY_PATTERN = "dua_category/{categoryId}"
+    const val DUA_TRAINER_PATTERN = "dua_trainer/{duaId}/{stage}"
 
     fun learnCategory(cat: LearnCategory): String = "learn_category/${cat.name}"
     fun learnLesson(lessonId: String, stepIndex: Int = 0): String = "learn_lesson/$lessonId/$stepIndex"
     fun learnQuiz(unitId: String): String = "learn_quiz/$unitId"
+    fun duaCategory(categoryId: String): String = "dua_category/$categoryId"
+    fun duaTrainer(duaId: String, stage: Int = 0): String = "dua_trainer/$duaId/$stage"
 }
 
 class MainActivity : ComponentActivity() {
@@ -220,6 +228,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
         LearnCategory.entries.associateWith { LazyListState() }
     }
     var learnProgressVersion by remember { mutableIntStateOf(0) }
+    var duaProgressVersion by remember { mutableIntStateOf(0) }
 
     val progressStore = remember(context) { LearnProgressStore(context) }
     val curriculum = remember(context) {
@@ -435,7 +444,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                     rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
                                 },
                                 onOpenDuaLibrary = {
-                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
+                                    rootNavController.navigate(MuqimeChildRoutes.DUA_HUB)
                                 },
                                 onOpenNextLesson = { lessonId ->
                                     rootNavController.navigate(MuqimeChildRoutes.learnLesson(lessonId, 0))
@@ -478,6 +487,9 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                 onOpenQuiz = { unitId ->
                                     rootNavController.navigate(MuqimeChildRoutes.learnQuiz(unitId))
                                 },
+                                onOpenDailyDuaHub = {
+                                    rootNavController.navigate(MuqimeChildRoutes.DUA_HUB)
+                                },
                             )
                         }
                     }
@@ -509,7 +521,7 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                                     rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.SURAH))
                                 },
                                 onOpenDuaLibrary = {
-                                    rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
+                                    rootNavController.navigate(MuqimeChildRoutes.DUA_HUB)
                                 },
                                 onOpenWuduCourse = {
                                     rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.WUDU))
@@ -674,6 +686,76 @@ private fun MuqimeRootScaffold(store: PrayerTimesStore) {
                     unitId = unitId,
                     onBack = { rootNavController.popBackStack() },
                     onProgressChanged = { learnProgressVersion++ },
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
+                )
+            }
+        }
+
+        composable(MuqimeChildRoutes.DUA_HUB) {
+            Scaffold(
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { childPadding ->
+                DuaHubScreen(
+                    refreshKey = duaProgressVersion,
+                    onBack = { rootNavController.popBackStack() },
+                    onOpenCategory = { catId ->
+                        rootNavController.navigate(MuqimeChildRoutes.duaCategory(catId))
+                    },
+                    onOpenTrainer = { duaId, stage ->
+                        rootNavController.navigate(MuqimeChildRoutes.duaTrainer(duaId, stage))
+                    },
+                    onOpenSalahDuas = {
+                        rootNavController.navigate(MuqimeChildRoutes.learnCategory(LearnCategory.DUA))
+                    },
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
+                )
+            }
+        }
+
+        composable(
+            route = MuqimeChildRoutes.DUA_CATEGORY_PATTERN,
+            arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
+        ) { entry ->
+            val categoryId = entry.arguments?.getString("categoryId").orEmpty()
+            Scaffold(
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { childPadding ->
+                DuaCategoryScreen(
+                    categoryId = categoryId,
+                    refreshKey = duaProgressVersion,
+                    onBack = { rootNavController.popBackStack() },
+                    onOpenTrainer = { duaId, stage ->
+                        rootNavController.navigate(MuqimeChildRoutes.duaTrainer(duaId, stage))
+                    },
+                    modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
+                )
+            }
+        }
+
+        composable(
+            route = MuqimeChildRoutes.DUA_TRAINER_PATTERN,
+            arguments = listOf(
+                navArgument("duaId") { type = NavType.StringType },
+                navArgument("stage") { type = NavType.IntType },
+            ),
+        ) { entry ->
+            val duaId = entry.arguments?.getString("duaId").orEmpty()
+            val stage = entry.arguments?.getInt("stage") ?: 0
+            Scaffold(
+                modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                containerColor = MaterialTheme.colorScheme.background,
+                contentWindowInsets = WindowInsets.safeDrawing,
+            ) { childPadding ->
+                DuaTrainerScreen(
+                    initialDuaId = duaId,
+                    initialStage = stage,
+                    showPronunciationDefault = uiState.showSurahTransliteration,
+                    onProgressChanged = { duaProgressVersion++ },
+                    onBack = { rootNavController.popBackStack() },
                     modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(childPadding),
                 )
             }

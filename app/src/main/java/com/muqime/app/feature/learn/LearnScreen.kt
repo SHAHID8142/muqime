@@ -165,6 +165,7 @@ fun LearnHubScreen(
     modifier: Modifier = Modifier,
     learnerGender: LearnerGender = LearnerGender.MEN,
     onChangeLearnerGender: (LearnerGender) -> Unit = {},
+    onOpenDailyDuaHub: (() -> Unit)? = null,
     standaloneTitle: String? = null,
     onBack: (() -> Unit)? = null,
 ) {
@@ -624,6 +625,70 @@ fun LearnHubScreen(
                         }
 
                         LearnCategory.DUA -> {
+                            if (onOpenDailyDuaHub != null) {
+                                item(key = "daily_dua_treasury_entry") {
+                                    Surface(
+                                        onClick = {
+                                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                            onOpenDailyDuaHub()
+                                        },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(18.dp),
+                                        color = Color(0xFF123524),
+                                        border = BorderStroke(1.dp, Color(0x33A8EA3B)),
+                                        shadowElevation = 0.dp,
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            Image(
+                                                painter = painterResource(id = R.drawable.learn_3_6_daily_duas_clay),
+                                                contentDescription = null,
+                                                contentScale = ContentScale.Fit,
+                                                modifier = Modifier.size(46.dp),
+                                            )
+                                            Column(
+                                                modifier = Modifier.weight(1f),
+                                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                                            ) {
+                                                Text(
+                                                    text = if (isBn) "দৈনন্দিন দোয়া ও জিকিরের ভান্ডার" else "Daily Life Dua & Dhikr Treasury",
+                                                    style = banglaStyle(
+                                                        TextStyle(
+                                                            color = Color.White,
+                                                            fontSize = theme.sp(15.5f),
+                                                            fontWeight = FontWeight.Bold,
+                                                        ),
+                                                    ),
+                                                )
+                                                Text(
+                                                    text = if (isBn) {
+                                                        "ঘুম, খাওয়া, বাথরুম, পোশাক, ঘর ও সফর · ২৮টি সহীহ দোয়া + মুখস্থ ট্রেনার"
+                                                    } else {
+                                                        "Sleep, Meals, Restroom, Home & Travel · 28 Sahih Duas + Trainer"
+                                                    },
+                                                    style = banglaStyle(
+                                                        TextStyle(
+                                                            color = Color(0xFFD5E6DA),
+                                                            fontSize = theme.sp(14f),
+                                                        ),
+                                                    ),
+                                                )
+                                            }
+                                            Icon(
+                                                imageVector = Icons.Rounded.ChevronRight,
+                                                contentDescription = null,
+                                                tint = Color(0xFFA8EA3B),
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
                             item(key = "dua_library_banner") {
                                 Column {
                                     CategoryFocusBanner(
