@@ -14,27 +14,15 @@
 
 ---
 
-### Queue Item 2 — Complete Real-Life Salah Masa'il & Scenarios (`Unit 2 / Dedicated Masa'il Module`) *(Owner Request 2026-12-30)*
+### Queue Item 2 — Complete Real-Life Salah Masa'il & Scenarios (`Unit 6: unit-6-masail`) *(COMPLETE — `sads-checkpoint-unit6-salah-masail-20261231`)*
 Everything an everyday Muslim faces in real-world Salah, verified from authentic Hanafi primary references (*Nur al-Idah*, *Al-Hidayah*, *Radd al-Muhtar*, *Sahih al-Bukhari/Muslim*) with respectful comparative Ikhtilaf notes:
-- [ ] **ইমামের পেছনে নামাজ বনাম একাকী নামাজ (*Muqtadi vs. Munfarid*):**
-  - Exact step-by-step comparison table & visual guide: what a follower recites vs. remains silent during **Jahri (aloud)** and **Sirri (silent)** prayers (Thana, Ta'awwudh, Fatihah/Surah behind Imam in Hanafi fiqh + respectful Shafi'i Ikhtilaf note, silent Ameen, Ruku/Sujud tasbih, Qawmah *Rabbana wa lakal hamd*, Tashahhud, following Imam's Salam).
-  - Rules of joining, not preceding the Imam, and what happens if Imam makes a mistake (*Luqmah* / saying *SubhanAllah*).
-- [ ] **কাজা নামাজের পূর্ণ নিয়ম (*Qada Salah — Missed Prayers*):**
-  - Which prayers have Qada (**5 Fard + Witr**; Sunnah rules including Fajr Sunnah before Zawal).
-  - Single missed prayer vs. *Sahib al-Tartib* (strict chronological order when ≤ 5 missed prayers).
-  - **উমরি কাজা (*Umri Qada*):** Practical, encouraging, guilt-free step-by-step plan for someone making up months or years of past missed prayers.
-  - Forbidden times when Qada cannot be prayed (exact sunrise, zenith, sunset).
-- [ ] **জামাতে দেরিতে যোগ দেওয়া (*Complete Masbuq Encyclopedia*):**
-  - Audit and expand existing 19 Masbuq scenarios so **every single case** is visual & crystal clear: catching Ruku vs. missing Ruku, catching 1st/2nd/3rd/4th Rak'ah in 2/3/4-Rak'ah prayers, joining in the final sitting (*Tashahhud*), and how to stand up & complete missed rak'ahs with exact Qira'ah & sitting order (including *Mudrik* vs. *Lahiq* vs. *Masbuq*).
-- [ ] **সিজদায়ে সাহু — ভুলের সিজদা (*Sajdah al-Sahw* Dedicated Practical Guide):**
-  - Clear visual flow of *when* Sajdah al-Sahw is Wajib (forgetting 1st sitting, missing a Wajib, delaying a Fard, adding extra Ruku/sitting) vs. when it is NOT needed vs. when Salah breaks.
-  - Exact step-by-step Hanafi performance: finish Tashahhud → Salam to right only → 2 Sujud → re-recite Tashahhud + Durood + Dua Masurah → Salam right & left.
-- [ ] **মুসাফিরের নামাজ (*Qasr — Traveler's Prayer*):**
-  - Distance threshold (~78 km / 48 miles), stay duration (`< 15 days` = Qasr vs. `>= 15 days` = full), shortening 4-Rak'ah Fard to 2 Rak'ahs, praying behind a resident Imam (must complete 4) vs. leading residents, praying on bus/train/plane.
-- [ ] **অসুস্থ অবস্থায় ও বসে/চেয়ারে নামাজ (*Praying While Ill / Seated*):**
-  - Standing with support → sitting on floor → chair etiquette (exact rules on Ruku/Sujud inclination *Ishara*) → praying lying down.
-- [ ] **নারীদের বিশেষ ফিকহি পরিস্থিতি (*Women's Practical Salah Masa'il*):**
-  - Exemption during *Hayd / Nifas* (no Qada for Salah, Qada only for Ramadan fasts), *Istihadah* (continuous bleeding Wudu rule), modest covering, praying at home vs. mosque.
+- [x] **6.1 — ইমামের পেছনে নামাজ বনাম একাকী নামাজ (*Muqtadi vs. Munfarid*):** Jahri vs. Sirri rules, Thana + Hanafi silence behind Imam + respectful Shafi'i Ikhtilaf note, Qawmah (*Sami'Allahu* vs *Rabbana wa lakal hamd* with bundled inline audio), never preceding Imam, and *Luqmah* / *Tasfiq* etiquette.
+- [x] **6.2 — কাজা ও উমরি কাজা নামাজের পূর্ণ নিয়ম (*Qada & Umri Qada*):** 5 Fard + Witr Qada, Fajr Sunnah before Zawal exception, *Sahib al-Tartib* (`< 6` vs `>= 6`), practical daily *Umri Qada* plan, and the 3 forbidden solar windows.
+- [x] **6.3 — জামাতে দেরিতে যোগ দেওয়া (*Complete Masbuq & Lahiq Encyclopedia*):** Standing upright for Takbir, catching vs. missing Ruku, interactive 1/2/3 missed Rak'ahs & final sitting guides, plus *Lahiq* (broken Wudu mid-congregation).
+- [x] **6.4 — সিজদায়ে সাহু — ভুলের সিজদা (*Sajdah al-Sahw*):** Exact 5-step Hanafi sequence (Tashahhud → 1 right Salam → 2 Sujuds → repeat full sitting → 2 Salams) with inline audio, when Wajib vs. unneeded vs. Salah breaks, congregation rules, and respectful Ikhtilaf note.
+- [x] **6.5 — মুসাফিরের নামাজ (*Qasr*) ও যানবাহনে নামাজ:** `~78 km / 48 miles` threshold, `< 15 days` vs `>= 15 days` vs indefinite stay, shortening 4-Rak'ah Fard to 2, praying behind resident Imam (full 4) vs. leading residents, and bus/train/plane Salah rules.
+- [x] **6.6 — অসুস্থ অবস্থায়, চেয়ারে নামাজ ও নারীদের বিশেষ ফিকহি মাসআলা:** Standing → floor → chair head-gesture (*Ishara*) hierarchy + mosque chair etiquette + Women's *Hayd*, *Nifas* (no Qada for Salah, only Ramadan fasts), and *Istihadah* / *Ma'dhur* fresh-Wudu-per-waqt rule.
+- [x] **Unit 6 Mastery Quiz (`q6-1..q6-5`):** 5 scenario-based Bangla + English mastery questions.
 
 ---
 

@@ -7419,6 +7419,1342 @@
           "explanation_en": "According to Sahih al-Bukhari 1166, perform 2 non-Fard rak'ahs followed by Dua al-Istikhara—a dream is not required."
         }
       ]
+    },
+    {
+      "id": "unit-6-masail",
+      "number": 6,
+      "title_bn": "নামাজের বাস্তব মাসআলা-মাসায়েল",
+      "title_en": "Real-Life Salah Masa'il",
+      "subtitle_bn": "ইমামের পেছনে নামাজ, কাজা ও উমরি কাজা, মাসবুক-লাহিক, সিজদায়ে সাহু, সফর ও অসুস্থ অবস্থায় নামাজ",
+      "subtitle_en": "Praying behind an Imam, Qada & Umri Qada, Masbuq/Lahiq, Sajdah al-Sahw, Travel (Qasr) & Excused Prayer",
+      "lessons": [
+        {
+          "id": "6.1",
+          "title_bn": "ইমামের পেছনে বনাম একাকী নামাজ",
+          "title_en": "Praying Behind an Imam vs. Alone",
+          "duration_min": 6,
+          "layout_mode": "scroll",
+          "summary_title_bn": "ইমামের পেছনে নামাজের ৪টি মূল নীতি",
+          "summary_title_en": "4 Core Rules Behind an Imam",
+          "summary_highlight_bn": "ইমামের তিলাওয়াতই মুক্তাদির জন্য যথেষ্ট — তবে ছানা, তাকবীর, রুকু-সিজদার তাসবিহ, তাশাহহুদ ও সালাম মুক্তাদিকেই পড়তে হবে।",
+          "summary_highlight_en": "The Imam's recitation suffices for the follower — yet Thana, Takbirs, Ruku/Sujud tasbih, Tashahhud, and Salam are recited by the follower.",
+          "summary_points_bn": [
+            "তাকবীরে তাহরীমার পর শুধু ছানা পড়ে চুপ থাকুন — জেহরি ও সিররি কোনো নামাজেই ইমামের পেছনে কিরাত পড়তে হয় না (হানাফি)।",
+            "ইমাম ‘সামিআল্লাহু লিমান হামিদাহ’ বললে মুক্তাদি কেবল ‘রব্বানা ওয়া লাকাল হামদ’ বলবে।",
+            "রুকু, সিজদা, বৈঠক ও সালামে কখনোই ইমামের আগে যাবেন না — ইমামের ঠিক অনুসরণ করুন।",
+            "ইমাম কিরাতে আটকে গেলে বা অর্থ বদলে যায় এমন ভুল করলে সংক্ষেপে শুদ্ধ শব্দ বলে লুকমা দিন।"
+          ],
+          "summary_points_en": [
+            "After Takbir al-Tahrimah, recite only Thana and remain silent — no Qira'ah behind the Imam in loud or silent prayers (Hanafi).",
+            "When the Imam says 'Sami'Allahu liman hamidah', the follower says only 'Rabbana wa lakal hamd'.",
+            "Never precede the Imam into Ruku, Sujud, sitting, or Salam — follow right after him.",
+            "If the Imam gets stuck or alters the Qur'anic meaning, calmly prompt (Luqmah) with the correct word."
+          ],
+          "steps": [
+            {
+              "id": "6.1-s1",
+              "heading_bn": "কখন কী পড়বেন: মুক্তাদি বনাম একাকী (মুনফারিদ)",
+              "heading_en": "What to Recite: Follower vs. Praying Alone",
+              "rule_badge_bn": "মৌলিক পার্থক্য",
+              "rule_badge_en": "Core Difference",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_qiyam",
+              "woman_illustration_asset": "pose_woman_qiyam",
+              "body_bn": "একাকী (মুনফারিদ) নামাজ পড়লে প্রতিটি রাকাতে নিজের কিরাত ও সব তাসবিহ নিজেই পড়তে হয়। কিন্তু জামাতে ইমামের পেছনে দাঁড়ালে (মুক্তাদি হলে) ইমাম কিরাতের দায়িত্ব বহন করেন। হানাফি ফিকহ অনুযায়ী, ১ম রাকাতে তাকবীরে তাহরীমা বলে হাত বাঁধার পর মুক্তাদি শুধু ‘ছানা’ পড়বে এবং তারপর চুপ করে ইমামের তিলাওয়াত শুনবে।",
+              "body_en": "When praying alone (Munfarid), you recite Qur'an and all adhkar yourself. In congregation (Muqtadi), the Imam carries the Qira'ah. In Hanafi fiqh, after the opening Takbir in Rak'ah 1, the follower recites Thana quietly and then listens attentively without reciting Al-Fatihah or a Surah.",
+              "action_stages": [
+                {
+                  "title_bn": "১. কিয়ামে কিরাত (একাকী বনাম জামাত)",
+                  "title_en": "1. Recitation in Standing (Alone vs. Congregation)",
+                  "detail_bn": "একাকী: ছানা + আউজু + বিসমিল্লাহ + ফাতিহা + সূরা (১ম-২য় রাকাতে; ৩য়-৪র্থ ফরজে শুধু ফাতিহা)। মুক্তাদি: ১ম রাকাতে শুধু ছানা, এরপর জেহরি ও সিররি সব রাকাতে নীরব থাকবেন।",
+                  "detail_en": "Alone: Thana + Ta'awwudh + Bismillah + Fatihah + Surah (Rak'ahs 1-2; Fatihah only in Fard 3-4). Behind Imam: Thana in Rak'ah 1, then silent in all loud & quiet Rak'ahs.",
+                  "cue_tag_bn": "হানাফি মূলনীতি",
+                  "cue_tag_en": "Hanafi Rule"
+                },
+                {
+                  "title_bn": "২. আমীন ও তাসবিহসমূহ",
+                  "title_en": "2. Ameen & Postural Adhkar",
+                  "detail_bn": "ইমাম ‘ওয়ালাদ দ্বল্লীন’ শেষ করলে মুক্তাদি মনে মনে নিচু স্বরে ‘আমীন’ বলবে। রুকু, সিজদা, জলসা, তাশাহহুদ, দরুদ ও দোয়া মাসূরা মুক্তাদিকে নিজেই নিচু স্বরে পড়তে হবে।",
+                  "detail_en": "When the Imam finishes Al-Fatihah, say 'Ameen' softly. You still recite all Ruku, Sujud, Jalsah, Tashahhud, Durood, and Dua Masurah quietly yourself.",
+                  "cue_tag_bn": "সবাই পড়বে",
+                  "cue_tag_en": "Both Recite"
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-thana",
+                  "label_bn": "মুক্তাদি ১ম রাকাতে কেবল ছানা পড়বে",
+                  "label_en": "Follower recites Thana in Rak'ah 1",
+                  "arabic": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالٰى جَدُّكَ، وَلَآ اِلٰهَ غَيْرُكَ",
+                  "arabic_indopak": "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَآ اِلٰهَ غَيْرُكَ",
+                  "transliteration_bn": "সুবহা-নাকাল্লা-হুম্মা ওয়া বিহামদিকা ওয়া তাবা-রাকাসমুকা ওয়া তা‘আ-লা জাদ্দুকা ওয়া লা- ইলা-হা গাইরুকা",
+                  "transliteration_en": "",
+                  "bn": "হে আল্লাহ! আপনার প্রশংসাসহ আপনার পবিত্রতা ও মহিমা ঘোষণা করছি, আপনার নাম বড়ই বরকতময়, আপনার প্রতিপত্তি অতি উচ্চ। আর আপনি ব্যতীত অন্য কোনো হক্ব ইলাহ্‌ নেই।",
+                  "en": "How perfect You are O Allah, and I praise You. Blessed be Your name, and lofty is Your position and none has the right to be worshipped except You.",
+                  "audio_asset": "dua-thana",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 16"
+                }
+              ],
+              "ikhtilaf_bn": "মাজহাবগত ভিন্নমত (সম্মানজনক): ইমাম শাফিঈ (রহ.)-এর মতে মুক্তাদিকেও প্রতি রাকাতে সূরা ফাতিহা পড়তে হয় (নীরব নামাজে এবং জেহরি নামাজে ইমামের বিরতিতে)। হানাফি মাজহাবে সহীহ হাদীস ‘যার ইমাম রয়েছে, ইমামের কিরাতই তার কিরাত’ (ইবনে মাজাহ: ৮৫০, মুওয়াত্তা) ও সূরা আরাফ ৭:২০৪-এর আলোকে নীরব থাকা ওয়াজিব। কেউ ভুলবশত পড়ে ফেললেও নামাজ নষ্ট হয় না।",
+              "ikhtilaf_en": "Respectful Ikhtilaf: The Shafi'i school holds that the follower recites Al-Fatihah in every Rak'ah. The Hanafi school relies on Qur'an 7:204 and the report 'Whoever has an Imam, the Imam's recitation is his recitation' (Ibn Majah 850) to remain silent. Mistakenly reciting behind the Imam does not invalidate the prayer.",
+              "source_edition": "সহীহ মুসলিম: ৪০৪ · সূরা আরাফ ৭:২০৪ · নূরুল ঈজাহ ও আল-হিদায়াহ (হানাফি)"
+            },
+            {
+              "id": "6.1-s2",
+              "heading_bn": "কওমা (রুকু থেকে ওঠা) — কে কী বলবে?",
+              "heading_en": "Qawmah (Rising from Ruku) — Who Says What?",
+              "rule_badge_bn": "গুরুত্বপূর্ণ সুন্নত",
+              "rule_badge_en": "Key Sunnah",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_qawmah",
+              "woman_illustration_asset": "pose_woman_qawmah",
+              "body_bn": "রুকু থেকে সোজা হয়ে দাঁড়ানোর সময় ইমাম ও মুক্তাদির দোয়ায় একটি সূক্ষ্ম পার্থক্য আছে, যা হাদীস শরীফে স্পষ্টভাবে শেখানো হয়েছে।",
+              "body_en": "When rising straight from Ruku, the Prophet (peace be upon him) taught a clean distinction between what the Imam says and what the follower responds with.",
+              "action_stages": [
+                {
+                  "title_bn": "ইমাম বলবেন: সামিআল্লাহু লিমান হামিদাহ",
+                  "title_en": "Imam Says: Sami'Allahu liman hamidah",
+                  "detail_bn": "জামাতে ইমাম রুকু থেকে উঠতে উঠতে জোরে ‘সামিআল্লাহু লিমান হামিদাহ’ বলবেন।",
+                  "detail_en": "In congregation, the Imam recites 'Sami'Allahu liman hamidah' audibly while rising.",
+                  "cue_tag_bn": "ইমাম",
+                  "cue_tag_en": "Imam"
+                },
+                {
+                  "title_bn": "মুক্তাদি বলবে: শুধু রব্বানা ওয়া লাকাল হামদ",
+                  "title_en": "Follower Says: Only Rabbana wa lakal hamd",
+                  "detail_bn": "মুক্তাদি ‘সামিআল্লাহু লিমান হামিদাহ’ বলবে না; শুধু নিচু স্বরে ‘রব্বানা ওয়া লাকাল হামদ’ (অথবা ‘আল্লাহুম্মা রব্বানা ওয়া লাকাল হামদ’) বলবে।",
+                  "detail_en": "The follower does not say 'Sami'Allahu liman hamidah'; instead respond quietly with 'Rabbana wa lakal hamd'.",
+                  "cue_tag_bn": "মুক্তাদি",
+                  "cue_tag_en": "Follower"
+                },
+                {
+                  "title_bn": "একাকী (মুনফারিদ): দুটিই বলবেন",
+                  "title_en": "Praying Alone: Say Both",
+                  "detail_bn": "নিজে একা নামাজ পড়লে ওঠার সময় ‘সামিআল্লাহু লিমান হামিদাহ’ এবং সোজা হয়ে দাঁড়িয়ে ‘রব্বানা ওয়া লাকাল হামদ’ — দুটিই বলবেন।",
+                  "detail_en": "When praying alone, say 'Sami'Allahu liman hamidah' while rising and 'Rabbana wa lakal hamd' once standing upright.",
+                  "cue_tag_bn": "একাকী",
+                  "cue_tag_en": "Alone"
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-qawmah-1",
+                  "label_bn": "ইমাম ও একাকী মুসল্লির তাসমী",
+                  "label_en": "Imam & Solo: Tasmi'",
+                  "arabic": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "arabic_indopak": "سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ",
+                  "transliteration_bn": "সামি‘আল্লা-হু লিমান হামিদাহ",
+                  "transliteration_en": "",
+                  "bn": "যে আল্লাহর হামদ-প্রশংসা করে, আল্লাহ তার প্রশংসা শোনেন (কবুল করুন)",
+                  "en": "May Allah answer the one who praises Him.",
+                  "audio_asset": "dua-qawmah-1",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                },
+                {
+                  "id": "dua-qawmah-2",
+                  "label_bn": "মুক্তাদি ও একাকী মুসল্লির তাহমীদ",
+                  "label_en": "Follower & Solo: Tahmid",
+                  "arabic": "رَبَّنَا وَلَكَ الْحَمْدُ، حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "arabic_indopak": "رَبَّنَا وَلَكَ الْحَمْدُ حَمْدًا كَثِيْرًا طَيِّبًا مُّبَارَكًا فِيْهِ",
+                  "transliteration_bn": "রব্বানা ওয়া লাকাল হামদু, হামদান কাছীরান ত্বায়্যিবান মুবা-রাকান ফীহি",
+                  "transliteration_en": "",
+                  "bn": "হে আমাদের রব্ব! আর আপনার জন্যই সমস্ত প্রশংসা; অঢেল, পবিত্র ও বরকত-রয়েছে-এমন প্রশংসা।",
+                  "en": "Our Lord, for You is all praise, an abundant beautiful blessed praise.",
+                  "audio_asset": "dua-qawmah-2",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 18"
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৭৩২, ৭৯৬ · সহীহ মুসলিম: ৪১১ · আল-হিদায়াহ (হানাফি)"
+            },
+            {
+              "id": "6.1-s3",
+              "heading_bn": "জেহরি, সিররি ও ইমাম ভুল করলে করণীয় (লুকমা)",
+              "heading_en": "Loud vs. Silent Prayers & Prompting the Imam",
+              "rule_badge_bn": "বাস্তব পরিস্থিতি",
+              "rule_badge_en": "Practical Scenarios",
+              "rule_badge_tone": "info",
+              "illustration_asset": "learn_2_5_mistakes",
+              "body_bn": "জামাতে নামাজ পড়ার সময় ইমামের সাথে তাল মেলানো, জোরে বনাম নীরব ওয়াক্তের পার্থক্য এবং ইমাম ভুলে গেলে কীভাবে ভদ্রভাবে শুধরে দিতে হয় (লুকমা) — নিচের ট্যাবগুলো থেকে দেখে নিন।",
+              "body_en": "Explore how loud and quiet prayers work, how to follow the Imam without preceding him, and when/how to give Luqmah (correction) if the Imam forgets.",
+              "masbuq_scenarios": [
+                {
+                  "id": "muqtadi-loud-quiet",
+                  "tab_bn": "জেহরি বনাম সিররি ওয়াক্ত",
+                  "tab_en": "Loud vs. Quiet Prayers",
+                  "summary_bn": "ফজর, মাগরিব ও এশার ১ম-২য় রাকাতে (এবং জুমা ও ঈদে) ইমাম জোরে কিরাত পড়েন; যোহর ও আসরে নীরবে পড়েন।",
+                  "summary_en": "The Imam recites aloud in Fajr, Maghrib/Isha Rak'ahs 1-2, Jumu'ah & Eid; quietly in Zuhr & Asr.",
+                  "wait_rule_bn": "উভয় ক্ষেত্রেই মুক্তাদি কিরাত পড়বে না — জেহরিতে মনোযোগ দিয়ে শুনবে, সিররিতে শান্তভাবে নীরব দাঁড়িয়ে থাকবে।",
+                  "wait_rule_en": "In both cases the follower stays silent — listening attentively in loud prayers and standing calmly in quiet prayers.",
+                  "steps": [
+                    {
+                      "title_bn": "ফজর, মাগরিব (১-২), এশা (১-২), জুমা",
+                      "title_en": "Fajr, Maghrib (1-2), Isha (1-2), Jumu'ah",
+                      "qiraat_bn": "ইমাম উচ্চস্বরে তিলাওয়াত করবেন; মুক্তাদি চুপ করে শুনবেন এবং ফাতিহা শেষে মনে মনে ‘আমীন’ বলবেন।",
+                      "qiraat_en": "Imam recites aloud; follower listens silently and says 'Ameen' softly at the end of Al-Fatihah.",
+                      "qadah_bn": "কখনোই ইমামের আগে রুকু বা সিজদায় যাবেন না।",
+                      "qadah_en": "Never move into Ruku or Sujud before the Imam.",
+                      "primary_label_bn": "জেহরি নিয়ম",
+                      "primary_label_en": "Loud Rule",
+                      "badge_label_bn": "জোরে কিরাত",
+                      "badge_label_en": "Audible",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "যোহর, আসর এবং মাগরিব-এশার শেষ রাকাত",
+                      "title_en": "Zuhr, Asr & Later Rak'ahs of Maghrib/Isha",
+                      "qiraat_bn": "ইমাম নীরবে পড়বেন; মুক্তাদি ১ম রাকাতে শুধু ছানা পড়ে নীরব থাকবেন (৩য়-৪র্থ রাকাতেও কিরাত পড়বেন না)।",
+                      "qiraat_en": "Imam recites quietly; follower recites only Thana in Rak'ah 1 and remains silent in Rak'ahs 3-4 as well.",
+                      "qadah_bn": "একাকী পড়লে সব ওয়াক্তে নীরবে পড়া জায়েয, তবে ফজর-মাগরিব-এশায় মৃদু স্বরে পড়াও বৈধ।",
+                      "qadah_en": "When praying alone, quiet recitation is always valid; moderate voice in night prayers is also permitted.",
+                      "primary_label_bn": "সিররি নিয়ম",
+                      "primary_label_en": "Quiet Rule",
+                      "badge_label_bn": "নীরব কিরাত",
+                      "badge_label_en": "Silent",
+                      "must_sit": false
+                    }
+                  ]
+                },
+                {
+                  "id": "muqtadi-luqmah",
+                  "tab_bn": "ইমাম ভুল করলে (লুকমা)",
+                  "tab_en": "If Imam Makes a Mistake",
+                  "summary_bn": "ইমাম কিরাতে আটকে গেলে বা নামাজের রুকন/বৈঠক ভুলে গেলে মুক্তাদির দায়িত্ব শান্তভাবে সতর্ক করা।",
+                  "summary_en": "If the Imam gets stuck in recitation or misses a sitting/posture, followers calmly alert him.",
+                  "wait_rule_bn": "অকারণে তাড়াহুড়ো করে লুকমা দেবেন না — ইমাম নিজে সংশোধনের চেষ্টা করার কয়েক মুহূর্ত সুযোগ দিন।",
+                  "wait_rule_en": "Do not rush to interrupt — give the Imam a brief moment to self-correct first.",
+                  "steps": [
+                    {
+                      "title_bn": "কিরাতে আটকে গেলে বা মারাত্মক ভুল হলে",
+                      "title_en": "Stuck in Recitation or Major Meaning Error",
+                      "qiraat_bn": "শুধু নির্দিষ্ট শুদ্ধ শব্দ বা আয়াতাংশ স্পষ্ট কণ্ঠে বলে দিন (একে ‘লুকমা’ বলে)।",
+                      "qiraat_en": "Calmly prompt only the exact correct word or phrase ('Luqmah').",
+                      "qadah_bn": "সামান্য তাজবীদ বা দাঁড়ানোর জায়গা নিয়ে বারবার বাধা দেবেন না।",
+                      "qadah_en": "Avoid interrupting for minor pauses or non-meaning-altering slips.",
+                      "primary_label_bn": "কিরাত সংশোধন",
+                      "primary_label_en": "Recitation Prompt",
+                      "badge_label_bn": "লুকমা",
+                      "badge_label_en": "Luqmah",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "ইমাম বৈঠক বা রাকাত ভুলে গেলে",
+                      "title_en": "Imam Misses a Sitting or Stands for Extra Rak'ah",
+                      "qiraat_bn": "পুরুষ মুক্তাদি স্পষ্টভাবে ‘সুবহানাল্লাহ’ বলবেন; নারী মুক্তাদি ডান হাতের তালু বাম হাতের পিঠে মৃদু আঘাত করবেন (তাসফীক)।",
+                      "qiraat_en": "Men say 'SubhanAllah' audibly; women gently tap the back of one hand with the other (Tasfiq).",
+                      "qadah_bn": "সহীহ বুখারী (১২০৩) অনুযায়ী এটিই নববী আদব।",
+                      "qadah_en": "This is the prophetic etiquette recorded in Sahih al-Bukhari 1203.",
+                      "primary_label_bn": "সতর্ক সংকেত",
+                      "primary_label_en": "Alert Signal",
+                      "badge_label_bn": "সুন্নত আদব",
+                      "badge_label_en": "Sunnah",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "muqtadi-following",
+                  "tab_bn": "ইমামের আগে না যাওয়া",
+                  "tab_en": "Never Preceding the Imam",
+                  "summary_bn": "রাসূলুল্লাহ (সা.) ইমামের আগে মাথা তোলা বা রুকু-সিজদায় যাওয়ার ব্যাপারে কঠোর সতর্কতা দিয়েছেন।",
+                  "summary_en": "The Prophet (peace be upon him) strictly warned against moving ahead of the Imam.",
+                  "wait_rule_bn": "ইমাম তাকবীর বলে রুকু বা সিজদায় যাওয়া শুরু করলে ঠিক তার পরেই নড়াচড়া করুন।",
+                  "wait_rule_en": "Move immediately after the Imam initiates his movement, neither ahead of him nor lagging far behind.",
+                  "steps": [
+                    {
+                      "title_bn": "তাকবীরে তাহরীমা ও সালাম",
+                      "title_en": "Opening Takbir & Closing Salam",
+                      "qiraat_bn": "ইমামের ‘আল্লাহু আকবার’ শেষ হওয়ার পর মুক্তাদি তাকবীর বলবে — ইমামের আগে তাকবীর বললে নামাজ শুরু হবে না।",
+                      "qiraat_en": "Say opening Takbir only after the Imam finishes his — starting before him makes the prayer invalid.",
+                      "qadah_bn": "শেষ বৈঠকে ইমাম সালাম ফিরালে ঠিক তার পরপরই সালাম ফিরান।",
+                      "qadah_en": "In final sitting, give Salam right after the Imam gives Salam.",
+                      "primary_label_bn": "ইকতিদার শর্ত",
+                      "primary_label_en": "Following Condition",
+                      "badge_label_bn": "সতর্কতা",
+                      "badge_label_en": "Caution",
+                      "must_sit": true
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৬৮৮, ৬৯১, ১২০৩ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (হানাফি)"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title_bn": "কাজা ও উমরি কাজা নামাজের পূর্ণ নিয়ম",
+          "title_en": "Making Up Missed Prayers (Qada & Umri Qada)",
+          "duration_min": 7,
+          "layout_mode": "scroll",
+          "summary_title_bn": "কাজা নামাজের মূল সূত্র এক নজরে",
+          "summary_title_en": "Qada Prayer Essentials at a Glance",
+          "summary_highlight_bn": "শুধু ৫ ওয়াক্ত ফরজ + এশার বিতর কাজা করতে হয়। ছুটে যাওয়া ওয়াক্ত ৫টি বা তার কম হলে ক্রম (তারতিব) রক্ষা করা ওয়াজিব।",
+          "summary_highlight_en": "Only the 5 daily Fard prayers + Witr require Qada. If fewer than 6 obligatory prayers are owed, chronological order (Tartib) is Wajib.",
+          "summary_points_bn": [
+            "কাজা আদায় করতে হবে: ফজর (২), যোহর (৪), আসর (৪), মাগরিব (৩), এশা (৪) ফরজ এবং বিতর (৩ ওয়াজিব)।",
+            "সুন্নত ও নফলের কাজা নেই — ব্যতিক্রম শুধু ফজরের ২ রাকাত সুন্নত, যদি ফরজের সাথে ছুটে যায় এবং সেদিন দ্বিপ্রহরের (যাওয়াল) আগে আদায় করা হয়।",
+            "জীবনে ৬টির কম ফরজ বাকি থাকলে (সাহিবে তারতিব) বর্তমান ওয়াক্তের আগে কাজা পড়া ওয়াজিব; ৬ বা তার বেশি হলে তারতিব শিথিল হয়।",
+            "বহু বছরের উমরি কাজা সহজ রুটিনে পড়ুন: যেমন প্রতি ওয়াক্তের বর্তমান নামাজের সাথে ১ ওয়াক্ত কাজা আদায় করুন।"
+          ],
+          "summary_points_en": [
+            "Make up only: Fajr (2), Zuhr (4), Asr (4), Maghrib (3), Isha (4) Fard plus Witr (3 Wajib).",
+            "Sunnah & Nafl are not made up — sole exception: Fajr's 2 Sunnah if missed with Fajr Fard and prayed before midday (Zawal) that same day.",
+            "If fewer than 6 obligatory prayers are missed (Sahib al-Tartib), chronological order before the current prayer is Wajib; at 6+, strict order drops.",
+            "For years of Umri Qada, use a steady routine — e.g., pray one missed waqt alongside each daily current prayer."
+          ],
+          "steps": [
+            {
+              "id": "6.2-s1",
+              "heading_bn": "কোন নামাজগুলোর কাজা পড়তে হয়, কোনগুলোর নয়?",
+              "heading_en": "Which Prayers Require Qada & Which Do Not?",
+              "rule_badge_bn": "ফরজ ও ওয়াজিব",
+              "rule_badge_en": "Fard & Wajib",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "lesson_1_1_niyyah",
+              "body_bn": "কোনো ওজর (যেমন গভীর ঘুম বা ভুলে যাওয়া) কিংবা গাফলতির কারণে নামাজের নির্ধারিত সময় চলে গেলে তা সময়মতো আদায় না করার জন্য আন্তরিক তওবা করতে হবে এবং সাথে সাথে কাজা আদায় করা ফরজ। সহীহ বুখারী (৫৯৭)-এ নবী (সা.) বলেছেন: ‘যে ব্যক্তি নামাজ ভুলে যায় বা ঘুমিয়ে পড়ে, স্মরণ হওয়া মাত্রই যেন তা আদায় করে নেয়।’",
+              "body_en": "If a prayer's time passes due to sleep, forgetfulness, or negligence, repent sincerely if negligent and make it up promptly. The Prophet (peace be upon him) said: 'Whoever forgets a prayer or sleeps through it, its expiation is to pray it as soon as he remembers' (Sahih al-Bukhari 597).",
+              "action_stages": [
+                {
+                  "title_bn": "কাজা ফরজ ও ওয়াজিব (প্রতিদিন মোট ১৭+৩ = ২০ রাকাত)",
+                  "title_en": "Obligatory Qada (17 Fard + 3 Witr = 20 Rak'ahs/Day)",
+                  "detail_bn": "ফজর ২ রাকাত ফরজ, যোহর ৪ রাকাত ফরজ, আসর ৪ রাকাত ফরজ, মাগরিব ৩ রাকাত ফরজ, এশা ৪ রাকাত ফরজ এবং এশার ৩ রাকাত বিতর (ওয়াজিব)।",
+                  "detail_en": "Fajr (2 Fard), Zuhr (4 Fard), Asr (4 Fard), Maghrib (3 Fard), Isha (4 Fard), and Witr (3 Wajib).",
+                  "cue_tag_bn": "আবশ্যক",
+                  "cue_tag_en": "Required"
+                },
+                {
+                  "title_bn": "সুন্নত ও নফল (কাজা নেই — একটিমাত্র ব্যতিক্রম)",
+                  "title_en": "Sunnah & Nafl (No Qada — One Exception)",
+                  "detail_bn": "সাধারণ সুন্নত ও নফল নামাজের কাজা নেই। একমাত্র ব্যতিক্রম: ফজরের ফরজ ও সুন্নত একসাথে ছুটে গেলে এবং সেদিন সূর্য মাথার ওপর (যাওয়াল) আসার আগে পড়া হলে সুন্নতসহ ফরজ কাজা পড়া সুন্নত।",
+                  "detail_en": "Sunnah & Nafl have no Qada. Sole exception: if Fajr Sunnah is missed along with Fajr Fard and prayed before midday (Zawal) that same morning, pray the 2 Sunnah before the 2 Fard.",
+                  "cue_tag_bn": "ব্যতিক্রম",
+                  "cue_tag_en": "Exception"
+                },
+                {
+                  "title_bn": "জুমার নামাজ ছুটে গেলে কী করবেন?",
+                  "title_en": "What If You Miss Jumu'ah Prayer?",
+                  "detail_bn": "জুমার নামাজের কাজা হয় না — জুমা ছুটে গেলে তার পরিবর্তে ৪ রাকাত যোহরের ফরজ আদায় করতে হবে।",
+                  "detail_en": "Jumu'ah itself is not made up — if missed, pray 4 Rak'ahs of Zuhr Fard instead.",
+                  "cue_tag_bn": "জুমা মাসআলা",
+                  "cue_tag_en": "Jumu'ah Rule"
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৫৯৭ · সহীহ মুসলিম: ৬৮৪ · নূরুল ঈজাহ ও মারাকিল ফালাহ (হানাফি)"
+            },
+            {
+              "id": "6.2-s2",
+              "heading_bn": "সাহিবে তারতিব (ক্রম রক্ষা) বনাম উমরি কাজা পরিকল্পনা",
+              "heading_en": "Chronological Order (Tartib) vs. Umri Qada Plan",
+              "rule_badge_bn": "বাস্তব গাইড",
+              "rule_badge_en": "Practical Guide",
+              "rule_badge_tone": "info",
+              "illustration_asset": "calendar_hijri_clay",
+              "body_bn": "আপনার কয় ওয়াক্ত নামাজ কাজা হয়েছে — তার ওপর নির্ভর করে কাজা আদায়ের নিয়ম ও নিয়ত কিছুটা ভিন্ন হয়। নিচের ৩টি অবস্থা থেকে আপনার অবস্থাটি বেছে নিন:",
+              "body_en": "Depending on how many prayers are owed, the rules of order (Tartib) and intention work slightly differently. Select your scenario below:",
+              "masbuq_scenarios": [
+                {
+                  "id": "qada-sahib-tartib",
+                  "tab_bn": "১–৫ ওয়াক্ত কাজা (সাহিবে তারতিব)",
+                  "tab_en": "1–5 Missed (Sahib al-Tartib)",
+                  "summary_bn": "আপনার জীবনে মোট ছুটে যাওয়া ফরজ নামাজ ৬ ওয়াক্তের কম হলে আপনি ‘সাহিবে তারতিব’।",
+                  "summary_en": "If your lifetime unprayed obligatory prayers are fewer than 6, you are a 'Sahib al-Tartib'.",
+                  "wait_rule_bn": "সাহিবে তারতিবের জন্য বর্তমান ওয়াক্তের ফরজ পড়ার আগে ছুটে যাওয়া কাজা নামাজ ক্রম অনুযায়ী পড়া ওয়াজিব। তবে বর্তমান ওয়াক্ত শেষ হয়ে যাওয়ার উপক্রম হলে আগে বর্তমান ওয়াক্ত পড়ে নেবেন।",
+                  "wait_rule_en": "A Sahib al-Tartib must pray missed prayers in chronological order BEFORE the current prayer — unless the current prayer time is about to expire, or you genuinely forget.",
+                  "steps": [
+                    {
+                      "title_bn": "উদাহরণ: ফজর কাজা হয়েছে, এখন যোহরের সময়",
+                      "title_en": "Example: Missed Fajr, Now Zuhr Time",
+                      "qiraat_bn": "প্রথমে আজকের ফজরের ২ রাকাত ফরজ কাজা আদায় করুন (যোহরের আগে)।",
+                      "qiraat_en": "First pray today's missed 2-Rak'ah Fajr Fard before praying Zuhr.",
+                      "qadah_bn": "তারপর যোহরের সুন্নত ও ফরজ যথারীতি আদায় করুন।",
+                      "qadah_en": "Then pray Zuhr Sunnah and Fard normally.",
+                      "primary_label_bn": "ক্রম (তারতিব)",
+                      "primary_label_en": "Order (Tartib)",
+                      "badge_label_bn": "ওয়াজিব",
+                      "badge_label_en": "Wajib",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "qada-umri",
+                  "tab_bn": "৬+ ওয়াক্ত / উমরি কাজা",
+                  "tab_en": "6+ Missed / Umri Qada",
+                  "summary_bn": "৬টি বা তার বেশি ফরজ নামাজ বাকি থাকলে কঠোর ক্রম (তারতিব) রহিত হয়ে যায় — তখন যেকোনো সময় কাজা পড়া যায়।",
+                  "summary_en": "Once 6 or more obligatory prayers are owed, strict Tartib drops due to hardship — you may pray Qada at any permissible time.",
+                  "wait_rule_bn": "বালেগ হওয়ার পর থেকে আনুমানিক কত বছর/মাসের নামাজ ছুটেছে তা অনুমান করে খাতায় লিখে রাখুন (নারীদের হায়েজ-নিফাসের দিনগুলো বাদ যাবে)।",
+                  "wait_rule_en": "Estimate the total years/months missed since puberty (women subtract their Hayd & Nifas days) and keep a simple tally.",
+                  "steps": [
+                    {
+                      "title_bn": "উমরি কাজার নিয়ত কীভাবে করবেন?",
+                      "title_en": "How to Make Intention for Umri Qada?",
+                      "qiraat_bn": "নির্দিষ্ট তারিখ মনে না থাকলে অন্তরে নিয়ত করুন: ‘আমার জিম্মায় থাকা প্রথম (বা সর্বশেষ) ফজর/যোহরের কাজা আদায় করছি।’",
+                      "qiraat_en": "If exact dates are unknown, intend in your heart: 'I am praying the earliest (or latest) missed Fajr/Zuhr I owe.'",
+                      "qadah_bn": "এই নিয়তটি স্থির রাখলে প্রতিটি কাজা একে একে পরিশোধ হতে থাকবে।",
+                      "qadah_en": "Keeping that consistent intention clears each owed prayer one by one.",
+                      "primary_label_bn": "নিয়তের পদ্ধতি",
+                      "primary_label_en": "Intention Method",
+                      "badge_label_bn": "হানাফি ফতওয়া",
+                      "badge_label_en": "Hanafi Fatwa",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "বাস্তবসম্মত দৈনিক রুটিন (সহজ পদ্ধতি)",
+                      "title_en": "Sustainable Daily Routine",
+                      "qiraat_bn": "প্রতিদিন বর্তমান ৫ ওয়াক্তের সাথে ১টি করে কাজা পড়ুন (যেমন আজকের ফজরের পর ১টি কাজা ফজর, যোহরের পর ১টি কাজা যোহর…) — এভাবে ১ বছরে ১ বছরের কাজা পরিশোধ হয়!",
+                      "qiraat_en": "Pray 1 missed waqt with each current waqt (1 Qada Fajr with Fajr, 1 Qada Zuhr with Zuhr...) — 1 year of consistency clears 1 full year of Qada!",
+                      "qadah_bn": "কাজা বাকি থাকা অবস্থায় নফল নামাজের চেয়ে উমরি কাজা আদায়ে অগ্রাধিকার দেওয়া উত্তম।",
+                      "qadah_en": "Prioritize Umri Qada over optional Nafl prayers while keeping your daily Sunnah Mu'akkadah.",
+                      "primary_label_bn": "দৈনিক পরিকল্পনা",
+                      "primary_label_en": "Daily Plan",
+                      "badge_label_bn": "সহজ কৌশল",
+                      "badge_label_en": "Practical",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "qada-forbidden-times",
+                  "tab_bn": "কখন কাজা পড়া নিষিদ্ধ?",
+                  "tab_en": "Forbidden Times for Qada",
+                  "summary_bn": "দিন-রাতের ৩টি স্বল্প মাকরূহ তাহরীমি সময় বাদে যেকোনো সময় কাজা পড়া যায় (এমনকি ফজর বা আসরের পরও)।",
+                  "summary_en": "Qada can be prayed at any time of day or night — even after Fajr or Asr — EXCEPT the 3 brief forbidden solar windows.",
+                  "wait_rule_bn": "এই ৩ সময়ে কোনো কাজা বা নফল নামাজ পড়া বৈধ নয় (তবে আসরের পর শুধু ফরজ-ওয়াজিব কাজা পড়া বৈধ, নফল নয়):",
+                  "wait_rule_en": "Avoid praying Qada during these 3 exact solar transitions (after Fajr & after Asr are fine for Qada, just not Nafl):",
+                  "steps": [
+                    {
+                      "title_bn": "৩টি নিষিদ্ধ সময় (প্রায় ১০–১৫ মিনিট করে)",
+                      "title_en": "3 Forbidden Solar Windows (~10–15 min each)",
+                      "qiraat_bn": "১. সূর্যোদয়ের সময় (সূর্য ওঠা থেকে পূর্ণ উজ্জ্বল হওয়া পর্যন্ত) · ২. ঠিক দ্বিপ্রহর (যাওয়াল — যোহরের ঠিক আগে) · ৩. সূর্যাস্তের সময় (সূর্য লাল হয়ে ডোবার মুহূর্ত)।",
+                      "qiraat_en": "1. Sunrise (until the sun rises fully above the horizon) · 2. Exact Solar Zenith (Zawal, just before Zuhr) · 3. Sunset (as the sun turns pale/red and sets).",
+                      "qadah_bn": "ব্যতিক্রম: সেই দিনের আসরের ফরজ সূর্যাস্তের আগে পড়তে দেরি হয়ে গেলে তা সূর্যাস্তের মাকরূহ সময়েও আদায় করে নিতে হবে।",
+                      "qadah_en": "Exception: That very day's Asr Fard may still be prayed before sunset if delayed.",
+                      "primary_label_bn": "নিষিদ্ধ সময়",
+                      "primary_label_en": "Prohibited",
+                      "badge_label_bn": "সতর্কতা",
+                      "badge_label_en": "Warning",
+                      "must_sit": true
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ মুসলিম: ৮৩১ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (কিতাবুল কাজা)"
+            }
+          ]
+        },
+        {
+          "id": "6.3",
+          "title_bn": "জামাতে দেরিতে যোগ দেওয়া (মাসবুক ও লাহিক)",
+          "title_en": "Joining Late (Masbuq) & Broken-Wudu Rules (Lahiq)",
+          "duration_min": 7,
+          "layout_mode": "scroll",
+          "summary_title_bn": "মাসবুক ও লাহিকের সোনার সূত্র",
+          "summary_title_en": "Golden Rules for Latecomers (Masbuq & Lahiq)",
+          "summary_highlight_bn": "ইমামকে রুকুতে পেলেই সেই রাকাত পাওয়া গেছে। ইমামের উভয় সালামের পর দাঁড়িয়ে ছুটে যাওয়া রাকাত পড়ুন — কিরাতে প্রথম থেকে, বৈঠকে নিজের হিসাব অনুযায়ী!",
+          "summary_highlight_en": "Catching the Imam in Ruku counts as catching the whole Rak'ah. After the Imam's both Salams, make up missed units: recite from the start, sit by your own Rak'ah count!",
+          "summary_points_bn": [
+            "দৌড়ে নয় — ধীরস্থিরভাবে হেঁটে কাতারে দাঁড়ান; দাঁড়ানো অবস্থায় তাকবীরে তাহরীমা বলে তারপর ইমাম যে অবস্থায় আছেন (রুকু/সিজদা/বৈঠক) তাতে শরিক হন।",
+            "ইমাম রুকু থেকে মাথা তোলার আগে আপনি রুকুতে পৌঁছাতে পারলে সেই রাকাত গণ্য হবে।",
+            "ইমামের শেষ বৈঠকে মাসবুক শুধু তাশাহহুদ ধীরে পড়বে (দরুদ নয়) এবং ইমামের ডান ও বাম উভয় সালামের পর দাঁড়াবে।",
+            "জামাত চলাকালে ওযু ভেঙে গেলে (লাহিক) কথা না বলে দ্রুত ওযু করে ফিরে এসে বাকি অংশ পূর্ণ করা যায় (হানাফি বিনা মাসআলা) — অথবা নতুন করে পড়া নিরাপদ ও সহজ।"
+          ],
+          "summary_points_en": [
+            "Walk calmly — never run; say Takbir al-Tahrimah while standing upright, then join the Imam's current posture.",
+            "If you join Ruku before the Imam lifts his head, that Rak'ah counts in full.",
+            "In the Imam's final sitting, a latecomer recites only Tashahhud slowly and stands after BOTH of the Imam's Salams.",
+            "If Wudu breaks mid-prayer (Lahiq), Hanafi fiqh allows silent renewal & continuation — though restarting fresh after Wudu is always valid and simpler."
+          ],
+          "steps": [
+            {
+              "id": "6.3-s1",
+              "heading_bn": "মসজিদে এসে ইমামকে রুকু বা সিজদায় পেলে কী করবেন?",
+              "heading_en": "What to Do If the Imam Is in Ruku or Sujud?",
+              "rule_badge_bn": "সঠিক পদ্ধতি",
+              "rule_badge_en": "Proper Entry",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "pose_ruku",
+              "woman_illustration_asset": "pose_woman_ruku",
+              "body_bn": "অনেকেই রাকাত ধরার তাড়াহুড়োয় দৌড়ে আসেন বা ঝুঁকে থাকা অবস্থাতেই তাকবীরে তাহরীমা বলেন — এতে নামাজই শুরু হয় না! সঠিক নিয়ম হলো:",
+              "body_en": "Rushing or saying the opening Takbir while already bent into Ruku invalidates the prayer's entry. Follow these exact 3 steps:",
+              "action_stages": [
+                {
+                  "title_bn": "১. সোজা দাঁড়িয়ে তাকবীরে তাহরীমা বলুন",
+                  "title_en": "1. Stand Fully Upright for Opening Takbir",
+                  "detail_bn": "কাতারে শান্তভাবে দাঁড়িয়ে সম্পূর্ণ সোজা অবস্থায় কান পর্যন্ত হাত তুলে ‘আল্লাহু আকবার’ বলুন। ঝুঁকে গিয়ে তাকবীর বললে নামাজ শুদ্ধ হবে না।",
+                  "detail_en": "Stand completely straight in the row and say 'Allahu Akbar' before bending. Saying it while already bent invalidates entry.",
+                  "cue_tag_bn": "ফরজ শর্ত",
+                  "cue_tag_en": "Mandatory"
+                },
+                {
+                  "title_bn": "২. দ্বিতীয় তাকবীর বলে ইমামের অবস্থায় যোগ দিন",
+                  "title_en": "2. Join Imam's Posture Immediately",
+                  "detail_bn": "ইমাম রুকু, সিজদা বা বৈঠক — যে অবস্থাতেই থাকুন না কেন, অপেক্ষা না করে ‘আল্লাহু আকবার’ বলে সাথে সাথে সেই অবস্থায় যোগ দিন।",
+                  "detail_en": "Whether the Imam is in Ruku, Sujud, or Tashahhud, do not wait — immediately say Takbir and join that exact posture.",
+                  "cue_tag_bn": "সঠিক আদব",
+                  "cue_tag_en": "Correct Entry"
+                },
+                {
+                  "title_bn": "৩. কখন রাকাত পাওয়া গেছে বলে গণ্য হবে?",
+                  "title_en": "3. When Does a Rak'ah Count?",
+                  "detail_bn": "ইমাম রুকু থেকে মাথা তোলার আগেই যদি আপনি রুকুতে অন্তত এক মুহূর্ত শরিক হতে পারেন, তবে সেই রাকাত পূর্ণ পাওয়া গেছে। রুকু না পেলে (কওমা বা সিজদায় যোগ দিলে) ইমামের অনুসরণ করবেন, তবে সেই রাকাত গণ্য হবে না।",
+                  "detail_en": "If you reach Ruku before the Imam rises from it, that full Rak'ah counts. If you join after Ruku (in Qawmah or Sujud), follow the Imam but you will make up that Rak'ah later.",
+                  "cue_tag_bn": "রাকাত হিসাব",
+                  "cue_tag_en": "Rak'ah Rule"
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "phrase-takbir",
+                  "label_bn": "সোজা দাঁড়িয়ে তাকবীরে তাহরীমা বলুন",
+                  "label_en": "Say Takbir while standing upright",
+                  "arabic": "اللَّهُ أَكْبَرُ",
+                  "arabic_indopak": "اَللّٰهُ اَكْبَرُ",
+                  "transliteration_bn": "আল্লা-হু আকবার",
+                  "transliteration_en": "Allahu Akbar",
+                  "bn": "আল্লাহ সবচেয়ে মহান।",
+                  "en": "Allah is the Greatest.",
+                  "audio_asset": "phrase-takbir",
+                  "reference_bn": "সহীহ বুখারী: ৭৫৭ · সহীহ মুসলিম: ৩৯৭",
+                  "reference_en": "Sahih al-Bukhari 757 · Sahih Muslim 397"
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৬৩৬, ৭৮৪ · আবু দাউদ: ৮৯৩ · নূরুল ঈজাহ (হানাফি)"
+            },
+            {
+              "id": "6.3-s2",
+              "heading_bn": "মাসবুক ও লাহিক সম্পূর্ণ এনসাইক্লোপিডিয়া (সব পরিস্থিতি)",
+              "heading_en": "Complete Masbuq & Lahiq Encyclopedia (All Cases)",
+              "rule_badge_bn": "সব পরিস্থিতি",
+              "rule_badge_en": "All Scenarios",
+              "rule_badge_tone": "info",
+              "illustration_asset": "learn_2_4_four_rakah",
+              "body_bn": "আপনি কত রাকাত মিস করেছেন বা নামাজ চলাকালে ওযু ভেঙে গেলে কী করবেন — নিচের ৫টি ট্যাবে প্রতিটি অবস্থার নির্ভুল কিরাত ও বৈঠকের ক্রম দেখানো হলো:",
+              "body_en": "Select exactly how many Rak'ahs you missed (or what to do if Wudu breaks mid-congregation) to see the exact recitation and sitting sequence:",
+              "masbuq_scenarios": [
+                {
+                  "id": "masbuq-all-1",
+                  "tab_bn": "১ রাকাত ছুটেছে",
+                  "tab_en": "Missed 1 Rak'ah",
+                  "summary_bn": "২, ৩ বা ৪ রাকাত — যেকোনো নামাজে ১ রাকাত ছুটে গেলে ইমামের সালামের পর ১ রাকাত পূর্ণ করবেন।",
+                  "summary_en": "In a 2, 3, or 4-Rak'ah prayer, if you missed 1 Rak'ah, stand after the Imam's Salams to pray 1 Rak'ah.",
+                  "wait_rule_bn": "ইমামের উভয় সালাম শেষ হলে চুপ করে দাঁড়ান এবং ছানা + ফাতিহা + আরেকটি সূরা পড়ে রুকু-সিজদা করে শেষ বৈঠক ও সালাম দিন।",
+                  "wait_rule_en": "After both Salams of the Imam, stand and pray 1 Rak'ah with Thana + Al-Fatihah + Surah, then final sitting and Salam.",
+                  "steps": [
+                    {
+                      "title_bn": "ছুটে যাওয়া ১ রাকাত",
+                      "title_en": "The 1 Missed Rak'ah",
+                      "qiraat_bn": "ছানা + আউজু + বিসমিল্লাহ + সূরা ফাতিহা + সূরা → রুকু → ২ সিজদা",
+                      "qiraat_en": "Thana + Ta'awwudh + Bismillah + Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                      "qadah_bn": "শেষ বৈঠক (তাশাহহুদ + দরুদ + মাসূরা) → উভয় সালাম",
+                      "qadah_en": "Final Sitting (Tashahhud + Durood + Masurah) → Closing Salams",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "masbuq-all-2",
+                  "tab_bn": "২ রাকাত ছুটেছে",
+                  "tab_en": "Missed 2 Rak'ahs",
+                  "summary_bn": "মাগরিবে ১ রাকাত পেলে বা ৪ রাকাতে ২ রাকাত পেলে — ইমামের সালামের পর ২ রাকাত পড়বেন (মাগরিব ও ৪ রাকাতে বৈঠকের পার্থক্য খেয়াল করুন!)।",
+                  "summary_en": "If you caught 1 of Maghrib or 2 of a 4-Rak'ah prayer, make up 2 Rak'ahs (notice the middle sitting difference in Maghrib!).",
+                  "wait_rule_bn": "মাগরিবে ১ম ছুটে যাওয়া রাকাতটি আপনার নামাজের ২য় রাকাত, তাই সেখানে বসতে হবে! আর ৪ রাকাতে ২ রাকাত পেলে ১ম ছুটে যাওয়া রাকাতে বসতে হবে না।",
+                  "wait_rule_en": "In Maghrib, your 1st makeup Rak'ah is your 2nd overall Rak'ah — so you MUST sit! In a 4-Rak'ah prayer where you caught 2, do NOT sit after the 1st makeup Rak'ah.",
+                  "steps": [
+                    {
+                      "title_bn": "১ম ছুটে যাওয়া রাকাত",
+                      "title_en": "1st Missed Rak'ah",
+                      "qiraat_bn": "ছানা + ফাতিহা + সূরা → রুকু → ২ সিজদা",
+                      "qiraat_en": "Thana + Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                      "qadah_bn": "মাগরিব হলে তাশাহহুদ পড়ে দাঁড়ান; ৪ রাকাতের (যোহর/আসর/এশা) ক্ষেত্রে না বসে সরাসরি দাঁড়ান",
+                      "qadah_en": "In Maghrib: sit for Tashahhud then stand; in 4-Rak'ah prayers: stand directly without sitting",
+                      "must_sit": true
+                    },
+                    {
+                      "title_bn": "২য় ছুটে যাওয়া রাকাত",
+                      "title_en": "2nd Missed Rak'ah",
+                      "qiraat_bn": "ফাতিহা + আরেকটি সূরা → রুকু → ২ সিজদা",
+                      "qiraat_en": "Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                      "qadah_bn": "শেষ বৈঠক (তাশাহহুদ + দরুদ + মাসূরা) → উভয় সালাম",
+                      "qadah_en": "Final Sitting (Tashahhud + Durood + Masurah) → Closing Salams",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "masbuq-all-3",
+                  "tab_bn": "৩ রাকাত ছুটেছে (৪ রাকাতে)",
+                  "tab_en": "Missed 3 (of 4 Rak'ahs)",
+                  "summary_bn": "যোহর, আসর বা এশার কেবল ৪র্থ রাকাতে ইমামের সাথে যোগ দিলে — সালামের পর ৩ রাকাত পড়তে হবে।",
+                  "summary_en": "If you joined Zuhr, Asr, or Isha in the 4th Rak'ah only, you make up 3 Rak'ahs after the Imam finishes.",
+                  "wait_rule_bn": "সবচেয়ে বেশি ভুল হয় এখানেই! মনে রাখুন: ১ম ছুটে যাওয়া রাকাতের পর অবশ্যই ১ম বৈঠক (তাশাহহুদ) করতে হবে (কারণ এটি আপনার মোট ২য় রাকাত)।",
+                  "wait_rule_en": "Most people forget the sitting after the 1st makeup Rak'ah! Remember: it is your 2nd overall Rak'ah, so sitting for Tashahhud is Wajib.",
+                  "steps": [
+                    {
+                      "title_bn": "১ম ছুটে যাওয়া রাকাত (আপনার ২য় রাকাত)",
+                      "title_en": "1st Missed Rak'ah (Your 2nd Overall)",
+                      "qiraat_bn": "ছানা + ফাতিহা + সূরা → রুকু → ২ সিজদা",
+                      "qiraat_en": "Thana + Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                      "qadah_bn": "বসুন! শুধু তাশাহহুদ পড়ুন, এরপর দাঁড়ান",
+                      "qadah_en": "Sit! Recite Tashahhud only, then stand up",
+                      "must_sit": true
+                    },
+                    {
+                      "title_bn": "২য় ছুটে যাওয়া রাকাত (আপনার ৩য় রাকাত)",
+                      "title_en": "2nd Missed Rak'ah (Your 3rd Overall)",
+                      "qiraat_bn": "ফাতিহা + আরেকটি সূরা → রুকু → ২ সিজদা",
+                      "qiraat_en": "Al-Fatihah + Surah → Ruku → 2 Sujuds",
+                      "qadah_bn": "বসবেন না — সরাসরি দাঁড়ান",
+                      "qadah_en": "Do not sit — rise directly to stand",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "৩য় ছুটে যাওয়া রাকাত (আপনার ৪র্থ রাকাত)",
+                      "title_en": "3rd Missed Rak'ah (Your 4th Overall)",
+                      "qiraat_bn": "শুধু সূরা ফাতিহা (সূরা মেলাবেন না) → রুকু → ২ সিজদা",
+                      "qiraat_en": "Al-Fatihah ONLY (no extra Surah) → Ruku → 2 Sujuds",
+                      "qadah_bn": "শেষ বৈঠক (তাশাহহুদ + দরুদ + মাসূরা) → উভয় সালাম",
+                      "qadah_en": "Final Sitting (Tashahhud + Durood + Masurah) → Closing Salams",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "masbuq-final-sitting",
+                  "tab_bn": "শেষ বৈঠকে যোগ দিলে",
+                  "tab_en": "Joined in Final Sitting",
+                  "summary_bn": "শেষ রাকাতের রুকু ছুটে গিয়ে ইমামকে সিজদা বা শেষ বৈঠকে পেলেও জামাতের ফজিলত পাওয়ার জন্য যোগ দিন।",
+                  "summary_en": "Even if you miss the last Ruku and find the Imam in final sitting, join to earn congregation reward.",
+                  "wait_rule_bn": "ইমাম সালাম দেওয়ার পর দাঁড়িয়ে সম্পূর্ণ ২, ৩ বা ৪ রাকাত সাধারণ একাকী নামাজের মতো শুরু থেকে শেষ পর্যন্ত আদায় করুন।",
+                  "wait_rule_en": "After the Imam's both Salams, stand up and pray the entire 2, 3, or 4 Rak'ahs from start to finish like a normal solo prayer.",
+                  "steps": [
+                    {
+                      "title_bn": "ইমামের সাথে শেষ বৈঠক",
+                      "title_en": "Final Sitting With Imam",
+                      "qiraat_bn": "সোজা দাঁড়িয়ে তাকবীর বলে বসে পড়ুন এবং তাশাহহুদ পড়ুন (সালাম দেবেন না)।",
+                      "qiraat_en": "Say opening Takbir standing, sit down, and recite Tashahhud (do NOT give Salam).",
+                      "qadah_bn": "ইমামের উভয় সালামের পর দাঁড়িয়ে সম্পূর্ণ নামাজ আদায় করুন।",
+                      "qadah_en": "Stand after Imam's both Salams and pray the full number of Rak'ahs.",
+                      "primary_label_bn": "করণীয়",
+                      "primary_label_en": "Action",
+                      "badge_label_bn": "জামাত সওয়াব",
+                      "badge_label_en": "Reward",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "masbuq-lahiq",
+                  "tab_bn": "নামাজে ওযু ভাঙলে (লাহিক)",
+                  "tab_en": "Wudu Breaks Mid-Prayer (Lahiq)",
+                  "summary_bn": "জামাতে শরিক হওয়ার পর নামাজ চলাকালে অনিচ্ছাকৃত ওযু ভেঙে গেলে তাকে ফিকহের ভাষায় ‘লাহিক’ বলে।",
+                  "summary_en": "If your Wudu breaks unintentionally after joining a congregation, fiqh calls this state 'Lahiq'.",
+                  "wait_rule_bn": "নিরাপদ ও সবচেয়ে সহজ পথ: চুপচাপ বের হয়ে নতুন ওযু করে আবার নতুন করে নামাজ (বা জামাত চললে নতুন করে জামাত) পড়া।",
+                  "wait_rule_en": "Simplest and safest route: step out quietly, make fresh Wudu, and restart your prayer cleanly (or rejoin if Jama'at is still ongoing).",
+                  "steps": [
+                    {
+                      "title_bn": "হানাফি বিনা (ধারাবাহিকতা) মাসআলা",
+                      "title_en": "Hanafi Bina (Continuation) Option",
+                      "qiraat_bn": "ওযু ভাঙার পর কারও সাথে কথা না বলে বা অপ্রয়োজনীয় কাজ না করে দ্রুত ওযু করে ফিরে এলে — যেটুকু ছুটেছে তা কিরাত ছাড়াই পড়ে জামাত পূর্ণ করা জায়েয।",
+                      "qiraat_en": "Without speaking or unrelated acts, if you quickly renew Wudu and return, Hanafi fiqh permits completing the remaining units as a Lahiq (without reciting Qira'ah in missed congregation units).",
+                      "qadah_bn": "তবে ফকীহগণ বলেছেন: সন্দেহ এড়াতে ওযুর পর নতুন করে শুরু করা উত্তম ও সহজ।",
+                      "qadah_en": "However, Hanafi jurists note that restarting fresh after Wudu is cleaner and avoids mistakes.",
+                      "primary_label_bn": "বিকল্প নিয়ম",
+                      "primary_label_en": "Alternative",
+                      "badge_label_bn": "লাহিক",
+                      "badge_label_en": "Lahiq",
+                      "must_sit": false
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৬৩৬ · আল-হিদায়াহ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (হানাফি)"
+            }
+          ]
+        },
+        {
+          "id": "6.4",
+          "title_bn": "সিজদায়ে সাহু (ভুলের সিজদা) — পূর্ণ নিয়ম",
+          "title_en": "Sajdah al-Sahw (Prostration of Forgetfulness)",
+          "duration_min": 7,
+          "layout_mode": "scroll",
+          "summary_title_bn": "সিজদায়ে সাহুর ৫ ধাপ (হানাফি পদ্ধতি)",
+          "summary_title_en": "5 Steps of Sajdah al-Sahw (Hanafi Method)",
+          "summary_highlight_bn": "শেষ বৈঠকে তাশাহহুদ পড়ে → শুধু ডান দিকে ১ সালাম → ২টি সিজদা → আবার তাশাহহুদ + দরুদ + মাসূরা → ডানে ও বামে ২ সালাম!",
+          "summary_highlight_en": "In final sitting: recite Tashahhud → 1 Salam to the right only → 2 Sujuds → repeat Tashahhud + Durood + Masurah → 2 closing Salams!",
+          "summary_points_bn": [
+            "নামাজের কোনো ‘ওয়াজিব’ ভুলে ছুটে গেলে বা দেরি হলে সিজদায়ে সাহু করা ওয়াজিব।",
+            "কোনো ‘ফরজ’ (যেমন রুকু, সিজদা বা তাকবীরে তাহরীমা) বাদ পড়লে সিজদায়ে সাহুতে ক্ষতিপূরণ হয় না — নামাজ পুনরায় পড়তে হয়।",
+            "কোনো ‘সুন্নত’ (যেমন ছানা বা তাসবিহ) ভুলে গেলে সিজদায়ে সাহু লাগে না — নামাজ পূর্ণ শুদ্ধ।",
+            "মুক্তাদি নিজে ভুল করলে তার ওপর সিজদায়ে সাহু ওয়াজিব হয় না; তবে ইমাম সিজদায়ে সাহু করলে মুক্তাদিকেও ইমামের সাথে করতে হবে।"
+          ],
+          "summary_points_en": [
+            "Sajdah al-Sahw is Wajib when a 'Wajib' act of prayer is unintentionally omitted, delayed, or repeated.",
+            "If a 'Fard' pillar (like Ruku or a Sujud) is left out, Sajdah al-Sahw cannot repair it — the prayer must be repeated.",
+            "Missing a 'Sunnah' (like Thana or Ruku tasbih) does NOT require Sajdah al-Sahw.",
+            "A follower's own slip does not trigger Sajdah al-Sahw, but if the Imam performs it, the follower MUST follow him."
+          ],
+          "steps": [
+            {
+              "id": "6.4-s1",
+              "heading_bn": "সিজদায়ে সাহু কীভাবে করবেন? (হানাফি ধাপে ধাপে নিয়ম)",
+              "heading_en": "How to Perform Sajdah al-Sahw (Step-by-Step)",
+              "rule_badge_bn": "ওয়াজিব সংশোধন",
+              "rule_badge_en": "Wajib Correction",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "lesson_2_5_scale_sahw",
+              "body_bn": "নামাজের ভেতর অনিচ্ছাকৃত কোনো ওয়াজিব ছুটে গেলে বা এগিয়ে-পিছিয়ে গেলে নামাজ ভাঙতে হয় না — শেষ বৈঠকে সিজদায়ে সাহু আদায় করলেই নামাজ পূর্ণ শুদ্ধ হয়ে যায়। হানাফি ফিকহে সিজদায়ে সাহু আদায়ের সুন্নত পদ্ধতি নিচে ধাপে ধাপে দেওয়া হলো:",
+              "body_en": "When you unintentionally omit or delay a Wajib act in Salah, you do not break your prayer — performing Sajdah al-Sahw in the final sitting repairs it completely. Follow these exact 5 Hanafi steps:",
+              "action_stages": [
+                {
+                  "title_bn": "ধাপ ১: শেষ বৈঠকে শুধু তাশাহহুদ (আত্তাহিয়্যাতু) পড়ুন",
+                  "title_en": "Step 1: Recite Only Tashahhud in Final Sitting",
+                  "detail_bn": "শেষ রাকাতের ২ সিজদার পর যথারীতি বসে শুধু ‘আত্তাহিয়্যাতু…’ শেষ পর্যন্ত পড়ুন (এখন দরুদ বা মাসূরা নয়)।",
+                  "detail_en": "After the final Rak'ah's two Sujuds, sit and recite Tashahhud (At-Tahiyyat) only — pause before Durood.",
+                  "cue_tag_bn": "ধাপ ১",
+                  "cue_tag_en": "Step 1"
+                },
+                {
+                  "title_bn": "ধাপ ২: কেবল ডান দিকে ১টি সালাম ফিরান",
+                  "title_en": "Step 2: Give ONE Salam to the Right Only",
+                  "detail_bn": "ডান কাঁধে তাকিয়ে ‘আসসালামু আলাইকুম ওয়া রাহমাতুল্লাহ’ বলে ১টি সালাম দিন (বাম দিকে সালাম দেবেন না!)।",
+                  "detail_en": "Turn your head to the right and say 'Assalamu alaykum wa rahmatullah' ONCE (do NOT turn left yet!).",
+                  "cue_tag_bn": "ধাপ ২",
+                  "cue_tag_en": "Step 2"
+                },
+                {
+                  "title_bn": "ধাপ ৩: ‘আল্লাহু আকবার’ বলে পরপর ২টি সিজদা করুন",
+                  "title_en": "Step 3: Perform Two Normal Prostrations",
+                  "detail_bn": "তাকবীর বলে ১ম সিজদা (৩ বার ‘সুবহানা রব্বিয়াল আলা’), তাকবীর বলে সোজা বসে সামান্য থামুন, তারপর আবার তাকবীর বলে ২য় সিজদা করুন।",
+                  "detail_en": "Say Takbir, perform 1st Sujud (reciting 'Subhana Rabbiyal A'la' 3x), sit briefly upright, then perform 2nd Sujud.",
+                  "cue_tag_bn": "ধাপ ৩",
+                  "cue_tag_en": "Step 3"
+                },
+                {
+                  "title_bn": "ধাপ ৪: উঠে বসে আবার পূর্ণ শেষ বৈঠক পড়ুন",
+                  "title_en": "Step 4: Sit Up & Repeat Full Final Sitting",
+                  "detail_bn": "২য় সিজদা থেকে উঠে বসে পুনরায় তাশাহহুদ (আত্তাহিয়্যাতু) + দরুদ ইব্রাহীম + দোয়া মাসূরা সম্পূর্ণ পড়ুন।",
+                  "detail_en": "Sit upright after the 2nd Sujud and recite Tashahhud + Durood Ibrahim + Dua Masurah in full.",
+                  "cue_tag_bn": "ধাপ ৪",
+                  "cue_tag_en": "Step 4"
+                },
+                {
+                  "title_bn": "ধাপ ৫: ডানে ও বামে ২ সালাম দিয়ে নামাজ শেষ করুন",
+                  "title_en": "Step 5: Conclude With Both Salams",
+                  "detail_bn": "এবার যথারীতি ডান ও বাম দিকে সালাম ফিরিয়ে নামাজ সম্পন্ন করুন। আলহামদুলিল্লাহ, আপনার নামাজ ত্রুটিমুক্ত হলো!",
+                  "detail_en": "Turn right and left with both concluding Salams to complete your prayer cleanly.",
+                  "cue_tag_bn": "ধাপ ৫",
+                  "cue_tag_en": "Step 5"
+                }
+              ],
+              "inline_phrases": [
+                {
+                  "id": "dua-tashahhud",
+                  "label_bn": "ধাপ ১ ও ৪: তাশাহহুদ (আত্তাহিয়্যাতু)",
+                  "label_en": "Steps 1 & 4: Tashahhud",
+                  "arabic": "اَلتَّحِيَّاتُ لِلّٰهِ، وَالصَّلَوَاتُ، وَالطَّيِّبَاتُ، اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "arabic_indopak": "اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ اَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهٗ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ اَشْهَدُ اَنْ لَّآ اِلٰهَ اِلَّا اللّٰهُ وَاَشْهَدُ اَنَّ مُحَمَّدًا عَبْدُهٗ وَرَسُوْلُهٗ",
+                  "transliteration_bn": "আত্তাহিয়্যা-তু লিল্লা-হি ওয়াস্‌সালাওয়া-তু ওয়াত্তায়্যিবা-তু আস্‌সালা-মু ‘আলাইকা আইয়্যূহান নাবিয়্যূ ওয়া রাহমাতুল্লা-হি ওয়া বারাকা-তুহু। আস্‌সালা-মু ‘আলাইনা ওয়া ‘আলা ‘ইবাদিল্লা-হিস সা-লেহীন। আশহাদু আল্লা-ইলা-হা ইল্লাল্লা-হু ওয়া আশহাদু আন্না মুহাম্মাদান ‘আব্দুহু ওয়া রাসূলুহু",
+                  "transliteration_en": "",
+                  "bn": "যাবতীয় অভিবাদন আল্লাহ্‌র জন্য, অনুরূপভাবে সকল সালাত ও পবিত্র কাজও। হে নবী! আপনার উপর বর্ষিত হোক সালাম, আল্লাহর রহমত ও বরকতসমূহ। আমাদের উপর এবং আল্লাহ্‌র সৎ বান্দাদের উপরও বর্ষিত হোক সালাম। আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো হক্ব ইলাহ নেই এবং আমি আরও সাক্ষ্য দিচ্ছি যে, মুহাম্মদ (সাল্লাল্লাহু আলাইহি ওয়াসাল্লাম) আল্লাহ্‌র বান্দা ও রাসূল",
+                  "en": "At-tahiyyat is for Allah. All acts of worship and good deeds are for Him. Peace and the mercy and blessings of Allah be upon you, O Prophet. Peace be upon us and all of Allah’s righteous servants. I bear witness that none has the right to be worshipped except Allah and I bear witness that Muhammad is His slave and Messenger.",
+                  "audio_asset": "dua-tashahhud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 22"
+                },
+                {
+                  "id": "phrase-salam",
+                  "label_bn": "ধাপ ২ (শুধু ডানে) ও ধাপ ৫ (ডানে-বামে)",
+                  "label_en": "Step 2 (Right only) & Step 5 (Both)",
+                  "arabic": "السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",
+                  "arabic_indopak": "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",
+                  "transliteration_bn": "আস-সালা-মু ‘আলাইকুম ওয়া রাহমাতুল্লা-হ",
+                  "transliteration_en": "As-salamu 'alaykum wa rahmatullah",
+                  "bn": "আপনাদের ওপর শান্তি ও আল্লাহর রহমত বর্ষিত হোক।",
+                  "en": "Peace and the mercy of Allah be upon you.",
+                  "audio_asset": "phrase-salam",
+                  "reference_bn": "সহীহ মুসলিম: ৫৮২",
+                  "reference_en": "Sahih Muslim 582"
+                },
+                {
+                  "id": "dua-sujud",
+                  "label_bn": "ধাপ ৩: ২টি সিজদার তাসবিহ",
+                  "label_en": "Step 3: Tasbih in Both Sujuds",
+                  "arabic": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "arabic_indopak": "سُبْحَانَ رَبِّيَ الْاَعْلٰى",
+                  "transliteration_bn": "সুবহা-না রব্বিয়াল আ‘লা",
+                  "transliteration_en": "",
+                  "bn": "আমার রব্বের পবিত্রতা ও মহিমা বর্ণনা করছি, যিনি সবার উপরে।",
+                  "en": "How perfect is my Lord, the Most High (three times).",
+                  "audio_asset": "dua-sujud",
+                  "reference_bn": "হিসনুল মুসলিম",
+                  "reference_en": "Hisnul Muslim Ch. 19"
+                }
+              ],
+              "ikhtilaf_bn": "মাজহাবগত ভিন্নমত (সম্মানজনক): শাফিঈ ও হাম্বলী (অধিকাংশ অবস্থায়) মাজহাবে সিজদায়ে সাহু সালামের আগেই ২ সিজদা করে তারপর উভয় সালাম ফিরিয়ে শেষ করা হয় (অর্থাৎ সিজদার পর আবার তাশাহহুদ পড়তে হয় না)। উভয় পদ্ধতিই সহীহ হাদীসসম্মত; হানাফি মাজহাবে ডানদিকে ১ সালামের পর সিজদা করে পূর্ণ বৈঠক দোহরানো সুন্নত।",
+              "ikhtilaf_en": "Respectful Ikhtilaf: The Shafi'i and Hanbali schools generally perform the 2 prostrations BEFORE giving Salam (without repeating Tashahhud afterward). Both methods are rooted in authentic Hadith; the Hanafi Sunnah is 1 right Salam → 2 Sujuds → repeat Tashahhud/Durood/Dua → 2 Salams.",
+              "source_edition": "সহীহ মুসলিম: ৫৭২ · আবু দাউদ: ১০৩৮ · তিরমিযী: ৩৯৫ · আল-হিদায়াহ ও নূরুল ঈজাহ (হানাফি)"
+            },
+            {
+              "id": "6.4-s2",
+              "heading_bn": "কখন সিজদায়ে সাহু ওয়াজিব, কখন নয় ও জামাতে সাহু হলে?",
+              "heading_en": "When Is It Wajib, When Not & In Congregation?",
+              "rule_badge_bn": "সিদ্ধান্ত গাইড",
+              "rule_badge_en": "Decision Guide",
+              "rule_badge_tone": "warning",
+              "illustration_asset": "pose_sujud",
+              "woman_illustration_asset": "pose_woman_sujud",
+              "body_bn": "নামাজে ভুল হলে ঘাবড়ে যাবেন না — নিচের ৩টি ট্যাবে পরিষ্কারভাবে দেখে নিন কোন ভুলে সিজদায়ে সাহু লাগে, কোন ভুলে লাগে না, আর ইমামের ভুল হলে মুক্তাদি কী করবে:",
+              "body_en": "Never panic if you slip during Salah — check these 3 tabs to know instantly when Sajdah al-Sahw is Wajib, when it is unneeded, and what to do in congregation:",
+              "masbuq_scenarios": [
+                {
+                  "id": "sahw-when-wajib",
+                  "tab_bn": "কখন ওয়াজিব হয়?",
+                  "tab_en": "When Is It Wajib?",
+                  "summary_bn": "অনিচ্ছাকৃতভাবে যেকোনো ‘ওয়াজিব’ বাদ পড়লে, দেরি হলে বা দুবার হয়ে গেলে সিজদায়ে সাহু ওয়াজিব।",
+                  "summary_en": "Unintentionally omitting, delaying, or repeating any Wajib act makes Sajdah al-Sahw Wajib.",
+                  "wait_rule_bn": "এক নামাজে একাধিক ওয়াজিব ভুল হলেও শেষে মাত্র ১ বার (২টি সিজদা) সিজদায়ে সাহু করলেই যথেষ্ট।",
+                  "wait_rule_en": "Even if multiple mistakes happen in the same prayer, ONE Sajdah al-Sahw (2 prostrations) at the end covers them all.",
+                  "steps": [
+                    {
+                      "title_bn": "কিরাত সংক্রান্ত ভুল",
+                      "title_en": "Recitation Slips",
+                      "qiraat_bn": "১ম বা ২য় রাকাতে সূরা ফাতিহা ভুলে যাওয়া, বা ফরজের ১ম-২য় রাকাতে ফাতিহার পর অন্য সূরা মেলাতে ভুলে যাওয়া, বা ফাতিহা দুবার পড়া।",
+                      "qiraat_en": "Forgetting Al-Fatihah, forgetting the additional Surah in Rak'ahs 1-2, or repeating Al-Fatihah.",
+                      "qadah_bn": "বিতর নামাজে দোয়া-এ-কুনূত ভুলে রুকুতে চলে গেলে ফিরে আসবেন না — শেষে সিজদায়ে সাহু করুন।",
+                      "qadah_en": "In Witr, if you forget Dua Qunoot and reach Ruku, do not rise back up — do Sajdah al-Sahw at the end.",
+                      "primary_label_bn": "কিরাত ও কুনূত",
+                      "primary_label_en": "Recitation & Qunoot",
+                      "badge_label_bn": "সাহু ওয়াজিব",
+                      "badge_label_en": "Sahw Wajib",
+                      "must_sit": true
+                    },
+                    {
+                      "title_bn": "বৈঠক সংক্রান্ত ভুল",
+                      "title_en": "Sitting (Qa'dah) Slips",
+                      "qiraat_bn": "৩ বা ৪ রাকাত নামাজে ২য় রাকাতের ১ম বৈঠক ভুলে সোজা দাঁড়িয়ে গেলে আর বসবেন না — শেষে সিজদায়ে সাহু করুন।",
+                      "qiraat_en": "If you forget the 1st sitting after Rak'ah 2 and stand fully upright, do NOT sit back down — perform Sajdah al-Sahw at the end.",
+                      "qadah_bn": "১ম বৈঠকে তাশাহহুদের পর ভুলে দরুদ ‘আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ’ পর্যন্ত পড়ে ফেললেও সিজদায়ে সাহু ওয়াজিব।",
+                      "qadah_en": "Accidentally reciting Durood ('Allahumma salli ala Muhammad') during the 1st sitting also triggers Sajdah al-Sahw.",
+                      "primary_label_bn": "বৈঠক মাসআলা",
+                      "primary_label_en": "Sitting Rule",
+                      "badge_label_bn": "সাহু ওয়াজিব",
+                      "badge_label_en": "Sahw Wajib",
+                      "must_sit": true
+                    },
+                    {
+                      "title_bn": "রাকাত সংখ্যায় সন্দেহ হলে",
+                      "title_en": "Doubt in Rak'ah Count",
+                      "qiraat_bn": "জীবনে প্রথমবার সন্দেহ হলে নতুন করে পড়া উত্তম। মাঝে মাঝে সন্দেহ হলে প্রবল ধারণার ওপর আমল করুন; কোনো ধারণা না জন্মালে কম সংখ্যাটিকে (যেমন ৩ না ৪ → ৩) ধরে নিয়ে নামাজ পূর্ণ করে শেষে সিজদায়ে সাহু দিন।",
+                      "qiraat_en": "Act on your stronger conviction; if completely unsure (e.g. 3 vs. 4), build on the lesser number (3), sit in every possible final Rak'ah, and finish with Sajdah al-Sahw.",
+                      "qadah_bn": "সহীহ মুসলিম (৫৭১) অনুযায়ী কম সংখ্যার ওপর ভিত্তি করে সিজদায়ে সাহু দিতে হয়।",
+                      "qadah_en": "Sahih Muslim 571 instructs building on certainty (the lesser count) and ending with Sajdah al-Sahw.",
+                      "primary_label_bn": "সন্দেহ নিরসন",
+                      "primary_label_en": "Resolving Doubt",
+                      "badge_label_bn": "সহীহ হাদীস",
+                      "badge_label_en": "Authentic",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "sahw-not-needed-or-invalid",
+                  "tab_bn": "কখন লাগবে না / নামাজ ভাঙবে",
+                  "tab_en": "Unneeded vs. Invalidated",
+                  "summary_bn": "সুন্নত বাদ পড়লে সাহু লাগে না; আর ফরজ বাদ পড়লে সাহুতে কাজ হয় না — পুনরায় পড়তে হয়।",
+                  "summary_en": "Missing a Sunnah needs no Sahw; missing a Fard cannot be fixed by Sahw and requires repeating the prayer.",
+                  "wait_rule_bn": "অকারণে প্রতিটি ছোটখাটো খটকায় সিজদায়ে সাহু করবেন না — এতে ওয়াসওয়াসা বাড়ে।",
+                  "wait_rule_en": "Do not do Sajdah al-Sahw for tiny whispers or Sunnah omissions — that only feeds doubt.",
+                  "steps": [
+                    {
+                      "title_bn": "সিজদায়ে সাহু লাগবে না (নামাজ শুদ্ধ)",
+                      "title_en": "No Sajdah al-Sahw Needed (Prayer Valid)",
+                      "qiraat_bn": "ছানা, আউজুবিল্লাহ, বিসমিল্লাহ, রুকু-সিজদার তাসবিহ, আমীন, বা শেষ বৈঠকে দরুদ-মাসূরা ভুলে গেলে সিজদায়ে সাহু ওয়াজিব হয় না।",
+                      "qiraat_en": "Forgetting Thana, Ta'awwudh, Bismillah, Ruku/Sujud tasbih, or Ameen does NOT require Sajdah al-Sahw.",
+                      "qadah_bn": "স্বাভাবিকভাবে সালাম দিয়ে নামাজ শেষ করুন।",
+                      "qadah_en": "Simply complete your prayer with Salam normally.",
+                      "primary_label_bn": "সুন্নত স্তর",
+                      "primary_label_en": "Sunnah Level",
+                      "badge_label_bn": "নিরাপদ",
+                      "badge_label_en": "No Sahw",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "সিজদায়ে সাহুতে কাজ হবে না (পুনরায় পড়তে হবে)",
+                      "title_en": "Cannot Be Repaired (Repeat Prayer)",
+                      "qiraat_bn": "কোনো রুকন/ফরজ (রুকু, সিজদা, বা শেষ বৈঠক) বাদ পড়লে কিংবা নামাজের ভেতরে কথা বললে, হাসলে বা ওযু ভাঙলে সিজদায়ে সাহু যথেষ্ট নয় — নামাজ নতুন করে পড়তে হবে।",
+                      "qiraat_en": "Omitting a Fard pillar (Ruku, Sujud, final sitting) or breaking prayer via speech/laughter/breaking Wudu requires repeating the prayer.",
+                      "qadah_bn": "ইচ্ছাকৃতভাবে ওয়াজিব ত্যাগ করলে সিজদায়ে সাহুতে মাফ হয় না — নামাজ পুনরায় পড়া ওয়াজিব।",
+                      "qadah_en": "Deliberately omitting a Wajib act requires repeating the prayer rather than Sajdah al-Sahw.",
+                      "primary_label_bn": "ফরজ স্তর",
+                      "primary_label_en": "Fard Level",
+                      "badge_label_bn": "পুনরায় পড়ুন",
+                      "badge_label_en": "Repeat",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "sahw-in-jamaat",
+                  "tab_bn": "জামাতে ইমাম/মুক্তাদির সাহু",
+                  "tab_en": "Sahw in Congregation",
+                  "summary_bn": "ইমাম সিজদায়ে সাহু করলে সব মুক্তাদিকে (এমনকি মাসবুককেও) ইমামের সাথে সিজদায়ে সাহু করতে হয়।",
+                  "summary_en": "If the Imam performs Sajdah al-Sahw, every follower — even a latecomer (Masbuq) — must prostrate with him.",
+                  "wait_rule_bn": "খেয়াল রাখুন: মাসবুক ব্যক্তি ইমামের সাথে সিজদায়ে সাহুর ২ সিজদা করবে, কিন্তু ইমামের সালামের সময় নিজে সালাম দেবে না!",
+                  "wait_rule_en": "Note: A Masbuq joins the Imam's 2 prostrations of Sahw, but does NOT say Salam with the Imam — wait until the Imam's final both Salams, then stand for missed Rak'ahs!",
+                  "steps": [
+                    {
+                      "title_bn": "মুক্তাদি নিজে ভুল করলে কী হবে?",
+                      "title_en": "What If the Follower Alone Slips?",
+                      "qiraat_bn": "ইমামের পেছনে থাকা অবস্থায় মুক্তাদির ব্যক্তিগত ভুলে (যেমন তাশাহহুদ ভুলে যাওয়া) তার ওপর সিজদায়ে সাহু ওয়াজিব হয় না — ইমামের সাথেই নামাজ শেষ করবে।",
+                      "qiraat_en": "A follower's personal slip while following the Imam does NOT obligate Sajdah al-Sahw.",
+                      "qadah_bn": "তবে মাসবুক ব্যক্তি ইমামের সালামের পর নিজের বাকি রাকাত পড়ার সময় ভুল করলে শেষে নিজেকেই সিজদায়ে সাহু দিতে হবে।",
+                      "qadah_en": "However, if a Masbuq makes a Wajib slip while completing his missed Rak'ahs alone, he must perform Sajdah al-Sahw at his own end.",
+                      "primary_label_bn": "মুক্তাদি নিয়ম",
+                      "primary_label_en": "Follower Rule",
+                      "badge_label_bn": "জামাত",
+                      "badge_label_en": "Jama'at",
+                      "must_sit": true
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ মুসলিম: ৫৭১, ৫৭২ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (বাবু সুজুদিস সাহু)"
+            }
+          ]
+        },
+        {
+          "id": "6.5",
+          "title_bn": "মুসাফিরের নামাজ (কসর) ও যানবাহনে নামাজ",
+          "title_en": "Traveler's Prayer (Qasr) & Praying in Transit",
+          "duration_min": 6,
+          "layout_mode": "scroll",
+          "summary_title_bn": "কসর নামাজের মূল হিসাব এক নজরে",
+          "summary_title_en": "Qasr Prayer Rules at a Glance",
+          "summary_highlight_bn": "নিজ শহরের সীমানা থেকে ~৭৮ কিমি (৪৮ শরঈ মাইল) দূরে ১৫ দিনের কম থাকার নিয়তে সফরে গেলে ৪ রাকাত ফরজ ২ রাকাত পড়া ওয়াজিব (কসর)।",
+          "summary_highlight_en": "Traveling ~78 km (48 miles) beyond city limits with an intention to stay under 15 days makes shortening 4-Rak'ah Fard prayers to 2 mandatory (Wajib).",
+          "summary_points_bn": [
+            "কসর হবে শুধু ৪ রাকাত ফরজে: যোহর (২), আসর (২), এশা (২)। ফজর (২), মাগরিব (৩) ও বিতর (৩) পূর্ণই পড়বেন।",
+            "গন্তব্যে পূর্ণ ১৫ দিন বা তার বেশি থাকার নিয়ত করলে পৌঁছানো মাত্র মুকিম হয়ে যাবেন এবং ৪ রাকাত পূর্ণ পড়বেন।",
+            "মুকিম ইমামের পেছনে জামাতে দাঁড়ালে মুসাফিরকেও ইমামের অনুসরণে পূর্ণ ৪ রাকাত পড়তে হবে।",
+            "বাস, ট্রেন বা বিমানে সময় শেষ হয়ে যাওয়ার আশঙ্কা থাকলে এবং নামা সম্ভব না হলে ফরজ নামাজ ছাড়া যাবে না — যথাসাধ্য কিবলামুখী হয়ে বা বসে ইশারায় আদায় করুন।"
+          ],
+          "summary_points_en": [
+            "Shorten ONLY 4-Rak'ah Fard: Zuhr (2), Asr (2), Isha (2). Fajr (2), Maghrib (3), and Witr (3) remain unchanged.",
+            "Intending to stay 15 full days or more at one destination makes you a resident (Muqeem) upon arrival (pray full 4).",
+            "When praying behind a resident Imam, a traveler MUST complete all 4 Rak'ahs with him.",
+            "In buses, trains, or planes, never let prayer time expire — pray standing facing Qiblah if possible, or seated if impossible."
+          ],
+          "steps": [
+            {
+              "id": "6.5-s1",
+              "heading_bn": "কখন আপনি মুসাফির হবেন? (দূরত্ব ও ১৫ দিনের হিসাব)",
+              "heading_en": "When Are You a Traveler? (Distance & 15-Day Rule)",
+              "rule_badge_bn": "ওয়াজিব কসর",
+              "rule_badge_en": "Wajib Qasr",
+              "rule_badge_tone": "fard",
+              "illustration_asset": "kaaba_qibla_clay",
+              "body_bn": "আল্লাহ তাআলা মুসাফিরের কষ্ট লাঘব করতে ৪ রাকাত ফরজ নামাজ কমিয়ে ২ রাকাত করার বিধান দিয়েছেন (সূরা নিসা ৪:১০১)। হানাফি ফিকহ অনুযায়ী কসর করা ঐচ্ছিক নয় বরং ওয়াজিব (আযীমাহ)।",
+              "body_en": "Allah eased the traveler's journey by shortening 4-Rak'ah Fard prayers to 2 (Qur'an 4:101). In Hanafi fiqh, shortening (Qasr) is Wajib (required, not merely optional) once the conditions of travel are met.",
+              "action_stages": [
+                {
+                  "title_bn": "১. দূরত্বের শর্ত: ৪৮ শরঈ মাইল (প্রায় ৭৮ কিলোমিটার)",
+                  "title_en": "1. Distance Threshold: 48 Miles (~78 km)",
+                  "detail_bn": "নিজ শহর বা গ্রামের সীমানা ছাড়ার পর একমুখী দূরত্ব কমপক্ষে প্রায় ৭৮ কিমি (৪৮ মাইল) হওয়ার নিয়তে রওনা হতে হবে। শহরের সীমানা অতিক্রম করা মাত্র কসর শুরু হয়।",
+                  "detail_en": "You must intend a one-way journey of at least ~78 km (48 miles) beyond your home city limits. Qasr begins the moment you cross your city boundary.",
+                  "cue_tag_bn": "~৭৮ কিমি",
+                  "cue_tag_en": "~78 km"
+                },
+                {
+                  "title_bn": "২. অবস্থানের শর্ত: ১৫ দিনের কম বনাম ১৫+ দিন",
+                  "title_en": "2. Duration Rule: Under 15 Days vs. 15+ Days",
+                  "detail_bn": "গন্তব্যে ১৫ দিনের কম (যেমন ১ থেকে ১৪ দিন) থাকার নিয়ত থাকলে পুরো সময় কসর পড়বেন। আর ১৫ দিন বা বেশি এক স্থানে থাকার নিয়ত থাকলে পৌঁছা মাত্রই পূর্ণ ৪ রাকাত পড়বেন। অনির্দিষ্টকালের (আজ-কাল চলে যাব এমন) সফরে ১৫ দিনের বেশি পেরিয়ে গেলেও কসরই চলবে।",
+                  "detail_en": "Intending to stay < 15 full days keeps you a traveler (Qasr). Intending >= 15 days in one town makes you a resident (full 4) upon arrival. An indefinite 'leaving tomorrow' stay remains Qasr even past 15 days.",
+                  "cue_tag_bn": "১৫ দিন",
+                  "cue_tag_en": "15 Days"
+                },
+                {
+                  "title_bn": "৩. কোন ওয়াক্ত কয় রাকাত পড়বেন?",
+                  "title_en": "3. Exact Rak'ah Count While Traveling",
+                  "detail_bn": "ফজর: ২ ফরজ · যোহর: ২ ফরজ · আসর: ২ ফরজ · মাগরিব: ৩ ফরজ · এশা: ২ ফরজ + ৩ বিতর। চলমান অবস্থায় বা তাড়াহুড়ো থাকলে সুন্নত মুয়াক্কাদা ছাড়ার অবকাশ আছে (তবে ফজরের সুন্নত পড়া অত্যন্ত উত্তম); আর গন্তব্যে স্থির ও নিরাপদ থাকলে সুন্নত পড়ে নেওয়া উত্তম।",
+                  "detail_en": "Fajr: 2 Fard · Zuhr: 2 Fard · Asr: 2 Fard · Maghrib: 3 Fard · Isha: 2 Fard + 3 Witr. Sunnah Mu'akkadah may be omitted while actively in transit/rush (keeping Fajr Sunnah is strongly encouraged); when settled calmly at the stop, praying Sunnah is better.",
+                  "cue_tag_bn": "রাকাত চার্ট",
+                  "cue_tag_en": "Rak'ah Chart"
+                }
+              ],
+              "ikhtilaf_bn": "মাজহাবগত ভিন্নমত (সম্মানজনক): শাফিঈ ও হাম্বলী মাজহাবে ৪ দিনের (আসা-যাওয়ার দিন বাদে) বেশি থাকার নিয়ত করলে মুকিম ধরা হয় এবং সফরে যোহর-আসর বা মাগরিব-এশা একত্রে (জমা) পড়া বৈধ। হানাফি মাজহাবে ১৫ দিনের সীমা এবং সফরে আসল জমা না করে ‘জমা সূরী’ (প্রথমটির শেষ ওয়াক্তে ও পরেরটির শুরুর ওয়াক্তে পড়া) অনুসরণ করা হয়।",
+              "ikhtilaf_en": "Respectful Ikhtilaf: The Shafi'i & Hanbali schools set the stay limit at 4 full days (excluding arrival/departure) and allow combining Zuhr+Asr and Maghrib+Isha. The Hanafi school sets the stay limit at 15 days and uses apparent combining (praying the first near its end and the second at its start).",
+              "source_edition": "সূরা নিসা ৪:১০১ · সহীহ বুখারী: ১০৮০ · সহীহ মুসলিম: ৬৮৫ · আল-হিদায়াহ ও নূরুল ঈজাহ (হানাফি)"
+            },
+            {
+              "id": "6.5-s2",
+              "heading_bn": "জামাতে মুসাফির এবং বাস, ট্রেন ও বিমানে নামাজ",
+              "heading_en": "Traveler in Congregation & Praying on Bus/Train/Plane",
+              "rule_badge_bn": "বাস্তব পরিস্থিতি",
+              "rule_badge_en": "Real Situations",
+              "rule_badge_tone": "info",
+              "illustration_asset": "home_sanctuary_lantern_clay",
+              "body_bn": "সফরের পথে স্থানীয় মসজিদে জামাতে দাঁড়ালে বা দূরপাল্লার বাস-ট্রেন-বিমানে নামাজের ওয়াক্ত হলে কী করবেন — নিচের ৩টি ট্যাবে দেখে নিন:",
+              "body_en": "Check how a traveler prays with local congregations and how to preserve Salah properly on long-distance buses, trains, and flights:",
+              "masbuq_scenarios": [
+                {
+                  "id": "musafir-behind-muqeem",
+                  "tab_bn": "মুকিম ইমামের পেছনে",
+                  "tab_en": "Behind Resident Imam",
+                  "summary_bn": "মুসাফির যদি স্থানীয় (মুকিম) ইমামের পেছনে জামাতে শরিক হন, তবে কসর করবেন না — পূর্ণ ৪ রাকাতই পড়বেন।",
+                  "summary_en": "If a traveler prays behind a local (resident) Imam, do NOT shorten — complete all 4 Rak'ahs with him.",
+                  "wait_rule_bn": "এমনকি ৪র্থ রাকাতে যোগ দিলেও মুকিম ইমামের অনুসরণে বাকি ৩ রাকাত পূর্ণ করে মোট ৪ রাকাত পড়বেন।",
+                  "wait_rule_en": "Even if you join in the 4th Rak'ah, you still complete all 4 Rak'ahs because you followed a resident Imam.",
+                  "steps": [
+                    {
+                      "title_bn": "যদি মুসাফির নিজে ইমাম হন (এবং মুক্তাদিরা মুকিম)",
+                      "title_en": "If the Traveler Leads Local Residents",
+                      "qiraat_bn": "মুসাফির ইমাম ২ রাকাত শেষে সালাম ফিরাবেন এবং আগে থেকেই জানিয়ে দেবেন: ‘আমি মুসাফির, আপনারা বাকি ২ রাকাত পূর্ণ করুন।’",
+                      "qiraat_en": "The traveling Imam gives Salam after 2 Rak'ahs and announces beforehand: 'I am a traveler; complete your remaining 2 Rak'ahs.'",
+                      "qadah_bn": "মুকিম মুক্তাদিরা ইমামের সালামের পর দাঁড়িয়ে কিরাত না পড়ে (লাহিকের মতো) বাকি ২ রাকাত পূর্ণ করবেন।",
+                      "qadah_en": "Resident followers stand after his Salam and complete the remaining 2 Rak'ahs without Qira'ah (like a Lahiq).",
+                      "primary_label_bn": "মুসাফির ইমাম",
+                      "primary_label_en": "Traveler Leading",
+                      "badge_label_bn": "জামাত নিয়ম",
+                      "badge_label_en": "Jama'at",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "musafir-transit",
+                  "tab_bn": "বাস / ট্রেন / বিমানে নামাজ",
+                  "tab_en": "Bus / Train / Airplane",
+                  "summary_bn": "ফরজ নামাজের জন্য কিয়াম (দাঁড়ানো) ও কিবলা ফরজ — তাই সুযোগ থাকলে যাত্রাবিরতিতে নেমে মাটিতে পড়া প্রথম অগ্রাধিকার।",
+                  "summary_en": "Standing and facing Qiblah are Fard in Fard prayers — so praying on solid ground during stops is always first priority.",
+                  "wait_rule_bn": "যদি থামা সম্ভব না হয় এবং ওয়াক্ত শেষ হয়ে যাওয়ার আশঙ্কা থাকে, তবে ওয়াক্ত নষ্ট করবেন না — যানবাহনেই আদায় করুন:",
+                  "wait_rule_en": "If stopping is impossible and the prayer time will expire before arrival, never miss the waqt — pray onboard:",
+                  "steps": [
+                    {
+                      "title_bn": "ট্রেন, লঞ্চ বা বড় বিমানে (দাঁড়ানোর জায়গা থাকলে)",
+                      "title_en": "Train, Ferry, or Plane (Space to Stand)",
+                      "qiraat_bn": "নিরাপদ জায়গায় কিবলামুখী হয়ে দাঁড়িয়ে স্বাভাবিক রুকু-সিজদাসহ নামাজ পড়ুন। যানবাহন ঘুরে গেলে সাথে সাথে কিবলার দিকে ঘুরে নিন।",
+                      "qiraat_en": "Stand safely facing Qiblah (check MUQIME Qibla Compass) and pray with full Ruku and Sujud; turn if the vessel shifts.",
+                      "qadah_bn": "বিমানে সিটবেল্ট সাইন চালু থাকলে বা দাঁড়ানো অনিরাপদ হলে সিটে বসেই ইশারায় আদায় করুন।",
+                      "qadah_en": "If seatbelt signs are on or standing is unsafe, pray seated with head gestures.",
+                      "primary_label_bn": "ট্রেন / বিমান",
+                      "primary_label_en": "Train / Flight",
+                      "badge_label_bn": "দাঁড়িয়ে সম্ভব হলে",
+                      "badge_label_en": "Stand If Safe",
+                      "must_sit": false
+                    },
+                    {
+                      "title_bn": "চলন্ত বাসে (নামা ও দাঁড়ানো অসম্ভব হলে)",
+                      "title_en": "Moving Bus (Cannot Stop or Stand)",
+                      "qiraat_bn": "সময় চলে যাওয়ার আগেই সিটে বসে কিবলার দিক (বা সম্ভব না হলে যেদিকে মুখ থাকে) হয়ে ইশারায় ফরজ নামাজ পড়ে নিন — ওয়াক্ত কখনো কাজা হতে দেবেন না।",
+                      "qiraat_en": "Before time expires, pray seated using head gestures (facing Qiblah if feasible) so the prayer time is honored.",
+                      "qadah_bn": "হানাফি ফিকহে সতর্কতা হিসেবে: যদি কিবলা বা দাঁড়ানো ছাড়া পড়তে বাধ্য হন, তবে গন্তব্যে নিরাপদে পৌঁছে সেই ফরজটি পুনরায় আদায় করে নেওয়া উত্তম ও নিরাপদ।",
+                      "qadah_en": "In Hanafi precaution: if you had to pray seated without Qiblah/standing on a moving bus, repeating that Fard once safely on ground ensures complete validity.",
+                      "primary_label_bn": "চলন্ত বাস",
+                      "primary_label_en": "Moving Bus",
+                      "badge_label_bn": "সতর্কতা",
+                      "badge_label_en": "Precaution",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "musafir-watan",
+                  "tab_bn": "নিজ বাড়ি ও শ্বশুরবাড়ি (ওয়াতানে আসলী)",
+                  "tab_en": "Home Town & Returning Home",
+                  "summary_bn": "নিজ স্থায়ী নিবাস (ওয়াতানে আসলী)-তে ফিরলেই কসর শেষ — ১ দিনের জন্য এলেও পূর্ণ ৪ রাকাত পড়বেন।",
+                  "summary_en": "Returning to your permanent home (Watan Asli) immediately ends travel — pray full 4 even on a 1-day visit.",
+                  "wait_rule_bn": "আর শ্বশুরবাড়ি বা যে শহরে এখন স্থায়ীভাবে থাকেন না (যেমন পুরোনো বাড়ি ছেড়ে দিয়েছেন), সেখানে ১৫ দিনের কম গেলে কসর পড়বেন।",
+                  "wait_rule_en": "When visiting in-laws or a city you no longer reside in permanently for fewer than 15 days, pray Qasr.",
+                  "steps": [
+                    {
+                      "title_bn": "চাকরি বা পড়াশোনার শহরের নিয়ম",
+                      "title_en": "Work / Study City Rule",
+                      "qiraat_bn": "যে শহরে আপনি বাসা ভাড়া করে দীর্ঘমেয়াদে (১৫+ দিন) থাকেন, সেখানে পৌঁছালে আপনি মুকিম (পূর্ণ ৪ রাকাত)।",
+                      "qiraat_en": "In a city where you stay 15+ days (e.g., university or job residence), you pray full 4 once there.",
+                      "qadah_bn": "তবে দুই শহরের মাঝে যাত্রাপথে (~৭৮ কিমি+) রাস্তায় আপনি মুসাফির হিসেবে কসর পড়বেন।",
+                      "qadah_en": "While traveling on the road between two cities ~78 km+ apart, you pray Qasr en route.",
+                      "primary_label_bn": "আবাসন মাসআলা",
+                      "primary_label_en": "Residence Rule",
+                      "badge_label_bn": "বাস্তব উদাহরণ",
+                      "badge_label_en": "Common Case",
+                      "must_sit": false
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ১০৯০ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (বাবু সালাতিল মুসাফির)"
+            }
+          ]
+        },
+        {
+          "id": "6.6",
+          "title_bn": "অসুস্থ অবস্থায়, চেয়ারে নামাজ ও নারীদের বিশেষ মাসআলা",
+          "title_en": "Praying Sick / Seated & Women's Special Rulings",
+          "duration_min": 7,
+          "layout_mode": "scroll",
+          "summary_title_bn": "ওজর ও নারীদের নামাজের মূল নীতি",
+          "summary_title_en": "Excused & Women's Salah Principles",
+          "summary_highlight_bn": "আল্লাহ কাউকে সাধ্যের বাইরে বোঝা দেন না — দাঁড়াতে অক্ষম হলে বসে, বসে অক্ষম হলে শুয়ে ইশারায় নামাজ পড়ুন; আর হায়েজ ও নিফাসে নামাজ সম্পূর্ণ মাফ (কাজাও নেই)।",
+          "summary_highlight_en": "Allah never burdens a soul beyond its capacity — pray standing, else seated, else lying down; during Hayd & Nifas, Salah is completely excused with NO Qada.",
+          "summary_points_bn": [
+            "দাঁড়িয়ে শুরু করতে সক্ষম হলে দাঁড়িয়েই শুরু করুন; হাঁটু বা কোমরে তীব্র কষ্ট বা রোগ বাড়ার আশঙ্কা হলে মেঝেতে বা চেয়ারে বসে নামাজ জায়েয।",
+            "মাটিতে সিজদা করতে অক্ষম হলে হানাফি ফিকহে পুরো নামাজ বসে পড়ে মাথা ঝুঁকিয়ে ইশারা করুন — সিজদার ইশারা রুকুর চেয়ে বেশি নিচু হবে (বালিশ বা টেবিল উঁচু করে কপাল ঠেকানো নয়)।",
+            "নারীদের হায়েজ (মাসিক) ও নিফাস (প্রসবোত্তর রক্তস্রাব) চলাকালে নামাজ পড়া নিষিদ্ধ এবং পরে এর কোনো কাজাও আদায় করতে হয় না (শুধু রোজার কাজা আছে)।",
+            "ইস্তিহাজা (অস্বাভাবিক রোগজনিত রক্তস্রাব) বা দীর্ঘস্থায়ী মাজুর অবস্থায় নামাজ মাফ নয় — প্রতি ওয়াক্তের জন্য নতুন ওযু করে নামাজ আদায় করতে হবে।"
+          ],
+          "summary_points_en": [
+            "Stand if able without severe harm; if standing or prostrating causes genuine pain or medical worsening, sitting on floor or chair is permitted.",
+            "If unable to prostrate on the ground, Hanafi fiqh prescribes sitting for the entire prayer and bowing the head (Sujud lower than Ruku; do not lift a pillow/table to your forehead).",
+            "During menstruation (Hayd) and postnatal bleeding (Nifas), Salah is prohibited and completely excused with NO Qada (only missed Ramadan fasts are made up).",
+            "In abnormal bleeding (Istihadah) or chronic excused conditions (Ma'dhur), Salah remains obligatory — make one fresh Wudu per prayer time."
+          ],
+          "steps": [
+            {
+              "id": "6.6-s1",
+              "heading_bn": "অসুস্থ অবস্থায়, মেঝেতে ও চেয়ারে নামাজের সঠিক নিয়ম",
+              "heading_en": "Correct Method for Praying Sick, on Floor, or on a Chair",
+              "rule_badge_bn": "ইসলামের সহজতা",
+              "rule_badge_en": "Ease in Islam",
+              "rule_badge_tone": "sunnah",
+              "illustration_asset": "pose_tashahhud",
+              "woman_illustration_asset": "pose_woman_tashahhud",
+              "body_bn": "সহীহ বুখারী (১১১৭)-এ রাসূলুল্লাহ (সা.) ইমরান ইবনে হুসাইন (রা.)-কে বলেছেন: ‘দাঁড়িয়ে নামাজ পড়ো; না পারলে বসে পড়ো; তাও না পারলে কাত হয়ে শুয়ে পড়ো।’ তবে সামান্য ক্লান্তিতে নয় — প্রকৃত শারীরিক অক্ষমতা বা অভিজ্ঞ ডাক্তারের নিষেধ থাকলে চেয়ার বা বসে নামাজ পড়া বৈধ।",
+              "body_en": "The Prophet (peace be upon him) told Imran ibn Husayn: 'Pray standing; if you cannot, pray sitting; if you cannot, pray lying on your side' (Sahih al-Bukhari 1117). Chair or seated prayer is for genuine physical inability or medical harm, not mild tiredness.",
+              "action_stages": [
+                {
+                  "title_bn": "স্তর ১: দাঁড়াতে অক্ষম, তবে মাটিতে সিজদা করতে সক্ষম",
+                  "title_en": "Level 1: Cannot Stand, Can Prostrate on Ground",
+                  "detail_bn": "মেঝেতে বসে (চেয়ারে নয়) নামাজ শুরু করুন, বসে রুকু করুন এবং স্বাভাবিকভাবে মাটিতে কপাল রেখে সিজদা করুন।",
+                  "detail_en": "Sit on the floor (not a chair), bow for Ruku while seated, and perform normal Sujud on the ground.",
+                  "cue_tag_bn": "মেঝেতে বসে",
+                  "cue_tag_en": "Floor Seated"
+                },
+                {
+                  "title_bn": "স্তর ২: মাটিতে সিজদা করতে অক্ষম (চেয়ার বা মেঝেতে ইশারা)",
+                  "title_en": "Level 2: Cannot Prostrate on Ground (Chair / Ishara)",
+                  "detail_bn": "হাঁটু ভাঙতে বা মাটিতে সিজদা করতে না পারলে হানাফি ফিকহে দাঁড়ানোর বাধ্যবাধকতাও মাফ হয়ে যায় — তখন শুরু থেকেই চেয়ারে বা মেঝেতে বসে মাথা ঝুঁকিয়ে ইশারা করুন। রুকুর জন্য মাথা সামান্য ঝোঁকান এবং সিজদার জন্য তার চেয়ে বেশি নিচু করুন। সামনে বালিশ বা টেবিল উঁচু করে তাতে কপাল ঠেকানো সুন্নত নয় — বাতাসেই মাথা ঝুঁকিয়ে ইশারা করাই সঠিক।",
+                  "detail_en": "If unable to prostrate on the ground, Hanafi fiqh excuses standing too — pray fully seated (floor or chair) using head gestures: bow slightly for Ruku, and distinctly lower for Sujud. Do NOT prop up a pillow or tray to touch your forehead; gesture cleanly in the air.",
+                  "cue_tag_bn": "ইশারা নিয়ম",
+                  "cue_tag_en": "Head Gesture"
+                },
+                {
+                  "title_bn": "স্তর ৩: বসতেও অক্ষম (শুয়ে নামাজ)",
+                  "title_en": "Level 3: Unable to Sit (Lying Down)",
+                  "detail_bn": "চিত হয়ে শুয়ে পা দুটি কিবলার দিকে ছড়িয়ে (হাঁটু সামান্য উঁচু রেখে) এবং মাথার নিচে বালিশ দিয়ে মুখ কিবলামুখী করে মাথার ইশারায় পড়ুন; সম্ভব হলে ডান কাতে শুয়ে কিবলামুখী হয়ে পড়াও উত্তম।",
+                  "detail_en": "Lie on your back with feet toward Qiblah (knees slightly raised) and a pillow behind your head so your face turns toward Qiblah, gesturing with your head; or lie on your right side facing Qiblah.",
+                  "cue_tag_bn": "শুয়ে নামাজ",
+                  "cue_tag_en": "Lying Down"
+                },
+                {
+                  "title_bn": "মসজিদে চেয়ার বসানোর আদব",
+                  "title_en": "Mosque Chair Etiquette",
+                  "detail_bn": "জামাতে চেয়ারে বসলে চেয়ারের পেছনের পায়া যেন কাতারের লাইনে থাকে — যাতে পেছনের মুসল্লির সিজদায় কষ্ট না হয়। কাতারের একপাশে বসা সবচেয়ে উত্তম।",
+                  "detail_en": "Place the chair cleanly at the end of a row (aligned so it never blocks the worshipper behind you from prostrating comfortably).",
+                  "cue_tag_bn": "মসজিদ আদব",
+                  "cue_tag_en": "Mosque Adab"
+                }
+              ],
+              "woman_note_title_bn": "নারীদের জন্য বিশেষ সহায়তা",
+              "woman_note_title_en": "Special Guidance for Women",
+              "woman_note_bn": "গর্ভাবস্থার শেষ দিকে বা সিজারিয়ান অপারেশনের পর মাটিতে সিজদা করা ক্ষতিকর বা অতি কষ্টকর হলে — মাটিতে বা চেয়ারে বসে মাথা ঝুঁকিয়ে ইশারায় নামাজ আদায় করা সম্পূর্ণ বৈধ।",
+              "woman_note_en": "During late pregnancy or post-C-section recovery when floor prostration is harmful or severely painful, praying seated with head gestures is completely valid.",
+              "source_edition": "সহীহ বুখারী: ১১১৭ · রাদ্দুল মুহতার ও নূরুল ঈজাহ (বাবু সালাতিল মারীদ)"
+            },
+            {
+              "id": "6.6-s2",
+              "heading_bn": "নারীদের বিশেষ ফিকহি মাসআলা (হায়েজ, নিফাস ও ইস্তিহাজা)",
+              "heading_en": "Women's Essential Fiqh (Hayd, Nifas & Istihadah)",
+              "rule_badge_bn": "নারীদের মাসআলা",
+              "rule_badge_en": "Women's Fiqh",
+              "rule_badge_tone": "info",
+              "illustration_asset": "lesson_1_1_purity",
+              "woman_illustration_asset": "lesson_1_1_purity",
+              "body_bn": "নারীদের দৈনন্দিন ইবাদত নিখুঁত ও দুশ্চিন্তামুক্ত রাখতে হায়েজ, নিফাস এবং ইস্তিহাজা (মাজুর)-এর স্পষ্ট পার্থক্য জানা প্রত্যেক মুসলিম নারীর জন্য ফরজ-এ-আইন। নিচের ৩টি ট্যাবে মূল বিধানগুলো পরিষ্কারভাবে দেখুন:",
+              "body_en": "Understanding the exact distinction between Hayd (menstruation), Nifas (postnatal bleeding), and Istihadah (abnormal bleeding) is essential for peaceful, confident worship. Explore each case below:",
+              "masbuq_scenarios": [
+                {
+                  "id": "women-hayd",
+                  "tab_bn": "হায়েজ (মাসিক ঋতুস্রাব)",
+                  "tab_en": "Hayd (Menstruation)",
+                  "summary_bn": "হানাফি ফিকহে হায়েজের সর্বনিম্ন সময় ৩ দিন ৩ রাত (৭২ ঘণ্টা) এবং সর্বোচ্চ ১০ দিন ১০ রাত (২৪০ ঘণ্টা)।",
+                  "summary_en": "In Hanafi fiqh, Hayd lasts a minimum of 3 days/nights (72 hours) and a maximum of 10 days/nights (240 hours).",
+                  "wait_rule_bn": "হায়েজ চলাকালে নামাজ পড়া হারাম এবং পবিত্র হওয়ার পর এই দিনগুলোর নামাজের কোনো কাজা আদায় করতে হয় না (সহীহ বুখারী: ৩২১)। তবে রমজানের ছুটে যাওয়া রোজার কাজা রাখতে হবে।",
+                  "wait_rule_en": "During Hayd, Salah is prohibited and completely forgiven with NO Qada afterward (Sahih al-Bukhari 321). Only missed Ramadan fasts are made up later.",
+                  "steps": [
+                    {
+                      "title_bn": "পবিত্র হওয়ার পর করণীয়",
+                      "title_en": "Upon Becoming Pure",
+                      "qiraat_bn": "রক্তস্রাব বন্ধ হলে ফরজ গোসল সম্পন্ন করে তৎক্ষণাৎ বর্তমান ওয়াক্তের নামাজ আদায় করুন। জিকির, দোয়া ও দরুদ হায়েজ অবস্থাতেও পড়া জায়েয (কুরআন স্পর্শ ও তিলাওয়াত ছাড়া)।",
+                      "qiraat_en": "Perform obligatory Ghusl as soon as bleeding ends and pray the current prayer. Dhikr, Dua, and Durood remain permissible during Hayd (without reciting/touching the Qur'an).",
+                      "qadah_bn": "যে ওয়াক্তের নামাজ না পড়তেই হায়েজ শুরু হয়, সেই ওয়াক্তটিরও কাজা নেই।",
+                      "qadah_en": "If Hayd starts during a prayer time before you prayed it, that prayer is also excused with no Qada.",
+                      "primary_label_bn": "হায়েজ বিধান",
+                      "primary_label_en": "Hayd Ruling",
+                      "badge_label_bn": "কাজা নেই",
+                      "badge_label_en": "No Qada",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "women-nifas",
+                  "tab_bn": "নিফাস (প্রসবোত্তর স্রাব)",
+                  "tab_en": "Nifas (Postnatal)",
+                  "summary_bn": "সন্তান ভূমিষ্ঠ হওয়ার পর যে রক্তস্রাব আসে তা নিফাস — এর কোনো সর্বনিম্ন সীমা নেই, আর সর্বোচ্চ সীমা ৪০ দিন।",
+                  "summary_en": "Postnatal bleeding after childbirth is Nifas — it has no minimum duration, and its maximum limit is 40 days.",
+                  "wait_rule_bn": "৪০ দিনের আগেই রক্ত সম্পূর্ণ বন্ধ হয়ে গেলে ৪০ দিনের অপেক্ষা না করে তখনই গোসল করে নামাজ শুরু করতে হবে!",
+                  "wait_rule_en": "If bleeding stops completely before 40 days (e.g., on day 20), do NOT wait until day 40 — perform Ghusl immediately and resume Salah!",
+                  "steps": [
+                    {
+                      "title_bn": "৪০ দিন পেরিয়ে গেলে কী হবে?",
+                      "title_en": "What If Bleeding Exceeds 40 Days?",
+                      "qiraat_bn": "নিফাস অবস্থাতেও হায়েজের মতোই নামাজ মাফ (কাজা নেই)। তবে ৪০ দিন পূর্ণ হওয়ার পরও রক্ত চলতে থাকলে (প্রথম সন্তান হলে ৪০ দিনের পরের অংশ, আর পূর্বে অভ্যাস থাকলে অভ্যাসের পরের অংশ) তা ইস্তিহাজা গণ্য হবে।",
+                      "qiraat_en": "During Nifas, Salah is excused with no Qada. Bleeding beyond 40 days (or past your prior habit if exceeding 40) is treated as Istihadah.",
+                      "qadah_bn": "তখন গোসল করে নিয়মিত নামাজ আদায় শুরু করতে হবে।",
+                      "qadah_en": "Perform Ghusl and resume regular prayers under Istihadah rules.",
+                      "primary_label_bn": "নিফাস সীমা",
+                      "primary_label_en": "Nifas Limit",
+                      "badge_label_bn": "সর্বোচ্চ ৪০ দিন",
+                      "badge_label_en": "Max 40 Days",
+                      "must_sit": true
+                    }
+                  ]
+                },
+                {
+                  "id": "women-istihadah",
+                  "tab_bn": "ইস্তিহাজা ও মাজুরের ওযু",
+                  "tab_en": "Istihadah & Ma'dhur Wudu",
+                  "summary_bn": "৩ দিনের কম রক্ত এলে বা ১০ দিনের পরও (বা নিফাসে ৪০ দিনের পরও) রোগজনিত রক্তস্রাব চলতে থাকলে তা ‘ইস্তিহাজা’।",
+                  "summary_en": "Bleeding lasting under 3 days, or continuing past 10 days of Hayd (or 40 days of Nifas), is abnormal bleeding (Istihadah).",
+                  "wait_rule_bn": "ইস্তিহাজায় নামাজ ও রোজা কোনোটিই মাফ নয়! একই নিয়ম পুরুষ-নারী সকল ‘মাজুর’ (যাদের লাগাতার প্রস্রাবের ফোঁটা বা বায়ুর রোগ আছে) ব্যক্তির ক্ষেত্রেও প্রযোজ্য।",
+                  "wait_rule_en": "Istihadah NEVER excuses Salah or fasting! The exact same 'Ma'dhur' Wudu rule applies to men or women with continuous incontinence or bleeding.",
+                  "steps": [
+                    {
+                      "title_bn": "প্রতি ওয়াক্তে একবার নতুন ওযু",
+                      "title_en": "One Fresh Wudu Per Prayer Time",
+                      "qiraat_bn": "ধারাবাহিক ওজর (পুরো ১ ওয়াক্ত জুড়ে ওযু ধরে রাখার মতো বিরতি না থাকা) প্রমাণিত হলে প্রতি ওয়াক্তে একবার নতুন ওযু করবেন।",
+                      "qiraat_en": "Once established as a Ma'dhur (unable to stay free of the excuse long enough to make Wudu and pray Fard), make one fresh Wudu per obligatory prayer time.",
+                      "qadah_bn": "সেই ওয়াক্তের শেষ পর্যন্ত ওই একই ওযুতে ফরজ, সুন্নত, নফল, কাজা ও কুরআন তিলাওয়াত সব করা যাবে — তবে ওয়াক্ত শেষ হলে বা অন্য কোনো কারণে ওযু ভাঙলে নতুন ওযু করতে হবে।",
+                      "qadah_en": "That Wudu remains valid for Fard, Sunnah, Qada, and Qur'an until that prayer time ends (or another unrelated nullifier occurs).",
+                      "primary_label_bn": "মাজুর নিয়ম",
+                      "primary_label_en": "Ma'dhur Rule",
+                      "badge_label_bn": "প্রতি ওয়াক্তে ওযু",
+                      "badge_label_en": "1 Wudu/Waqt",
+                      "must_sit": true
+                    }
+                  ]
+                }
+              ],
+              "source_edition": "সহীহ বুখারী: ৩০৬, ৩২১ · সুনানে আবু দাউদ: ২৮৭ · নূরুল ঈজাহ ও আল-হিদায়াহ (বাবুল হায়েজ ওয়াল ইস্তিহাজা)"
+            }
+          ]
+        }
+      ],
+      "quiz": [
+        {
+          "id": "q6-1",
+          "question_bn": "হানাফি ফিকহ অনুযায়ী জামাতে ইমাম রুকু থেকে উঠে ‘সামিআল্লাহু লিমান হামিদাহ’ বললে মুক্তাদি কী বলবে?",
+          "question_en": "In Hanafi fiqh, when the Imam rises from Ruku saying 'Sami'Allahu liman hamidah', what does the follower say?",
+          "options_bn": [
+            "কেবল ‘রব্বানা ওয়া লাকাল হামদ’ (নিচু স্বরে)",
+            "‘সামিআল্লাহু লিমান হামিদাহ’ ও ‘রব্বানা ওয়া লাকাল হামদ’ দুটিই জোরে",
+            "কিছুই বলবে না, সম্পূর্ণ চুপ থাকবে",
+            "তিনবার ‘সুবহানাল্লাহ’ বলবে"
+          ],
+          "options_en": [
+            "Only 'Rabbana wa lakal hamd' (quietly)",
+            "Both 'Sami'Allahu liman hamidah' and 'Rabbana wa lakal hamd' aloud",
+            "Nothing at all — remain completely silent",
+            "Say 'SubhanAllah' three times"
+          ],
+          "correct_index": 0,
+          "explanation_bn": "সহীহ বুখারী (৭৩২, ৭৯৬) অনুযায়ী ইমাম ‘সামিআল্লাহু লিমান হামিদাহ’ বলবেন এবং মুক্তাদি কেবল ‘রব্বানা ওয়া লাকাল হামদ’ বলবে। আর একাকী মুসল্লি দুটিই বলবে।",
+          "explanation_en": "Per Sahih al-Bukhari (732, 796), the Imam says 'Sami'Allahu liman hamidah' and the follower responds only with 'Rabbana wa lakal hamd'. Someone praying alone says both."
+        },
+        {
+          "id": "q6-2",
+          "question_bn": "কাজা নামাজের ক্ষেত্রে ‘সাহিবে তারতিব’ (যার জিম্মায় ৬টির কম ফরজ বাকি) ব্যক্তির জন্য কোনটি ওয়াজিব?",
+          "question_en": "For a 'Sahib al-Tartib' (someone owing fewer than 6 obligatory prayers), what is Wajib?",
+          "options_bn": [
+            "যেকোনো সময় ইচ্ছামতো আগে-পরে কাজা পড়া",
+            "বর্তমান ওয়াক্তের ফরজ পড়ার আগে ক্রম অনুযায়ী কাজা পড়া (সময় সংকীর্ণ না হলে)",
+            "কাজা না পড়ে শুধু তওবা করা",
+            "সুন্নতসহ সব রাকাত কাজা করা"
+          ],
+          "options_en": [
+            "Make up missed prayers in any random order",
+            "Pray missed obligatory prayers in chronological order BEFORE the current prayer (unless time is expiring)",
+            "Only repent without making them up",
+            "Make up all Sunnah and Nafl prayers too"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "হানাফি ফিকহে ৬টির কম (১–৫ ওয়াক্ত) ফরজ বাকি থাকলে ক্রম (তারতিব) রক্ষা করে আগে কাজা পড়া ওয়াজিব — তবে বর্তমান ওয়াক্ত শেষ হওয়ার ভয় থাকলে আগে বর্তমান ওয়াক্ত পড়বে।",
+          "explanation_en": "In Hanafi fiqh, owing fewer than 6 obligatory prayers requires observing chronological order before the current prayer, unless the current prayer's time is about to end."
+        },
+        {
+          "id": "q6-3",
+          "question_bn": "হানাফি সুন্নত পদ্ধতিতে সিজদায়ে সাহু (ভুলের সিজদা) আদায়ের সঠিক ক্রম কোনটি?",
+          "question_en": "What is the correct Hanafi Sunnah sequence for performing Sajdah al-Sahw?",
+          "options_bn": [
+            "দুই দিকে সালাম ফিরিয়ে ২ সিজদা করে নামাজ শেষ",
+            "শেষ বৈঠকে তাশাহহুদ → শুধু ডান দিকে ১ সালাম → ২ সিজদা → আবার তাশাহহুদ, দরুদ, মাসূরা → ডানে ও বামে ২ সালাম",
+            "রুকু থেকে উঠে ২টি অতিরিক্ত সিজদা",
+            "দরুদ পড়ে বাম দিকে ১ সালাম দিয়ে ২ সিজদা"
+          ],
+          "options_en": [
+            "Give both Salams, do 2 Sujuds, and finish immediately",
+            "Tashahhud → 1 Salam to the right only → 2 Sujuds → repeat Tashahhud, Durood & Masurah → 2 closing Salams",
+            "Do 2 extra Sujuds right after Ruku",
+            "Give 1 Salam to the left after Durood, then 2 Sujuds"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "হানাফি ফিকহে শেষ বৈঠকে তাশাহহুদ পড়ে কেবল ডানদিকে ১ সালাম দিয়ে ২টি সিজদা করতে হয়, এরপর আবার তাশাহহুদ, দরুদ ও দোয়া মাসূরা পড়ে ডানে-বামে ২ সালাম দিতে হয়।",
+          "explanation_en": "The Hanafi method is Tashahhud → 1 Salam to the right only → 2 prostrations → sit and repeat Tashahhud, Durood, and Dua Masurah → 2 concluding Salams."
+        },
+        {
+          "id": "q6-4",
+          "question_bn": "একজন মুসাফির (~৭৮ কিমি+ দূরে, ১০ দিনের সফরে) স্থানীয় মুকিম ইমামের পেছনে যোহরের জামাতে শরিক হলে কত রাকাত পড়বেন?",
+          "question_en": "If a traveler (~78 km+ away for 10 days) joins Zuhr congregation behind a local resident Imam, how many Rak'ahs must they pray?",
+          "options_bn": [
+            "২ রাকাত পড়ে বসে থাকবেন",
+            "ইমামের অনুসরণে পূর্ণ ৪ রাকাত ফরজ আদায় করবেন",
+            "২ রাকাত পড়ে সালাম ফিরিয়ে বের হয়ে যাবেন",
+            "৩ রাকাত পড়বেন"
+          ],
+          "options_en": [
+            "Pray 2 Rak'ahs and sit still",
+            "Follow the resident Imam and complete all 4 Fard Rak'ahs",
+            "Give Salam after 2 Rak'ahs and leave",
+            "Pray 3 Rak'ahs"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "মুসাফির একাকী বা মুসাফির ইমামের পেছনে কসর (২ রাকাত) পড়বেন, কিন্তু মুকিম ইমামের পেছনে ইকতিদা করলে ইমামের অনুসরণে পূর্ণ ৪ রাকাত পড়া ওয়াজিব।",
+          "explanation_en": "A traveler shortens to 2 Rak'ahs when praying alone or behind another traveler, but when following a resident Imam, completing all 4 Rak'ahs is obligatory."
+        },
+        {
+          "id": "q6-5",
+          "question_bn": "নারীদের হায়েজ (মাসিক) ও নিফাস (প্রসবোত্তর স্রাব) চলাকালীন ছুটে যাওয়া নামাজের বিধান কী?",
+          "question_en": "What is the ruling on prayers missed by a woman during Hayd (menstruation) or Nifas (postnatal bleeding)?",
+          "options_bn": [
+            "পবিত্র হওয়ার পর সব নামাজ ও রোজা উভয়েরই কাজা পড়তে হবে",
+            "নামাজ সম্পূর্ণ মাফ — পরে কোনো কাজা নেই; তবে রমজানের রোজার কাজা রাখতে হবে",
+            "শুধু ফজর ও মাগরিবের কাজা পড়তে হবে",
+            "চেয়ারে বসে ইশারায় নামাজ পড়তে হবে"
+          ],
+          "options_en": [
+            "Both missed prayers and missed fasts must be made up afterward",
+            "Salah is completely excused with NO Qada afterward; only missed Ramadan fasts are made up",
+            "Only Fajr and Maghrib must be made up",
+            "Pray seated on a chair using head gestures"
+          ],
+          "correct_index": 1,
+          "explanation_bn": "সহীহ বুখারী (৩২১)-এ হযরত আয়েশা (রা.) বর্ণনা করেন: ‘আমাদেরকে রোজার কাজা আদায়ের নির্দেশ দেওয়া হতো, কিন্তু নামাজের কাজা আদায়ের নির্দেশ দেওয়া হতো না।’",
+          "explanation_en": "In Sahih al-Bukhari (321), Aishah (may Allah be pleased with her) stated: 'We were commanded to make up missed fasts, but we were NOT commanded to make up missed prayers.'"
+        }
+      ]
     }
   ]
 }
