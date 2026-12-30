@@ -20,7 +20,7 @@ class SalahContentGuardTest {
         val curriculum = SalahContentRepository.parse(file.readText())
         assertEquals("draft_curated", curriculum.contentStatus)
         assertFalse("Must remain false until human scholar signs off", curriculum.scholarVerified)
-        assertEquals(6, curriculum.units.size)
+        assertEquals(7, curriculum.units.size)
 
         val drawableDir = listOf(
             File("src/main/res/drawable-nodpi"),
@@ -44,7 +44,7 @@ class SalahContentGuardTest {
         }
 
         val allLessons = curriculum.units.flatMap { it.lessons }
-        assertEquals(29, allLessons.size)
+        assertEquals(33, allLessons.size)
         allLessons.forEach { lesson ->
             assertTrue("Lesson ${lesson.id} must have steps", lesson.steps.isNotEmpty())
             lesson.steps.forEach { step ->
@@ -126,7 +126,7 @@ class SalahContentGuardTest {
             }
         }
         val lessonsById = curriculum.units.flatMap { it.lessons }.associateBy { it.id }
-        listOf("2.2", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6").forEach { pid ->
+        listOf("2.2", "2.3", "2.4", "4.1", "4.2", "4.3", "4.4", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "7.1", "7.2", "7.3", "7.4").forEach { pid ->
             val pLesson = lessonsById[pid]!!
             if (pid in setOf("2.2", "2.3", "2.4")) {
                 assertTrue(
@@ -297,6 +297,10 @@ class SalahContentGuardTest {
         assertFalse(
             "lessons.json must contain zero malformed stray '.’(' or '.(' footnote markers",
             raw.contains(".’(") || raw.contains(".("),
+        )
+        assertFalse(
+            "lessons.json must contain zero legacy OCR garbled characters or stray Bengali footnote brackets",
+            raw.contains("ƒ") || Regex("\\[[০-৯]+\\]").containsMatchIn(raw),
         )
     }
 
