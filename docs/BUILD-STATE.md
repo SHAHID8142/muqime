@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** **Learn Hub Polish, Explicit Double-Sujud Precision & Interactive Visual Walkthrough / Active-Recall Player Complete** (`LearnHeroProgressCard` · `5 Mineral Unit Banners` · `Sticky Jump Strip` · `9 Explicit Salah Posture Steps` · `Interactive Watch + Recall Walkthrough Player`)
 - **Last Verified Checkpoint:** `sads-checkpoint-walkthrough-player-20261230` (`29/29` unit tests incl. `SalahContentGuardTest` & `CompactLayoutGuardTest`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification across Watch mode, Women's instant visual swap, 1-tap jump chip, and Active-Recall hidden/reveal UI)
-- **Latest Audit Release:** `v0.14.0-audit` (`versionCode = 14`, GitHub Releases — `SHAHID8142/muqime`)
+- **Latest Audit Release:** `v0.15.0-audit` (`versionCode = 15`, GitHub Releases — `SHAHID8142/muqime`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
