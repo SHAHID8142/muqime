@@ -14,18 +14,24 @@ import java.net.URL
 object OfflineAudioStorage {
     const val ROOT_DIR_NAME = "offline_audio"
     const val SURAH_SUBDIR = "surah"
+    const val DAILY_DUA_SUBDIR = "daily_duas"
     const val LEGACY_QURAN_DIR = "quran_audio"
     const val NOMEDIA_FILE = ".nomedia"
     const val ALLOWED_REMOTE_PREFIX = "https://cdn.islamic.network/quran/audio/"
+    const val ALLOWED_DUA_REMOTE_PREFIX = "https://raw.githubusercontent.com/YousefAsalya/Islamic-Pro-azkar-API/main/audio/"
     const val MIN_VALID_BYTES = 1024L
     const val MIN_FREE_SPACE_BUFFER_BYTES = 10L * 1024L * 1024L
 
     fun isAllowedRemoteUrl(url: String?): Boolean =
-        !url.isNullOrBlank() && url.startsWith(ALLOWED_REMOTE_PREFIX) && url.endsWith(".mp3")
+        !url.isNullOrBlank() &&
+            url.endsWith(".mp3") &&
+            (url.startsWith(ALLOWED_REMOTE_PREFIX) || url.startsWith(ALLOWED_DUA_REMOTE_PREFIX))
 
     fun surahFileName(globalNumber: Int): String = "husary_$globalNumber.mp3"
 
     fun surahRelativePath(globalNumber: Int): String = "$SURAH_SUBDIR/${surahFileName(globalNumber)}"
+
+    fun dailyDuaRelativePath(duaId: String): String = "$DAILY_DUA_SUBDIR/${duaId}.mp3"
 
     fun offlineRootDir(baseFilesDir: File): File {
         val root = File(baseFilesDir, ROOT_DIR_NAME)

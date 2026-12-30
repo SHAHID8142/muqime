@@ -8,8 +8,8 @@
 
 ### Queue Item 1 — Daily Life Dua & Dhikr Treasury (`feature/dua/`) *(In Progress)*
 - [x] **Phase 1 (Complete — `sads-checkpoint-daily-dua-phase1-20261230`):** 28 strictly Sahih/Hasan daily routine duas across 6 life-moment categories (*Sleep & Waking*, *Restroom*, *Eating & Drinking*, *Dressing*, *Home Entry/Exit*, *Travel & Market*) + 25 bundled MIT offline `.m4a` clips (`2.4 MB`) + **4-Stage Guided Memorization Trainer** (Read/Chunk + Cloze/Full Recall + Haptic Counter + Leitner Spaced Review).
-- [ ] **Phase 2 (Next Active Build):** **সকাল ও সন্ধ্যার মাসনূন আজকার (Morning & Evening Adhkar)** — deeply cross-verified across *Hisn al-Muslim*, *Sunnah.com* primary collections, and *IslamQA* grading audit (Ayatul Kursi, 3 Quls 3×, Sayyidul Istighfar, Bismillahilladhi la yadurru 3×, Raditu billahi 3×, Hasbiyallahu 7×, Subhanallahi wa bihamdihi 100×, etc.) with authentic repeat targets (`1× / 3× / 7× / 100×`) + MIT audio integrated with Settings' 1-Tap Offline Downloader.
-- [ ] **Phase 3:** **বিপদ, দুশ্চিন্তা, রোগ, বৃষ্টি, ইস্তিগফার ও বিশেষ মুহূর্তের দোয়া** (Distress/anxiety, debt relief, visiting the sick & ruqyah, rain/thunder, anger, sneezing, entering graveyard, Istighfar & Durood treasury).
+- [x] **Phase 2 (Complete — `sads-checkpoint-daily-dua-phase2-20261230`):** **সকাল ও সন্ধ্যার মাসনূন আজকার (Morning & Evening Adhkar)** — 16 strictly Sahih/Hasan adhkar cross-verified across *Hisn al-Muslim*, *Sunnah.com*, and *IslamQA* (excluded 3 weak chains: `Hisn #80`, `Abu Dawud 5073`, `Abu Dawud 5081`), wired with `3x/7x/33x/100x` Haptic Counter and resumable local-first auto-caching + Settings' 1-Tap Offline Downloader (ZERO APK size bloat!).
+- [ ] **Phase 3 (Next Active Build):** **বিপদ, দুশ্চিন্তা, রোগ, বৃষ্টি, ইস্তিগফার ও বিশেষ মুহূর্তের দোয়া** (Distress/anxiety, debt relief, visiting the sick & ruqyah, rain/thunder, anger, sneezing, entering graveyard, Istighfar & Durood treasury).
 - [ ] **Scholar Review Sync for Daily Duas:** Append `daily_duas.json` into `docs/SCHOLAR_REVIEW_PACK.md` & `SCHOLAR_REVIEW_PACK.html` once Phases 1–3 complete.
 
 ---

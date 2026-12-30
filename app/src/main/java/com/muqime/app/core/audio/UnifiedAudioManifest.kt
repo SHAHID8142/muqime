@@ -125,6 +125,7 @@ object UnifiedAudioManifest {
         @SerialName("title_bn") val titleBn: String = "",
         @SerialName("title_en") val titleEn: String = "",
         @SerialName("audio_asset") val audioAsset: String? = null,
+        @SerialName("remote_audio_url") val remoteAudioUrl: String? = null,
     )
 
     fun loadFromContext(context: Context): List<AudioManifestItem> {
@@ -187,10 +188,11 @@ object UnifiedAudioManifest {
             }
         }
 
-        // 1B. Register Phase 1+ Daily Life Dua Treasury bundled offline clips under DUA_LIBRARY
+        // 1B. Register Daily Life Dua Treasury clips (bundled Phase 1 + downloadable Phase 2/3) under DUA_LIBRARY
         if (!dailyDuasJson.isNullOrBlank()) {
             runCatching { json.decodeFromString<RawDailyDuaTreasury>(dailyDuasJson) }.getOrNull()?.duas?.forEach { d ->
                 val rel = d.audioAsset?.trim().orEmpty()
+                val remote = d.remoteAudioUrl?.trim()
                 if (rel.isNotEmpty() && rel.startsWith("daily_duas/") && seenAssets.add(rel)) {
                     val assetPath = "audio/$rel"
                     items += AudioManifestItem(
@@ -202,6 +204,17 @@ object UnifiedAudioManifest {
                         assetPath = assetPath,
                         localRelativePath = assetPath,
                         expectedSizeBytes = assetSizeProvider(assetPath),
+                    )
+                } else if (OfflineAudioStorage.isAllowedRemoteUrl(remote) && seenAssets.add("remote:${d.id}")) {
+                    items += AudioManifestItem(
+                        id = "daily_dua_remote:${d.id}",
+                        packId = AudioPackId.DUA_LIBRARY,
+                        storageKind = AudioStorageKind.REMOTE_CACHEABLE,
+                        titleBn = d.titleBn,
+                        titleEn = d.titleEn,
+                        remoteUrl = remote,
+                        localRelativePath = OfflineAudioStorage.dailyDuaRelativePath(d.id),
+                        expectedSizeBytes = 320_000L,
                     )
                 }
             }

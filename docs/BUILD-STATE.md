@@ -5,8 +5,8 @@
 - **Platform:** Native Android (Kotlin + Jetpack Compose + Material 3, `minSdk 26`, `targetSdk 36`)
 - **Preserved Prototype:** Expo SDK 58 prototype archived at commit `3dc4444` / tag `sads-checkpoint-expo-v1`
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
-- **Current Phase:** **Daily Life Dua & Dhikr Treasury Phase 1 + 4-Stage Guided Memorization Trainer Complete** (`28 Multi-Source Verified Sahih/Hasan Daily Routine Duas across 6 Categories` · `25 Bundled MIT Offline Audio Clips` · `4-Stage Trainer: Read/Chunk + Cloze/Full Recall + Haptic Counter + Leitner Spaced Review`)
-- **Last Verified Checkpoint:** `sads-checkpoint-daily-dua-phase1-20261230` (`32/32` unit tests incl. `DailyDuaContentGuardTest` [28 duas, Sahih/Hasan-only, OpenType cmap in IndoPak + Amiri, Leitner scheduler] & `CompactLayoutGuardTest`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification across Dua Hub, Category, and all 3 Trainer stages)
+- **Current Phase:** **Daily Life Dua & Dhikr Treasury Phase 2 (Morning & Evening Adhkar) Complete — 44 Multi-Source Verified Sahih/Hasan Duas across 7 Categories** (`28 Bundled Daily Routine + 16 Resumable-Downloadable Morning & Evening Adhkar` · `4-Stage Trainer with 3x/7x/33x/100x Haptic Counter & Leitner Review`)
+- **Last Verified Checkpoint:** `sads-checkpoint-daily-dua-phase2-20261230` (`32/32` unit tests incl. `DailyDuaContentGuardTest` [44 duas, 7 categories, Sahih/Hasan-only, OpenType cmap in IndoPak + Amiri, allow-listed remote URLs, Leitner scheduler], `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + `emulator-5554` live verification of Morning & Evening Adhkar & Sayyidul Istighfar)
 - **Latest Audit Release:** `v0.16.0-audit` (`versionCode = 16`, GitHub Releases — `SHAHID8142/muqime`) · Scholar Review Pack synced (`docs/SCHOLAR_REVIEW_PACK.md` + `docs/SCHOLAR_REVIEW_PACK.html`: `5 Units · 23 Lessons · 117 Steps · 54 Women-specific steps`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 

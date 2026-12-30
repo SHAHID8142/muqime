@@ -1,5 +1,6 @@
 package com.muqime.app.feature.dua
 
+import com.muqime.app.core.audio.OfflineAudioStorage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,8 +29,8 @@ class DailyDuaContentGuardTest {
 
         val treasury = DailyDuaRepository.parseJson(raw)
         assertFalse("Top-level scholar_verified must stay false until human Alim sign-off", treasury.scholarVerified)
-        assertEquals("Phase 1 must have 6 life-moment categories", 6, treasury.categories.size)
-        assertEquals("Phase 1 must have 28 verified daily routine duas", 28, treasury.duas.size)
+        assertEquals("Phase 1+2 must have 7 life-moment categories", 7, treasury.categories.size)
+        assertEquals("Phase 1+2 must have 44 verified Sahih/Hasan duas", 44, treasury.duas.size)
 
         val categoryIds = treasury.categories.map { it.id }.toSet()
         val uniqueIds = mutableSetOf<String>()
@@ -50,9 +51,15 @@ class DailyDuaContentGuardTest {
             assertTrue("Memorization chunks missing on ${d.id}", d.chunks.isNotEmpty())
 
             val audioRel = d.audioAsset
-            assertTrue("Audio asset missing on ${d.id}", !audioRel.isNullOrBlank())
-            val audioFile = repoFile("src/main/assets/audio/$audioRel")
-            assertTrue("Audio file not found for ${d.id}: ${audioFile.path}", audioFile.exists() && audioFile.length() > 4000L)
+            val remoteUrl = d.remoteAudioUrl
+            assertTrue(
+                "Dua ${d.id} must have either bundled audio_asset or allow-listed remote_audio_url",
+                !audioRel.isNullOrBlank() || OfflineAudioStorage.isAllowedRemoteUrl(remoteUrl),
+            )
+            if (!audioRel.isNullOrBlank()) {
+                val audioFile = repoFile("src/main/assets/audio/$audioRel")
+                assertTrue("Audio file not found for ${d.id}: ${audioFile.path}", audioFile.exists() && audioFile.length() > 4000L)
+            }
         }
     }
 

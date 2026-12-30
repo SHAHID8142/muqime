@@ -53,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -132,12 +133,18 @@ fun DuaTrainerScreen(
     var fullHideMode by rememberSaveable(currentDuaId) { mutableStateOf(false) }
     var recallRevealed by remember(currentDuaId, fullHideMode) { mutableStateOf(false) }
 
-    // Stage 3: Repeat Counter state
-    val defaultTarget = remember(dua.id) { maxOf(3, dua.repeatCount) }
+    // Stage 3: Repeat Counter state (matches authentic Sunnah repeat counts: 3x, 7x, 33x, 100x)
+    val defaultTarget = remember(dua.id) {
+        when (dua.repeatCount) {
+            3, 7, 33, 100 -> dua.repeatCount
+            else -> 3
+        }
+    }
     var repeatGoal by remember(dua.id) { mutableIntStateOf(defaultTarget) }
     var repeatDone by remember(dua.id) { mutableIntStateOf(0) }
 
-    val audio = remember { DailyDuaAudioController(context) }
+    val audioScope = rememberCoroutineScope()
+    val audio = remember { DailyDuaAudioController(context, audioScope) }
     DisposableEffect(Unit) {
         onDispose { audio.release() }
     }
@@ -146,7 +153,7 @@ fun DuaTrainerScreen(
     val uthmaniFont = remember { FontFamily(Font(R.font.amiri_quran)) }
     val activeFont = if (useIndoPak) indoPakFont else uthmaniFont
     val activeArabic = if (useIndoPak) dua.arabicIndopak else dua.arabicUthmani
-    val audioPath = dua.audioAsset
+    val hasPlayableAudio = !dua.audioAsset.isNullOrBlank() || !dua.remoteAudioUrl.isNullOrBlank()
 
     Column(
         modifier = modifier
@@ -345,7 +352,7 @@ fun DuaTrainerScreen(
                             showPronunciation = showPronunciation,
                             onTogglePronunciation = { showPronunciation = !showPronunciation },
                             audio = audio,
-                            audioPath = audioPath,
+                            hasPlayableAudio = hasPlayableAudio,
                             onGoToRecall = {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 record = store.recordPractice(dua.id, 1)
@@ -366,7 +373,7 @@ fun DuaTrainerScreen(
                                 recallRevealed = true
                             },
                             audio = audio,
-                            audioPath = audioPath,
+                            hasPlayableAudio = hasPlayableAudio,
                             onNeedsMorePractice = {
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 record = store.markNeedsReview(dua.id)
@@ -550,13 +557,14 @@ private fun Stage1ReadAndChunk(
     showPronunciation: Boolean,
     onTogglePronunciation: () -> Unit,
     audio: DailyDuaAudioController,
-    audioPath: String?,
+    hasPlayableAudio: Boolean,
     onGoToRecall: () -> Unit,
 ) {
     val theme = LocalMuqimeTheme.current
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
-    val isPlayingThis = audioPath != null && audio.activeAssetPath == audioPath && audio.isPlaying
+    val isPlayingThis = audio.activeDuaId == dua.id && audio.isPlaying
+    val isLoadingThis = audio.activeDuaId == dua.id && audio.isLoading
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -630,8 +638,8 @@ private fun Stage1ReadAndChunk(
                     )
                 }
 
-                // Built-in Offline Audio Deck (Play/Pause + Speed + Loop)
-                if (!audioPath.isNullOrBlank()) {
+                // Built-in Local-First Audio Deck (Play/Pause + Speed + Loop)
+                if (hasPlayableAudio) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -642,10 +650,10 @@ private fun Stage1ReadAndChunk(
                                 .weight(1.35f)
                                 .heightIn(min = 46.dp)
                                 .clip(RoundedCornerShape(MuqimeRadius.pill))
-                                .background(if (isPlayingThis) palette.brandPine else palette.primary)
+                                .background(if (isPlayingThis || isLoadingThis) palette.brandPine else palette.primary)
                                 .tactileClickable(role = Role.Button) {
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    audio.togglePlay(audioPath)
+                                    audio.togglePlay(dua)
                                 }
                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                             contentAlignment = Alignment.Center,
@@ -657,20 +665,20 @@ private fun Stage1ReadAndChunk(
                                 Icon(
                                     imageVector = if (isPlayingThis) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                                     contentDescription = null,
-                                    tint = if (isPlayingThis) palette.onBrandPine else palette.onPrimary,
+                                    tint = if (isPlayingThis || isLoadingThis) palette.onBrandPine else palette.onPrimary,
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Text(
-                                    text = if (isPlayingThis) {
-                                        if (isBn) "বিরতি" else "Pause"
-                                    } else {
-                                        if (isBn) "অডিও শুনুন" else "Listen"
+                                    text = when {
+                                        isLoadingThis -> if (isBn) "লোড হচ্ছে..." else "Loading..."
+                                        isPlayingThis -> if (isBn) "বিরতি" else "Pause"
+                                        else -> if (isBn) "অডিও শুনুন" else "Listen"
                                     },
                                     maxLines = 1,
                                     softWrap = false,
                                     style = banglaStyle(
                                         TextStyle(
-                                            color = if (isPlayingThis) palette.onBrandPine else palette.onPrimary,
+                                            color = if (isPlayingThis || isLoadingThis) palette.onBrandPine else palette.onPrimary,
                                             fontSize = theme.chromeSp(14.5f),
                                             fontWeight = FontWeight.Bold,
                                         ),
@@ -764,6 +772,19 @@ private fun Stage1ReadAndChunk(
                                 )
                             }
                         }
+                    }
+                    val audioErr = if (isBn) audio.errorBn else audio.errorEn
+                    if (!audioErr.isNullOrBlank()) {
+                        Text(
+                            text = audioErr,
+                            style = banglaStyle(
+                                TextStyle(
+                                    color = palette.destructiveInk,
+                                    fontSize = theme.sp(14f),
+                                    lineHeight = theme.sp(21f),
+                                ),
+                            ),
+                        )
                     }
                 }
 
@@ -1026,7 +1047,7 @@ private fun Stage2ActiveRecall(
     revealed: Boolean,
     onReveal: () -> Unit,
     audio: DailyDuaAudioController,
-    audioPath: String?,
+    hasPlayableAudio: Boolean,
     onNeedsMorePractice: () -> Unit,
     onRecalledCorrectly: () -> Unit,
 ) {
@@ -1034,7 +1055,7 @@ private fun Stage2ActiveRecall(
     val palette = theme.palette
     val haptics = LocalHapticFeedback.current
     val maskedArabic = remember(activeArabic) { buildClozeMaskedArabic(activeArabic) }
-    val isPlayingThis = audioPath != null && audio.activeAssetPath == audioPath && audio.isPlaying
+    val isPlayingThis = audio.activeDuaId == dua.id && audio.isPlaying
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -1223,13 +1244,13 @@ private fun Stage2ActiveRecall(
                             ),
                         ),
                     )
-                    if (!audioPath.isNullOrBlank()) {
+                    if (hasPlayableAudio) {
                         Box(
                             modifier = Modifier
                                 .heightIn(min = 42.dp)
                                 .clip(RoundedCornerShape(999.dp))
                                 .background(palette.surfaceRecessed)
-                                .clickable(role = Role.Button) { audio.togglePlay(audioPath) }
+                                .clickable(role = Role.Button) { audio.togglePlay(dua) }
                                 .padding(horizontal = 14.dp, vertical = 8.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -1356,12 +1377,12 @@ private fun Stage3HapticCounter(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        // Target Count Picker (3x / 7x / 33x)
+        // Target Count Picker (3x / 7x / 33x / 100x — covers all Morning/Evening Sunnah counts!)
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            listOf(3, 7, 33).forEach { goal ->
+            listOf(3, 7, 33, 100).forEach { goal ->
                 val selected = repeatGoal == goal
                 Box(
                     modifier = Modifier

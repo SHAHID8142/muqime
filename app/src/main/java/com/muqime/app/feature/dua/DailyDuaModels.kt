@@ -8,9 +8,17 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.muqime.app.core.audio.OfflineAudioManager
+import com.muqime.app.core.audio.OfflineAudioStorage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.io.File
 import java.time.LocalDate
 
 @Serializable
@@ -64,6 +72,7 @@ data class DailyDuaItem(
     @SerialName("sources_compared") val sourcesCompared: List<String> = emptyList(),
     @SerialName("repeat_count") val repeatCount: Int = 1,
     @SerialName("audio_asset") val audioAsset: String? = null,
+    @SerialName("remote_audio_url") val remoteAudioUrl: String? = null,
     val chunks: List<DailyDuaChunk> = emptyList(),
     @SerialName("fiqh_note_bn") val fiqhNoteBn: String? = null,
     @SerialName("fiqh_note_en") val fiqhNoteEn: String? = null,
@@ -206,15 +215,28 @@ class DuaTrainerStore(context: Context) {
 }
 
 /**
- * Offline MediaPlayer controller for Daily Dua Treasury audio clips stored in assets/audio/.
- * Supports 0.75x / 1.0x speed and 1x / 3x / infinite loop modes for effortless memorization.
+ * Local-first MediaPlayer controller for Daily Dua Treasury audio clips.
+ * - Bundled Phase 1 clips play directly from `assets/audio/`.
+ * - Phase 2/3 remote clips check `filesDir/offline_audio/daily_duas/<id>.mp3` first (100% offline),
+ *   and auto-cache cleanly when streamed online, with calm offline fallback if uncached.
+ * Supports 0.75x / 1.0x speed and 1x / 3x / infinite loop modes.
  */
-class DailyDuaAudioController(private val context: Context) {
+class DailyDuaAudioController(
+    private val context: Context,
+    private val scope: CoroutineScope,
+) {
     private var player: MediaPlayer? = null
+    private var fetchJob: Job? = null
 
     var isPlaying by mutableStateOf(false)
         private set
-    var activeAssetPath by mutableStateOf<String?>(null)
+    var isLoading by mutableStateOf(false)
+        private set
+    var activeDuaId by mutableStateOf<String?>(null)
+        private set
+    var errorBn by mutableStateOf<String?>(null)
+        private set
+    var errorEn by mutableStateOf<String?>(null)
         private set
     var playbackSpeed by mutableFloatStateOf(1.0f)
         private set
@@ -226,8 +248,10 @@ class DailyDuaAudioController(private val context: Context) {
     fun toggleSpeed() {
         playbackSpeed = if (playbackSpeed > 0.9f) 0.75f else 1.0f
         player?.let { mp ->
-            runCatching {
+            try {
                 mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed)
+            } catch (_: Throwable) {
+                // Ignore unsupported speed changes on legacy OEM codecs.
             }
         }
     }
@@ -240,60 +264,128 @@ class DailyDuaAudioController(private val context: Context) {
         }
     }
 
-    fun togglePlay(assetRelativePath: String) {
-        if (activeAssetPath == assetRelativePath && isPlaying) {
+    fun togglePlay(dua: DailyDuaItem) {
+        if (activeDuaId == dua.id && (isPlaying || isLoading)) {
             stop()
             return
         }
-        startPlayback(assetRelativePath, loopIndex = 1)
+        errorBn = null
+        errorEn = null
+        startForDua(dua, loopIndex = 1)
     }
 
-    private fun startPlayback(assetRelativePath: String, loopIndex: Int) {
+    private fun startForDua(dua: DailyDuaItem, loopIndex: Int) {
         stopInternal()
-        runCatching {
+        val bundled = dua.audioAsset?.takeIf { it.isNotBlank() }
+        if (bundled != null) {
+            playAsset(dua, bundled, loopIndex)
+            return
+        }
+        val remote = dua.remoteAudioUrl?.takeIf { OfflineAudioStorage.isAllowedRemoteUrl(it) } ?: return
+        val relPath = OfflineAudioStorage.dailyDuaRelativePath(dua.id)
+        val localFile = OfflineAudioStorage.resolveTargetFile(context.filesDir, relPath)
+        if (OfflineAudioStorage.isValidAudioFile(localFile)) {
+            playLocalFile(dua, localFile, loopIndex)
+            return
+        }
+
+        // Download & auto-cache resumably on IO dispatcher, then play locally!
+        activeDuaId = dua.id
+        isLoading = true
+        fetchJob = scope.launch {
+            val cached = withContext(Dispatchers.IO) {
+                runCatching {
+                    OfflineAudioStorage.downloadResumableBlocking(
+                        baseFilesDir = context.filesDir,
+                        remoteUrl = remote,
+                        relativePath = relPath,
+                    )
+                }.getOrNull()
+            }
+            if (cached != null && OfflineAudioStorage.isValidAudioFile(cached)) {
+                OfflineAudioManager.notifyCacheUpdated(context)
+                isLoading = false
+                playLocalFile(dua, cached, loopIndex)
+            } else {
+                isLoading = false
+                activeDuaId = null
+                errorBn = "এই অডিওটি অফলাইনে নেই। ইন্টারনেট চালু করুন অথবা সেটিংস থেকে সব অডিও ডাউনলোড করুন।"
+                errorEn = "Audio not cached offline. Connect to the internet or download all audio in Settings."
+            }
+        }
+    }
+
+    private fun playAsset(dua: DailyDuaItem, assetRelativePath: String, loopIndex: Int) {
+        try {
             val afd = context.assets.openFd("audio/$assetRelativePath")
             val mp = MediaPlayer()
             mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
             afd.close()
-            mp.prepare()
-            if (playbackSpeed != 1.0f) {
-                runCatching { mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed) }
-            }
-            mp.setOnCompletionListener {
-                val shouldRepeat = repeatTarget == 0 || loopIndex < repeatTarget
-                if (shouldRepeat) {
-                    startPlayback(assetRelativePath, loopIndex + 1)
-                } else {
-                    stop()
-                }
-            }
-            mp.setOnErrorListener { _, _, _ ->
-                stop()
-                true
-            }
-            player = mp
-            activeAssetPath = assetRelativePath
-            currentLoop = loopIndex
-            isPlaying = true
-            mp.start()
-        }.onFailure {
+            configureAndStart(mp, dua, loopIndex)
+        } catch (_: Throwable) {
             stop()
         }
     }
 
+    private fun playLocalFile(dua: DailyDuaItem, file: File, loopIndex: Int) {
+        try {
+            val mp = MediaPlayer()
+            mp.setDataSource(file.absolutePath)
+            configureAndStart(mp, dua, loopIndex)
+        } catch (_: Throwable) {
+            stop()
+        }
+    }
+
+    private fun configureAndStart(mp: MediaPlayer, dua: DailyDuaItem, loopIndex: Int) {
+        mp.prepare()
+        if (playbackSpeed != 1.0f) {
+            try {
+                mp.playbackParams = PlaybackParams().setSpeed(playbackSpeed)
+            } catch (_: Throwable) {
+                // Ignore unsupported speed params.
+            }
+        }
+        mp.setOnCompletionListener {
+            val shouldRepeat = repeatTarget == 0 || loopIndex < repeatTarget
+            if (shouldRepeat) {
+                startForDua(dua, loopIndex + 1)
+            } else {
+                stop()
+            }
+        }
+        mp.setOnErrorListener { _, _, _ ->
+            stop()
+            true
+        }
+        player = mp
+        activeDuaId = dua.id
+        currentLoop = loopIndex
+        isLoading = false
+        isPlaying = true
+        mp.start()
+    }
+
     private fun stopInternal() {
-        runCatching {
+        fetchJob?.cancel()
+        fetchJob = null
+        try {
             player?.setOnCompletionListener(null)
             player?.stop()
+        } catch (_: Throwable) {
         }
-        runCatching { player?.release() }
+        try {
+            player?.release()
+        } catch (_: Throwable) {
+        }
         player = null
     }
 
     fun stop() {
         stopInternal()
         isPlaying = false
-        activeAssetPath = null
+        isLoading = false
+        activeDuaId = null
         currentLoop = 1
     }
 

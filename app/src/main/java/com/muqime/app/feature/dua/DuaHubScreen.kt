@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.WaterDrop
+import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -531,7 +532,11 @@ fun DuaHubScreen(
             } else {
                 item(key = "dua_cat_heading") {
                     Text(
-                        text = if (isBn) "প্রতিদিনের জীবনের ৬টি অধ্যায় (ফেজ ১)" else "6 Daily Life Chapters (Phase 1)",
+                        text = if (isBn) {
+                            "দোয়া ও জিকিরের ${toBnDigitsDua(categories.size)}টি অধ্যায় (${toBnDigitsDua(allDuas.size)}টি সহীহ দোয়া)"
+                        } else {
+                            "${categories.size} Daily Life Chapters (${allDuas.size} Authentic Duas)"
+                        },
                         style = banglaStyle(
                             TextStyle(
                                 color = palette.onSurface,
@@ -831,6 +836,7 @@ internal fun DuaCompactListRow(
 }
 
 internal fun categoryIcon(key: String): ImageVector = when (key) {
+    "wb_sunny" -> Icons.Rounded.WbSunny
     "bedtime" -> Icons.Rounded.Bedtime
     "water" -> Icons.Rounded.WaterDrop
     "restaurant" -> Icons.Rounded.Restaurant
