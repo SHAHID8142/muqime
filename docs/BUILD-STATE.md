@@ -7,7 +7,7 @@
 - **Archetype:** `mobile-app` (`sads-nonweb` + `sads-foundations` + `sads-components` + `sads-flows`)
 - **Current Phase:** **Queue 4 Complete — Unit 7 (`unit-7-adhan-iqamah`): Complete Adhan & Iqamah Guide & Duas (4 Single-Page Guides + 5-Question Mastery Quiz)** (`7 Units · 33 Lessons · 35 Quiz Questions` in `lessons.json` + `64 Multi-Source Verified Daily Duas` in `daily_duas.json`)
 - **Last Verified Checkpoint:** `sads-checkpoint-unit7-adhan-iqamah-20261231` (`103/103` Gradle tasks executed: `testDebugUnitTest --rerun-tasks` incl. `SalahContentGuardTest` [7 units, 33 lessons, 35 quizzes, 56 word-aligned ayahs, zero OCR/footnote artifacts, OpenType cmap in IndoPak + Amiri] & `DailyDuaContentGuardTest`, `lintDebug`, `lintVitalStaging`, `assembleDebug`, `assembleStaging` + live `emulator-5554` visual verification across Unit 7 banner & `7.1`–`7.3`)
-- **Latest Audit Release:** `v0.16.0-audit` (`versionCode = 16`, GitHub Releases — `SHAHID8142/muqime`) · Scholar Review Pack synced (`docs/SCHOLAR_REVIEW_PACK.md` + `docs/SCHOLAR_REVIEW_PACK.html`: `5 Units · 23 Lessons · 117 Steps · 54 Women-specific steps`)
+- **Latest Audit Release:** `v0.17.0-audit` (`versionCode = 17`, GitHub Releases — `SHAHID8142/muqime`) · Complete Scholar Review Pack synced (`docs/SCHOLAR_REVIEW_PACK.md` + `docs/SCHOLAR_REVIEW_PACK.html`: `7 Units · 33 Lessons · 138 Steps · 56 Ayahs (280 word timings) · 22 Library Duas · 64 Daily Duas across 10 Categories · 35 Quizzes`)
 - **Check Command:** `./gradlew testDebugUnitTest lintDebug assembleDebug`
 
 ---
